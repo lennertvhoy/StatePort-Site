@@ -73,7 +73,7 @@ native evidence; the native journey receipt will be recorded here when run.
   `f8cca58a` (tree `8d9fbbd3`, 1414 files, anonymous clone + codeload
   verified).
 - Rehearsal evidence root (product machine):
-  `/home/ff/.local/state/stateport/stage1-alpha17-production-20260912/`.
+  `<local-state>/stateport/stage1-alpha17-production-20260912/`.
 
 ## Limitations
 

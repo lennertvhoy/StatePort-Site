@@ -1,7 +1,7 @@
 # First-visit understanding review — 5 September 2026
 
 Baseline: public homepage fetched anonymously before editing; preserved locally
-at `/home/ff/Projects/.local/stateport-first-visit-sep05/public-before.html`.
+at `<local-staging>/stateport-first-visit-sep05/public-before.html`.
 It opened with “Applications that keep their state”, two video routes, three
 reader paths and a historical video before the concrete sample. “Ask. Remember.
 Change. Undo.” implied a broader journey than the current sample evidence.
@@ -50,4 +50,4 @@ passed. The contract now checks example-before-video order and the new primary
 action instead of requiring the old historical-video CTA.
 
 Browser script, results, screenshots, slide render experiments and build receipts:
-`/home/ff/Projects/.local/stateport-first-visit-sep05/build/`.
+`<local-staging>/stateport-first-visit-sep05/build/`.

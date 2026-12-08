@@ -1,7 +1,7 @@
 {
   "review_date": "2026-09-05",
   "kind": "independent local StatePort installation, real sample review/apply/receipt/restart journey",
-  "source_directory": "/home/ff/Projects/.local/stateport-product-guide-sep05",
+  "source_directory": "<local-staging>/stateport-product-guide-sep05",
   "source_commit": "28f72db7ef8f30e6a3a24641c4d61f8b58d5a297",
   "renderer": "HyperFrames 0.8.29 / GSAP / Chromium / FFmpeg",
   "render_settings": {

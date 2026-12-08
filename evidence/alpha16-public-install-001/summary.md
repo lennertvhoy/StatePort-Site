@@ -105,7 +105,7 @@ observations and source/full-size navigation. Receipts:
 `whitepaper-diagrams-20260909-public.json` and
 `whitepaper-diagrams-20260909-live-browser.json`.
 Governor completed with exit 0 at
-`/home/ff/.local/state/stateport/whitepaper-publication-20260909/governor-diagrams/background-safe-v1.json`.
+`<local-state>/stateport/whitepaper-publication-20260909/governor-diagrams/background-safe-v1.json`.
 Paper delivery is complete; product installation/acceptance and migration closure
 remain separate pending work. The task-owned loopback preview was stopped.
 Preserve pre-existing changes in AGENTS.md, STATE.yaml and this summary, plus the
@@ -184,7 +184,7 @@ journey also passes with no recorded defects. Proof is in
 The first governor run was stopped after the gh wrapper contaminated its Git
 credential-helper output and stalled. The second used the installed gh executable
 directly, completed with exit 0, and pushed successfully. Governor receipt:
-`/home/ff/.local/state/stateport/whitepaper-publication-20260909/governor-r2/background-safe-v1.json`.
+`<local-state>/stateport/whitepaper-publication-20260909/governor-r2/background-safe-v1.json`.
 The earlier byte comparison occurred while Pages was building and served old bytes;
 it is retained as `output/whitepaper-20260909/public-building.json`, superseded by
 the successful comparison after Pages reported built. These observations do not
@@ -202,7 +202,7 @@ additive successor and new qualification. Do not repeat the unchanged installer
 as a repair. This is simulation evidence, not native WSL2 evidence.
 
 Command: `python3 infra/qualification/wsl2_rehearsal.py --local-public` in StatePort.
-Failure artifacts: `/home/ff/.local/state/stateport/qualification/local-public/alpha16-21ynxhq2/`;
+Failure artifacts: `<local-state>/stateport/qualification/local-public/alpha16-21ynxhq2/`;
 StatePort evidence: `evidence/one-line-release-001/alpha16-rehearsal-failure.json`.
 Missing predecessor slot:
 `56d8761f1bcc23109cef0b20cdbd6adf3b9844cc7c2afb181bd48a16fa9802a7/release-index.sigstore.json`.
@@ -282,17 +282,17 @@ Image manifest digests:
   passed through the existing guarded heavy-run path.
 - Authenticated GHCR publication passed with exact remote manifest verification for all seven
   image references. The durable receipt is outside Git at
-  `/home/ff/.local/state/stateport/release/alpha16/ghcr-publication-r3.json`.
+  `<local-state>/stateport/release/alpha16/ghcr-publication-r3.json`.
 - Guarded Pages publication passed from commit
   `a2225169a0450cd160b3aafa6fd0f2e16c9790ef`; the governor receipt is at
-  `/home/ff/.local/state/stateport/release/alpha16/governor-site-publication-r1/background-safe-v1.json`.
+  `<local-state>/stateport/release/alpha16/governor-site-publication-r1/background-safe-v1.json`.
 - Anonymous protected-byte verification passed for all 66 Alpha.16 files and
   all 64 retained Alpha.15 versioned files. The receipt, including response
   headers, final URLs, complete hashes, source audit, and exact GHCR identity,
-  is at `/home/ff/.local/state/stateport/release/alpha16/public-byte-verification-r2.json`.
+  is at `<local-state>/stateport/release/alpha16/public-byte-verification-r2.json`.
 - Anonymous current-page, CSS, mascot-asset, sitemap, and historical-claim
   verification passed for 13 public pages and 3 assets. The receipt is at
-  `/home/ff/.local/state/stateport/release/alpha16/public-site-verification-r2.json`.
+  `<local-state>/stateport/release/alpha16/public-site-verification-r2.json`.
 - Alpha.15 protected bytes remain covered by the pre-Alpha.16 inventory and the
   Site validator retains Alpha.15 as an immutable predecessor.
 - The shared header mascot remains at the accepted approximately 1.75x desktop
@@ -300,11 +300,11 @@ Image manifest digests:
 
 ## Artifacts
 
-- Staged Site candidate: `/home/ff/.local/state/stateport/release/alpha16/staged-site-r3`.
-- Alpha.16 release candidate: `/home/ff/.local/state/stateport/release/alpha16/candidate-r1`.
-- Image build, signing, and scan evidence: `/home/ff/.local/state/stateport/release/alpha16`.
+- Staged Site candidate: `<local-state>/stateport/release/alpha16/staged-site-r3`.
+- Alpha.16 release candidate: `<local-state>/stateport/release/alpha16/candidate-r1`.
+- Image build, signing, and scan evidence: `<local-state>/stateport/release/alpha16`.
 - Alpha.15 rollback/status inventory and protected-byte inventory:
-  `/home/ff/.local/state/stateport/release/alpha15/luna-closure-backup/`.
+  `<local-state>/stateport/release/alpha15/luna-closure-backup/`.
 
 ## Limitations
 
@@ -354,7 +354,7 @@ Only seven exact Alpha.16 digests match reviewed signed records. Fourteen older
 Alpha.5/6-tagged versions do not match the checked public signed indexes;
 package-wide visibility must remain unchanged. Tags are not provenance.
 
-Evidence: `/home/ff/.local/state/stateport/release/alpha17/registry-visibility-review.json`.
+Evidence: `<local-state>/stateport/release/alpha17/registry-visibility-review.json`.
 The prior signature-failure correction was deployed from `f2b0c4f`; the lead
 verified twelve mutable pages anonymously against deployed bytes. The earlier
 local-only statement describes that correction before deployment. This additional
@@ -433,7 +433,7 @@ Checks:
 - `git diff --check`: passed.
 
 Media source, voice stems, original ambient audio and render logs are preserved
-outside the Pages tree at `/home/ff/Projects/.local/stateport-site-media-sep05/`.
+outside the Pages tree at `<local-staging>/stateport-site-media-sep05/`.
 The media manifest records final public asset hashes. Site screenshots and
 render inspection files are in ignored `output/experience-review/`. The media
 render used a separate transient 3G/150% CPU scope; the product release governor
@@ -479,7 +479,7 @@ public release; the development checkout/runtime remains untouched.
 The owner authorized a local-file installation after the public path refused.
 Created an independent snapshot of committed StatePort source
 `28f72db7ef8f30e6a3a24641c4d61f8b58d5a297` at
-`/home/ff/.local/share/stateport-local/releases/28f72db7ef8f30e6a3a24641c4d61f8b58d5a297`.
+`<local-share>/stateport-local/releases/28f72db7ef8f30e6a3a24641c4d61f8b58d5a297`.
 It has its own Git metadata and no development-checkout symlinks/remotes.
 Prepared a uv-managed Python environment build, separate XDG data paths and
 three local service units on ports 18780/18790/18791. No usable installation
@@ -500,7 +500,7 @@ pass. New product captures and video remain pending local startup.
 
 The public bootstrap refused native Linux before mutation. With the owner's
 explicit fallback authorization, installed an independent local source snapshot
-under `/home/ff/.local/share/stateport-local`, using uv-managed CPython 3.13.15
+under `<local-share>/stateport-local`, using uv-managed CPython 3.13.15
 and the source's hashed runtime dependency lock. Frontend dependencies were
 installed from its lock and the production frontend built in that snapshot.
 The guarded build passed after the existing release compilation released the
@@ -538,7 +538,7 @@ HyperFrames checks: zero lint/runtime/layout/motion errors or warnings, 50/50
 contrast checks passed. Inspected rendered review, reflection and restart frames.
 FFmpeg found no black interval at least 0.25s; audio mean -21.9dB, peak -2.9dB.
 
-Source: `/home/ff/Projects/.local/stateport-product-guide-sep05/`. Media rendering
+Source: `<local-staging>/stateport-product-guide-sep05/`. Media rendering
 used the handoff's separate 3G/150% CPU scope. A first attempt at release-governor
 admission found another release job; that lock was not changed or bypassed.
 The optional Nice setting was unsupported on a scope and was moved to the
@@ -563,7 +563,7 @@ uses the new 86-second asset and captions. Site validators and diff whitespace
 check pass. Separate gallery checks are recorded in `product-gallery.json`.
 
 Publication proof is written to
-`/home/ff/Projects/.local/stateport-product-guide-sep05/publication-verification.json`
+`<local-staging>/stateport-product-guide-sep05/publication-verification.json`
 by the guarded publisher's anonymous verifier. That receipt records exact
 remote-byte matches and the observed commit after deployment; absence or a
 failed result does not establish publication. This fixed evidence pointer
@@ -586,7 +586,7 @@ validated. Canonical next-session brief: `HANDOFF_2026-09-05-FIRST-VISIT-UNDERST
 
 The prior Site and private Papers changes were pushed; the Pages build and
 43 anonymous public-byte matches passed, recorded in
-`/home/ff/Projects/.local/stateport-product-guide-sep05/publication-verification.json`.
+`<local-staging>/stateport-product-guide-sep05/publication-verification.json`.
 This adds the delivery result to prior local evidence without treating it as
 human acceptance or native release qualification. All previous evidence,
 release blockers, local installation limits and original handoff are retained.
@@ -637,7 +637,7 @@ Motion, substantive old-deck notes, charts, SmartArt and external hyperlinks
 were absent from this fixture or not exercised and remain unqualified.
 
 Artifacts and private test receipts:
-`/home/ff/Projects/.local/stateport-first-visit-sep05/`.
+`<local-staging>/stateport-first-visit-sep05/`.
 Shareable new artifacts: `final/output/stateport-introduction.pptx` and
 `final/output/stateport-introduction.html` under that directory. They contain only
 public sample content. Editable source and commands remain in this repository.
@@ -649,7 +649,7 @@ active Windows-native qualification holds `/tmp/stateport-heavy.lock`. The lock
 was not bypassed and that run was not disturbed. Site and Papers each have one
 local commit awaiting push. The exact publish command, artifact hashes and
 recovery state are in
-`/home/ff/Projects/.local/stateport-first-visit-sep05/delivery-status.json`.
+`<local-staging>/stateport-first-visit-sep05/delivery-status.json`.
 After the lock is free, refresh command-bound authorization, execute `publish.sh`
 through heavy-run, check the Pages build, and anonymously compare index.html,
 docs/getting-started.html, tutorials/site-orientation.html and papers/index.html.
@@ -668,7 +668,7 @@ GitHub Pages run 33984052951 completed build and deploy successfully for the
 site commit. Anonymous requests returned HTTP 200 and exact local-byte matches
 for the homepage, getting-started, field guide and public reading guide.
 
-Receipt: `/home/ff/Projects/.local/stateport-first-visit-sep05/publication-verification.json`.
+Receipt: `<local-staging>/stateport-first-visit-sep05/publication-verification.json`.
 Governor: `governor-publication-r2/background-safe-v1.json` in the same directory.
 An earlier request while Pages was still building returned old page bytes;
 that observation is preserved as `publication-building-observation.json`.

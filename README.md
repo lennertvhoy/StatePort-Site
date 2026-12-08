@@ -4,12 +4,16 @@ The public product story, documentation, tutorials, prototype evidence, and
 release-status home for StatePort.
 
 Live site: <https://lennertvhoy.github.io/StatePort-Site/>
+Public source repository: <https://github.com/lennertvhoy/StatePort-Source>
+Ecosystem overview: <https://lennertvhoy.github.io/> · Field Manual: <https://lennertvhoy.github.io/Lenny_Guides/>
 
-This repository keeps the public website separate from the current private
-implementation repository. The release ledger is the source for availability
-and release evidence. The curated Alpha.5 source archive and its signed,
-remotely resolvable public snapshot are public while canonical development Git
-and its history remain private.
+This repository keeps the public website separate from the private
+implementation repository. The release status page (`releases/`) is the
+authoritative public record for availability and release evidence. The current
+public alpha is **Alpha.26** (`0.1.0-alpha.26`), with signed release artifacts
+published under `download/0.1.0-alpha.26/` and the audited public source
+snapshot in [StatePort-Source](https://github.com/lennertvhoy/StatePort-Source),
+while canonical development Git and its history remain private.
 
 ## Architecture
 
@@ -29,8 +33,6 @@ client-side data dependency. Core content remains readable without JavaScript.
 - Documentation contents are present in HTML; JavaScript enhances navigation,
   filtering, galleries, and copy actions.
 - `releases/` is the authoritative public availability boundary.
-- `SITE_AUDIT.md` records the critical UX/product audit, decisions, risks, and
-  deferred work.
 
 ## Run locally
 

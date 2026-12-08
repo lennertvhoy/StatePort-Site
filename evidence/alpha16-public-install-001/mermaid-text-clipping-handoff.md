@@ -11,7 +11,7 @@ this handoff, not another fix-and-publish run in this turn.
 Public paper:
 https://lennertvhoy.github.io/StatePort-Site/papers/stateware-whitepaper-public-v1.1.html
 
-Repository: /home/ff/Projects/StatePort-Site, main.
+Repository: <workspace>/StatePort-Site, main.
 Last published head: 9a33916ce9f3771ead5dc2c569bfac7cdfcdad82.
 Current slice: alpha16-public-install-001. Read AGENTS.md, PROJECT.md, STATE.yaml.
 Preserve all unrelated dirty coordination files and the Alpha.14 evidence directory.
@@ -68,7 +68,7 @@ Those checks did not establish that text fit inside individual nodes. Treat thei
 legibility conclusion as superseded by the owner's defect report.
 
 Use isolated headless Chromium, not the owner's desktop. Playwright is available at
-/home/ff/Projects/StatePort/apps/web/node_modules/playwright and Chromium at
+<workspace>/StatePort/apps/web/node_modules/playwright and Chromium at
 /usr/bin/chromium. Check at least 360, 768 and 1440px. Save per-diagram screenshots,
 inspect the actual text against Mermaid source, and record each diagram's result.
 Where possible add a focused meaningful geometry/rendering check for the reproduced

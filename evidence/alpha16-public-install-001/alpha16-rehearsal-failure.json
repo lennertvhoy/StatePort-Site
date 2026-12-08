@@ -19,7 +19,7 @@
     "result": "failed",
     "installExitCode": 2,
     "wrapperExitCode": 1,
-    "receipt": "/home/ff/.local/state/stateport/qualification/local-public/alpha16-21ynxhq2/receipt.json",
+    "receipt": "<local-state>/stateport/qualification/local-public/alpha16-21ynxhq2/receipt.json",
     "receiptSha256": "18645af7db9454fc95c5cb66f94db08f41fba8e52fe3c14c71706297a97c0bac",
     "cleanup": "passed",
     "secondOverlay": "not_run: immutable public bootstrap remains defective"
