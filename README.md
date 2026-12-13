@@ -3,9 +3,9 @@
 The public product story, documentation, tutorials, prototype evidence, and
 release-status home for StatePort.
 
-Live site: <https://lennertvhoy.github.io/StatePort-Site/>
-Public source repository: <https://github.com/lennertvhoy/StatePort-Source>
-Ecosystem overview: <https://lennertvhoy.github.io/> · Field Manual: <https://lennertvhoy.github.io/Lenny_Guides/>
+Live site: <https://lennertvhoy.github.io/StatePort-Site/>  
+Public source repository: <https://github.com/lennertvhoy/StatePort-Source>  
+Workshop: [Open Engineering Workshop](https://lennertvhoy.github.io/) · [Field Guide: Secret Hygiene & Exports](https://lennertvhoy.github.io/Lenny_Guides/safety/secret-hygiene-and-exports/)
 
 This repository keeps the public website separate from the private
 implementation repository. The release status page (`releases/`) is the
