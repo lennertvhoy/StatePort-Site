@@ -36,7 +36,6 @@ MEDIA_ROOT = Path("assets/media")
 ENTRYPOINTS = {
     Path("index.html"): BASE_URL,
     Path("docs/index.html"): f"{BASE_URL}docs/",
-    Path("tutorials/index.html"): f"{BASE_URL}tutorials/",
     Path("releases/index.html"): f"{BASE_URL}releases/",
 }
 PRIMARY_PUBLIC_COPY_PAGES = {
@@ -45,26 +44,15 @@ PRIMARY_PUBLIC_COPY_PAGES = {
     Path("download/erratum-alpha3.html"),
     Path("docs/templates.html"),
     Path("releases/index.html"),
-    Path("tutorials/index.html"),
-    Path("tutorials/first-application.html"),
-    Path("tutorials/reading-a-receipt.html"),
     *{Path(f"docs/{name}.html") for name in (
         "index",
-        "agent-kits",
-        "deployments",
-        "evidence-and-roadmap",
-        "foundations",
         "getting-started",
         "everyday-work",
+        "faq",
+        "models",
         "project-state",
         "troubleshooting",
-        "governance",
-        "hosts-and-portability",
-        "lifecycle",
         "limitations",
-        "model",
-        "platform-support",
-        "prototype-walkthrough",
         "reference",
         "security-and-privacy",
         "study-state",
@@ -107,9 +95,7 @@ PUBLIC_COPY_REJECTIONS = {
 }
 # Pages that exist in the repository but are self-marked as not yet published.
 # They stay out of sitemap.xml so crawlers are not sent to unfinished work.
-UNPUBLISHED_PAGES = {
-    Path("papers/stateware-whitepaper-candidate-v1.2.html"),
-}
+UNPUBLISHED_PAGES: set[Path] = set()
 TRACKING_PATTERNS = (
     "googletagmanager.com",
     "google-analytics.com",
@@ -1443,15 +1429,16 @@ def validate_homepage_sequence(documents: dict[Path, DocumentFacts]) -> None:
 
 
 def validate_shared_structure(documents: dict[Path, DocumentFacts]) -> None:
-    """Walkthrough page joins the shared enhancement-stylesheet structure."""
-    path = Path("docs/prototype-walkthrough.html")
-    if path not in documents:
-        raise AssertionError("Missing docs/prototype-walkthrough.html")
-    html = (ROOT / path).read_text(encoding="utf-8")
-    if not re.search(r"\.\./assets/site-enhancements\.css\?v=[0-9A-Za-z-]+", html):
-        raise AssertionError(
-            f"{path}: must load assets/site-enhancements.css with the shared ?v= cache key"
-        )
+    """Every docs page joins the shared enhancement-stylesheet structure."""
+    docs_pages = [path for path in documents if path.parent == Path("docs")]
+    if not docs_pages:
+        raise AssertionError("Missing docs/*.html pages")
+    for path in sorted(docs_pages):
+        html = (ROOT / path).read_text(encoding="utf-8")
+        if not re.search(r"\.\./assets/site-enhancements\.css\?v=[0-9A-Za-z-]+", html):
+            raise AssertionError(
+                f"{path}: must load assets/site-enhancements.css with the shared ?v= cache key"
+            )
 
 
 def main() -> None:

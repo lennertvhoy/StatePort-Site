@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="What StatePort supports for updates, upgrades, reinstalling, backup and removal: an in-place upgrade, a reinstall that keeps your data, and two removal commands.">
+    <meta name="description" content="Manage a StatePort install with the stateport CLI, upgrade or reinstall, back up and restore applications, move files, and remove StatePort cleanly.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
-    <meta property="og:title" content="Updates and removal — StatePort">
-    <meta property="og:description" content="An in-place upgrade, a reinstall that keeps your data, and two commands to remove StatePort.">
+    <meta property="og:title" content="Updates, backup, and recovery — StatePort">
+    <meta property="og:description" content="In-place upgrades, CLI management commands, application backup and restore checklists, and clean removal.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/docs/updates.html">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -23,13 +23,13 @@
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
     <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
-    <title>Updates and removal — StatePort</title>
+    <title>Updates, backup, and recovery — StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/updates.html">
   </head>
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.1" data-lvh-active="stateport">
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
   <div class="lvh-eco-inner">
     <div class="lvh-eco-left">
       <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
@@ -37,16 +37,12 @@
         <span class="lvh-eco-home-full">lennertvhoy</span>
         <span class="lvh-eco-home-short">Home</span>
       </a>
-      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/StatePort-Site/" aria-current="page">StatePort</a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a>
     </div>
     <ul class="lvh-eco-links">
       <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Labs &amp; Demos</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/book/">Book</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/governing-ai-agents/">Monograph</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/field-notes/">Field Notes</a></li>
-      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/StatePort-Site/" aria-current="page">StatePort</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#catalog">Projects</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a></li>
     </ul>
     <details class="lvh-eco-menu">
       <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
@@ -56,17 +52,13 @@
           <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
         </div>
         <div class="lvh-eco-grid">
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">55+ EN · 18 NL</span></span><span class="lvh-eco-card-desc">Field manual, workflows, Linux &amp; diagnostics</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Labs &amp; Demos</span><span class="lvh-eco-meta">7 Interactive</span></span><span class="lvh-eco-card-desc">5 simulators, pass explorer &amp; 3D benchmark</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/book/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Book</span><span class="lvh-eco-meta">22 Ch · 37m Audio</span></span><span class="lvh-eco-card-desc">The Last Light: 22 chapters, worksheets &amp; audio</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/governing-ai-agents/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Monograph</span><span class="lvh-eco-meta">9 Ch · PDF · Audio</span></span><span class="lvh-eco-card-desc">Governing AI Agents: PDF, 12 tools &amp; audio</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/field-notes/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Field Notes</span><span class="lvh-eco-meta">Deep-Dive Essays</span></span><span class="lvh-eco-card-desc">Standalone local-AI &amp; agent case studies</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/StatePort-Site/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">StatePort</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Local-first AI runtime docs &amp; releases</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#catalog"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Projects</span><span class="lvh-eco-meta">18 Repos · Map</span></span><span class="lvh-eco-card-desc">18 blueprints, archives &amp; system map</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
-          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Symptom</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/sumi-cosmos/">sumi-cosmos</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/wayland-raw-accel/">3D Aim Benchmark</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/#ecosystem">System Map</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
+          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
         </div>
       </div>
     </details>
@@ -85,7 +77,6 @@
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
         <a href="./" aria-current="page">Docs</a>
-        <a href="../tutorials/">Tutorials</a>
         <a class="nav-download" href="../download/">Download</a> <a class="nav-release" href="../releases/">Release status</a>
       <a href="../papers/">Papers</a>
       </nav>
@@ -94,9 +85,9 @@
     <main id="main">
       <section class="article-hero" aria-labelledby="updates-title">
         <div class="article-hero-inner">
-          <p class="document-kicker">Documentation / Updates and removal</p>
-          <h1 id="updates-title">Updates, backups, and removal in this alpha.</h1>
-          <p>This release can move you forward to a newer version, reinstall itself over the same version, and remove itself. It cannot take you back to an older one. This page says what that means and what to do.</p>
+          <p class="document-kicker">Documentation / Updates, backup, and recovery</p>
+          <h1 id="updates-title">Updates, backup, and recovery</h1>
+          <p>How to manage an installation from the command line, upgrade or reinstall Alpha.26, back up and restore your applications, move files to another computer, and remove StatePort cleanly.</p>
         </div>
       </section>
 
@@ -110,95 +101,121 @@
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
             <a href="study-state.html">StudyState</a>
+            <a href="models.html">Models and keeping up</a>
+            <a href="updates.html" aria-current="page">Updates, backup, and recovery</a>
+            <a href="security-and-privacy.html">Security and privacy</a>
+            <a href="limitations.html">Current limitations</a>
             <a href="troubleshooting.html">Troubleshooting</a>
             <a href="faq.html">FAQ</a>
-            <a href="lifecycle.html">Backup and recovery</a>
-            <a href="updates.html" aria-current="page">Updates and removal</a>
-            <a href="governance.html">Review and control</a>
-            <a href="hosts-and-portability.html">AI tools and readiness</a>
-            <a href="models.html">Models and keeping up</a>
-            <a href="security-and-privacy.html">Security and privacy</a>
-            <a href="platform-support.html">Platform support</a>
-            <a href="limitations.html">Current limitations</a>
-            <a href="foundations.html">Why StatePort exists</a>
-            <a href="model.html">Core model</a>
-            <a href="deployments.html">Container deployments</a>
             <a href="reference.html">Glossary and concepts</a>
-            <a href="evidence-and-roadmap.html">Roadmap</a>
-            <a href="agent-kits.html">Agent Kits</a>
-            <a href="prototype-walkthrough.html">Product walkthrough</a>
           </nav>
         </aside>
 
         <article class="prose">
-<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Alpha.24 had no supported way to update, roll back or remove StatePort. This release adds an in-place upgrade and two removal commands. Do not use StatePort for important data. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
+<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data, and keep your own copies of anything you care about. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
 <p class="notice notice--quiet"><strong>There is no way back.</strong> You can move forward to a newer release. You cannot go back to an older one, and data saved by one release may not be usable in another.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#supported">What this release supports</a></li><li data-level="2"><a href="#identity">Check what is installed</a></li><li data-level="2"><a href="#updating">Updating</a></li><li data-level="2"><a href="#reinstalling">Reinstalling the same version</a></li><li data-level="2"><a href="#backup">Back up before anything else</a></li><li data-level="2"><a href="#removal">Removing StatePort</a></li></ol></details>
+<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#supported">What this release supports</a></li><li data-level="2"><a href="#manage-the-install">Manage the install (CLI reference)</a></li><li data-level="2"><a href="#updating">Updating</a></li><li data-level="2"><a href="#reinstalling">Reinstalling the same version</a></li><li data-level="2"><a href="#back-up-and-recover">Back up and recover</a></li><li data-level="3"><a href="#before-a-backup">Before a backup</a></li><li data-level="3"><a href="#restore-a-separate-instance">Restore a separate instance</a></li><li data-level="3"><a href="#what-recovery-does-not-undo">What recovery does not undo</a></li><li data-level="2"><a href="#moving">Moving to another computer</a></li><li data-level="2"><a href="#removal">Removing StatePort</a></li></ol></details>
 
 <h2 id="supported">What this release supports</h2>
+<p>Keep three things apart: StatePort itself, the template that defines an application, and your application, which holds your actual work. Replacing StatePort does not back up your work, and importing a newer template does not change an application you already have.</p>
 <ul>
 <li><strong>Fresh install on the supported setup:</strong> one command, in any folder, including your home folder. <a href="getting-started.html">Getting started</a> has the steps.</li>
-<li><strong>Update in place:</strong> run the one-line command of a newer release over your existing install. It offers you an upgrade, you type <code>upgrade</code>, and your data is kept.</li>
+<li><strong>Update in place:</strong> run the one-line command of a newer release over your existing install. It offers an upgrade, you type <code>upgrade</code>, and your data is kept.</li>
 <li><strong>Roll back:</strong> not supported. There is no way back to an earlier release, and data saved by one release may not be usable in another.</li>
 <li><strong>Reinstall the same version:</strong> supported. Running the same one-line command again keeps your install. With <code>STATEPORT_REINSTALL=1</code> in front of it, the installer reinstalls and keeps your data.</li>
 <li><strong>Remove:</strong> two commands. <code>uninstall</code> stops StatePort and keeps your data. <code>purge</code> deletes your data as well, asks you to type a confirmation, and needs your <code>sudo</code> password.</li>
 </ul>
 
-<h2 id="identity">Check what is installed</h2>
-<p>The install receipt records what was installed. It is a JSON file in <code>~/.local/state/stateport-install/receipts/</code>, and the installer printed its path when it finished. The same information is on one line of output:</p>
-<pre><code>~/.local/state/stateport-install/bin/stateport status</code>
+<h2 id="manage-the-install">Manage the install (CLI reference)</h2>
+<p>The installer leaves a small command at <code>~/.local/state/stateport-install/bin/stateport</code>. Run it from your Ubuntu window as your normal user:</p>
+<pre><code>~/.local/state/stateport-install/bin/stateport status
+~/.local/state/stateport-install/bin/stateport open
+~/.local/state/stateport-install/bin/stateport url</code>
 </pre>
-<p>The install records belong to one installation. Do not copy them to another computer, and do not mix records from different installations.</p>
+<ul>
+<li><code>status</code> shows what is installed and whether the local services answer.</li>
+<li><code>open</code> opens StatePort in your browser.</li>
+<li><code>url</code> prints the local address, useful if you closed the install terminal.</li>
+</ul>
+<p>The install receipt is a JSON file in <code>~/.local/state/stateport-install/receipts/</code>. Install records belong to one installation: do not copy them to another computer or mix records across installations.</p>
 
 <h2 id="updating">Updating</h2>
 <p>To move to a newer release, run the one-line install command of that release:</p>
 <pre><code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)</code>
 </pre>
 <p>The installer sees that you already have an older version and offers an upgrade in place. Read what it prints, type <code>upgrade</code>, and let it run. Your applications and their data are kept.</p>
-<p>Before you do that:</p>
+<p>Before you upgrade:</p>
 <ul>
-<li>Make a backup of each application you care about, and keep that copy somewhere else. <a href="lifecycle.html#back-up-and-recover">Backup and recovery</a> explains how.</li>
+<li>Write down the installed release, each application&rsquo;s identity, and its template source commit.</li>
+<li>Make a backup of each application you care about, and keep a copy outside the Ubuntu distribution. See <a href="#back-up-and-recover">Back up and recover</a> below.</li>
 <li>Do not replace the trusted key, do not edit generated files, and do not mix files from different releases.</li>
-<li>Do not run the installer of an older release against a newer installation. There is no way back, and data saved by one release may not be usable in another.</li>
+<li>Do not run the installer of an older release against a newer installation.</li>
 <li>Check the <a href="../releases/">release status</a> and the <a href="../download/">download page</a> for what is current.</li>
 </ul>
 
 <h2 id="reinstalling">Reinstalling the same version</h2>
-<p>Running the one-line command again over a finished install of the same version keeps the install and changes nothing. If you want it reinstalled anyway, and you want to keep your data, put this in front of the command:</p>
+<p>Running the one-line command again over a finished install of the same version keeps the install and changes nothing. If you want it reinstalled anyway while keeping your data, put <code>STATEPORT_REINSTALL=1</code> in front of the command:</p>
 <pre><code>STATEPORT_REINSTALL=1 bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)</code>
 </pre>
-<p>If an earlier attempt left a different copy of a retained image archive behind, the installer moves it aside by itself and carries on. The run can still stop with <code>image_archive_conflict</code> when the existing path is not a regular file. <a href="troubleshooting.html#image-archive-conflict">Troubleshooting</a> has the workaround for that case.</p>
+<p>If an earlier attempt left a different copy of a retained image archive behind, the installer moves it aside automatically. The run can still stop with <code>image_archive_conflict</code> when the existing path is not a regular file; <a href="troubleshooting.html#image-archive-conflict">troubleshooting</a> has the workaround.</p>
 
-<h2 id="backup">Back up before anything else</h2>
-<p>Every application has its own <strong>Back up now</strong> button. A backup archives the files of that application, not its Git history, its conversations, the index of records or the approvals you gave, and a restore recreates files only. Keep your own copy of anything you care about outside the Ubuntu distribution where StatePort runs, and do not use StatePort for important data. Container images, the install receipt and the installer's records are not a backup of your application data. See <a href="lifecycle.html#back-up-and-recover">backup and recovery</a>.</p>
+<span id="backup"></span>
+<h2 id="back-up-and-recover">Back up and recover</h2>
+<p><strong>How it works.</strong> Every application has its own <strong>Back up now</strong> button. A backup is an archive of that application&rsquo;s files. Restoring creates a <em>new</em> application from the backup; it never overwrites the application you already have, so you can compare the two and keep the one you want.</p>
+<p><strong>What a backup contains.</strong> The files of the application only. It does not include the application&rsquo;s Git history, conversations, the index of change records (receipts), or approvals. Container images, the install receipt, and installer records are not a backup of your application data.</p>
+
+<h3 id="before-a-backup">Before a backup</h3>
+<ul>
+<li>Finish or review pending changes so you know which state you are keeping.</li>
+<li>Write down the application&rsquo;s identity and a few facts you expect to see after a restore, such as the current project step or your last study reflection.</li>
+<li>Use <strong>Back up now</strong> and check the backup status and change record. A backup attempt is not the same as a stored archive.</li>
+<li>Keep backups private and copy anything important outside the Ubuntu distribution. The backup check tests integrity; it is not encryption, and there is no built-in schedule or retention policy.</li>
+</ul>
+
+<h3 id="restore-a-separate-instance">Restore a separate instance</h3>
+<ol>
+<li>Pick the backup you want and verify which application and timestamp it represents.</li>
+<li>Review the new application&rsquo;s name and any source-access details. Do not assume earlier permissions carry over to a new application.</li>
+<li>Apply only the plan you reviewed. If the plan expires or the backup, source, or destination changes, prepare and review a new plan.</li>
+<li>Inspect the restore change record and open the new application. Compare it with the facts you wrote down before backing up.</li>
+<li>Check the model route separately if the new application uses one. Keep the original application until you have verified the restored copy.</li>
+</ol>
+<p>If a restore ends with an uncertain result, keep both the record and both applications so you can inspect them. Do not delete the destination or blindly retry the restore; see <a href="troubleshooting.html">troubleshooting</a>.</p>
+
+<h3 id="what-recovery-does-not-undo">What recovery does not undo</h3>
+<p>A restore puts files back. It does not recall a sent message, reverse a payment, remove a remote deployment, or undo a request that already reached a model provider. Check external effects yourself before continuing.</p>
+
+<h2 id="moving">Moving to another computer</h2>
+<p>Export and import exist for an application&rsquo;s files, and restoring an indexed backup works within a supported install. Grants, change records (receipts), Git history, and provider sign-ins do not travel, and there is no cross-machine migration wizard.</p>
+<p>To start fresh on another supported machine from the same template, keep the template source at a committed revision and import it there. Importing a template again creates a new copy without the old instance&rsquo;s saved state, history, or provider login. Keep the original machine and data until you have verified the result on the new machine. For an interrupted execution workspace on the same machine, use <strong>Recover application workspace</strong> when the execution host offers it; recovery reuses the saved profile and reattaches kept data without overwriting existing files.</p>
 
 <h2 id="removal">Removing StatePort</h2>
-<p>Two commands remove it. Both are in the same place as the other install commands:</p>
+<p>Two commands remove StatePort:</p>
 <pre><code>~/.local/state/stateport-install/bin/stateport uninstall
 ~/.local/state/stateport-install/bin/stateport purge</code>
 </pre>
 <ul>
-<li><code>uninstall</code> stops the services and removes StatePort, and <strong>keeps your data</strong>. Use this one when you want to install it again later.</li>
-<li><code>purge</code> also <strong>deletes your data</strong>. It asks you to type a confirmation before it does anything, and it needs your <code>sudo</code> password. Read what it prints before you type.</li>
+<li><code>uninstall</code> stops the services and removes StatePort while <strong>keeping your data</strong>. Use this if you plan to reinstall later.</li>
+<li><code>purge</code> also <strong>deletes your data</strong>. It asks you to type a confirmation and needs your <code>sudo</code> password. Read what it prints before typing.</li>
 </ul>
-<p>Here is what the installer puts in place, so you know what is left behind:</p>
+<p>What the installer puts in place so you know what stays behind:</p>
 <ul>
-<li>System packages in the Ubuntu distribution. The installer holds them so ordinary updates do not change them.</li>
-<li>Background services that run under Ubuntu&rsquo;s systemd, and the container images they use.</li>
+<li>System packages in the Ubuntu distribution, held so ordinary updates do not change them.</li>
+<li>Background services under Ubuntu&rsquo;s systemd and their container images.</li>
 <li>Install records in <code>~/.local/state/stateport-install</code>.</li>
-<li>A copy of your OpenCode sign-in, if the installer found one and made it. <code>uninstall</code> and <code>purge</code> both leave it in place. <a href="security-and-privacy.html#opencode-sign-in">Security and privacy</a> says where it is.</li>
-<li>One Windows scheduled task, <code>StatePortKeepAlive</code>. It lives in Windows, not in Ubuntu. If you remove StatePort, remove this task too in Windows Task Scheduler.</li>
+<li>A copy of your OpenCode sign-in, if the installer found one. Both <code>uninstall</code> and <code>purge</code> leave it in place; <a href="security-and-privacy.html#opencode-sign-in">Security and privacy</a> shows where it lives.</li>
+<li>One Windows scheduled task, <code>StatePortKeepAlive</code>. Remove it in Windows Task Scheduler if you remove StatePort.</li>
 </ul>
-<p>Two more things to know:</p>
+<p>Two extra notes:</p>
 <ul>
-<li>If you want everything inside Ubuntu gone, remove the whole distribution or virtual machine you installed it in. Microsoft documents how to <a href="https://learn.microsoft.com/windows/wsl/basic-commands#unregister-or-uninstall-a-linux-distribution" target="_blank" rel="noopener">unregister a WSL distribution</a>. That permanently deletes everything in it, so use it only on a distribution you created for this test and never on one you use for other work.</li>
-<li>Do not delete folders under <code>~/.local/state/stateport-install</code> by hand, and do not run broad <code>rm -rf</code> commands. The only documented exception is the folder that <a href="troubleshooting.html#image-archive-conflict">the <code>image_archive_conflict</code> workaround</a> moves aside.</li>
+<li>To remove everything inside Ubuntu at once, unregister the test WSL distribution or delete the test virtual machine. Microsoft documents how to <a href="https://learn.microsoft.com/windows/wsl/basic-commands#unregister-or-uninstall-a-linux-distribution" target="_blank" rel="noopener">unregister a WSL distribution</a>. Use that only on a throwaway test distribution.</li>
+<li>Do not delete folders under <code>~/.local/state/stateport-install</code> by hand, and do not run broad <code>rm -rf</code> commands. The only documented exception is <a href="troubleshooting.html#image-archive-conflict">the <code>image_archive_conflict</code> workaround</a>.</li>
 </ul>
 <p>See also <a href="limitations.html#not-working">what is not working yet</a> and <a href="troubleshooting.html">troubleshooting</a>.</p>
 
 <div class="inline-actions">
-<a class="button button--ink" href="lifecycle.html">Backup and recovery</a>
-<a class="button button--outlined" href="troubleshooting.html">Troubleshooting</a>
+<a class="button button--ink" href="troubleshooting.html">Troubleshooting</a>
+<a class="button button--outlined" href="security-and-privacy.html">Security and privacy</a>
 <a class="button button--outlined" href="../releases/">Release status</a>
 </div>
 </article>
@@ -206,25 +223,21 @@
     </main>
 
     <!-- lvh-ecosystem-footer:start -->
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.1" data-lvh-active="stateport">
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
   <div class="lvh-eco-footer-inner">
     <div class="lvh-eco-footer-head">
       <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
       <div class="lvh-eco-footer-quick">
-        <a href="https://lennertvhoy.github.io/">Hub Home</a>
-        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Symptom</a>
-        <a href="https://lennertvhoy.github.io/#ecosystem">System Map</a>
+        <a href="https://lennertvhoy.github.io/">Home</a>
+        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
         <a href="https://github.com/lennertvhoy">GitHub</a>
       </div>
     </div>
     <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">Field manual, workflows, Linux &amp; diagnostics</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Labs &amp; Demos</span><span class="lvh-eco-fdesc">5 simulators, pass explorer &amp; 3D benchmark</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/book/"><span class="lvh-eco-ftitle">Book</span><span class="lvh-eco-fdesc">The Last Light: 22 chapters, worksheets &amp; audio</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/governing-ai-agents/"><span class="lvh-eco-ftitle">Monograph</span><span class="lvh-eco-fdesc">Governing AI Agents: PDF, 12 tools &amp; audio</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/field-notes/"><span class="lvh-eco-ftitle">Field Notes</span><span class="lvh-eco-fdesc">Standalone local-AI &amp; agent case studies</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/StatePort-Site/" aria-current="page"><span class="lvh-eco-ftitle">StatePort <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Local-first AI runtime docs &amp; releases</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#catalog"><span class="lvh-eco-ftitle">Projects</span><span class="lvh-eco-fdesc">18 blueprints, archives &amp; system map</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
     </div>
   </div>
 </section>
@@ -238,7 +251,6 @@
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="./">Docs</a>
-          <a href="../tutorials/">Tutorials</a>
           <a href="../releases/">Release status</a>
         </nav>
         <p class="footer-meta"><span data-current-year></span> StatePort. Your work, on your machine.</p>

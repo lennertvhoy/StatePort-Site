@@ -666,14 +666,14 @@ class SiteRuntimeContractTests(unittest.TestCase):
 
     def test_plain_preview_copy_retires_unsupported_phrasing(self) -> None:
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
-        walkthrough = (ROOT / "docs/prototype-walkthrough.html").read_text(encoding="utf-8")
+        study_state = (ROOT / "docs/study-state.html").read_text(encoding="utf-8")
         self.assertIn("Product walkthrough", homepage)
-        self.assertIn("Development preview", walkthrough)
+        self.assertIn("Watch the 72-second sample walkthrough", study_state)
         self.assertIn("Review a change", homepage)
         self.assertIn("Inspect the receipt", homepage)
         self.assertIn("Use the same clear view", homepage)
         self.assertIn("See an application remember", homepage)
-        for text in (homepage, walkthrough):
+        for text in (homepage, study_state):
             for retired in (
                 "Product proof",
                 "Ask a real question",
@@ -712,7 +712,7 @@ class SiteRuntimeContractTests(unittest.TestCase):
     def test_linked_whitepaper_markdown_matches_current_release_boundary(self) -> None:
         check_site_quality.validate_linked_markdown_language()
         linked = validate_repo.linked_public_markdown_pages()
-        self.assertIn(ROOT / "papers/stateware-whitepaper-candidate-v1.2.md", linked)
+        self.assertIn(ROOT / "papers/stateware-whitepaper-public-v2.0.md", linked)
 
 
 if __name__ == "__main__":

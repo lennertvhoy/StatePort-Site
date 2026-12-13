@@ -1522,10 +1522,8 @@ def validate_release_semantics() -> None:
         "docs/getting-started.html",
         "docs/templates.html",
         "docs/study-state.html",
-        "docs/platform-support.html",
         "docs/limitations.html",
         "docs/updates.html",
-        "docs/evidence-and-roadmap.html",
         "download/technical-release-files.html",
         "releases/index.html",
     )
@@ -1750,21 +1748,17 @@ def main() -> None:
         "404.html",
         "docs/index.html",
         "docs/getting-started.html",
-        "docs/foundations.html",
-        "docs/model.html",
-        "docs/lifecycle.html",
-        "docs/governance.html",
+        "docs/everyday-work.html",
+        "docs/templates.html",
+        "docs/project-state.html",
+        "docs/study-state.html",
+        "docs/models.html",
+        "docs/updates.html",
         "docs/security-and-privacy.html",
-        "docs/hosts-and-portability.html",
-        "docs/platform-support.html",
-        "docs/evidence-and-roadmap.html",
-        "docs/reference.html",
-        "docs/prototype-walkthrough.html",
-        "docs/agent-kits.html",
         "docs/limitations.html",
-        "tutorials/index.html",
-        "tutorials/first-application.html",
-        "tutorials/reading-a-receipt.html",
+        "docs/troubleshooting.html",
+        "docs/faq.html",
+        "docs/reference.html",
         "releases/index.html",
         "download/index.html",
         "download/technical-release-files.html",
@@ -1792,8 +1786,9 @@ def main() -> None:
         "assets/media/frame-conversation.png",
         "assets/media/frame-result.png",
         "assets/media/frame-mobile.png",
-        "papers/stateware-whitepaper-public-v1.1.md",
-        "papers/stateware-whitepaper-public-v1.1.html",
+        "papers/index.html",
+        "papers/stateware-whitepaper-public-v2.0.md",
+        "papers/stateware-whitepaper-public-v2.0.html",
         "papers/assets/stateware-applications-home.png",
         "papers/assets/stateware-conversation.png",
         "papers/assets/stateware-approvals.png",
@@ -1818,10 +1813,8 @@ def main() -> None:
     require_text("evidence/alpha16-public-install-001/summary.md", "## Primary journey")
     require_text("index.html", "StatePort")
     require_text("index.html", "See StatePort in 19 seconds")
-    require_text("docs/prototype-walkthrough.html", "Development preview")
-    require_text("docs/agent-kits.html", "Early direction")
-    require_text("docs/platform-support.html", "Alpha.16 requirements")
-    require_text("papers/stateware-whitepaper-public-v1.1.html", "Publication note")
+    require_text("docs/getting-started.html", "What you need")
+    require_text("papers/stateware-whitepaper-public-v2.0.html", "Version 2.0")
     require_text("releases/index.html", INSTALLER_STATUS)
     require_text("releases/index.html", "Do not install Alpha 2 or Alpha 3")
     require_text("docs/limitations.html", INSTALLER_STATUS)
