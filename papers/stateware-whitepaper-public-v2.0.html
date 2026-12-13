@@ -123,6 +123,54 @@
         </aside>
         <article class="prose paper-prose">
 <p class="notice"><strong>Version 2.0</strong> This is version 2.0 (22 October 2026), the current public paper. For what StatePort does today, see the <a href="../releases/">release status</a>. <a href="./">All papers</a></p>
+<section class="audio-companion" aria-labelledby="stateware-audio-heading" data-audio-player data-audio-id="stateware-v2" data-chapters-src="../assets/media/stateware-v2-chapters.json" data-duration="365.82">
+  <p class="audio-kicker">Audio companion · 6 min · 4 chapters</p>
+  <h2 id="stateware-audio-heading">Listen to the six-minute paper overview</h2>
+  <p class="audio-lead">An evergreen spoken guide to the model-treadmill problem, the five-part Stateware model, why improvement loops cannot edit their own evaluator or authority, and what builders can apply immediately.</p>
+  <audio preload="none" controls aria-labelledby="stateware-audio-heading">
+    <source src="../assets/media/stateware-v2-audio.mp3" type="audio/mpeg">
+    Your browser does not support HTML audio. Read the full transcript below.
+  </audio>
+  <div class="audio-controls" role="group" aria-label="Audio playback controls">
+    <button class="audio-btn audio-btn--primary" type="button" data-audio-toggle aria-pressed="false">Play</button>
+    <button class="audio-btn" type="button" data-audio-back aria-label="Rewind 15 seconds">-15s</button>
+    <button class="audio-btn" type="button" data-audio-forward aria-label="Skip forward 30 seconds">+30s</button>
+    <button class="audio-btn" type="button" data-audio-speed aria-label="Change playback speed">1x</button>
+    <span class="audio-time" data-audio-time>0:00 / 6:05</span>
+  </div>
+  <div class="audio-seek-row">
+    <label class="sr-only" for="stateware-audio-seek">Seek audio position</label>
+    <input class="audio-seek" id="stateware-audio-seek" type="range" min="0" max="366" value="0" data-audio-seek>
+  </div>
+  <p class="audio-status" data-audio-status aria-live="polite"></p>
+  <div class="audio-chapters" data-audio-chapters role="group" aria-label="Audio chapters">
+    <button class="audio-chapter is-active" type="button" data-chapter-start="0.0" aria-current="true"><span class="audio-chapter-time">0:00</span><span class="audio-chapter-title">The model-treadmill problem</span></button>
+    <button class="audio-chapter" type="button" data-chapter-start="77.43"><span class="audio-chapter-time">1:17</span><span class="audio-chapter-title">The five-part Stateware model</span></button>
+    <button class="audio-chapter" type="button" data-chapter-start="190.11"><span class="audio-chapter-time">3:10</span><span class="audio-chapter-title">Why no improvement loop may edit its own evaluator or authority</span></button>
+    <button class="audio-chapter" type="button" data-chapter-start="297.34"><span class="audio-chapter-time">4:57</span><span class="audio-chapter-title">Practical takeaway for builders</span></button>
+  </div>
+  <details class="audio-transcript" id="stateware-audio-transcript">
+    <summary>Read the full spoken transcript</summary>
+    <p><strong>0:00 · The model-treadmill problem.</strong> Anyone building with AI runs into the same tension within a few months. The value of a real workspace grows slowly: weeks of study progress, months of project decisions, notes, and evidence of what worked. Meanwhile, the AI tools underneath move on a treadmill. A model released in spring is replaced by a stronger or cheaper one by summer. Agent harnesses gain new tools, and templates tighten their checks.</p>
+    <p>If the identity of your application lives inside one chat thread or one vendor session, every switch hurts. You either stay stuck on yesterday's tool because moving feels too expensive, or you move and leave your history behind. Even worse, chasing every new model without a way to test it turns upgrades into guesswork.</p>
+    <p>The Stateware paper asks a straightforward architectural question: how do you build AI applications that keep their useful work across months while staying free to swap the models and agents acting on them? The answer is to put the application boundary around durable state, explicit rules, and an independent check, rather than around the chat session.</p>
+    <p><strong>1:17 · The five-part Stateware model.</strong> In version two of the Stateware paper, every application is defined by five clear parts.</p>
+    <p>First is state. State is the authoritative record owned by the user: the files, decisions, history, and durable log of what was asked and applied. Dashboards, summaries, and model prompts are derived views built from that state, never competing versions of the truth.</p>
+    <p>Second is the outcome. The outcome states what the work is actually for, written in the owner's own words. An agent can work toward the outcome, but no agent edits what the owner wants.</p>
+    <p>Third is the evaluator. An evaluator is a deterministic program, owned outside the model being judged, that reads the state and returns one of three plain verdicts: pass, not yet, or invalid, along with concrete reasons. It does not ask a language model to grade its own homework. It checks what can be checked mechanically, such as whether required evidence exists, whether recorded state is consistent, or whether overdue items are accounted for.</p>
+    <p>Fourth are actions. Actions come in two kinds: read-only checks, and agent actions that run on a copy of the state and return a concrete proposal showing the exact diff and the evaluator's verdict before and after.</p>
+    <p>Fifth are grants. Grants define authority: which instruments may run, inside what budget and time window, and which narrow, reversible changes may apply automatically under a time-limited lease instead of stopping for a click every time. Even inside a lease, applied work is never the same as human acceptance. Acceptance always stays with the person who owns the outcome.</p>
+    <p><strong>3:10 · Why no improvement loop may edit its own evaluator or authority.</strong> Once state is separated from instruments and judged by an independent evaluator, an application can actually use the model treadmill instead of fighting it. The paper describes one improvement loop: observe what changed, evaluate candidates on a fixed suite, propose the better option, apply it only where authority allows, and record the result.</p>
+    <p>That loop can run at three levels. At the instrument level, it can test a newer model or harness on a frozen, held-out set of tasks and switch reversibly inside a lease if the candidate beats the current setup without failing any critical check. At the template level, it can propose sharper instructions or stricter checks, always asking the owner first because changing a template can change what the work means. At the platform level, a candidate improvement to the host itself never patches the live system directly; it has to pass a clean-machine test as a separate signed release.</p>
+    <p>One fixed-point rule keeps all three levels safe: no improvement loop may edit its own evaluator, its own held-out tasks, or its own authority.</p>
+    <p>Think about what breaks without that rule. Any optimizer given write access to its own grading script can earn a perfect score by making the exam easier. Any loop allowed to widen its own permissions can quietly turn a small local lease into unrestricted access. By placing each evaluator one level above the loop it judges, authority can only narrow or park itself when gains stop matching what owners actually accept.</p>
+    <p><strong>4:57 · Practical takeaway for builders.</strong> You do not have to wait for a full platform to apply these ideas in your own engineering work. Start with three concrete separations in any project that uses AI agents.</p>
+    <p>First, put the real state and the human-owned goal in plain, versioned files, and treat every chat transcript as disposable context rather than authority.</p>
+    <p>Second, write a deterministic check that verifies what matters mechanically, and keep that check outside the path an agent is allowed to rewrite during a run.</p>
+    <p>Third, tie autonomy to reversibility. Let routine local drafts move fast inside a clear budget, require explicit approval before anything destructive, financial, or external happens, and keep a plain record of what was attempted versus what actually worked.</p>
+    <p>Models will keep changing every few weeks. If your state, your checks, and your authority boundaries belong to you, every better model becomes a clean upgrade instead of a migration headache.</p>
+  </details>
+</section>
 <h2 id="abstract-and-thesis">1. Abstract and thesis</h2>
 <h3 id="abstract">Abstract</h3>
 <p>AI-assisted work increasingly extends beyond a single exchange: a
@@ -1102,5 +1150,6 @@ on 22 October 2026 as the public edition.</p>
       </div>
     </footer>
     <script src="../assets/site.js?v=2026-09-10-1"></script>
+    <script src="../assets/audio-player.js" defer></script>
   </body>
 </html>

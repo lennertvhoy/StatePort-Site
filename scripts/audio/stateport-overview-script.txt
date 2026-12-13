@@ -1,0 +1,25 @@
+[hoofdstuk What problem plain-file AI apps solve]
+
+Most AI tools treat every session like a disposable chat. You spend an hour shaping a study plan, sorting out project decisions, or tracking what you still need to test. Then the chat window scrolls out of reach, or you switch models next week, and the useful state is buried in a long transcript.
+
+StatePort starts from a simpler habit: keep the real work in plain files on your own computer. Your goals, progress, reflections, and open questions live in ordinary text and structured files inside a local folder that belongs to you. The chat interface can help you work on those files, and a browser view can make them easy to read, but the files are the record that survives.
+
+When you open a new session tomorrow, or point a different AI tool at the same folder, you do not have to re-explain the whole history from memory. The application starts from what is already saved on disk.
+
+[pause 600ms]
+
+[hoofdstuk How diff review and explicit approvals work]
+
+Keeping work in plain files only solves half the problem. The other half is trust. If an AI assistant can silently overwrite your plan, your notes, or your project rules, you never quite know what changed while you were not looking.
+
+StatePort splits proposing work from applying it. When you trigger an action, such as starting a study activity or asking an assistant to update a plan, the system shows you the exact proposed change first. You inspect the difference between the current file and the proposed update before anything touches your saved state.
+
+Nothing moves into your canonical files until you approve it. Once you approve, StatePort applies the change and writes a receipt that records what was requested, what was allowed, and what actually changed. A receipt does not prove that a reflection was brilliant or that an idea will succeed, but it gives you an honest trail you can inspect later.
+
+[pause 600ms]
+
+[hoofdstuk When to use plain templates vs StatePort]
+
+You do not always need a local web platform to work this way. If you are already comfortable with Git, a text editor, and running a coding agent from the terminal, start directly with the plain-file templates: StudyState for structured learning, or ProjectState for software and project work. Those templates are lightweight, require no extra server, and work with any editor or AI tool that can read a folder.
+
+StatePort is for the next step, when you want a browser interface around those same templates, consistent diff review, explicit approval gates, receipts, and backups in one local place. It is still an early experimental platform, so keep important work backed up and check the release status page for what has been measured today. Either way, the core habit stays identical: keep your state in plain files you own, and let the AI tools stay replaceable.

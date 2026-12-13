@@ -1,0 +1,28 @@
+{
+  "title": "Stateware v2.0 Paper \u2014 Audio Companion",
+  "file": "stateware-v2-audio.mp3",
+  "duration_seconds": 365.82,
+  "size_bytes": 4391298,
+  "chapters": [
+    {
+      "title": "The model-treadmill problem",
+      "start": 0.0,
+      "end": 77.43
+    },
+    {
+      "title": "The five-part Stateware model",
+      "start": 77.43,
+      "end": 190.11
+    },
+    {
+      "title": "Why no improvement loop may edit its own evaluator or authority",
+      "start": 190.11,
+      "end": 297.34
+    },
+    {
+      "title": "Practical takeaway for builders",
+      "start": 297.34,
+      "end": 365.82
+    }
+  ]
+}

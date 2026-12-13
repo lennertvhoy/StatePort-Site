@@ -1,4 +1,4 @@
-# NOTICE — attribution and asset inventory
+# NOTICE: attribution and asset inventory
 
 StatePort Site
 Copyright 2026 Lennert Van Hoyweghen
@@ -11,7 +11,7 @@ assets in this repository, as required by the licensing boundary in
 
 | Asset | Provenance | Notes |
 | --- | --- | --- |
-| `assets/stateport-mascot-block-arch-light.svg` | Copied byte-for-byte from the StatePort implementation repository (`apps/web/assets/brand/stateport-mascot-light-block-arch.svg`) with the author's permission | SHA-256 `32af9b36db5a7dafba0b85f3598806dc13b2d9a31e3fab5415ff65dd80462240`; paper/light surfaces only; do not redraw, filter, or substitute |
+| `assets/stateport-mascot-block-arch-light.svg` | Copied byte-for-byte from the StatePort implementation repository (`apps/web/assets/brand/stateport-mascot-light-block-arch.svg`) with the author's permission | SHA-256 `32af9b36db5a7dafba0b85f3598806dc13b2d9a31e3fab5415ff65dd80462240`; active public surfaces; do not redraw, filter, or substitute |
 | `assets/stateport-mascot-block-arch-dark.svg` | Copied byte-for-byte from the StatePort implementation repository (`apps/web/assets/brand/stateport-mascot-dark-block-arch.svg`) with the author's permission | SHA-256 `62d1a8ee6a68aa025e7246f689cd4ed7e885d7f3d97fb78fe84c0d5f75cdf013`; retained for immutable byte validation and not used by active Site surfaces |
 | `assets/favicon.svg` | Derived from the shell mascot by the project author | Same brand-asset restrictions |
 
@@ -19,19 +19,19 @@ assets in this repository, as required by the licensing boundary in
 
 | Asset group | Contents | Rights review |
 | --- | --- | --- |
-| Site source (MIT) | `index.html`, `404.html`, `docs/`, `tutorials/`, `releases/`, `papers/*.html`, `assets/site.css`, `assets/site-enhancements.css`, `assets/site.js`, `scripts/`, `.github/workflows/`, `assets/diagrams/src/*.mmd` | Authored for this project; coding agents assisted implementation under the author's direction, as disclosed in the whitepaper's authorship note |
-| Written content (CC BY 4.0) | Documentation, tutorials, release ledger, `papers/stateware-whitepaper-public-v1.1.md`, `papers/stateware-whitepaper-candidate-v1.2.md`, and `media-src/stateport-overview/SCRIPT.md` | Original text; no third-party excerpts beyond attributed references |
+| Site source (MIT) | `index.html`, `404.html`, `docs/`, `download/`, `releases/`, `papers/*.html`, `assets/site.css`, `assets/site-enhancements.css`, `assets/site.js`, `assets/audio-player.js`, `scripts/`, `.github/workflows/`, `assets/diagrams/src/*.mmd` | Authored for this project; coding agents assisted implementation under the author's direction, as disclosed in the whitepaper's authorship note |
+| Written content (CC BY 4.0) | Documentation pages, release status text, `papers/stateware-whitepaper-public-v2.0.md`, and `scripts/audio/*.txt` | Original text; no third-party excerpts beyond attributed references |
 | Screenshots (CC BY 4.0) | `assets/media/frame-*.png`, `assets/media/stateport-hero-preview.png`, `assets/media/stateport-overview-poster.png`, `assets/media/stateport-social-card.png`, `papers/assets/stateware-*.png` | Captured from the author's own public-safe fixture data; no personal data, credentials, or third-party content visible |
-| Overview video and captions (CC BY 4.0) | `assets/media/stateport-overview.mp4`, `assets/media/stateport-overview.vtt` | Locally rendered 33.067-second candidate output; MP4 SHA-256 `0a9fe50bea513053af21d3e49e9523776defcdb4392a66557219d00e4bce1d21`. This is not publication or acceptance evidence; the local, untracked HyperFrames source under `media-src/stateport-overview/` is not executable or published in the Pages tree and is preserved under ignored `output/ux-mission/source/stateport-overview/` |
-| Diagrams (CC BY 4.0) | `assets/diagrams/stateport-diagram-*.png` | Rendered from in-repo Mermaid sources with `@mermaid-js/mermaid-cli` (Apache-2.0 tool); generated images are the author's own work |
+| Overview video and captions (CC BY 4.0) | `assets/media/stateport-overview.mp4`, `assets/media/stateport-overview.vtt` | Locally rendered 19.3-second overview clip; MP4 SHA-256 `bccf9121e2ecd43779599c48ffead2675fd0043b2bdf1d5b3fb0b6fca85c09b5`. Local build source remains outside the published Pages tree |
+| Audio companions (CC BY 4.0) | `assets/media/stateport-overview-audio.mp3`, `assets/media/stateport-overview-chapters.json`, `assets/media/stateware-v2-audio.mp3`, `assets/media/stateware-v2-chapters.json` | Spoken audio guides rendered at build time from `scripts/audio/*.txt` with chapter metadata |
+| Diagrams (CC BY 4.0) | `assets/diagrams/stateport-diagram-*.png`, `assets/diagrams/stateport-change-path.svg`, `assets/diagrams/paper/*.svg` | Rendered from in-repo Mermaid sources with `@mermaid-js/mermaid-cli` (Apache-2.0 tool); generated images are the author's own work |
 
 ## Third-party services used at build time (not redistributed)
 
-- **Offline TTS** (Kokoro `am_michael`, with the corrected Frame 6 line
-  synthesized by `espeak-ng`): used locally at build time from the
-  repository's own public script. No credentials are used and no
-  visitor-runtime dependency exists; the synthesized audio is baked into the
-  MP4.
+- **Offline and neural TTS** (Kokoro, `espeak-ng`, and Microsoft Edge Neural
+  TTS `en-US-AndrewMultilingualNeural`): used locally at build time from the
+  repository's own public scripts. No credentials are used and no
+  visitor-runtime dependency exists; rendered audio is served as static media.
 - **Mermaid / @mermaid-js/mermaid-cli** (Apache-2.0): build-time diagram
   rendering only; no Mermaid code is shipped to visitors.
 
@@ -47,17 +47,10 @@ The site sets no cookies, runs no analytics, and collects no visitor data;
 the quality gate in `scripts/check_site_quality.py` enforces the absence of
 known tracking patterns.
 
-## Local media source disposition
-
-`media-src/stateport-overview/` is local untracked build source, not an
-executable or published Pages asset. Its source manifest records the final
-capture inputs, mascot provenance, `mp4Present: true`, and the local MP4
-digest without making a publication or acceptance claim.
-
 ## September 2026 experience refresh
 
 `assets/media/stateport-field-guide.mp4`, its VTT captions and JPEG poster are
-new locally produced documentation media. They combine real Site captures,
+locally produced documentation media. They combine real Site captures,
 an animated cursor, Edge synthetic narration, and an original synthesized
 ambient bed. Source and rendering provenance: `evidence/alpha16-public-install-001/experience-media.json`.
 The mascot is the existing owner-controlled brand asset, unchanged in bytes.

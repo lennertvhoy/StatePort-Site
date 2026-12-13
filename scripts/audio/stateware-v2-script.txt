@@ -1,0 +1,49 @@
+[hoofdstuk The model-treadmill problem]
+
+Anyone building with AI runs into the same tension within a few months. The value of a real workspace grows slowly: weeks of study progress, months of project decisions, notes, and evidence of what worked. Meanwhile, the AI tools underneath move on a treadmill. A model released in spring is replaced by a stronger or cheaper one by summer. Agent harnesses gain new tools, and templates tighten their checks.
+
+If the identity of your application lives inside one chat thread or one vendor session, every switch hurts. You either stay stuck on yesterday's tool because moving feels too expensive, or you move and leave your history behind. Even worse, chasing every new model without a way to test it turns upgrades into guesswork.
+
+The Stateware paper asks a straightforward architectural question: how do you build AI applications that keep their useful work across months while staying free to swap the models and agents acting on them? The answer is to put the application boundary around durable state, explicit rules, and an independent check, rather than around the chat session.
+
+[pause 650ms]
+
+[hoofdstuk The five-part Stateware model]
+
+In version two of the Stateware paper, every application is defined by five clear parts.
+
+First is state. State is the authoritative record owned by the user: the files, decisions, history, and durable log of what was asked and applied. Dashboards, summaries, and model prompts are derived views built from that state, never competing versions of the truth.
+
+Second is the outcome. The outcome states what the work is actually for, written in the owner's own words. An agent can work toward the outcome, but no agent edits what the owner wants.
+
+Third is the evaluator. An evaluator is a deterministic program, owned outside the model being judged, that reads the state and returns one of three plain verdicts: pass, not yet, or invalid, along with concrete reasons. It does not ask a language model to grade its own homework. It checks what can be checked mechanically, such as whether required evidence exists, whether recorded state is consistent, or whether overdue items are accounted for.
+
+Fourth are actions. Actions come in two kinds: read-only checks, and agent actions that run on a copy of the state and return a concrete proposal showing the exact diff and the evaluator's verdict before and after.
+
+Fifth are grants. Grants define authority: which instruments may run, inside what budget and time window, and which narrow, reversible changes may apply automatically under a time-limited lease instead of stopping for a click every time. Even inside a lease, applied work is never the same as human acceptance. Acceptance always stays with the person who owns the outcome.
+
+[pause 650ms]
+
+[hoofdstuk Why no improvement loop may edit its own evaluator or authority]
+
+Once state is separated from instruments and judged by an independent evaluator, an application can actually use the model treadmill instead of fighting it. The paper describes one improvement loop: observe what changed, evaluate candidates on a fixed suite, propose the better option, apply it only where authority allows, and record the result.
+
+That loop can run at three levels. At the instrument level, it can test a newer model or harness on a frozen, held-out set of tasks and switch reversibly inside a lease if the candidate beats the current setup without failing any critical check. At the template level, it can propose sharper instructions or stricter checks, always asking the owner first because changing a template can change what the work means. At the platform level, a candidate improvement to the host itself never patches the live system directly; it has to pass a clean-machine test as a separate signed release.
+
+One fixed-point rule keeps all three levels safe: no improvement loop may edit its own evaluator, its own held-out tasks, or its own authority.
+
+Think about what breaks without that rule. Any optimizer given write access to its own grading script can earn a perfect score by making the exam easier. Any loop allowed to widen its own permissions can quietly turn a small local lease into unrestricted access. By placing each evaluator one level above the loop it judges, authority can only narrow or park itself when gains stop matching what owners actually accept.
+
+[pause 650ms]
+
+[hoofdstuk Practical takeaway for builders]
+
+You do not have to wait for a full platform to apply these ideas in your own engineering work. Start with three concrete separations in any project that uses AI agents.
+
+First, put the real state and the human-owned goal in plain, versioned files, and treat every chat transcript as disposable context rather than authority.
+
+Second, write a deterministic check that verifies what matters mechanically, and keep that check outside the path an agent is allowed to rewrite during a run.
+
+Third, tie autonomy to reversibility. Let routine local drafts move fast inside a clear budget, require explicit approval before anything destructive, financial, or external happens, and keep a plain record of what was attempted versus what actually worked.
+
+Models will keep changing every few weeks. If your state, your checks, and your authority boundaries belong to you, every better model becomes a clean upgrade instead of a migration headache.

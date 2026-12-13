@@ -136,6 +136,7 @@ class DocumentFacts:
     videos: list[dict[str, str]] = field(default_factory=list)
     tracks: list[dict[str, str]] = field(default_factory=list)
     sources: list[dict[str, str]] = field(default_factory=list)
+    audio_chapters: list[str] = field(default_factory=list)
     id_text: dict[str, int] = field(default_factory=dict)
 
     @property
@@ -226,6 +227,9 @@ class QualityParser(HTMLParser):
             self.facts.tracks.append(values)
         elif tag == "source":
             self.facts.sources.append(values)
+
+        if values.get("data-chapters-src"):
+            self.facts.audio_chapters.append(values["data-chapters-src"])
 
         if tag not in VOID_TAGS:
             self._id_stack.append(element_id or "")
@@ -1346,6 +1350,8 @@ def _media_references(documents: dict[Path, DocumentFacts]) -> dict[Path, list[t
             record(path, track, track.get("src", ""))
         for source in facts.sources:
             record(path, source, source.get("src", ""))
+        for chapters_src in facts.audio_chapters:
+            record(path, {"data-chapters-src": chapters_src}, chapters_src)
         for key in ("og:image", "twitter:image"):
             if facts.social.get(key):
                 record(path, {"property": key}, facts.social[key])

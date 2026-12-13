@@ -30,7 +30,7 @@ for (const [i,d] of data.slides.entries()) {
  let img='';
  if(d.image){const bytes=await fs.readFile(path.join(root,'assets/media',d.image));slide.images.add({blob:bytes,contentType:'image/png',alt:d.title,fit:'contain',position:{left:565,top:205,width:650,height:406}});img=`<img alt="${escape(d.title)}" src="data:image/png;base64,${bytes.toString('base64')}">`;}
  if(d.link)text(d.link,64,515,1110,70,23,false,'#146168');
- slide.speakerNotes.textFrame.setText(`${d.note}\nSources: https://lennertvhoy.github.io/StatePort-Site/tutorials/site-orientation.html and https://lennertvhoy.github.io/StatePort-Site/releases/`);
+ slide.speakerNotes.textFrame.setText(`${d.note}\nSources: https://lennertvhoy.github.io/StatePort-Site/docs/study-state.html#watch and https://lennertvhoy.github.io/StatePort-Site/releases/`);
  sections.push(`<section id="slide-${i+1}" aria-label="Slide ${i+1}"><h1>${escape(d.title)}</h1><div class="content"><p>${escape(d.body)}${d.link?`<br><a href="${escape(d.link)}">Open the field guide</a>`:''}</p>${img}</div><footer>${i+1} / ${data.slides.length} · StatePort sample · 5 September 2026</footer><details><summary>Speaker notes and limits</summary>${escape(d.note)}</details></section>`);
 }
 const candidate=path.join(build,'candidate.pptx');await(await PresentationFile.exportPptx(p)).save(candidate);
