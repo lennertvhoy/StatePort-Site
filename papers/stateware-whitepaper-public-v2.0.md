@@ -47,7 +47,7 @@ Five questions reveal that boundary:
 - **Quality:** what, other than the agent's own report, says whether a change made the work better?
 - **Independence:** what survives a change of model, interface, or hosting arrangement, and can the work benefit from a better one?
 
-Adding more context does not answer these questions on its own. A larger transcript can retain contradictory decisions more faithfully without resolving which one governs. A summary can reduce reading cost while silently discarding a constraint. A memory index can retrieve relevant material without being qualified to decide its authority. A model asked to grade its own work answers a different question from the one the owner asked.
+Adding more context does not answer these questions on its own. A larger transcript can retain contradictory decisions more faithfully without resolving which one governs. A summary can reduce reading cost while silently discarding a constraint. A memory index can retrieve relevant material without being qualified to decide its authority. A model asked to grade its own work cannot supply independent verification.
 
 Stateware therefore separates the **record of work**, the **judgment of work** and the **instruments of work**. The record must remain available when an instrument changes. The judgment must not belong to the instrument being judged. An instrument must not acquire authority merely because it can read, summarize or improve the record.
 
