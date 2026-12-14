@@ -3,12 +3,17 @@
 
   const root = document.documentElement;
   root.classList.add("js");
-
   const currentScript = document.currentScript;
-  const siteRoot = currentScript
-    ? new URL("../", currentScript.src)
-    : new URL("./", window.location.href);
+  const siteRoot = currentScript ? new URL("../", currentScript.src) : new URL("./", window.location.href);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const qs = (s, c = document) => c.querySelector(s);
+  const qsa = (s, c = document) => [...c.querySelectorAll(s)];
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
 
   const routeLabels = {
     "papers/": "Reading room",
@@ -23,29 +28,29 @@
   };
 
   const documentationSequence = [
-    ["docs/", "Documentation home"],
-    ["docs/getting-started.html", "Install and open"],
-    ["docs/everyday-work.html", "Your first session"],
-    ["docs/templates.html", "Use a template"],
-    ["docs/project-state.html", "ProjectState"],
-    ["docs/study-state.html", "StudyState"],
-    ["docs/troubleshooting.html", "Troubleshooting"],
-    ["docs/faq.html", "FAQ"],
-    ["docs/lifecycle.html", "Lifecycle"],
-    ["docs/updates.html", "Updates and removal"],
-    ["docs/governance.html", "Governed change"],
-    ["docs/hosts-and-portability.html", "Hosts and portability"],
-    ["docs/security-and-privacy.html", "Security and privacy"],
-    ["docs/platform-support.html", "Platform support"],
-    ["docs/limitations.html", "Current limitations"],
-    ["docs/foundations.html", "Why StatePort exists"],
-    ["docs/model.html", "Core model"],
-    ["docs/deployments.html", "Container deployments"],
-    ["docs/reference.html", "Glossary and concepts"],
-    ["docs/evidence-and-roadmap.html", "Roadmap"],
-    ["docs/agent-kits.html", "Agent Kits roadmap"],
-    ["docs/prototype-walkthrough.html", "Product walkthrough"],
-  ];
+    ["", "Documentation home"],
+    ["getting-started.html", "Install and open"],
+    ["everyday-work.html", "Your first session"],
+    ["templates.html", "Use a template"],
+    ["project-state.html", "ProjectState"],
+    ["study-state.html", "StudyState"],
+    ["troubleshooting.html", "Troubleshooting"],
+    ["faq.html", "FAQ"],
+    ["lifecycle.html", "Lifecycle"],
+    ["updates.html", "Updates and removal"],
+    ["governance.html", "Governed change"],
+    ["hosts-and-portability.html", "Hosts and portability"],
+    ["security-and-privacy.html", "Security and privacy"],
+    ["platform-support.html", "Platform support"],
+    ["limitations.html", "Current limitations"],
+    ["foundations.html", "Why StatePort exists"],
+    ["model.html", "Core model"],
+    ["deployments.html", "Container deployments"],
+    ["reference.html", "Glossary and concepts"],
+    ["evidence-and-roadmap.html", "Roadmap"],
+    ["agent-kits.html", "Agent Kits roadmap"],
+    ["prototype-walkthrough.html", "Product walkthrough"],
+  ].map(([p, l]) => [`docs/${p}`, l]);
 
   Object.assign(routeLabels, Object.fromEntries(documentationSequence));
 
@@ -58,43 +63,31 @@
   function relativePath(url = window.location.href) {
     const pathname = new URL(url, window.location.href).pathname;
     const rootPath = siteRoot.pathname;
-    if (!pathname.startsWith(rootPath)) {
-      return pathname.replace(/^\/+/, "");
-    }
+    if (!pathname.startsWith(rootPath)) return pathname.replace(/^\/+/, "");
     return decodeURIComponent(pathname.slice(rootPath.length)).replace(/^\/+/, "");
   }
 
   function setNavigationFocusability(nav, links, focusable) {
-    if ("inert" in nav) {
-      nav.inert = !focusable;
-    }
+    if ("inert" in nav) nav.inert = !focusable;
     links.forEach((link) => {
-      if (focusable) {
-        link.removeAttribute("tabindex");
-      } else {
-        link.tabIndex = -1;
-      }
+      if (focusable) link.removeAttribute("tabindex");
+      else link.tabIndex = -1;
     });
   }
 
   function initPrimaryNavigation() {
-    const navToggle = document.querySelector(".nav-toggle");
-    const nav = document.querySelector(".site-nav");
-    if (!navToggle || !nav) {
-      return;
-    }
+    const navToggle = qs(".nav-toggle");
+    const nav = qs(".site-nav");
+    if (!navToggle || !nav) return;
 
     const mobileViewport = window.matchMedia("(max-width: 800px)");
-    const links = [...nav.querySelectorAll("a")];
-    const label = navToggle.querySelector(".sr-only");
+    const links = qsa("a", nav);
+    const label = qs(".sr-only", navToggle);
 
     const setMenu = (open, { focusFirst = false, restoreFocus = false } = {}) => {
       nav.dataset.open = String(open);
       navToggle.setAttribute("aria-expanded", String(open));
-      if (label) {
-        label.textContent = open ? "Close navigation" : "Open navigation";
-      }
-
+      if (label) label.textContent = open ? "Close navigation" : "Open navigation";
       if (mobileViewport.matches) {
         nav.setAttribute("aria-hidden", String(!open));
         setNavigationFocusability(nav, links, open);
@@ -102,13 +95,8 @@
         nav.removeAttribute("aria-hidden");
         setNavigationFocusability(nav, links, true);
       }
-
-      if (focusFirst && links[0]) {
-        links[0].focus();
-      }
-      if (restoreFocus) {
-        navToggle.focus();
-      }
+      if (focusFirst && links[0]) links[0].focus();
+      if (restoreFocus) navToggle.focus();
     };
 
     const syncViewport = () => setMenu(false);
@@ -118,121 +106,82 @@
       const open = nav.dataset.open !== "true";
       setMenu(open, { focusFirst: open });
     });
-
-    links.forEach((link) => {
-      link.addEventListener("click", () => {
-        if (mobileViewport.matches) {
-          setMenu(false);
-        }
-      });
+    links.forEach((link) => link.addEventListener("click", () => { if (mobileViewport.matches) setMenu(false); }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.dataset.open === "true" && mobileViewport.matches) setMenu(false, { restoreFocus: true });
     });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && nav.dataset.open === "true" && mobileViewport.matches) {
+    document.addEventListener("pointerdown", (e) => {
+      if (mobileViewport.matches && nav.dataset.open === "true" && !nav.contains(e.target) && !navToggle.contains(e.target)) {
         setMenu(false, { restoreFocus: true });
       }
     });
-
-    document.addEventListener("pointerdown", (event) => {
-      if (
-        mobileViewport.matches &&
-        nav.dataset.open === "true" &&
-        !nav.contains(event.target) &&
-        !navToggle.contains(event.target)
-      ) {
-        setMenu(false, { restoreFocus: true });
-      }
-    });
-
-    if (typeof mobileViewport.addEventListener === "function") {
-      mobileViewport.addEventListener("change", syncViewport);
-    } else {
-      mobileViewport.addListener(syncViewport);
-    }
+    if (typeof mobileViewport.addEventListener === "function") mobileViewport.addEventListener("change", syncViewport);
+    else mobileViewport.addListener(syncViewport);
   }
 
   function initReveals() {
-    const elements = [...document.querySelectorAll(".reveal")];
-    const revealAll = () => elements.forEach((element) => element.classList.add("is-visible"));
-
+    const elements = qsa(".reveal");
     if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-      revealAll();
+      elements.forEach((e) => e.classList.add("is-visible"));
       return;
     }
-
     const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            currentObserver.unobserve(entry.target);
-          }
-        });
-      },
+      (entries, obs) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      }),
       { rootMargin: "0px 0px -6%", threshold: 0.08 },
     );
-
-    elements.forEach((element) => observer.observe(element));
+    elements.forEach((e) => observer.observe(e));
     root.classList.add("reveal-ready");
+  }
+
+  const focusableSelector =
+    "a[href],area[href],button:not(:disabled),input:not(:disabled):not([type=hidden]),select:not(:disabled),textarea:not(:disabled),iframe,object,embed,[contenteditable=true],[tabindex]";
+
+  function trapDialogFocus(dialog, event) {
+    if (event.key !== "Tab" || !dialog.open || event.defaultPrevented) return;
+    const controls = qsa(focusableSelector, dialog).filter((c) => {
+      if (c.matches(":disabled") || c.tabIndex < 0 || c.closest("[hidden],[inert],[aria-hidden=true]")) return false;
+      const st = window.getComputedStyle(c);
+      return st.display !== "none" && st.visibility !== "hidden";
+    });
+    if (!controls.length) return;
+    const i = controls.indexOf(document.activeElement);
+    if ((event.shiftKey && i <= 0) || (!event.shiftKey && i === controls.length - 1) || i < 0) {
+      event.preventDefault();
+      controls[event.shiftKey ? controls.length - 1 : 0].focus();
+    }
   }
 
   function initPrototypeGallery() {
     const gallery = document.getElementById("prototype-gallery");
-    const items = [...document.querySelectorAll("[data-prototype-gallery-item]")];
-    if (!gallery || items.length !== 4 || typeof gallery.showModal !== "function") {
-      return;
-    }
+    const items = qsa("[data-prototype-gallery-item]");
+    if (!gallery || items.length !== 4 || typeof gallery.showModal !== "function") return;
 
-    const image = gallery.querySelector("[data-prototype-gallery-image]");
-    const counter = gallery.querySelector("[data-prototype-gallery-counter]");
-    const label = gallery.querySelector("[data-prototype-gallery-label]");
-    const summary = gallery.querySelector("[data-prototype-gallery-summary]");
-    const status = gallery.querySelector("[data-prototype-gallery-status]");
-    const closeButton = gallery.querySelector("[data-prototype-gallery-close]");
-    const previousButton = gallery.querySelector("[data-prototype-gallery-previous]");
-    const nextButton = gallery.querySelector("[data-prototype-gallery-next]");
-    if (!image || !counter || !label || !summary || !status || !closeButton || !previousButton || !nextButton) {
-      return;
-    }
+    const image = qs("[data-prototype-gallery-image]", gallery);
+    const counter = qs("[data-prototype-gallery-counter]", gallery);
+    const label = qs("[data-prototype-gallery-label]", gallery);
+    const summary = qs("[data-prototype-gallery-summary]", gallery);
+    const status = qs("[data-prototype-gallery-status]", gallery);
+    const closeButton = qs("[data-prototype-gallery-close]", gallery);
+    const previousButton = qs("[data-prototype-gallery-previous]", gallery);
+    const nextButton = qs("[data-prototype-gallery-next]", gallery);
+    if (!image || !counter || !label || !summary || !status || !closeButton || !previousButton || !nextButton) return;
 
     let currentIndex = 0;
     let returnFocus = null;
-    const focusableSelector = [
-      "a[href]",
-      "area[href]",
-      "button:not(:disabled)",
-      "input:not(:disabled):not([type=hidden])",
-      "select:not(:disabled)",
-      "textarea:not(:disabled)",
-      "iframe",
-      "object",
-      "embed",
-      "[contenteditable=true]",
-      "[tabindex]",
-    ].join(",");
-    const getFocusableControls = () =>
-      [...gallery.querySelectorAll(focusableSelector)].filter((control) => {
-        if (
-          control.matches(":disabled") ||
-          control.tabIndex < 0 ||
-          control.closest("[hidden], [inert], [aria-hidden=true]")
-        ) {
-          return false;
-        }
-        const style = window.getComputedStyle(control);
-        return style.display !== "none" && style.visibility !== "hidden";
-      });
 
     const setSlide = (index) => {
       currentIndex = (index + items.length) % items.length;
       const item = items[currentIndex];
-      const source = item.querySelector("img");
+      const source = qs("img", item);
       const figure = item.closest("figure");
-      const title = item.dataset.galleryLabel || figure?.querySelector("figcaption strong")?.textContent?.trim() || source?.alt || "Prototype screen";
-      const description = item.dataset.gallerySummary || figure?.querySelector("figcaption p")?.textContent?.trim() || "";
-      if (!source) {
-        return;
-      }
+      const title = item.dataset.galleryLabel || qs("figcaption strong", figure)?.textContent?.trim() || source?.alt || "Prototype screen";
+      const description = item.dataset.gallerySummary || qs("figcaption p", figure)?.textContent?.trim() || "";
+      if (!source) return;
 
       image.src = item.href;
       image.alt = source.alt;
@@ -248,162 +197,200 @@
 
     const move = (offset) => setSlide(currentIndex + offset);
 
-    items.forEach((item, index) => {
-      item.addEventListener("click", (event) => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-          return;
-        }
-        event.preventDefault();
-        returnFocus = item;
-        setSlide(index);
-        gallery.showModal();
-        closeButton.focus();
-      });
-    });
+    items.forEach((item, index) => item.addEventListener("click", (e) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      returnFocus = item;
+      setSlide(index);
+      gallery.showModal();
+      closeButton.focus();
+    }));
 
     previousButton.addEventListener("click", () => move(-1));
     nextButton.addEventListener("click", () => move(1));
     closeButton.addEventListener("click", () => gallery.close());
-    gallery.addEventListener("click", (event) => {
-      if (event.target === gallery) {
-        gallery.close();
-      }
-    });
-    gallery.addEventListener("keydown", (event) => {
-      if (event.key === "Tab") {
-        if (!gallery.open || event.defaultPrevented) {
-          return;
-        }
-        const controls = getFocusableControls();
-        if (!controls.length) {
-          return;
-        }
-        const currentControl = controls.indexOf(document.activeElement);
-        const atStart = currentControl <= 0;
-        const atEnd = currentControl === controls.length - 1;
-        if ((event.shiftKey && atStart) || (!event.shiftKey && atEnd) || currentControl < 0) {
-          event.preventDefault();
-          controls[event.shiftKey ? controls.length - 1 : 0].focus();
-        }
-      } else if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        move(-1);
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        move(1);
-      }
+    gallery.addEventListener("click", (e) => { if (e.target === gallery) gallery.close(); });
+    gallery.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") trapDialogFocus(gallery, e);
+      else if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
     });
     gallery.addEventListener("close", () => {
-      if (returnFocus?.isConnected) {
-        returnFocus.focus();
-      }
+      if (returnFocus?.isConnected) returnFocus.focus();
       returnFocus = null;
+    });
+  }
+
+  function initDiagramSpotlight() {
+    const images = qsa("figure.diagram-figure img, figure.paper-diagram img");
+    if (!images.length || typeof HTMLDialogElement === "undefined") return;
+
+    let dialog, titleEl, imgEl, viewEl, footerEl, capEl, closeBtn, returnFocus;
+
+    const ensureDialog = () => {
+      if (dialog) return dialog;
+      dialog = el("dialog", "diagram-spotlight");
+      dialog.setAttribute("aria-labelledby", "diagram-spotlight-title");
+
+      const shell = el("div", "diagram-spotlight-shell");
+      const header = el("header", "diagram-spotlight-header");
+      titleEl = el("h2", "diagram-spotlight-title");
+      titleEl.id = "diagram-spotlight-title";
+
+      closeBtn = el("button", "diagram-spotlight-close");
+      closeBtn.type = "button";
+      closeBtn.setAttribute("aria-label", "Close enlarged diagram");
+      const x = el("span", "", "×");
+      x.setAttribute("aria-hidden", "true");
+      closeBtn.append(x);
+      header.append(titleEl, closeBtn);
+
+      viewEl = el("div", "diagram-spotlight-viewport");
+      viewEl.tabIndex = 0;
+      imgEl = el("img", "diagram-spotlight-image");
+      viewEl.append(imgEl);
+
+      footerEl = el("footer", "diagram-spotlight-footer");
+      capEl = el("p", "diagram-spotlight-caption");
+      footerEl.append(capEl);
+
+      shell.append(header, viewEl, footerEl);
+      dialog.append(shell);
+      document.body.append(dialog);
+
+      closeBtn.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+      dialog.addEventListener("keydown", (e) => trapDialogFocus(dialog, e));
+      dialog.addEventListener("close", () => {
+        if (returnFocus?.isConnected) returnFocus.focus();
+        returnFocus = null;
+      });
+      return dialog;
+    };
+
+    images.forEach((img) => {
+      const figure = img.closest("figure");
+      if (!figure || qs(".diagram-zoom-btn", figure)) return;
+
+      const captionEl = qs("figcaption", figure);
+      const strong = captionEl ? qs("strong", captionEl) : null;
+      const titleText = strong?.textContent?.trim() || "Architecture diagram";
+      let captionText = "";
+      if (strong) {
+        captionText = img.alt || "";
+      } else if (captionEl) {
+        const clone = captionEl.cloneNode(true);
+        qsa(".paper-diagram-links,.diagram-zoom-btn", clone).forEach((n) => n.remove());
+        captionText = clone.textContent.trim();
+      }
+
+      const btn = el("button", "diagram-zoom-btn");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `Zoom diagram: ${titleText}`);
+      const arrow = el("span", "", "↗");
+      arrow.setAttribute("aria-hidden", "true");
+      btn.append("Zoom diagram ", arrow);
+      if (captionEl) figure.insertBefore(btn, captionEl);
+      else figure.append(btn);
+
+      const openSpotlight = (trigger) => {
+        const modal = ensureDialog();
+        if (typeof modal.showModal !== "function") return;
+        const w = Number(img.getAttribute("width")) || img.naturalWidth || 0;
+        const h = Number(img.getAttribute("height")) || img.naturalHeight || 0;
+        titleEl.textContent = titleText;
+        imgEl.src = img.currentSrc || img.src;
+        imgEl.alt = img.alt || titleText;
+        imgEl.classList.toggle("diagram-spotlight-image--wide", figure.classList.contains("diagram-figure") || (w > 0 && h > 0 && w / h > 2));
+        capEl.textContent = captionText;
+        footerEl.hidden = !captionText;
+        returnFocus = trigger;
+        trigger.focus({ preventScroll: true });
+        modal.showModal();
+        viewEl.scrollLeft = viewEl.scrollTop = 0;
+        closeBtn.focus();
+      };
+
+      img.addEventListener("click", () => openSpotlight(btn));
+      btn.addEventListener("click", () => openSpotlight(btn));
     });
   }
 
   function initBreadcrumbs() {
     const path = relativePath();
-    const heroInner = document.querySelector(".article-hero-inner, .error-hero-inner");
-    if (!path || !heroInner || heroInner.querySelector(".breadcrumbs")) {
-      return;
-    }
+    const heroInner = qs(".article-hero-inner, .error-hero-inner");
+    if (!path || !heroInner || qs(".breadcrumbs", heroInner)) return;
 
-    const label = routeLabels[path] || document.querySelector("h1")?.textContent?.trim() || "Current page";
+    const label = routeLabels[path] || qs("h1")?.textContent?.trim() || "Current page";
     const crumbs = [["", "Home"]];
-    if (path.startsWith("docs/") && path !== "docs/") {
-      crumbs.push(["docs/", "Documentation"]);
-    } else if (path.startsWith("tutorials/") && path !== "tutorials/") {
-      crumbs.push(["tutorials/", "Tutorials"]);
-    }
+    if (path.startsWith("docs/") && path !== "docs/") crumbs.push(["docs/", "Documentation"]);
+    else if (path.startsWith("tutorials/") && path !== "tutorials/") crumbs.push(["tutorials/", "Tutorials"]);
     crumbs.push([path, label]);
 
-    const nav = document.createElement("nav");
-    nav.className = "breadcrumbs";
+    const nav = el("nav", "breadcrumbs");
     nav.setAttribute("aria-label", "Breadcrumb");
-    const list = document.createElement("ol");
-
-    crumbs.forEach(([route, text], index) => {
-      const item = document.createElement("li");
-      if (index === crumbs.length - 1) {
-        const current = document.createElement("span");
+    const list = el("ol");
+    crumbs.forEach(([route, text], i) => {
+      const item = el("li");
+      if (i === crumbs.length - 1) {
+        const current = el("span", "", text);
         current.setAttribute("aria-current", "page");
-        current.textContent = text;
         item.append(current);
       } else {
-        const link = document.createElement("a");
+        const link = el("a", "", text);
         link.href = new URL(route, siteRoot).href;
-        link.textContent = text;
         item.append(link);
       }
       list.append(item);
     });
-
     nav.append(list);
     heroInner.prepend(nav);
   }
 
   function classifyDocumentationLink(path) {
     const groups = [
-      ["Start", ["docs/faq.html", "docs/everyday-work.html", "docs/project-state.html", "docs/", "docs/getting-started.html", "docs/templates.html", "docs/study-state.html", "docs/foundations.html", "docs/prototype-walkthrough.html"]],
+      ["Start", ["faq", "everyday-work", "project-state", "", "getting-started", "templates", "study-state", "foundations", "prototype-walkthrough"].map((n) => `docs/${n}${n ? ".html" : ""}`)],
       ["Design", ["docs/model.html", "tutorials/", "tutorials/first-application.html", "tutorials/reading-a-receipt.html"]],
-      ["Operate", ["docs/troubleshooting.html", "docs/updates.html", "docs/deployments.html", "docs/limitations.html", "docs/lifecycle.html", "docs/governance.html", "docs/security-and-privacy.html", "docs/hosts-and-portability.html", "docs/platform-support.html"]],
+      ["Operate", ["troubleshooting", "updates", "deployments", "limitations", "lifecycle", "governance", "security-and-privacy", "hosts-and-portability", "platform-support"].map((n) => `docs/${n}.html`)],
       ["Evidence", ["docs/evidence-and-roadmap.html", "docs/reference.html", "docs/agent-kits.html", "papers/stateware-whitepaper-public-v1.1.html", "releases/"]],
     ];
     return groups.find(([, paths]) => paths.includes(path))?.[0] || "More";
   }
 
   function initDocumentationNavigation() {
-    const aside = document.querySelector('.doc-sidebar[aria-label="Documentation sections"]');
-    const nav = aside?.querySelector("nav");
-    if (!aside || !nav) {
-      return;
-    }
+    const aside = qs('.doc-sidebar[aria-label="Documentation sections"]');
+    const nav = aside ? qs("nav", aside) : null;
+    if (!aside || !nav) return;
 
-    const anchors = [...nav.querySelectorAll(":scope > a")];
+    const anchors = qsa(":scope > a", nav);
     if (anchors.length > 7) {
       const orderedGroups = ["Start", "Design", "Operate", "Evidence", "More"];
-      const linksByGroup = new Map(orderedGroups.map((group) => [group, []]));
-      anchors.forEach((anchor) => {
-        linksByGroup.get(classifyDocumentationLink(relativePath(anchor.href))).push(anchor);
-      });
+      const linksByGroup = new Map(orderedGroups.map((g) => [g, []]));
+      anchors.forEach((a) => linksByGroup.get(classifyDocumentationLink(relativePath(a.href))).push(a));
 
       const fragment = document.createDocumentFragment();
       orderedGroups.forEach((group) => {
         const groupLinks = linksByGroup.get(group);
-        if (!groupLinks.length) {
-          return;
-        }
-        const wrapper = document.createElement("div");
-        wrapper.className = "doc-nav-group";
-        const heading = document.createElement("p");
-        heading.className = "doc-nav-group-label";
-        heading.textContent = group;
-        const links = document.createElement("div");
-        links.className = "doc-nav-group-links";
+        if (!groupLinks.length) return;
+        const wrapper = el("div", "doc-nav-group");
+        const links = el("div", "doc-nav-group-links");
         groupLinks.forEach((link) => links.append(link));
-        wrapper.append(heading, links);
+        wrapper.append(el("p", "doc-nav-group-label", group), links);
         fragment.append(wrapper);
       });
       nav.replaceChildren(fragment);
     }
 
-    if (nav.querySelectorAll("a").length < 6) {
-      return;
-    }
+    if (qsa("a", nav).length < 6) return;
 
     aside.classList.add("doc-nav-enhanced");
-    if (!nav.id) {
-      nav.id = "documentation-navigation";
-    }
-    const toggle = document.createElement("button");
+    if (!nav.id) nav.id = "documentation-navigation";
+    const toggle = el("button", "doc-nav-toggle", "Browse documentation");
     toggle.type = "button";
-    toggle.className = "doc-nav-toggle";
     toggle.setAttribute("aria-controls", nav.id);
     toggle.setAttribute("aria-expanded", "false");
-    toggle.textContent = "Browse documentation";
     nav.dataset.open = "false";
     aside.insertBefore(toggle, nav);
-
     toggle.addEventListener("click", () => {
       const open = nav.dataset.open !== "true";
       nav.dataset.open = String(open);
@@ -412,15 +399,8 @@
   }
 
   function uniqueHeadingId(heading) {
-    if (heading.id) {
-      return heading.id;
-    }
-    const base = heading.textContent
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9\s-]/g, "")
-      .replace(/\s+/g, "-")
-      .replace(/-+/g, "-") || "section";
+    if (heading.id) return heading.id;
+    const base = heading.textContent.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-") || "section";
     let candidate = base;
     let suffix = 2;
     while (document.getElementById(candidate)) {
@@ -432,117 +412,76 @@
   }
 
   function initPageTableOfContents() {
-    const article = document.querySelector(".prose:not([data-no-toc])");
+    const article = qs(".prose:not([data-no-toc])");
     if (!article) return;
-    const existing = article.querySelector(".page-toc");
+    const existing = qs(".page-toc", article);
     if (existing) {
       existing.open = window.matchMedia("(min-width: 801px)").matches;
       return;
     }
 
-    const headings = [...article.querySelectorAll(":scope > h2, :scope > h3")];
-    if (headings.length < 3) {
-      return;
-    }
+    const headings = qsa(":scope > h2, :scope > h3", article);
+    if (headings.length < 3) return;
 
-    const details = document.createElement("details");
-    details.className = "page-toc";
+    const details = el("details", "page-toc");
     details.open = window.matchMedia("(min-width: 801px)").matches;
-    const summary = document.createElement("summary");
-    summary.textContent = "On this page";
-    const list = document.createElement("ol");
+    const list = el("ol");
     const linksById = new Map();
 
     headings.forEach((heading) => {
       const id = uniqueHeadingId(heading);
-      const item = document.createElement("li");
+      const item = el("li");
       item.dataset.level = heading.tagName.slice(1);
-      const link = document.createElement("a");
+      const link = el("a", "", heading.textContent.trim());
       link.href = `#${id}`;
-      link.textContent = heading.textContent.trim();
-      link.addEventListener("click", () => {
-        if (window.matchMedia("(max-width: 800px)").matches) {
-          details.open = false;
-        }
-      });
+      link.addEventListener("click", () => { if (window.matchMedia("(max-width: 800px)").matches) details.open = false; });
       item.append(link);
       list.append(item);
       linksById.set(id, link);
     });
 
-    details.append(summary, list);
-    const notice = article.querySelector(":scope > .notice--quiet");
-    if (notice) {
-      notice.insertAdjacentElement("afterend", details);
-    } else {
-      article.prepend(details);
-    }
+    details.append(el("summary", "", "On this page"), list);
+    const notice = qs(":scope > .notice--quiet", article);
+    if (notice) notice.insertAdjacentElement("afterend", details);
+    else article.prepend(details);
 
-    if (!("IntersectionObserver" in window)) {
-      return;
-    }
+    if (!("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (!visible) {
-          return;
-        }
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (!visible) return;
         linksById.forEach((link) => link.removeAttribute("aria-current"));
         linksById.get(visible.target.id)?.setAttribute("aria-current", "location");
       },
       { rootMargin: "-15% 0px -72% 0px", threshold: [0, 1] },
     );
-    headings.forEach((heading) => observer.observe(heading));
+    headings.forEach((h) => observer.observe(h));
   }
 
   function initPagination() {
-    const article = document.querySelector(".prose");
-    if (!article || article.querySelector(".doc-pagination")) {
-      return;
-    }
+    const article = qs(".prose");
+    if (!article || qs(".doc-pagination", article)) return;
 
     const path = relativePath();
-    const sequence = path.startsWith("docs/")
-      ? documentationSequence
-      : path.startsWith("tutorials/")
-        ? tutorialSequence
-        : null;
-    if (!sequence) {
-      return;
-    }
-
+    const sequence = path.startsWith("docs/") ? documentationSequence : path.startsWith("tutorials/") ? tutorialSequence : null;
+    if (!sequence) return;
     const index = sequence.findIndex(([route]) => route === path);
-    if (index <= 0) {
-      return;
-    }
+    if (index <= 0) return;
 
-    const pagination = document.createElement("nav");
-    pagination.className = "doc-pagination";
+    const pagination = el("nav", "doc-pagination");
     pagination.setAttribute("aria-label", "Previous and next pages");
-
     const createLink = (entry, direction) => {
       if (!entry) {
-        const spacer = document.createElement("span");
+        const spacer = el("span");
         spacer.setAttribute("aria-hidden", "true");
         return spacer;
       }
-      const [route, label] = entry;
-      const link = document.createElement("a");
-      link.href = new URL(route, siteRoot).href;
-      const small = document.createElement("small");
-      small.textContent = direction;
-      const strong = document.createElement("strong");
-      strong.textContent = label;
-      link.append(small, strong);
+      const link = el("a");
+      link.href = new URL(entry[0], siteRoot).href;
+      link.append(el("small", "", direction), el("strong", "", entry[1]));
       return link;
     };
-
-    pagination.append(
-      createLink(sequence[index - 1], "Previous"),
-      createLink(sequence[index + 1], "Next"),
-    );
+    pagination.append(createLink(sequence[index - 1], "Previous"), createLink(sequence[index + 1], "Next"));
     article.append(pagination);
   }
 
@@ -551,27 +490,21 @@
       await navigator.clipboard.writeText(text);
       return;
     }
-    const textarea = document.createElement("textarea");
-    textarea.className = "sr-only";
+    const textarea = el("textarea", "sr-only");
     textarea.value = text;
     textarea.setAttribute("readonly", "");
     document.body.append(textarea);
     textarea.select();
     const copied = document.execCommand("copy");
     textarea.remove();
-    if (!copied) {
-      throw new Error("Copy command was rejected");
-    }
+    if (!copied) throw new Error("Copy command was rejected");
   }
 
   function initCodeCopy() {
-    const blocks = [...document.querySelectorAll(".prose pre, .code-panel")];
-    if (!blocks.length) {
-      return;
-    }
+    const blocks = qsa(".prose pre, .code-panel");
+    if (!blocks.length) return;
 
-    const status = document.createElement("p");
-    status.className = "copy-status";
+    const status = el("p", "copy-status");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
     status.hidden = true;
@@ -579,15 +512,10 @@
     let statusTimer = 0;
 
     blocks.forEach((block) => {
-      if (block.querySelector(":scope > .copy-button")) {
-        return;
-      }
-      const source = block.querySelector("code") || block;
-      const text = source.textContent;
-      const button = document.createElement("button");
+      if (qs(":scope > .copy-button", block)) return;
+      const text = (qs("code", block) || block).textContent;
+      const button = el("button", "copy-button", "Copy");
       button.type = "button";
-      button.className = "copy-button";
-      button.textContent = "Copy";
       button.setAttribute("aria-label", "Copy code to clipboard");
       button.addEventListener("click", async () => {
         try {
@@ -610,42 +538,31 @@
   }
 
   function initDocumentationFilter() {
-    const input = document.querySelector("[data-doc-filter]");
-    const catalogue = document.querySelector("[data-doc-catalogue]");
-    if (!input || !catalogue) {
-      return;
-    }
+    const input = qs("[data-doc-filter]");
+    const catalogue = qs("[data-doc-catalogue]");
+    if (!input || !catalogue) return;
 
-    const entries = [...catalogue.querySelectorAll("[data-doc-entry]")];
-    const groups = [...catalogue.querySelectorAll(".docs-group")];
+    const entries = qsa("[data-doc-entry]", catalogue);
+    const groups = qsa(".docs-group", catalogue);
     const status = document.getElementById("documentation-filter-status");
-    const empty = document.querySelector("[data-doc-filter-empty]");
+    const empty = qs("[data-doc-filter-empty]");
 
     const applyFilter = () => {
       const query = input.value.trim().toLowerCase();
       let visibleCount = 0;
       entries.forEach((entry) => {
-        const haystack = `${entry.textContent} ${entry.dataset.keywords || ""}`.toLowerCase();
-        const visible = !query || haystack.includes(query);
+        const visible = !query || `${entry.textContent} ${entry.dataset.keywords || ""}`.toLowerCase().includes(query);
         entry.hidden = !visible;
-        if (visible) {
-          visibleCount += 1;
-        }
+        if (visible) visibleCount += 1;
       });
-      groups.forEach((group) => {
-        group.hidden = !group.querySelector("[data-doc-entry]:not([hidden])");
-      });
-      if (status) {
-        status.textContent = query ? `${visibleCount} topic${visibleCount === 1 ? "" : "s"} shown.` : "";
-      }
-      if (empty) {
-        empty.hidden = visibleCount !== 0;
-      }
+      groups.forEach((g) => { g.hidden = !qs("[data-doc-entry]:not([hidden])", g); });
+      if (status) status.textContent = query ? `${visibleCount} topic${visibleCount === 1 ? "" : "s"} shown.` : "";
+      if (empty) empty.hidden = visibleCount !== 0;
     };
 
     input.addEventListener("input", applyFilter);
-    input.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && input.value) {
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && input.value) {
         input.value = "";
         applyFilter();
       }
@@ -653,15 +570,14 @@
   }
 
   function setCurrentYear() {
-    document.querySelectorAll("[data-current-year]").forEach((element) => {
-      element.textContent = String(new Date().getFullYear());
-    });
+    qsa("[data-current-year]").forEach((e) => { e.textContent = String(new Date().getFullYear()); });
   }
 
   try {
     initPrimaryNavigation();
     initReveals();
     initPrototypeGallery();
+    initDiagramSpotlight();
     initBreadcrumbs();
     initDocumentationNavigation();
     initPageTableOfContents();
@@ -670,7 +586,7 @@
     initDocumentationFilter();
     setCurrentYear();
   } catch (error) {
-    document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+    qsa(".reveal").forEach((e) => e.classList.add("is-visible"));
     console.error("StatePort progressive enhancements failed.", error);
   }
 })();
