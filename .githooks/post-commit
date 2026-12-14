@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Auto-sync translations (NL/FR) and audio whenever canonical English files change.
+if [[ "${PUBLIC_DOCS_SYNC_SKIP:-0}" == "1" ]]; then
+  exit 0
+fi
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+CHANGED="$(git diff-tree --no-commit-id --name-only -r HEAD || true)"
+if echo "$CHANGED" | grep -qE '(^docs/.*\.md$|^docs/diagnostics/diagnostics\.yml$|^scripts/audio/.*\.txt$|governing-ai-agents-audio-script\.txt$)'; then
+  if command -v public-docs-sync >/dev/null 2>&1; then
+    echo "[public-docs-sync] Canonical English or audio script changed; running sync..."
+    public-docs-sync sync "$REPO_ROOT"
+  fi
+fi

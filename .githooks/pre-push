@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# Guard against pushing stale audio or missing NL/FR translations after canonical EN edits.
+if [[ "${PUBLIC_DOCS_SYNC_SKIP:-0}" == "1" ]]; then
+  exit 0
+fi
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+if command -v public-docs-sync >/dev/null 2>&1; then
+  public-docs-sync check "$REPO_ROOT"
+fi

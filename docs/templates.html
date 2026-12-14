@@ -143,7 +143,7 @@
 <h3 id="prompt-projectstate-setup">1. ProjectState setup brief</h3>
 <p>Use this with <strong>Set up this project</strong> in StatePort, or paste it into a standalone coding agent in a freshly cloned <code>ProjectState_Template</code> repository.</p>
 <pre><code>Set up this ProjectState repository using the brief below.
-Update PROJECT.md, STATE.yaml, the initial evidence summary, and README.md. Leave AGENTS.md untouched.
+Update PROJECT.md, STATE.yaml, the initial evidence summary (evidence/&lt;slice-id&gt;/summary.md), and README.md. Leave AGENTS.md untouched.
 
 - Project name: [your project name]
 - Who it is for: [target user or audience]
@@ -152,7 +152,7 @@ Update PROJECT.md, STATE.yaml, the initial evidence summary, and README.md. Leav
 - First piece of work (slice): [the smallest end-to-end step to tackle first]
 - Real user check for this slice: [how a person will verify the first step works]
 
-Keep the diff small and run the repository check script after editing so I can review the verdict alongside the changes.</code></pre>
+Keep the diff small and run the repository check script (python3 scripts/projectstate_gate.py) after editing so I can review the verdict alongside the changes.</code></pre>
 
 <h3 id="prompt-studystate-setup">2. StudyState study plan setup</h3>
 <p>Use this with <strong>Set up my study</strong> in StatePort, or paste it into a standalone coding agent in a freshly cloned <code>StudyState_Template</code> repository.</p>
@@ -169,7 +169,7 @@ Create or update my learner profile, first learning target, and next study actio
 Keep the first target concrete and measurable, and leave the study files valid for the repository check.</code></pre>
 
 <h3 id="prompt-decision-log-draft">3. Decision Log: draft the oldest open decision</h3>
-<p>Use this with <strong>Draft the oldest open decision</strong> in StatePort, or paste it into a standalone coding agent in a repository cloned from the <code>templates/decision-log</code> branch.</p>
+<p>Use this with <strong>Draft the oldest open decision</strong> in StatePort, or paste it into a standalone coding agent in a repository cloned from the <code>templates/decision-log</code> branch (<code>git clone -b templates/decision-log https://github.com/lennertvhoy/StatePort-Source.git</code>).</p>
 <pre><code>Read state/DECISIONS.yaml and the existing files in decisions/.
 Find the oldest open decision (or focus on decision ID: [optional ID, or "oldest open"]).
 Draft a concise decision record that includes:
@@ -179,6 +179,18 @@ Draft a concise decision record that includes:
 - Open risks or follow-up checks before marking the decision settled
 
 Do not mark the decision as finally approved on my behalf. Leave the draft ready for my review and check that the decision log stays valid.</code></pre>
+
+<h3 id="prompt-weekly-triage">4. Weekly multi-project triage &amp; next-step selector</h3>
+<p>Use this in a standalone coding CLI across your local folders containing ProjectState, StudyState, or Decision Log repositories (each StatePort Chat session only sees one application at a time) to pick one concrete priority for the week without changing any files.</p>
+<pre><code>Read-only weekly triage (do not edit any files yet).
+Inspect the saved state files across these local folders: [list paths to your ProjectState, StudyState, or Decision Log repos].
+For each repository, read only its canonical state files (PROJECT.md, STATE.yaml, StudyState plan files, or state/DECISIONS.yaml) and produce one compact summary table with:
+1. Repository name and current goal or active slice.
+2. Status from the last recorded check or due date (passed, not yet, overdue, or blocked).
+3. Any pending approval, open decision, or stale blocker waiting on me.
+4. Recommended single smallest next step (under [time budget, for example 45 minutes]).
+
+Rank the top 3 items to tackle this week and explain in one sentence why the #1 item comes first. Wait for my choice before running any changes.</code></pre>
 
 <h2 id="import-heading">How import works</h2>
 <ol>
@@ -214,7 +226,7 @@ Do not mark the decision as finally approved on my behalf. Leave the draft ready
 <li>If an import result is uncertain, read Catalog and the records again before you try again.</li>
 </ul>
 <p>See <a href="getting-started.html">getting started</a> to install, <a href="everyday-work.html">your first session</a> for the daily loop, and <a href="limitations.html">current limitations</a> for what has not been measured.</p>
-<p><strong>Further reading:</strong> <a href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library" target="_blank" rel="noopener">Governing AI Agents (prompt library)</a>, <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/" target="_blank" rel="noopener">Copy-Paste Prompt Patterns</a>, <a href="project-state.html">ProjectState guide</a>, and <a href="study-state.html">StudyState guide</a>.</p>
+<p><strong>Further reading:</strong> <a href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library" target="_blank" rel="noopener">Governing AI Agents<span class="sr-only"> (opens in a new tab)</span></a> (the 9-chapter standalone handbook with 65 copy-paste templates, prompt library), <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/" target="_blank" rel="noopener">Copy-Paste Prompt Patterns<span class="sr-only"> (opens in a new tab)</span></a> (in Lenny Guides), <a href="project-state.html">ProjectState guide</a>, and <a href="study-state.html">StudyState guide</a>.</p>
 
 <div class="inline-actions">
 <a class="button button--ink" href="getting-started.html">Install StatePort</a>

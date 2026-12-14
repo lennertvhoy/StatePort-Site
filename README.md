@@ -7,7 +7,7 @@ Public source snapshot (archived read-only on 2026-12-13): <https://github.com/l
 
 This repository hosts the public website for StatePort, an early-alpha local browser UI for plain-file AI workflows. The release status page (`releases/`) is the authoritative public record for availability and release evidence. The current public alpha is **Alpha.26** (`0.1.0-alpha.26`), with signed release artifacts published under `download/0.1.0-alpha.26/` and the read-only Alpha.26 source snapshot preserved in [StatePort-Source](https://github.com/lennertvhoy/StatePort-Source) (archived 2026-12-13, still inspectable and clonable), while private development history stays separate.
 
-If you want active everyday plain-file AI workflows without installing a 3.8 GB Windows 11 WSL2 alpha, clone the standalone [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) or [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) repositories directly on GitHub.
+If you want active everyday plain-file AI workflows without installing a 3.8 GB Windows 11 WSL2 (Windows Subsystem for Linux 2) alpha, clone the standalone [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) or [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) repositories directly on GitHub.
 
 Report bugs in [GitHub issues](https://github.com/lennertvhoy/StatePort-Site/issues) and suspected security vulnerabilities privately via [GitHub private vulnerability reporting](https://github.com/lennertvhoy/StatePort-Site/security/advisories/new) on this repository.
 

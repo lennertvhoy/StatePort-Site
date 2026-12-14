@@ -112,7 +112,7 @@
           </nav>
         </aside>
         <article class="prose">
-<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data, and keep your own copies of anything you care about. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
+<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data, and keep your own copies of anything you care about. <a href="limitations.html#measured">See what is measured and what is not</a>. The Alpha.26 source repo (StatePort-Source) was archived read-only on 13 December 2026; standalone ProjectState and StudyState templates remain active on GitHub.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#choose-an-application">Choose an application</a></li><li data-level="2"><a href="#two-kinds-of-action">Two kinds of action</a></li><li data-level="2"><a href="#agent-actions">Agent actions: the model works on a copy</a></li><li data-level="2"><a href="#review-and-apply">Review and apply</a></li><li data-level="2"><a href="#reading-a-change-record">Reading a change record (receipt)</a></li><li data-level="2"><a href="#cancel-and-recover">Cancel and recover</a></li><li data-level="2"><a href="#chat">Chat</a></li><li data-level="2"><a href="#prompt-examples">Prompts you can paste into Chat (Ask)</a></li><li data-level="2"><a href="#a-daily-loop">A daily loop</a></li><li data-level="2"><a href="#backup">Backup</a></li></ol></details>
 
 <h2 id="choose-an-application">Choose an application</h2>
@@ -178,11 +178,11 @@
 <li>It never changes a file or a setting.</li>
 <li>A chat message is not saved as work in your application. If you want a change, use an action.</li>
 </ul>
-<p>The model in chat has no tools: it cannot open a file, run a command or change anything. StatePort reads the application&rsquo;s own files and puts them in your question. They are the files that the template&rsquo;s own actions say a model may read: for ProjectState <code>PROJECT.md</code>, <code>STATE.yaml</code> and <code>AGENTS.md</code>; for StudyState its state files and next actions; for Decision Log <code>state/DECISIONS.yaml</code> and <code>decisions/</code>. That is at most about 12 KB, together with your pending approvals and the recent import or run records.</p>
+<p>The model in chat has no tools: it cannot open a file, run a command or change anything. StatePort reads the application&rsquo;s own files and puts them in your question. They are the files that the template&rsquo;s own actions say a model may read: for ProjectState (project tracker) <code>PROJECT.md</code>, <code>STATE.yaml</code> and <code>AGENTS.md</code>; for StudyState (study planner) its state files and next actions; for Decision Log (open-decision tracker) <code>state/DECISIONS.yaml</code> and <code>decisions/</code>. That is at most about 12 KB, together with your pending approvals and the recent import or run records.</p>
 <p>Chat needs a model. <a href="models.html">Models and keeping up</a> explains how to get one, including a route that needs no account at all.</p>
 
 <h2 id="prompt-examples">Prompts you can paste into Chat (Ask)</h2>
-<p>Because Chat (Ask) is read-only, the model cannot run tools or edit files. Use it to read your application files with you, check a pending proposal before you approve it, or narrow down the next agent action.</p>
+<p>Because Chat (Ask) is read-only, the model cannot run tools or edit files. Use it to read your application files with you, check a pending proposal before you approve it, or narrow down the next agent action. Replace any <code>[bracketed]</code> placeholders with your own details before pasting; Chat requires a configured model (unmeasured in Alpha.26 VM testing), and for large proposals beyond the ~12 KB auto-attached context, paste the specific diff hunk you want checked alongside Prompt 2.</p>
 
 <h3 id="prompt-session-orientation">1. Session orientation (cold resume)</h3>
 <p>Use this when you reopen an application after a break and want a plain summary grounded only in the saved files.</p>
@@ -213,7 +213,39 @@ Keep the work to one small, reviewable step:
 - Check that will confirm the result: [name the check action or manual verification]
 Draft the short instruction I can paste into the action, and flag anything in my request that is still too broad.</code></pre>
 
-<p>For more reusable prompts across coding agents and plain-file workflows, see the prompt library in <a href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library" target="_blank" rel="noopener">Governing AI Agents</a> and <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/" target="_blank" rel="noopener">Copy-Paste Prompt Patterns</a>.</p>
+<details class="prompt-drawer">
+<summary>More Chat (Ask) prompts (2 specialized checks)</summary>
+
+<h3 id="prompt-catch-scope-creep">4. Catch unrequested scope creep or silent edits in a proposal</h3>
+<p>Use this under <strong>Approvals</strong> when a proposal touches more files or lines than you expected, so you can spot unrequested refactors or missing safeguards before clicking <strong>Apply</strong> or <strong>Reject</strong>. If the diff is larger than the ~12 KB auto-attached chat context, paste the specific diff hunk below the prompt.</p>
+<pre><code>Compare the pending proposal against my exact request: [paste or summarize what you asked the agent action to do].
+Audit the proposed changes strictly for scope creep and silent edits:
+1. List every changed file and mark it as Requested, Supporting (explain why), or Unrequested.
+2. Flag any deleted content, renamed identifiers, weakened checks, or altered defaults that I did not ask for.
+3. Check whether any file required by the template's working rules (such as state, evidence, or decision records) was skipped.
+4. State plainly whether I should Reject and re-run with a tighter boundary, or Apply as written.</code></pre>
+
+<h3 id="prompt-end-of-session-summary">5. Summarize open questions before ending a session</h3>
+<p>Use this before closing StatePort at the end of a work block to review what is saved, what is still pending, and what to carry into your next session. Remember that Chat (Ask) does not save messages into your application, so copy any note you want to keep into an action or file.</p>
+<pre><code>Read the saved state files, recent run records (receipts), and any pending approvals for this application.
+Give me a concise end-of-session handoff summary grounded only in the attached files:
+1. What changed and passed checks during this session.
+2. Any pending approvals, failed checks, or unresolved blockers still open.
+3. Open questions or decisions I need to settle before starting the next agent action.
+4. The single smallest step to start with next time (target time budget: [for example, 20 minutes]).
+List only facts present in the attached files; mark anything not recorded in the files as "not saved yet".</code></pre>
+</details>
+
+<h3 id="chained-stateport-workflow">Chained workflow: from scoped ask to clean close</h3>
+<p>Instead of pasting isolated questions, chain the read-only Chat (Ask) prompts around one agent action so each step checks the saved files produced by the step before it (Chat requires a configured model and was not measured in Alpha.26 VM testing):</p>
+<ol>
+  <li><strong>Scope before running an action:</strong> Start with <a href="#prompt-scope-next-action">Prompt 3 (Scoping the next agent action)</a> to turn a broad idea into one small instruction with an explicit file list and check, then run that instruction as an agent action on an isolated copy.</li>
+  <li><strong>Review before clicking Apply or Reject:</strong> Open the pending proposal under <strong>Approvals</strong> and run <a href="#prompt-diff-review">Prompt 2 (Pre-approval diff review)</a>. If the diff touches more files than planned, follow up with <a href="#prompt-catch-scope-creep">Prompt 4 (Catch unrequested scope creep)</a> in the expandable drawer above, pasting any specific diff hunk beyond the ~12 KB auto-attached chat context.</li>
+  <li><strong>Close cleanly from saved records:</strong> After applying or rejecting the proposal and checking the change record, run <a href="#prompt-end-of-session-summary">Prompt 5 (Summarize open questions)</a> in the drawer above so you leave with a grounded next step. Because Chat does not save messages into your application, copy any note you want to keep into a file or action before closing.</li>
+</ol>
+<p>Running several plain-file applications in parallel? Pair this daily chain with <a href="templates.html#prompt-weekly-triage">Starter Prompt 4 (Weekly multi-project triage)</a> on the Templates page to pick one next step across your workspaces once a week.</p>
+
+<p>For more reusable prompts and end-to-end chains across coding agents and plain-file workflows, see the prompt library and <a href="https://lennertvhoy.github.io/governing-ai-agents/#chained-workflows" target="_blank" rel="noopener">7 chained prompt workflows in Governing AI Agents<span class="sr-only"> (opens in a new tab)</span></a> (the 9-chapter standalone handbook with 65 copy-paste templates) and <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/#chained-prompt-recipes" target="_blank" rel="noopener">Copy-Paste Prompt Patterns<span class="sr-only"> (opens in a new tab)</span></a> (in Lenny Guides).</p>
 
 <h2 id="a-daily-loop">A daily loop</h2>
 <ol>

@@ -2108,6 +2108,42 @@ figure.paper-diagram .paper-diagram-scroll img:hover {
   max-width: 16ch;
 }
 
+.prompt-drawer {
+  margin: 1.8rem 0;
+  padding: 0 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-deep);
+}
+
+.prompt-drawer summary {
+  min-height: 44px;
+  padding: 0.85rem 0;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prompt-drawer[open] {
+  padding-bottom: 1.15rem;
+}
+
+.prompt-drawer[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.prompt-drawer h3 {
+  scroll-margin-top: 1.5rem;
+}
+
+.prompt-drawer h3:first-of-type {
+  margin-top: 1.35rem;
+}
+
+.prompt-drawer p {
+  max-width: 70ch;
+}
+
 /* lvh-ecosystem-nav:start */
 .lvh-eco-bar, .lvh-eco-footer {
   --lvh-bg: #11111b;

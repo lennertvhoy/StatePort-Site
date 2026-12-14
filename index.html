@@ -103,7 +103,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow">Early alpha · Windows 11 + WSL2</p>
+            <p class="eyebrow">Early alpha · Windows 11 + WSL2 (Windows Subsystem for Linux 2)</p>
             <h1 id="hero-title" aria-label="StatePort. AI-assisted work, kept in files on your computer.">StatePort<span aria-hidden="true">AI-assisted work, kept in files on your computer.</span></h1>
             <p class="hero-deck">StatePort keeps the plan and progress of AI-assisted work in plain files on your own computer. Changes wait for your approval, and a receipt records what was done.</p>
             <div class="hero-actions">
@@ -215,7 +215,7 @@
             </details>
           </div>
 
-          <section class="audio-companion audio-companion--dark reveal" aria-labelledby="overview-audio-heading" data-audio-player data-audio-id="stateport-overview" data-chapters-src="assets/media/stateport-overview-chapters.json" data-duration="183.11">
+          <section class="audio-companion audio-companion--dark reveal" aria-labelledby="overview-audio-heading" data-audio-player data-audio-id="stateport-overview" data-chapters-src="assets/media/stateport-overview-chapters.json" data-duration="191.30">
             <p class="audio-kicker">Audio companion · 3 min · 3 chapters</p>
             <h3 id="overview-audio-heading">Listen to the plain-file overview</h3>
             <p class="audio-lead">An evergreen three-minute spoken walkthrough of why plain-file AI apps matter, how approvals work, and when to start with standalone templates instead.</p>
@@ -228,11 +228,11 @@
               <button class="audio-btn" type="button" data-audio-back aria-label="Rewind 15 seconds">-15s</button>
               <button class="audio-btn" type="button" data-audio-forward aria-label="Skip forward 30 seconds">+30s</button>
               <button class="audio-btn" type="button" data-audio-speed aria-label="Change playback speed">1x</button>
-              <span class="audio-time" data-audio-time>0:00 / 3:03</span>
+              <span class="audio-time" data-audio-time>0:00 / 3:11</span>
             </div>
             <div class="audio-seek-row">
               <label class="sr-only" for="overview-audio-seek">Seek audio position</label>
-              <input class="audio-seek" id="overview-audio-seek" type="range" min="0" max="183" value="0" data-audio-seek>
+              <input class="audio-seek" id="overview-audio-seek" type="range" min="0" max="191" value="0" data-audio-seek>
             </div>
             <p class="audio-status" data-audio-status aria-live="polite"></p>
             <div class="audio-chapters" data-audio-chapters role="group" aria-label="Audio chapters">
@@ -249,7 +249,7 @@
               <p>StatePort splits proposing work from applying it. When you trigger an action, such as starting a study activity or asking an assistant to update a plan, the system shows you the exact proposed change first. You inspect the difference between the current file and the proposed update before anything touches your saved state.</p>
               <p>Nothing moves into your canonical files until you approve it. Once you approve, StatePort applies the change and writes a receipt that records what was requested, what was allowed, and what actually changed. A receipt does not prove that a reflection was brilliant or that an idea will succeed, but it gives you an honest trail you can inspect later.</p>
               <p><strong>2:05 · When to use plain templates vs StatePort.</strong> You do not always need a local web platform to work this way. If you are already comfortable with Git, a text editor, and running a coding agent from the terminal, start directly with the plain-file templates: StudyState for structured learning, or ProjectState for software and project work. Those templates are lightweight, require no extra server, and work with any editor or AI tool that can read a folder.</p>
-              <p>StatePort is for the next step, when you want a browser interface around those same templates, consistent diff review, explicit approval gates, receipts, and backups in one local place. It is still an early experimental platform, so keep important work backed up and check the release status page for what has been measured today. Either way, the core habit stays identical: keep your state in plain files you own, and let the AI tools stay replaceable.</p>
+              <p>StatePort is for the next step, when you want a browser interface around those same templates, consistent diff review, explicit approval gates, receipts, and backups in one local place. The Alpha.26 source repository is archived read-only while the standalone ProjectState and StudyState templates remain active on GitHub, and the docs include ready-to-paste Chat and starter prompts for everyday work. Either way, keep important work backed up, check the release status page for what has been measured today, keep your state in plain files you own, and let the AI tools stay replaceable.</p>
             </details>
           </section>
         </div>
@@ -348,8 +348,8 @@
             <p class="release-label">Current availability</p>
             <h2 id="status-heading">Alpha.26 is the current public alpha, and it is an early alpha</h2>
             <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Here is exactly what works today, what is not working yet, and what is designed but not yet built.</p>
-            <p><strong>What works today.</strong> Alpha.26 installs from one command on Windows 11 with WSL2 and Ubuntu 24.04. On 22 October 2026, in a clean Windows 11 test virtual machine (not yet verified on a physical Windows PC), the install finished in 466 seconds; the study sample, three public templates, the browser interface in Microsoft Edge, service and WSL restarts, and uninstall, reinstall, and purge all passed. Full details are on the <a href="releases/">release status page</a>.</p>
-            <p><strong>Not measured or not built yet.</strong> Cold Windows reboot survival, upgrading from Alpha.24, agent actions and chat (OpenCode, the bundled AI coding tool, hit its anonymous free-tier usage limit during testing), and testing on a physical Windows PC are not yet measured. Platform rollback, broad undo, and backups of Git history or change records are not built yet; see <a href="docs/limitations.html">current limitations</a>.</p>
+            <p><strong>What works today.</strong> Alpha.26 installs from one command on Windows 11 with WSL2 and Ubuntu 24.04. On 22 October 2026, in a clean Windows 11 test virtual machine hosted on KVM (Linux kernel virtual machine) and not yet verified on a physical Windows PC, the install finished in 466 seconds; the study sample, three public templates, the browser interface in Microsoft Edge, service and WSL restarts, and uninstall, reinstall, and purge all passed. Full details are on the <a href="releases/">release status page</a>.</p>
+            <p><strong>Not measured or not built yet.</strong> Cold Windows reboot survival could not be observed because the test virtual machine's SSH (Secure Shell) connection kept dropping; upgrading from Alpha.24, agent actions and chat (OpenCode, the bundled AI coding tool, hit its anonymous free-tier usage limit during testing), and testing on a physical Windows PC are also not yet measured. Platform rollback, broad undo, and backups of Git history or change records are not built yet; see <a href="docs/limitations.html">current limitations</a>.</p>
             <p><strong>Repository status.</strong> The Alpha.26 source snapshot in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> was archived read-only on 13 December 2026 (still inspectable and clonable). For active everyday plain-file AI workflows without installing a 3.8 GB WSL2 alpha, clone the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> repositories directly on GitHub.</p>
             <details class="status-exact">
               <summary>Technical status of this release</summary>
