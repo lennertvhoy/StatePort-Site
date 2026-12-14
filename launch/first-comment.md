@@ -1,37 +1,37 @@
-# First comment — pin it right after posting (EN)
+# First comment (EN)
 
-StatePort — AI-assisted work saved in files on your own computer: https://lennertvhoy.github.io/StatePort-Site/
+StatePort (AI-assisted work saved in plain files on your own computer): https://lennertvhoy.github.io/StatePort-Site/
 
-Install on Windows 11 + WSL2 (Ubuntu 24.04): open Ubuntu in WSL2 and run
+Want the plain-file workflows right away with no installer? Clone the standalone templates on GitHub:
+- ProjectState: https://github.com/lennertvhoy/ProjectState_Template
+- StudyState: https://github.com/lennertvhoy/StudyState_Template
+
+Install Alpha.26 on Windows 11 with WSL2 (Ubuntu 24.04): open Ubuntu in WSL2 and run
 `bash <(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)`
-The public one-line command installed Alpha.24 on a pristine Windows 11 test VM in 474 seconds (one attempt); the study sample works end to end and its data survives StatePort and WSL restarts, and importing the StudyState template from GitHub works. Real-Windows and reboot results are pending. If it stops with `package_installation_invalid` (a check that races Ubuntu's background updates; it stopped one of three Alpha.21 installs), wait a minute and run the same command again.
+Alpha.26 installed in 466 seconds (about 8 minutes) in a clean Windows 11 test VM; the study sample, three public templates, Edge UI, service and WSL restarts, and uninstall/reinstall/purge passed. Physical Windows PCs, cold reboots, upgrades from Alpha.24, and live free-tier agent actions have not been measured on Alpha.26 yet. Note that StatePort-Source was archived read-only on 13 December 2026 as the Alpha.26 snapshot.
 
 Known limits, stated plainly: https://lennertvhoy.github.io/StatePort-Site/releases/
-Verify the installer bytes yourself: `curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh | sha256sum` → a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a (also shown on the download page).
-
-Feedback I'd genuinely love:
-1. Does the one-line install run cleanly on your Windows 11 + WSL2 machine — and where does it stop if not?
-2. Does the known-limits story read honest and clear, or as overclaiming?
-3. Which durable-AI workflow should StatePort take on next, after StudyState?
+Verify the installer bytes yourself: `curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh | sha256sum` -> `a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a` (also shown on the download page).
 
 Bugs and reports: https://github.com/lennertvhoy/StatePort-Site/issues
+Private security reports: https://github.com/lennertvhoy/StatePort-Site/security/advisories/new
 
 ---
 
-# Eerste reactie (NL) — vastpinnen na de Nederlandse post
+# Eerste reactie (NL)
 
-StatePort — AI-ondersteund werk, bewaard in bestanden op je eigen computer: https://lennertvhoy.github.io/StatePort-Site/
+StatePort (AI-ondersteund werk in gewone bestanden op je eigen computer): https://lennertvhoy.github.io/StatePort-Site/
 
-Installeren op Windows 11 + WSL2 (Ubuntu 24.04): open Ubuntu in WSL2 en draai
+Liever meteen werken met de gewone bestandstemplates zonder installer? Kloon ze rechtstreeks op GitHub:
+- ProjectState: https://github.com/lennertvhoy/ProjectState_Template
+- StudyState: https://github.com/lennertvhoy/StudyState_Template
+
+Alpha.26 installeren op Windows 11 met WSL2 (Ubuntu 24.04): open Ubuntu in WSL2 en draai
 `bash <(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)`
-Het publieke één-regel-commando installeerde Alpha.24 op een schone Windows 11-test-VM in 474 seconden (één poging); het studievoorbeeld werkt end-to-end en zijn data overleeft StatePort- en WSL-herstarts, en het importeren van de StudyState-template van GitHub werkt. Resultaten op echte Windows en na een herstart zijn nog open. Stopt hij met `package_installation_invalid` (een controle die racet met de achtergrondupdates van Ubuntu; bij Alpha.21 stopte dit één van de drie installaties), wacht dan een minuut en voer dezelfde opdracht opnieuw uit.
+Alpha.26 installeerde in 466 seconden (ongeveer 8 minuten) in een schone Windows 11-test-VM; het studievoorbeeld, drie publieke templates, de browserinterface in Edge, service- en WSL-herstarts en verwijderen/herinstalleren slaagden. Fysieke Windows-pc's, een volledige herstart, upgrades vanaf Alpha.24 en live agent-acties via de gratis route zijn op Alpha.26 nog niet gemeten. StatePort-Source is op 13 december 2026 als alleen-lezen Alpha.26-snapshot gearchiveerd.
 
-Bekende grenzen, eerlijk verwoord: https://lennertvhoy.github.io/StatePort-Site/releases/
-Controleer de installer-bytes zelf: `curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh | sha256sum` → a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a (staat ook op de downloadpagina).
-
-Feedback die ik echt wil:
-1. Draait de one-line install netjes op jouw Windows 11 + WSL2-machine — en waar stopt hij als dat niet zo is?
-2. Leest het verhaal over bekende grenzen eerlijk en duidelijk, of als overclaiming?
-3. Welke duurzame AI-workflow moet StatePort na StudyState oppakken?
+Bekende beperkingen: https://lennertvhoy.github.io/StatePort-Site/releases/
+Controleer de installer-bytes zelf: `curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh | sha256sum` -> `a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a` (staat ook op de downloadpagina).
 
 Bugs en meldingen: https://github.com/lennertvhoy/StatePort-Site/issues
+Beveiligingsproblemen privé melden: https://github.com/lennertvhoy/StatePort-Site/security/advisories/new

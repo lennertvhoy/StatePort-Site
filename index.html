@@ -69,7 +69,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -123,6 +123,31 @@
             </a>
             <figcaption>The sample app (StudyState, a study-plan template): a study plan with progress and a saved reflection.</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section class="home-section" id="what-is-it" aria-labelledby="what-is-it-heading">
+        <div class="audience-intro reveal">
+          <p class="section-kicker">Start here · 15 seconds</p>
+          <h2 class="section-heading" id="what-is-it-heading">Do you even need StatePort?</h2>
+          <p>Three names appear on this site. You can use the plain-file templates right now with zero installer.</p>
+        </div>
+        <div class="try-grid">
+          <article class="try-card reveal">
+            <p class="try-step">01 / PATTERN</p>
+            <h3>Stateware</h3>
+            <p>The architectural pattern of keeping AI-assisted goals, decisions, and progress in plain Git files on your computer instead of inside a disposable chat window.</p>
+          </article>
+          <article class="try-card reveal">
+            <p class="try-step">02 / TEMPLATES (START HERE)</p>
+            <h3>ProjectState &amp; StudyState</h3>
+            <p>Standalone plain-file repositories you can clone on GitHub right now (<a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a>). No installer needed; use them with any editor or AI tool.</p>
+          </article>
+          <article class="try-card reveal">
+            <p class="try-step">03 / LOCAL UI (EARLY ALPHA)</p>
+            <h3>StatePort</h3>
+            <p>This early-alpha browser interface for Windows 11 with WSL2 (about 3.8 GB on disk) that wraps those templates with sandboxed diff review, explicit approvals, receipts, and backups.</p>
+          </article>
         </div>
       </section>
 
@@ -279,12 +304,12 @@
           <article class="principle reveal">
             <p class="principle-index">02</p>
             <h3>A new session starts from the saved files</h3>
-            <p>State is saved on disk, not held in a chat window. On the release before this one, the study sample's saved state was still there after a page reload, and still there after a StatePort service restart and a full WSL distribution restart. On Alpha.26, after a full WSL shutdown the Windows keep-alive task started Ubuntu again on its own after 68 seconds, and StatePort answered with its data intact. What happens after a Windows restart is not measured yet.</p>
+            <p>State is saved on disk, not held in a chat window. In Alpha.26 test runs, saved state survived a StatePort service restart and a full WSL shutdown, after which the Windows keep-alive task restarted Ubuntu automatically in 68 seconds. What happens after a full Windows reboot is not measured yet.</p>
           </article>
           <article class="principle reveal">
             <p class="principle-index">03</p>
             <h3>Changes wait for your approval</h3>
-            <p>In the StudyState sample, a change is proposed first and you approve it. You can then open its receipt. Output from coding agents is recorded as a run result. StatePort does not yet save it into your app's state.</p>
+            <p>In the StudyState sample, a change is proposed first and you approve it, then inspect its receipt. For imported templates, agent actions are implemented in Alpha.26 to run in a sandbox on a copy and return a file-change proposal you apply as one Git commit or reject (unmeasured in Alpha.26 VM testing because OpenCode, the bundled AI coding tool, hit its anonymous free-tier usage limit).</p>
           </article>
         </div>
       </section>
@@ -312,7 +337,7 @@
           </div>
           <figure class="diagram-figure reveal">
             <img src="assets/diagrams/stateport-diagram-template.png" alt="Design diagram: a template of readable files and scripts goes through StatePort, which runs a coding agent in a sandbox and asks you first. The result goes into your own copy of the app." width="1568" height="278" loading="lazy" decoding="async">
-            <figcaption>The plan: a template becomes your own copy of an app. The agent does the work, StatePort checks it and asks you first, and your copy keeps the result. Today that works for fixed-script actions such as the study sample. Output from coding agents is recorded as a run result and is not yet saved into your app's state.</figcaption>
+            <figcaption>How it works: a template becomes your own copy of an app. The agent works on a copy in a sandbox, StatePort checks it and asks you first, and your copy keeps the approved commit. Fixed-script actions were measured in the study sample; template agent actions are implemented in Alpha.26 to produce a reviewed Git commit proposal (not yet measured in VM testing due to OpenCode&rsquo;s free-tier rate limit).</figcaption>
           </figure>
         </div>
       </section>
@@ -323,27 +348,28 @@
             <p class="release-label">Current availability</p>
             <h2 id="status-heading">Alpha.26 is the current public alpha, and it is an early alpha</h2>
             <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Here is exactly what works today, what is not working yet, and what is designed but not yet built.</p>
-            <p><strong>What works today.</strong> Alpha.26 installs from one command on Windows 11 with WSL2 and Ubuntu 24.04. On 22 October 2026, in a clean Windows 11 test virtual machine (not bare metal), the install finished in 466 seconds; the study sample, three public templates, the browser interface in Microsoft Edge, service and WSL restarts, and uninstall, reinstall, and purge all passed. Full details are on the <a href="releases/">release status page</a>.</p>
-            <p><strong>Not measured or not built yet.</strong> Cold Windows reboot survival, upgrading from Alpha.24, agent actions and chat (hit OpenCode&rsquo;s free-route limit during testing), and bare-metal office hardware are not yet measured. Platform rollback, broad undo, and backups of Git history or change records are not built yet; see <a href="docs/limitations.html">current limitations</a>.</p>
+            <p><strong>What works today.</strong> Alpha.26 installs from one command on Windows 11 with WSL2 and Ubuntu 24.04. On 22 October 2026, in a clean Windows 11 test virtual machine (not yet verified on a physical Windows PC), the install finished in 466 seconds; the study sample, three public templates, the browser interface in Microsoft Edge, service and WSL restarts, and uninstall, reinstall, and purge all passed. Full details are on the <a href="releases/">release status page</a>.</p>
+            <p><strong>Not measured or not built yet.</strong> Cold Windows reboot survival, upgrading from Alpha.24, agent actions and chat (OpenCode, the bundled AI coding tool, hit its anonymous free-tier usage limit during testing), and testing on a physical Windows PC are not yet measured. Platform rollback, broad undo, and backups of Git history or change records are not built yet; see <a href="docs/limitations.html">current limitations</a>.</p>
+            <p><strong>Repository status.</strong> The Alpha.26 source snapshot in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> was archived read-only on 13 December 2026 (still inspectable and clonable). For active everyday plain-file AI workflows without installing a 3.8 GB WSL2 alpha, clone the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> repositories directly on GitHub.</p>
             <details class="status-exact">
               <summary>Technical status of this release</summary>
               <p>StatePort 0.1.0-alpha.26 is the current public alpha. Its signed release index marks it a qualification candidate; it is not yet qualified. The index also declares rollback unsupported. On 22 October 2026, in a fresh Windows 11 test virtual machine (a KVM guest on a Linux workstation, not bare metal) with WSL2 and stock Ubuntu 24.04, reset to a clean snapshot, the versioned one-line command for these exact signed bytes installed StatePort 0.1.0-alpha.26 and exited 0 in 466 seconds; a second run over the finished install reported that it was already installed and changed nothing. The bundled study sample ran end to end. ProjectState_Template, StudyState_Template and a third template were imported by their public addresses and their check actions ran; all three survived a restart of the StatePort services and a full WSL restart, after which the Windows keep-alive task started Ubuntu again on its own after 68 seconds. In Microsoft Edge inside the virtual machine the interface's applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename and settings worked through their real effects. Uninstall with the documented stateport command kept the data, an identical reinstall brought it back, and purge removed it. With StatePort idle, WSL held about 1.2 GB of Windows memory and no swap was used; the install grew the WSL disk by about 3.8 GB. After a cold power cycle of the virtual machine the keep-alive task started Ubuntu, but in both test runs the test machine's own SSH connection kept dropping afterwards, so whether StatePort came back could not be observed: Windows reboot survival is not measured on this release. Not measured on Alpha.26: agent actions and chat (OpenCode's anonymous free route had reached its usage limit from the test connection), the upgrade from Alpha.24, and resource use on office hardware.</p>
             </details>
             <p><a class="release-ledger-link" href="releases/">Check release status <span aria-hidden="true">↗</span></a> · <a href="download/">Install guide</a> · <a href="docs/limitations.html">Current limitations</a></p>
-            <p>Found a bug or have feedback? <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue<span class="sr-only"> (opens in a new tab)</span></a>. Found a security problem? <a href="https://github.com/lennertvhoy/StatePort-Source/security/advisories/new" target="_blank" rel="noopener">Report a vulnerability privately<span class="sr-only"> (opens in a new tab)</span></a>; do not post it in a public issue.</p>
+            <p>Found a bug or have feedback? <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue<span class="sr-only"> (opens in a new tab)</span></a>. Found a security problem? <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">Report a vulnerability privately<span class="sr-only"> (opens in a new tab)</span></a>; do not post it in a public issue.</p>
           </div>
           <dl class="release-status-list reveal">
             <div>
               <dt>Measured on Alpha.26 (test VM, 22 Oct 2026)</dt>
-              <dd>One-command install in 466 seconds (about 8 minutes); study sample end to end; ProjectState_Template, StudyState_Template, and Decision Log imported by public HTTPS URL with check actions run; browser UI in Microsoft Edge (applications, catalog, approvals, runs, receipts, backup, restore as new app, rename, settings); service and full WSL restarts with keep-alive recovery in 68 seconds; uninstall, reinstall, and purge; idle memory about 1.2 GB (1.6 GB p95), WSL disk growth about 3.8 GB. <!-- facts:install-seconds --> <!-- facts:journey-result --> <!-- facts:memory-mb --> <!-- facts:disk-gb --></dd>
+              <dd>One-command install in 466 seconds (about 8 minutes); study sample end to end; ProjectState_Template, StudyState_Template, and Decision Log imported by public HTTPS URL with check actions run; browser UI in Microsoft Edge (applications, catalog, approvals, runs, receipts, backup, restore as new app, rename, settings); service and full WSL restarts with keep-alive recovery in 68 seconds; uninstall, reinstall, and purge; idle memory about 1.2 GB (peaking around 1.6 GB), WSL disk growth about 3.8 GB. <!-- facts:install-seconds --> <!-- facts:journey-result --> <!-- facts:memory-mb --> <!-- facts:disk-gb --></dd>
             </div>
             <div>
               <dt>Not yet measured</dt>
-              <dd>Cold Windows reboot survival (test VM SSH dropped before observation), in-place upgrade from Alpha.24, agent actions and chat (OpenCode free route hit its usage limit), and bare-metal office hardware. <!-- facts:reboot-result --></dd>
+              <dd>Cold Windows reboot survival (test VM SSH dropped before observation), in-place upgrade from Alpha.24, agent actions and chat (OpenCode, the bundled AI coding tool, hit its anonymous free-tier usage limit), and testing on a physical Windows PC. <!-- facts:reboot-result --></dd>
             </div>
             <div>
               <dt>Not built yet</dt>
-              <dd>Platform rollback, undo beyond the study sample, saving coding-agent output into app state, backups with Git history and change records, team/hosted setups, and non-WSL2 platforms.</dd>
+              <dd>Platform rollback, undo beyond the study sample, backups with Git history and change records, team/hosted setups, and non-WSL2 platforms.</dd>
             </div>
             <div>
               <dt>Older releases</dt>
@@ -383,8 +409,8 @@
       <section class="home-section about-section" id="about" aria-labelledby="about-heading">
         <div class="audience-intro reveal">
           <p class="section-kicker">About</p>
-          <h2 class="section-heading" id="about-heading">Open source, built in the open.</h2>
-          <p>StatePort is an open source project. The site and the release files are public, and the installer is a plain script you can read before you run it. Questions, bugs and feedback all go to <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">GitHub issues<span class="sr-only"> (opens in a new tab)</span></a>; suspected vulnerabilities go to <a href="https://github.com/lennertvhoy/StatePort-Source/security/advisories/new" target="_blank" rel="noopener">GitHub private vulnerability reporting<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          <h2 class="section-heading" id="about-heading">Built in the open, archived at Alpha.26.</h2>
+          <p>The site and release files are public, and the installer is a plain script you can read before you run it. The Alpha.26 source code (AGPL-3.0-or-later, a copyleft open-source license) is preserved in the archived, read-only <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> snapshot (archived 13 December 2026); earlier development history remains private. For active everyday plain-file AI workflows without installing this alpha, use <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> directly on GitHub. Questions, bugs, and feedback go to <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">GitHub issues<span class="sr-only"> (opens in a new tab)</span></a>; suspected vulnerabilities go to <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">GitHub private vulnerability reporting<span class="sr-only"> (opens in a new tab)</span></a>.</p>
         </div>
       </section>
     </main>
@@ -431,7 +457,7 @@
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

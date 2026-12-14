@@ -33,7 +33,7 @@
         "name": "StatePort release status",
         "description": "StatePort Alpha.26 for Windows 11, WSL2, and Ubuntu 24.04: what was measured, what was not tested, and what is available today.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/releases/",
-        "dateModified": "2026-10-22",
+        "dateModified": "2026-12-14",
         "inLanguage": "en"
       }
     </script>
@@ -66,7 +66,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -109,8 +109,8 @@
           <nav>
             <a href="#current-status" aria-current="page">Current status</a>
             <a href="#available-now">At a glance</a>
-            <a href="#roadmap">Roadmap</a>
-            <a href="../download/#alpha16">Download status</a>
+            <a href="#roadmap">Project status and paused roadmap</a>
+            <a href="../download/#current-release">Download status</a>
             <a href="../download/erratum-alpha3.html">Alpha.3 erratum</a>
             <a href="../download/#older-releases">Older releases</a>
             <a href="../docs/limitations.html">Current limitations</a>
@@ -127,9 +127,10 @@
               <p><strong>Release label.</strong> Alpha.26 is the current public alpha, and it is an early alpha. There is no supported way back to an earlier release: you can move forward to a newer one, and data saved by one release may not be usable in another.</p>
               <p>Alpha.26 is installed on Windows 11 with WSL2 and Ubuntu 24.04 from one command. It gives you a web interface, an API, storage and a sandbox on your own machine, and an address that only your computer can reach. It needs no account for anything except the agent actions and the chat, and for those you can use OpenCode's free models after accepting their terms. Alpha.26 (these exact signed bytes) was measured on 22 October 2026 in a local Windows 11 25H2 virtual machine (KVM, 6 GiB of memory, 4 cores) with WSL2 and a stock Ubuntu 24.04. It was installed with the versioned one-line command, which installs the same bytes as the public command. It is a virtual machine, not a laptop and not bare metal. The install took 466 seconds (about 8 minutes) once. <!-- facts:install-seconds --> Measured: the install; the study sample; ProjectState_Template, StudyState_Template and a third template imported by their public addresses, with their check actions run; the web interface in Microsoft Edge inside Windows (applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename, settings); a service restart and a full WSL restart with data intact; uninstall, identical reinstall and purge. Not measured: agent actions and chat (OpenCode's anonymous free route had reached its usage limit from the test connection), the upgrade from Alpha.24, and Windows restart survival. <!-- facts:journey-result --> <!-- facts:reboot-result --> With StatePort idle, WSL held about 1.2 GB of Windows memory (1.6 GB at the 95th percentile); while working about 1.1 to 1.8 GB. No swap was used. <!-- facts:memory-mb --> The install grew the WSL disk by about 3.8 GB and used about 3.2 GB of drive C:. <!-- facts:disk-gb --> The upgrade from Alpha.24 was not measured on this release. <!-- facts:upgrade-result --> Measured: uninstall (the documented stateport uninstall) removed StatePort and kept your data; installing again brought the same applications back; purge (stateport purge, with its typed confirmation) removed the data and records. Purge keeps a copied OpenCode sign-in (see <a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a>). <!-- facts:removal-result --> Measured: the three templates were imported by their public HTTPS addresses (the default branch resolved to one exact commit), and their check actions ran, also after a service restart. <!-- facts:import-result --></p>
               <p><strong>Not working yet.</strong> You cannot go back to an older release. Chat answers questions, reading the files that the template's actions say a model may read, and never changes anything. One undo exists, for the last evidence update in the study sample. A backup holds the files of one application, not its history or its conversations. There is no team, no hosted version and no supported way to reach it over a network. Agent actions and chat, the upgrade from Alpha.24 and Windows restart survival were not measured on this release. The full list is on <a href="../docs/limitations.html">current limitations</a>.</p>
+              <p><strong>Public source status (archived 13 December 2026).</strong> The Alpha.26 source snapshot in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> is archived read-only (still inspectable and clonable). For active everyday plain-file AI workflows without installing a 3.8 GB WSL2 alpha, use the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> repositories directly on GitHub.</p>
               <p><a class="button button--ink" href="../download/">Open the install guide <span aria-hidden="true">↗</span></a></p>
             </div>
-            <p class="release-review-date">Status reviewed<br><time datetime="2026-10-22">22 October 2026</time></p>
+            <p class="release-review-date">Status reviewed<br><time datetime="2026-12-14">14 December 2026</time></p>
           </div>
 
           <section id="available-now" aria-labelledby="available-now-heading">
@@ -147,12 +148,12 @@
                   <tr><th scope="row">Windows reboot survival</th><td>Not measured for this release: after a cold VM power cycle the keep-alive task started Ubuntu, but the test VM&rsquo;s SSH connection dropped before StatePort could be observed. <!-- facts:reboot-result --></td></tr>
                   <tr><th scope="row">Template import on Windows</th><td>Measured: ProjectState_Template, StudyState_Template, and Decision Log imported by their public HTTPS addresses (resolved once to exact commits), and their check actions ran before and after a service restart. <!-- facts:import-result --></td></tr>
                   <tr><th scope="row">Backup and restore</th><td>A backup archives the files of one application (not Git history, conversations, change-record index, or approvals); restoring creates a new application. Measured in Edge: Back up now made a verified backup and Restore created a new application from it. <!-- facts:backup-result --></td></tr>
-                  <tr><th scope="row">Chat replies and agent runs</th><td>Requires a model route. Chat reads allowed template files (up to 12 KiB) and never modifies files; agent actions work on a copy and return a proposal. Not measured on Alpha.26 because OpenCode&rsquo;s anonymous free route had reached its usage limit from the test connection. <!-- facts:agent-action-result --></td></tr>
+                  <tr><th scope="row">Chat replies and agent runs</th><td>Requires a model route. Chat reads allowed template files (about 12 KB max) and never modifies files; template agent actions are implemented in Alpha.26 to run in a sandbox on a copy and return a file-change proposal that you apply as one Git commit or reject. Neither was measured in Alpha.26 VM testing because OpenCode&rsquo;s anonymous free route had reached its usage limit from the test connection. <!-- facts:agent-action-result --></td></tr>
                   <tr><th scope="row">Undo and rollback</th><td>One undo exists (last evidence update in the study sample). Platform rollback to earlier releases is not supported.</td></tr>
                   <tr><th scope="row">Uninstall, reinstall, and purge</th><td>Measured: <code>stateport uninstall</code> removed StatePort while keeping data; an identical reinstall brought the applications back; <code>stateport purge</code> (with typed confirmation) removed data and records while keeping any copied OpenCode sign-in (<a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a>).</td></tr>
-                  <tr><th scope="row">Speed and resource use</th><td>Measured on Alpha.26 in the test VM: idle WSL memory about 1.2 GB (1.6 GB p95), active 1.1 to 1.8 GB, zero swap; WSL disk grew by about 3.8 GB (about 3.2 GB on drive C:). Office hardware not yet measured.</td></tr>
+                  <tr><th scope="row">Speed and resource use</th><td>Measured on Alpha.26 in the test VM: idle WSL memory about 1.2 GB (peaking around 1.6 GB), active 1.1 to 1.8 GB, zero swap; WSL disk grew by about 3.8 GB (about 3.2 GB on drive C:). Physical Windows PC hardware not yet measured.</td></tr>
                   <tr><th scope="row">Upgrade from Alpha.24</th><td>Not yet measured on Alpha.26. <!-- facts:upgrade-result --></td></tr>
-                  <tr><th scope="row">Earlier alphas (Alpha 2, 3, 5&ndash;24)</th><td>Kept for history only. Do not install them.</td></tr>
+                  <tr><th scope="row">Earlier alphas (Alpha 2, 3, 5&ndash;25)</th><td>Kept for history only. Alpha.25 was an internal pre-Alpha.26 build never promoted as the public route; earlier public alphas remain archived on disk. Do not install them.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -168,11 +169,12 @@
           </section>
 
           <section id="roadmap" aria-labelledby="roadmap-heading">
-            <h2 id="roadmap-heading">Roadmap</h2>
-            <p>What comes next once the current alpha path is fully measured:</p>
+            <h2 id="roadmap-heading">Project status and paused roadmap</h2>
+            <p><strong>Alpha.26 is currently paused; <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> was archived read-only on 13 December 2026.</strong> No new StatePort platform releases are scheduled right now. If you want active plain-file AI workflows today, use the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> repositories directly with Git and your own editor or AI tool.</p>
+            <p>If platform work resumes later, these are the deferred items that remained after Alpha.26:</p>
             <ul>
-              <li><strong>Close the remaining Alpha.26 measurement gaps:</strong> observe cold Windows reboot survival, measure the in-place upgrade from Alpha.24, measure agent actions and chat on a fresh model quota, and test on bare-metal Windows 11 office hardware.</li>
-              <li><strong>Finish incomplete local workflows:</strong> save coding-agent output directly into application state as reviewed commits, broaden undo beyond the study sample, and complete remaining UI polish.</li>
+              <li><strong>Close the remaining Alpha.26 measurement gaps:</strong> observe cold Windows reboot survival, measure the in-place upgrade from Alpha.24, measure template agent actions (already implemented to produce reviewed Git commits) and chat on a fresh model quota, and test on a physical Windows 11 PC.</li>
+              <li><strong>Broaden local recovery and UI polish:</strong> extend undo beyond the study sample and complete remaining interface refinements.</li>
               <li><strong>Strengthen backup, recovery, and portability:</strong> include Git history and change records in backups and document real-world upgrade and restore routines.</li>
               <li><strong>Independent testing and security review:</strong> test with outside users and arrange an independent security review before recommending StatePort for important data.</li>
               <li><strong>Longer-term expansion:</strong> additional templates, broader platform support beyond Windows 11 WSL2, and optional shared or hosted setups once the single-user local core is solid.</li>
@@ -210,7 +212,7 @@
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

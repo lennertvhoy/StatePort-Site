@@ -54,7 +54,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -113,12 +113,12 @@
         </aside>
 
         <article class="prose">
-<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. One setup is supported: Windows 11 with WSL2 and Ubuntu 24.04 on an AMD64 computer. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
-<p class="notice notice--quiet"><strong>Before you start.</strong> The installer adds system packages and services inside the Ubuntu distribution you run it in, and it registers one scheduled task in Windows. You can remove it again with the <code>uninstall</code> and <code>purge</code> commands in <a href="updates.html">updates, backup, and recovery</a>. If you are unsure, try it in a virtual machine.</p>
+<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. One setup is supported: Windows 11 with WSL2 and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
+<p class="notice notice--quiet"><strong>Before you run the 8-minute / 3.8 GB installer.</strong> The installer adds system packages and services inside Ubuntu and registers one Windows scheduled task. Also note two AI-route details upfront: (1) your own OpenCode API key or sign-in only powers <em>read-only chat</em> in Alpha.26 (template agent actions use OpenCode&rsquo;s anonymous free tier), and (2) if <code>~/.local/share/opencode/auth.json</code> exists in your Ubuntu account, the installer copies its OpenCode entries via <code>sudo</code> with no opt-out, and <code>stateport purge</code> leaves those copies behind (<a href="security-and-privacy.html#opencode-sign-in">paths and manual cleanup command</a>). If you only want the plain-file templates with zero installer, clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template</a> directly on GitHub. Otherwise, try StatePort in a virtual machine if unsure, and see <a href="updates.html">updates, backup, and recovery</a> for <code>uninstall</code> and <code>purge</code>.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#requirements">What you need</a></li><li data-level="2"><a href="#wsl">Step 1. Set up WSL2 and Ubuntu 24.04</a></li><li data-level="2"><a href="#check">Step 2. Check your setup</a></li><li data-level="2"><a href="#dry-run">Step 3. Try it without installing</a></li><li data-level="2"><a href="#install">Step 4. Run the install</a></li><li data-level="2"><a href="#success">What success looks like</a></li><li data-level="2"><a href="#open">Step 5. Open StatePort</a></li><li data-level="2"><a href="#route">Step 6. Choose an AI route</a></li><li data-level="2"><a href="#first">What to try first</a></li><li data-level="2"><a href="#keeping-running">Keeping StatePort running</a></li><li data-level="2"><a href="#stops">If something stops</a></li></ol></details>
 <h2 id="requirements">What you need</h2>
 <ul>
-<li><strong>Windows 11 (build 22000 or newer) on AMD64 (x86-64).</strong> The installer stops on Windows 10 or older builds with <code>Windows 11 build 22000 or newer is required.</code></li>
+<li><strong>Windows 11 (build 22000 or newer) on 64-bit Intel or AMD (AMD64).</strong> The installer stops on Windows 10 or older builds with <code>Windows 11 build 22000 or newer is required.</code></li>
 <li><strong>WSL2 (not WSL1) with stock Ubuntu 24.04.</strong> The installer stops on WSL1 or native Linux with <code>WSL2 is required; WSL1 and native Linux are not this release target.</code></li>
 <li><strong>systemd running as PID 1 inside Ubuntu.</strong> Step 1 shows how to check.</li>
 <li><strong>A normal Ubuntu user account with <code>sudo</code>.</strong> Do not run the installer as root.</li>
@@ -181,7 +181,7 @@ id -u</code>
 <p>Run this as your normal Ubuntu user, in an interactive Ubuntu window:</p>
 <pre><code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)</code>
 </pre>
-<p>You can run it in any folder, including your home folder. On Alpha.24 you had to change into <code>/tmp</code> first, because the installer could not enter your home folder from its own service account. That is fixed now, and the extra step is gone.</p>
+<p>You can run it from your home folder or any other working directory.</p>
 <p>What you will see, in order:</p>
 <ol>
 <li>The host checks from Step 2.</li>
@@ -209,6 +209,7 @@ id -u</code>
 
   Commands for this installation (type them in this Ubuntu terminal):
     Open StatePort:  /home/&lt;you&gt;/.local/state/stateport-install/bin/stateport open
+    Show local URL:  /home/&lt;you&gt;/.local/state/stateport-install/bin/stateport url
     Status:          /home/&lt;you&gt;/.local/state/stateport-install/bin/stateport status
     Uninstall:       /home/&lt;you&gt;/.local/state/stateport-install/bin/stateport uninstall    (stops and removes StatePort; your data is kept)
     Reinstall:       STATEPORT_REINSTALL=1 bash &lt;(curl -fsSL &lt;address of this release&gt;/bootstrap.sh)    (your data is kept)
@@ -247,7 +248,7 @@ id -u</code>
 <ul>
 <li><strong>Closing Ubuntu windows.</strong> The installer registers a Windows scheduled task named <code>StatePortKeepAlive</code>. The task is designed to keep Ubuntu running, so that StatePort stays reachable after you close the last Ubuntu window, and to start Ubuntu again at Windows start-up (where Windows allows it), at sign-in and every 10 minutes. Windows may allow only a smaller version for your account, for example sign-in only, and the installer says so at the end when that is the case. After a full WSL shutdown on the test virtual machine, the task started Ubuntu again on its own after 68 seconds, and StatePort answered with its data intact.</li>
 <li><strong>Restarting Windows.</strong> What happens after a restart has not been measured yet on this release. <!-- facts:reboot-result --> If the address does not answer after a restart, sign in to Windows, open an Ubuntu window, and try again after a few minutes.</li>
-<li><strong>The port.</strong> The installer picks the port, and it can differ between installs and computers. Always use the address printed at the end of your install, or ask for it later with <code>stateport url</code>.</li>
+<li><strong>The port.</strong> The installer picks the port, and it can differ between installs and computers. Always use the address printed at the end of your install, or print it again later with <code>~/.local/state/stateport-install/bin/stateport url</code> (use the full path because the installer does not add that folder to your shell <code>PATH</code>).</li>
 </ul>
 
 <h2 id="stops">If something stops</h2>
@@ -278,7 +279,7 @@ id -u</code>
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

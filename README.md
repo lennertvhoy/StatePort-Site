@@ -3,9 +3,13 @@
 The public product overview, documentation, architecture papers, and release-status home for StatePort.
 
 Live site: <https://lennertvhoy.github.io/StatePort-Site/>  
-Public source repository: <https://github.com/lennertvhoy/StatePort-Source>
+Public source snapshot (archived read-only on 2026-12-13): <https://github.com/lennertvhoy/StatePort-Source>
 
-This repository keeps the public website separate from the private implementation repository. The release status page (`releases/`) is the authoritative public record for availability and release evidence. The current public alpha is **Alpha.26** (`0.1.0-alpha.26`), with signed release artifacts published under `download/0.1.0-alpha.26/` and the public source snapshot in [StatePort-Source](https://github.com/lennertvhoy/StatePort-Source), while canonical development Git and its history remain private.
+This repository hosts the public website for StatePort, an early-alpha local browser UI for plain-file AI workflows. The release status page (`releases/`) is the authoritative public record for availability and release evidence. The current public alpha is **Alpha.26** (`0.1.0-alpha.26`), with signed release artifacts published under `download/0.1.0-alpha.26/` and the read-only Alpha.26 source snapshot preserved in [StatePort-Source](https://github.com/lennertvhoy/StatePort-Source) (archived 2026-12-13, still inspectable and clonable), while private development history stays separate.
+
+If you want active everyday plain-file AI workflows without installing a 3.8 GB Windows 11 WSL2 alpha, clone the standalone [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) or [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) repositories directly on GitHub.
+
+Report bugs in [GitHub issues](https://github.com/lennertvhoy/StatePort-Site/issues) and suspected security vulnerabilities privately via [GitHub private vulnerability reporting](https://github.com/lennertvhoy/StatePort-Site/security/advisories/new) on this repository.
 
 ## Architecture
 

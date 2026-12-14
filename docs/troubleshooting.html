@@ -54,7 +54,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -129,7 +129,7 @@
 <h3 id="amd64"><code>WSL2 AMD64 is required.</code></h3>
 <p><strong>You see</strong> the installer stop.</p>
 <p><strong>Cause.</strong> <code>uname -m</code> did not print <code>x86_64</code>, for example on an ARM64 computer.</p>
-<p><strong>What to do.</strong> This release supports AMD64 only. Use a different computer.</p>
+<p><strong>What to do.</strong> This release supports 64-bit Intel or AMD (AMD64) only. Use a different computer.</p>
 <h3 id="os-release"><code>Cannot read /etc/os-release.</code></h3>
 <p><strong>You see</strong> the installer stop.</p>
 <p><strong>Cause.</strong> The file that names the Linux distribution is missing or unreadable, so this is not a stock Ubuntu.</p>
@@ -310,7 +310,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <h3 id="chat-silent">Chat does not answer</h3>
 <p><strong>You see</strong> your message accepted in the chat and no answer coming back.</p>
 <p><strong>Cause.</strong> Chat needs a model, and it needs a route that works. Without one, nothing is sent anywhere and nothing comes back.</p>
-<p><strong>What to do.</strong> Check <strong>Settings &rarr; Models</strong> first. Then check that the machine can reach the provider: agent actions and chat are the only things that use the network after the install. If the answer comes back as a usage-limit message, see <a href="#free-usage-limit">Free usage limit reached</a>. If the route is set and the answer still does not come, report it with what you see in <strong>Settings &rarr; Models</strong>.</p>
+<p><strong>What to do.</strong> Check <strong>Settings &rarr; Models</strong> first. Then check that the machine can reach the provider: after installation, StatePort only uses the network for agent actions, chat, importing a public template repository, and (once you accept OpenCode&rsquo;s free-model terms) a daily model-list and health check. If the answer comes back as a usage-limit message, see <a href="#free-usage-limit">Free usage limit reached</a>. If the route is set and the answer still does not come, report it with what you see in <strong>Settings &rarr; Models</strong>.</p>
 
 <h2 id="report">Report a problem</h2>
 <p><a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue on GitHub</a> and include:</p>
@@ -320,7 +320,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <li>the output of the five checks in <a href="getting-started.html#check">Step 2</a>;</li>
 <li>the refusal record, if the installer printed one, after you check it for private content.</li>
 </ul>
-<p>Remove tokens, passwords, private URLs, personal paths, and file contents from anything you post. Do not post secrets or details of a suspected vulnerability in public; <a href="https://github.com/lennertvhoy/StatePort-Source/security/advisories/new" target="_blank" rel="noopener">report a suspected vulnerability privately on GitHub</a> instead (<a href="security-and-privacy.html#reporting-a-security-issue">how that works</a>).</p>
+<p>Remove tokens, passwords, private URLs, personal paths, and file contents from anything you post. Do not post secrets or details of a suspected vulnerability in public; <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">report a suspected vulnerability privately on GitHub</a> instead (<a href="security-and-privacy.html#reporting-a-security-issue">how that works</a>).</p>
 <p>See also <a href="getting-started.html">getting started</a>, <a href="updates.html">updates and removal</a>, <a href="limitations.html">current limitations</a>, and the <a href="../releases/">release status</a>.</p>
 
 <div class="inline-actions">
@@ -347,7 +347,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

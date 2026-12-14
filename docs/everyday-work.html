@@ -54,7 +54,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -148,7 +148,7 @@
 <p>If the model tried to write a file it was not allowed to write, the proposal is refused instead of shown to you.</p>
 
 <h2 id="review-and-apply">Review and apply</h2>
-<p>Before you approve a proposal, check what outcome it asks for, the current base revision, the files or operations in scope, and any side effects. If the base state or proposal content changes before you act, the earlier approval no longer applies.</p>
+<p>Open <strong>Approvals</strong> in the main navigation (or the proposal panel inside the application) to review a proposed change. Before you approve a proposal, check what outcome it asks for, the current base revision, the files or operations in scope, and any side effects. If the base state or proposal content changes before you act, the earlier approval no longer applies.</p>
 <p>Two buttons are offered: <strong>Apply</strong> and <strong>Reject</strong>.</p>
 <ul>
 <li><strong>Apply</strong> makes the change in your application as one commit in its history. You can see exactly what changed, and undo it by hand if you want to.</li>
@@ -157,7 +157,7 @@
 <p>Only apply a proposal you have read. The diff tells you what the model proposes; the check tells you whether the files agree with each other. Neither replaces your judgment.</p>
 
 <h2 id="reading-a-change-record">Reading a change record (receipt)</h2>
-<p>Every reviewed operation writes a change record (receipt) afterwards. A receipt does not turn an unreviewed action into a reviewed one, and it does not prove that a choice was wise. Use five questions to inspect any change record:</p>
+<p>Every reviewed operation writes a change record (receipt) afterwards, which you can open under <strong>Receipts</strong> in the main navigation. A receipt does not turn an unreviewed action into a reviewed one, and it does not prove that a choice was wise. Use five questions to inspect any change record:</p>
 <ol>
 <li>Which application does this concern?</li>
 <li>What did it ask to change?</li>
@@ -168,8 +168,8 @@
 <p>A change record cannot tell you whether a choice was the right one for your goal, and it cannot promise that an outside service can undo a request once sent. If the browser loses its connection between applying and displaying the result, inspect the saved state and Receipts before applying again.</p>
 
 <h2 id="cancel-and-recover">Cancel and recover</h2>
-<p>Use <strong>Cancel</strong> on a selected workload to interrupt it. Read the confirmation carefully: output may be incomplete, and StatePort does not resume a cancelled operation. A stopped workspace can usually be started again, while a cancelled operation requires a new request.</p>
-<p>When the execution host (the sandboxed run environment) offers <strong>Recover application workspace</strong>, recovery reuses the workspace&rsquo;s saved profile and reattaches kept data without overwriting existing files. If provider work must stop, <strong>Disconnect StatePort</strong> stops the running assistant and cancels queued requests while keeping the transcript.</p>
+<p>Open <strong>Runs</strong> in the main navigation and use <strong>Cancel</strong> on a selected workload to interrupt it. Read the confirmation carefully: output may be incomplete, and StatePort does not resume a cancelled operation. A stopped workspace can usually be started again, while a cancelled operation requires a new request.</p>
+<p>When the execution host (the sandboxed run environment, shown in the application&rsquo;s workspace panel) offers <strong>Recover application workspace</strong>, recovery reuses the workspace&rsquo;s saved profile and reattaches kept data without overwriting existing files. If provider work must stop, open <strong>Settings &rarr; Models &rarr; Coding provider</strong> and click <strong>Disconnect StatePort</strong> to stop the running assistant and cancel queued requests while keeping the transcript.</p>
 
 <h2 id="chat">Chat</h2>
 <p>Chat (the <strong>Ask</strong> box of an application) answers questions about an application. That is all it does.</p>
@@ -178,7 +178,7 @@
 <li>It never changes a file or a setting.</li>
 <li>A chat message is not saved as work in your application. If you want a change, use an action.</li>
 </ul>
-<p>The model in chat has no tools: it cannot open a file, run a command or change anything. StatePort reads the application&rsquo;s own files and puts them in your question. They are the files that the template&rsquo;s own actions say a model may read: for ProjectState <code>PROJECT.md</code>, <code>STATE.yaml</code> and <code>AGENTS.md</code>; for StudyState its state files and next actions; for Decision Log <code>state/DECISIONS.yaml</code> and <code>decisions/</code>. That is at most 12 KiB, together with your pending approvals and the recent import or run records.</p>
+<p>The model in chat has no tools: it cannot open a file, run a command or change anything. StatePort reads the application&rsquo;s own files and puts them in your question. They are the files that the template&rsquo;s own actions say a model may read: for ProjectState <code>PROJECT.md</code>, <code>STATE.yaml</code> and <code>AGENTS.md</code>; for StudyState its state files and next actions; for Decision Log <code>state/DECISIONS.yaml</code> and <code>decisions/</code>. That is at most about 12 KB, together with your pending approvals and the recent import or run records.</p>
 <p>Chat needs a model. <a href="models.html">Models and keeping up</a> explains how to get one, including a route that needs no account at all.</p>
 
 <h2 id="a-daily-loop">A daily loop</h2>
@@ -200,7 +200,7 @@
 <p><a href="templates.html">Templates</a> describes what each one does.</p>
 
 <h2 id="backup">Backup</h2>
-<p>Every application has a <strong>Back up now</strong> button. A backup is a copy of the files of that application. Restoring one creates a new application from the backup; it does not overwrite the application you already have. <a href="updates.html#back-up-and-recover">Updates, backup, and recovery</a> has the full checklist.</p>
+<p>Open any application from <strong>Applications</strong> to find its <strong>Back up now</strong> button. A backup is a copy of the files of that application. Restoring from the application&rsquo;s backups list creates a new application from the backup; it does not overwrite the application you already have. <a href="updates.html#back-up-and-recover">Updates, backup, and recovery</a> has the full checklist.</p>
 
 <div class="inline-actions">
 <a class="button button--ink" href="templates.html">Use a template</a>
@@ -226,7 +226,7 @@
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

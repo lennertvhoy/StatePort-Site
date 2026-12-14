@@ -5,7 +5,7 @@ kicker: "STATEWARE"
 version: "2.0"
 date: "2026-10-22"
 author: "Lennert Van Hoyweghen"
-status: "Public edition, published 22 October 2026 — version 1.1 remains available"
+status: "Public edition (Version 2.0), published 22 October 2026"
 lang: en
 ---
 
@@ -216,7 +216,7 @@ Interchangeability is therefore conditional. Two instruments may honor the same 
 
 # 5. ProjectState: developing and operating projects
 
-ProjectState applies the same concern for durable authority to developing and operating a project. The template provides the reusable structure; an instance holds the actual project and its ongoing work. Its v6 core is intentionally small: a human-owned outcome, one current slice of work, one representative user journey, and evidence of what actually happened.
+ProjectState applies the same concern for durable authority to developing and operating a project. The template provides the reusable structure; an instance holds the actual project and its ongoing work. Its current six-file core (version 6 of the template) is intentionally small: a human-owned outcome, one current slice of work, one representative user journey, and evidence of what actually happened.
 
 | Canonical artifact | Responsibility |
 | --- | --- |
@@ -358,7 +358,7 @@ At the instrument level the loop can run unattended, because its changes are che
 
 ## 7.3 The fixed-point law
 
-A system that improves itself must not improve its way out of its own constraints. One law covers all three levels:
+A system that improves itself must not improve its way out of its own constraints. In mathematics, a fixed point is a value that stays unchanged under an operation; here, the rule names what must stay fixed while everything inside the loop improves. One law covers all three levels:
 
 > **No loop may change its own evaluator, its own held-out tasks, or its own authority.**
 
@@ -451,10 +451,10 @@ Stateware places durable state, explicit contracts and a declared evaluator at t
 
 # Reading and provenance
 
-This is the public edition, published on 22 October 2026. It extends version 1.1 (9 September 2026), which remains available. It keeps 1.1's argument and corrections, and adds the evaluator (Sections 3.3–3.4), the authority table and leases (Section 6.5) and the improvement loop (Section 7). The July v1.2 candidate remains a historical draft. The architectural decisions behind this edition are recorded in StatePort's ADR-0007.
+This is Version 2.0, the current public edition, published on 22 October 2026. It consolidates the earlier Stateware argument and adds the evaluator (Sections 3.3–3.4), the authority table and leases (Section 6.5), and the improvement loop (Section 7).
 
-The architectural account is grounded in StatePort's template adapter, persistent application, execution-host and lifecycle code, and in ProjectState's v6 core, outcome checker and release mechanism. These sources establish the design and implementation vocabulary; they do not substitute for qualification of any described behavior. Software availability and measured behavior belong on the [release page](../releases/).
+The architectural account is grounded in StatePort's template adapter, persistent application, execution-host and lifecycle code, and in ProjectState's six-file core (version 6 of the template), outcome checker, and release mechanism. These sources establish the design and implementation vocabulary; they do not substitute for qualification of any described behavior. Software availability and measured behavior belong on the [release page](../releases/).
 
 ## Authorship
 
-Lennert Van Hoyweghen defines the model and its product direction. Coding agents assist with implementation, analysis, and editorial revision; this edition was drafted by the coordinating agent under the owner's delegation. Their participation does not transfer ownership of the outcome, acceptance criteria, or final product judgment from the human. The owner asked for this edition to be published, and it appeared on 22 October 2026 as the public edition; version 1.1 remains available.
+Lennert Van Hoyweghen defines the model and its product direction. This edition was drafted with AI assistance under the author's direction. AI assistance does not transfer ownership of the outcome, acceptance criteria, or final product judgment from the human author. Version 2.0 was published on 22 October 2026 as the public edition.

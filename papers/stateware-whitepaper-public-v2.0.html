@@ -38,7 +38,7 @@
         "author": {"@type": "Person", "name": "Lennert Van Hoyweghen"},
         "version": "2.0",
         "datePublished": "2026-10-22",
-        "dateModified": "2026-10-22",
+        "dateModified": "2026-12-14",
         "inLanguage": "en"
       }
     </script>
@@ -71,7 +71,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -106,7 +106,7 @@
           <p class="document-kicker">Idea paper · Version 2.0 · Revised 22 October 2026</p>
           <h1 id="paper-title">Stateware: State as the Application Boundary</h1>
           <p>Durable AI applications that know what good looks like, and keep up with better instruments without losing their work.</p>
-          <p class="paper-hero-meta">About 25 minutes · 9 diagrams · <a href="./">All papers</a></p>
+          <p class="paper-hero-meta">About 25 minutes · 9 diagrams · <a href="./">Paper overview</a></p>
         </div>
       </section>
 
@@ -116,13 +116,13 @@
           <nav>
             <a href="./stateware-whitepaper-public-v2.0.html" aria-current="page">Read online</a>
             <a href="./stateware-whitepaper-public-v2.0.md">Source Markdown</a>
-            <a href="./">All papers</a>
+            <a href="./">Paper overview</a>
             <a href="../docs/">Documentation</a>
             <a href="../releases/">Release status</a>
           </nav>
         </aside>
         <article class="prose paper-prose">
-<p class="notice"><strong>Version 2.0</strong> This is version 2.0 (22 October 2026), the current public paper. For what StatePort does today, see the <a href="../releases/">release status</a>. <a href="./">All papers</a></p>
+<p class="notice"><strong>Version 2.0</strong> This is version 2.0 (22 October 2026), the current public paper. For what StatePort does today, see the <a href="../releases/">release status</a>. <a href="./">Paper overview</a></p>
 <section class="audio-companion" aria-labelledby="stateware-audio-heading" data-audio-player data-audio-id="stateware-v2" data-chapters-src="../assets/media/stateware-v2-chapters.json" data-duration="365.82">
   <p class="audio-kicker">Audio companion · 6 min · 4 chapters</p>
   <h2 id="stateware-audio-heading">Listen to the six-minute paper overview</h2>
@@ -602,7 +602,7 @@ developing and operating projects</h2>
 <p>ProjectState applies the same concern for durable authority to
 developing and operating a project. The template provides the reusable
 structure; an instance holds the actual project and its ongoing work.
-Its v6 core is intentionally small: a human-owned outcome, one current
+Its current six-file core (version 6 of the template) is intentionally small: a human-owned outcome, one current
 slice of work, one representative user journey, and evidence of what
 actually happened.</p>
 <table>
@@ -905,7 +905,9 @@ what the work means. At the platform level it needs the release path,
 because a platform change alters every application at once.</p>
 <h3 id="the-fixed-point-law">7.3 The fixed-point law</h3>
 <p>A system that improves itself must not improve its way out of its own
-constraints. One law covers all three levels:</p>
+constraints. In mathematics, a fixed point is a value that stays unchanged
+under an operation; here, the rule names what must stay fixed while
+everything inside the loop improves. One law covers all three levels:</p>
 <blockquote>
 <p><strong>No loop may change its own evaluator, its own held-out tasks,
 or its own authority.</strong></p>
@@ -1089,28 +1091,23 @@ can be tried, judged and adopted, by the application itself, without
 touching what the owner has built or what the owner has allowed.</p>
 <p><strong>State is the application boundary.</strong></p>
 <h2 id="reading-and-provenance">Reading and provenance</h2>
-<p>This is the public edition, published on 22 October 2026. It extends
-version 1.1 (9 September 2026), which remains available. It keeps 1.1’s
-argument and corrections, and adds the evaluator (Sections 3.3–3.4), the
-authority table and leases (Section 6.5) and the improvement loop
-(Section 7). The July v1.2 candidate remains a historical draft. The
-architectural decisions behind this edition are recorded in StatePort’s
-ADR-0007.</p>
+<p>This is Version 2.0, the current public edition, published on
+22 October 2026. It consolidates the earlier Stateware argument and
+adds the evaluator (Sections 3.3–3.4), the authority table and leases
+(Section 6.5), and the improvement loop (Section 7).</p>
 <p>The architectural account is grounded in StatePort’s template
 adapter, persistent application, execution-host and lifecycle code, and
-in ProjectState’s v6 core, outcome checker and release mechanism. These
-sources establish the design and implementation vocabulary; they do not
-substitute for qualification of any described behavior. Software
-availability and measured behavior belong on the <a
-href="../releases/">release page</a>.</p>
+in ProjectState’s six-file core (version 6 of the template), outcome
+checker, and release mechanism. These sources establish the design and
+implementation vocabulary; they do not substitute for qualification of
+any described behavior. Software availability and measured behavior
+belong on the <a href="../releases/">release page</a>.</p>
 <h3 id="authorship">Authorship</h3>
 <p>Lennert Van Hoyweghen defines the model and its product direction.
-Coding agents assist with implementation, analysis, and editorial
-revision; this edition was drafted by the coordinating agent under the
-owner’s delegation. Their participation does not transfer ownership of
-the outcome, acceptance criteria, or final product judgment from the
-human. The owner asked for this edition to be published, and it appeared
-on 22 October 2026 as the public edition.</p>
+This edition was drafted with AI assistance under the author’s
+direction. AI assistance does not transfer ownership of the outcome,
+acceptance criteria, or final product judgment from the human author.
+Version 2.0 was published on 22 October 2026 as the public edition.</p>
 </article>
       </div>
     </main>
@@ -1130,7 +1127,7 @@ on 22 October 2026 as the public edition.</p>
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

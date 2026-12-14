@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="StudyState is a template for a study plan. Its four actions, the study sample that ships with StatePort, and how to import the template.">
 <meta name="theme-color" content="#0B132B">
 <meta property="og:type" content="article">
@@ -50,7 +50,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -100,7 +100,18 @@
 <h2 id="what-studystate-is">What StudyState is</h2>
 <p>StudyState is a template for a study plan. It keeps a learner&rsquo;s targets, activities, sources, sessions, reviews and evidence as readable Markdown and YAML files. You can run it through StatePort, or you can run it without StatePort at all.</p>
 <p>StatePort keeps the saved state outside the chat window, so the record of what you did is still there after the conversation is gone. A chat can help you learn, but chat history is not the record. The files are.</p>
-<p>The <strong>study sample</strong> is a worked application that ships with StatePort, so you can try the loop before you import anything.</p>
+<p>The <strong>study sample</strong> is a worked application that ships with StatePort, so you can try the loop before you import anything. Keep the two versions distinct:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Bundled study sample versus imported StudyState template">
+<table>
+<thead>
+<tr><th scope="col">Version</th><th scope="col">Actions</th><th scope="col">Needs an AI model?</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Bundled study sample (shown in the video below)</th><td>3 fixed-script sample actions: Plan next learning activity, Start learning activity, and Complete activity and record evidence.</td><td>No (runs locally with fixed scripts).</td></tr>
+<tr><th scope="row">Imported StudyState template (<code>StudyState_Template</code>)</th><td>4 actions: 2 local checks (Inspect study state, Check study state) and 2 AI-powered actions (Plan the next study session, Set up my study).</td><td>Only for the 2 AI-powered actions; the 2 checks run offline.</td></tr>
+</tbody>
+</table>
+</div>
 </section>
 <section>
 <h2 id="watch">Watch the 72-second sample walkthrough</h2>
@@ -128,7 +139,7 @@ Your browser cannot play this video. Read the transcript below.
 <p>Once a StudyState application is open, it offers four actions.</p>
 <ul>
 <li><strong>Inspect study state.</strong> This validates your study state files and summarizes your learner profile and study workflow. It changes nothing and never asks a model.</li>
-<li><strong>Check study state.</strong> This checks your study state files and, when the ProjectState core files are present, runs StatePort&rsquo;s pinned copy of the ProjectState gate as well. It answers <strong>passed</strong>, <strong>not yet</strong>, or <strong>invalid</strong>, and tells you why. It is deterministic: it reads the files and compares them with each other. It never asks a model and never changes anything.</li>
+<li><strong>Check study state.</strong> This checks your study state files and, if your repository also includes the ProjectState core files (<code>PROJECT.md</code> and <code>STATE.yaml</code>), runs StatePort&rsquo;s built-in, version-locked ProjectState validation script as well. It answers <strong>passed</strong>, <strong>not yet</strong>, or <strong>invalid</strong>, and tells you why. It is deterministic: it reads the files and compares them with each other. It never asks a model and never changes anything.</li>
 <li><strong>Plan the next study session.</strong> The application looks at your active target, your review queue and the evidence you recorded, and proposes the next session: the plan becomes your next action, the session is recorded, and any reviews it schedules are added to the queue. The proposal is a diff: the exact lines that would be added or changed, with the check&rsquo;s verdict before and after. Apply it and it becomes one commit in the application. Reject it and nothing changes.</li>
 <li><strong>Set up my study.</strong> You give the goal you want to reach and, if you want, a deadline, where you start, the hours per week you have and your name. The application builds the starting files from that: your profile, your first target and your next action. It works on a copy, so you see the whole change before anything is written. Apply it if it says what you meant, or reject it and try again with clearer words.</li>
 </ul>
@@ -185,7 +196,7 @@ Your browser cannot play this video. Read the transcript below.
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

@@ -54,7 +54,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -112,7 +112,7 @@
           </nav>
         </aside>
         <article class="prose">
-<p class="notice notice--quiet"><strong>Early alpha.</strong> StatePort has not had an independent security review. Do not use it for important data. One setup is supported: Windows 11 with WSL2 and Ubuntu 24.04 on an AMD64 computer. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
+<p class="notice notice--quiet"><strong>Early alpha.</strong> StatePort has not had an independent security review. Do not use it for important data. One setup is supported: Windows 11 with WSL2 and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
 
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#main-risks">Main risks</a></li><li data-level="2"><a href="#what-leaves">What leaves your machine, and when</a></li><li data-level="2"><a href="#the-sandbox">The sandbox</a></li><li data-level="2"><a href="#egress">The list of addresses a model may reach</a></li><li data-level="2"><a href="#privacy">Privacy</a></li><li data-level="3"><a href="#free-models">Using free models</a></li><li data-level="3"><a href="#opencode-sign-in">An OpenCode sign-in already on your computer</a></li><li data-level="3"><a href="#before-connecting-an-ai-tool">Before connecting an AI tool</a></li><li data-level="3"><a href="#sharing-diagnostics">Sharing diagnostics</a></li><li data-level="2"><a href="#current-limits">Current limits</a></li><li data-level="2"><a href="#reporting-a-security-issue">Report a vulnerability</a></li></ol></details>
 
@@ -125,7 +125,7 @@
 <ul>
 <li><strong>During the install.</strong> The installer downloads the release files and the container images from this site and from GitHub, and checks each one against a fingerprint before using it. It also runs <code>apt-get update</code> and installs a few ordinary Ubuntu packages, for example <code>python3-venv</code>, <code>fuse3</code> and <code>nftables</code>, from the package mirrors your Ubuntu is set up to use. The container runtime packages come from a signed bundle on this site, not from those mirrors.</li>
 <li><strong>When you import a template from a public repository.</strong> StatePort reads the repository you name. It does not send anything else, and it does not run the code of that repository while inspecting it.</li>
-<li><strong>When you ask a model to do something.</strong> An agent action or a chat message sends the work to the model provider you chose. A chat message also carries the files StatePort read for it: the files that the template says a model may read, at most 12 KiB, together with your pending approvals and the recent import or run records. Apart from the next item, that is the only time your content is sent to someone else.</li>
+<li><strong>When you ask a model to do something.</strong> An agent action or a chat message sends the work to the model provider you chose. A chat message also carries the files StatePort read for it: the files that the template says a model may read, at most about 12 KB, together with your pending approvals and the recent import or run records. Apart from the next item, that is the only time your content is sent to someone else.</li>
 <li><strong>A daily pass, after you accept the free-model terms.</strong> A few seconds after StatePort&rsquo;s service starts, and then once a day, StatePort refreshes OpenCode&rsquo;s list of free models (it contacts <code>models.opencode.ai</code>) and sends each model it currently uses, or is about to switch to, one short test prompt (it contacts <code>opencode.ai</code>), to see whether the model still answers. The test prompt is fixed text and carries none of your content. If you have switched on <strong>Keep up automatically</strong> and there is work to do, the pass can also run StatePort&rsquo;s own practice tasks on up to three models, at most once a day; those tasks send StatePort&rsquo;s own sample files, never your work. Until you accept the terms, StatePort does not run this pass by itself. The Models page also has a <strong>Check the model list</strong> button that refreshes the list by hand.</li>
 </ul>
 <p>Everything else stays where it is. Your applications, their files, their history, your backups and the record of what happened all stay inside the Ubuntu distribution where you installed StatePort. Check actions, applying a change you have reviewed, and the whole interface work without a model and without a network.</p>
@@ -170,7 +170,8 @@
 <li>In the web interface, only the chat can use the copy, and only for an OpenCode or OpenCode Go model. Agent actions never use it.</li>
 <li>If the copied sign-in is an OAuth one, OpenCode replaces its refresh token whenever it refreshes it, so a refresh inside StatePort can sign your original OpenCode out. A sign-in that is an API key, such as OpenCode Go, does not have that problem.</li>
 <li><code>uninstall</code> and <code>purge</code> both leave the copies in place. The installer says so, and StatePort&rsquo;s cleanup neither reads nor deletes these files.</li>
-<li><strong>Remove adopted sign-in</strong> on the Coding provider page deletes StatePort&rsquo;s copy in its provider folder and never touches the original. The two copies in the <code>agent-provider</code> folders stay until you remove them yourself as an administrator, or remove the whole Ubuntu distribution.</li>
+<li><strong>Remove adopted sign-in</strong> on the Coding provider page deletes StatePort&rsquo;s copy in its provider folder and never touches the original. The two copies in the <code>agent-provider</code> folders stay until you remove them yourself as an administrator (or delete the whole Ubuntu distribution). To remove both leftover copies manually in Ubuntu, run:
+<pre><code>sudo rm -f /var/lib/stateport-control/agent-provider/auth.json /var/lib/stateport-exec/stateport-execution-host/agent-provider/auth.json</code></pre></li>
 </ul>
 
 <h3 id="before-connecting-an-ai-tool">Before connecting an AI tool</h3>
@@ -187,7 +188,7 @@
 <p>StatePort has no security certification and no penetration test. It makes no claim of GDPR, NIS2 or other legal compliance. Review your own setup, data, providers and retention rules before you use it.</p>
 
 <h2 id="reporting-a-security-issue">Report a vulnerability</h2>
-<p>To report a suspected vulnerability in StatePort or in this site, <a href="https://github.com/lennertvhoy/StatePort-Source/security/advisories/new" target="_blank" rel="noopener">report it privately on GitHub<span class="sr-only"> (opens in a new tab)</span></a>. This uses GitHub private vulnerability reporting, which is enabled on the public source repository; only you and the maintainer can see the report. You need a GitHub account. StatePort is an early alpha, so no response time is promised.</p>
+<p>To report a suspected vulnerability in StatePort or in this site, <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">report it privately on GitHub<span class="sr-only"> (opens in a new tab)</span></a>. This uses GitHub private vulnerability reporting, which is enabled on the public site repository (StatePort-Site); only you and the maintainer can see the report. You need a GitHub account. StatePort is an early alpha, so no response time is promised.</p>
 <p>For ordinary bugs and feedback that contain nothing sensitive, <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">open a public issue</a> instead. Do not post secrets or details of a suspected vulnerability in a public issue.</p>
 
 <div class="inline-actions">
@@ -214,7 +215,7 @@
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

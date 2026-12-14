@@ -54,7 +54,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -127,7 +127,7 @@
 
 <h2 id="supported">The one supported setup</h2>
 <ul>
-<li>Windows 11 (build 22000 or newer) on an AMD64 (x86-64) computer.</li>
+<li>Windows 11 (build 22000 or newer) on a 64-bit Intel or AMD (AMD64) computer.</li>
 <li>WSL2, not WSL1, with stock Ubuntu 24.04 and systemd running as the first process.</li>
 <li>A normal Ubuntu user with <code>sudo</code>, not the root account.</li>
 </ul>
@@ -140,7 +140,7 @@
 <li><strong>Install and idempotency:</strong> exited 0 in 466 seconds (about 8 minutes); a second run over the finished install changed nothing. <!-- facts:install-seconds --></li>
 <li><strong>Templates and interface in Edge:</strong> the bundled study sample ran end to end; ProjectState_Template, StudyState_Template, and Decision Log imported from their public HTTPS addresses and ran their check actions; applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename, and settings worked in Microsoft Edge. <!-- facts:journey-result --> <!-- facts:import-result --></li>
 <li><strong>Service and WSL restarts:</strong> data survived a service restart and a full WSL shutdown, after which <code>StatePortKeepAlive</code> restarted Ubuntu automatically in 68 seconds. <!-- facts:keepalive-result --></li>
-<li><strong>Memory and disk:</strong> idle WSL memory was about 1.2 GB (1.6 GB p95), active 1.1 to 1.8 GB, zero swap; disk grew by about 3.8 GB inside WSL (about 3.2 GB on drive C:). <!-- facts:memory-mb --> <!-- facts:disk-gb --></li>
+<li><strong>Memory and disk:</strong> idle WSL memory was about 1.2 GB (peaking around 1.6 GB), active 1.1 to 1.8 GB, zero swap; disk grew by about 3.8 GB inside WSL (about 3.2 GB on drive C:). <!-- facts:memory-mb --> <!-- facts:disk-gb --></li>
 <li><strong>Removal and reinstall:</strong> <code>stateport uninstall</code> removed StatePort while keeping data, an identical reinstall brought the applications back, and <code>stateport purge</code> removed data and records (leaving any copied OpenCode sign-in; see <a href="security-and-privacy.html#opencode-sign-in">Security and privacy</a>). <!-- facts:removal-result --></li>
 </ul>
 <p><strong>Not yet measured on Alpha.26:</strong></p>
@@ -148,7 +148,7 @@
 <li><strong>Windows reboot and sign-out survival:</strong> after a cold VM power cycle the keep-alive task started Ubuntu, but the test VM&rsquo;s SSH connection dropped before StatePort could be observed. <!-- facts:reboot-result --></li>
 <li><strong>Upgrading in place</strong> from Alpha.24. <!-- facts:upgrade-result --></li>
 <li><strong>Agent actions and chat:</strong> OpenCode&rsquo;s anonymous free route had reached its usage limit from the test connection.</li>
-<li><strong>Real bare-metal office hardware.</strong></li>
+<li><strong>A physical Windows 11 PC</strong> (all Alpha.26 measurements ran inside a local virtual machine).</li>
 </ul>
 <p>The installer itself is a plain shell script with two read-only dry-run options (<code>--transport-probe</code> and <code>--materialization-preflight</code>); <a href="getting-started.html">getting started</a> explains them.</p>
 
@@ -156,8 +156,8 @@
 <p>These are the things this release does not do:</p>
 <ul>
 <li><strong>You cannot go back to an older release.</strong> You can move forward to a newer one, but there is no way back, and data saved by one release may not be usable in another.</li>
-<li><strong>The agent actions of the three templates were not measured in this release.</strong> The three templates were imported and their check actions ran. The Decision Log template is published, so you can import it; its four actions are described in <a href="templates.html">the template guide</a>.</li>
-<li><strong>Chat only answers questions.</strong> It reads the files that the template&rsquo;s actions say a model may read, at most 12 KiB of them. It never runs tools and never changes anything. If you want a change, use an action.</li>
+<li><strong>The agent actions of the three templates were not measured in Alpha.26 testing.</strong> The three templates were imported and their check actions ran, and agent actions are implemented to return reviewed Git commit proposals, but OpenCode&rsquo;s anonymous free route hit its usage limit during VM testing. The Decision Log template is published, so you can import it; its four actions are described in <a href="templates.html">the template guide</a>.</li>
+<li><strong>Chat only answers questions.</strong> It reads the files that the template&rsquo;s actions say a model may read, at most about 12 KB of them. It never runs tools and never changes anything. If you want a change, use an action.</li>
 <li><strong>Only one undo exists</strong>, for the last evidence update in the study sample. Most changes cannot be undone.</li>
 <li><strong>A backup holds the files of one application.</strong> It does not hold the application's Git history, its conversations, the index of records or the approvals you gave, and a restore recreates files only.</li>
 <li><strong>Nothing travels to another computer for you.</strong> The files of an application can be exported and imported. Permissions, records and provider logins do not travel, and there is no assistant that walks you through it.</li>
@@ -169,13 +169,13 @@
 <p>These appear in the design, in the papers or in an earlier plan. They are not part of this release.</p>
 <ul>
 <li><strong>Undo for most changes.</strong> One undo exists, for the last evidence update in the study sample.</li>
-<li><strong>A chat assistant that reads all of your state.</strong> Chat reads only the files that the template&rsquo;s actions say a model may read, at most 12 KiB.</li>
+<li><strong>A chat assistant that reads all of your state.</strong> Chat reads only the files that the template&rsquo;s actions say a model may read, at most about 12 KB.</li>
 <li><strong>Backup of history and records.</strong> A backup archives the files of an application.</li>
 <li><strong>Signed records.</strong> A record carries a checksum of its content. It is not individually signed.</li>
-<li><strong>A general background worker.</strong> The worker runs one fixed kind of job.</li>
+<li><strong>A general background worker.</strong> Today the background worker only runs fixed built-in jobs (such as periodic health and free-model catalogue checks); it cannot run arbitrary user-defined background tasks.</li>
 <li><strong>Container deployments</strong> of a project. It is a design preview and is not part of what the installer sets up.</li>
 <li><strong>Cloud deployment and managed hosting.</strong> They do not exist.</li>
-<li><strong>Shareable application packages</strong> (Agent Kits). They are an idea and do not exist yet.</li>
+<li><strong>Shareable application packages.</strong> Self-contained shareable application bundles (called &ldquo;Agent Kits&rdquo; in earlier design notes) are only an idea and do not exist yet.</li>
 </ul>
 
 <h2 id="local-use">Local use</h2>
@@ -229,7 +229,7 @@
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

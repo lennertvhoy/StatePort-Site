@@ -55,7 +55,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -79,6 +79,7 @@
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
         <a href="../docs/">Docs</a>
         <a class="nav-download" href="../download/">Download</a> <a class="nav-release" href="../releases/">Release status</a>
+      <a href="../papers/">Papers</a>
       </nav>
     </header>
 
@@ -108,20 +109,20 @@
         <article class="prose" data-no-toc>
           <section id="alpha26-files" aria-labelledby="alpha26-files-heading">
             <h2 id="alpha26-files-heading">Alpha.26 (current release)</h2>
-            <p>These are the exact signed files the one-line command installs for StatePort 0.1.0-alpha.26 (source commit b9964691, published source <a href="https://github.com/lennertvhoy/StatePort-Source/tree/qualification-alpha26-20261022">qualification-alpha26-20261022</a>). The signed release index binds every file and container image below by digest; the installer refuses anything that does not match.</p>
+            <p>These are the exact signed files the one-line command installs for StatePort 0.1.0-alpha.26 (source commit b9964691, published in the archived, read-only <a href="https://github.com/lennertvhoy/StatePort-Source/tree/qualification-alpha26-20261022">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> snapshot at tag <code>qualification-alpha26-20261022</code>, archived 13 December 2026). The signed release index binds every file and container image below by digest; the installer refuses anything that does not match.</p>
             <ul>
               <li><a href="0.1.0-alpha.26/release-index.json">Signed release index</a></li>
               <li><a href="0.1.0-alpha.26/release-index.sigstore.json">Release index signature</a></li>
               <li><a href="0.1.0-alpha.26/stateport-alpha-2026-08-cosign.pub">Release public key</a></li>
               <li><a href="0.1.0-alpha.26/stateport-podman-package-bundle.tar">Podman and crun package bundle</a></li>
               <li><a href="0.1.0-alpha.26/compose.yaml">Compose definition</a></li>
-              <li><a href="0.1.0-alpha.26/release-notes.md">Release notes</a></li>
+              <li><a href="0.1.0-alpha.26/release-notes.md">Release notes</a> (signed at build time before post-build VM testing; see the <a href="../releases/">release status page</a> for measured VM results)</li>
               <li><a href="0.1.0-alpha.26/known-limitations.md">Known limitations</a></li>
               <li><a href="0.1.0-alpha.26/stateport-source.tar">Source archive</a></li>
               <li><a href="0.1.0-alpha.26/stateport-updater">Updater</a></li>
               <li><a href="0.1.0-alpha.26/stateport-installer">Installer</a></li>
             </ul>
-            <p>The Alpha.26 signed candidate declares the published Alpha.24 predecessor; rollback remains unsupported.</p>
+            <p>The Alpha.26 signed candidate declares the published Alpha.24 predecessor; rollback remains unsupported. (Alpha.25 was an internal pre-Alpha.26 build retained on disk under <code>download/0.1.0-alpha.25/</code> and was never promoted as the public route; earlier unpromoted internal build numbers such as Alpha.17 were also skipped in the public sequence.)</p>
 
 
 <h2 id="alpha24-files-heading">Alpha.24 (superseded)</h2>
@@ -329,9 +330,9 @@
               <li><a href="0.1.0-alpha.21/stateport-source.tar">Alpha.21 source archive</a> (superseded)</li>
               <li><a href="0.1.0-alpha.20/stateport-source.tar">Alpha.20 source archive</a> (superseded)</li>
               <li><a href="0.1.0-alpha.16/stateport-source.tar">Alpha.16 source archive</a> (superseded)</li>
-              <li><a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">Public source repository</a></li>
+              <li><a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">Public source repository (StatePort-Source, archived read-only on 13 December 2026)<span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
-            <p>Code and StateSpec files use AGPL-3.0-or-later. Documentation uses CC-BY-4.0.</p>
+            <p>Code and StateSpec files use AGPL-3.0-or-later (a copyleft open-source license requiring shared modifications for networked use). Documentation uses CC-BY-4.0 (a Creative Commons attribution license). For active everyday plain-file AI workflows without installing this alpha, use the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> repositories directly on GitHub.</p>
           </section>
 
           <section id="older-releases" aria-labelledby="older-releases-heading">
@@ -367,7 +368,7 @@
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>

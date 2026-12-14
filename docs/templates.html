@@ -54,7 +54,7 @@
         <div class="lvh-eco-grid">
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -123,7 +123,7 @@
 <h2 id="the-templates">The three templates</h2>
 <p><strong>ProjectState</strong> is a template for tracking a project. It keeps the goal, the one piece of work in progress, the working rules and the evidence in ordinary files, so that a person or an AI agent can pick the project up without replaying old conversations. Its public repository is <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">lennertvhoy/ProjectState_Template</a>. <a href="project-state.html">The ProjectState guide</a> has the details.</p>
 <p><strong>StudyState</strong> is a template for a study plan. It keeps your targets, activities, sources, sessions, reviews and evidence in readable files, so progress is kept outside a chat window. Its public repository is <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">lennertvhoy/StudyState_Template</a>. <a href="study-state.html">The StudyState guide</a> has the details.</p>
-<p><strong>Decision Log</strong> is an independent template that depends on neither of the other two. Every question that has to be settled gets an entry with a date by which it should be decided. When it is settled, the entry gets a short reason and a written record. Its public repository is <a href="https://github.com/lennertvhoy/StatePort-Source/tree/templates/decision-log" target="_blank" rel="noopener">lennertvhoy/StatePort-Source</a>, on the branch <code>templates/decision-log</code>. To import it, put <code>https://github.com/lennertvhoy/StatePort-Source</code> in <strong>Public HTTPS repository</strong> and <code>templates/decision-log</code> in <strong>Branch, tag or commit (optional)</strong>. It has four actions: Check the decision log, List what is due, Draft the oldest open decision, and Add an open question.</p>
+<p><strong>Decision Log</strong> is an independent template that depends on neither of the other two. Every question that has to be settled gets an entry with a date by which it should be decided. When it is settled, the entry gets a short reason and a written record. Its public repository is <a href="https://github.com/lennertvhoy/StatePort-Source/tree/templates/decision-log" target="_blank" rel="noopener">lennertvhoy/StatePort-Source</a> (archived read-only on 13 December 2026; the branch remains inspectable and clonable), on the branch <code>templates/decision-log</code>. To import it, put <code>https://github.com/lennertvhoy/StatePort-Source</code> in <strong>Public HTTPS repository</strong> and <code>templates/decision-log</code> in <strong>Branch, tag or commit (optional)</strong>. It has four actions: Check the decision log, List what is due, Draft the oldest open decision, and Add an open question.</p>
 <p>There is also a bundled study sample that ships with StatePort, so you can try the loop before you import anything.</p>
 
 <h2 id="the-contract">The template contract</h2>
@@ -139,7 +139,9 @@
 
 <h2 id="import-heading">How import works</h2>
 <ol>
-<li>Give StatePort the repository, in one of two ways. Put a real Git checkout, with its <code>.git</code> folder, in the import folder the installer creates; the default is <code>/var/lib/stateport/imports</code>. A ZIP file has no Git history, so it cannot be used here. Or give a public HTTPS repository address in <strong>Public HTTPS repository</strong>.</li>
+<li>Give StatePort the repository, in one of two ways. Put a real Git checkout, with its <code>.git</code> folder, in the import folder the installer creates (<code>/var/lib/stateport/imports</code>) from Ubuntu, for example:
+<pre><code>git clone https://github.com/lennertvhoy/ProjectState_Template.git /var/lib/stateport/imports/my-project</code></pre>
+(or copy an existing local repository with <code>cp -a ~/path/to/my-repo /var/lib/stateport/imports/my-repo</code>; if StatePort cannot read it, see <a href="troubleshooting.html#template-import-ownership">ownership troubleshooting</a>). A ZIP file has no Git history, so it cannot be used here. Or give a public HTTPS repository address directly in <strong>Public HTTPS repository</strong>.</li>
 <li>For a public repository, the second field, <strong>Branch, tag or commit (optional)</strong>, can stay empty. Empty means the repository&rsquo;s default branch. You can also type a branch or tag name, or a full 40-character commit.</li>
 <li>In StatePort, open <strong>Catalog</strong> and choose <strong>Import a repository</strong>.</li>
 <li>Choose <strong>Fetch and inspect</strong> for the public repository, or <strong>Inspect</strong> for a checkout in the import folder. Inspection only reads. It reports the source, the kind of template it detected, the commit, and whether the working tree has uncommitted changes.</li>
@@ -194,7 +196,7 @@
     <div class="lvh-eco-footer-grid">
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>
