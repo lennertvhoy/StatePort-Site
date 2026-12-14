@@ -113,7 +113,7 @@
 
         <article class="prose">
 <p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-a-template-is">What a template is</a></li><li data-level="2"><a href="#the-templates">The three templates</a></li><li data-level="2"><a href="#the-contract">The template contract</a></li><li data-level="2"><a href="#import-heading">How import works</a></li><li data-level="2"><a href="#safety-heading">What StatePort copies and runs</a></li><li data-level="2"><a href="#troubleshooting-heading">If a repository does not appear</a></li></ol></details>
+<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-a-template-is">What a template is</a></li><li data-level="2"><a href="#the-templates">The three templates</a></li><li data-level="2"><a href="#the-contract">The template contract</a></li><li data-level="2"><a href="#starter-prompts">Starter prompts for the three templates</a></li><li data-level="2"><a href="#import-heading">How import works</a></li><li data-level="2"><a href="#safety-heading">What StatePort copies and runs</a></li><li data-level="2"><a href="#troubleshooting-heading">If a repository does not appear</a></li></ol></details>
 
 <h2 id="what-a-template-is">What a template is</h2>
 <p>An application in StatePort has two parts. The <strong>template</strong> is the reusable part: its files, its check and the actions it offers. The <strong>application</strong> is your own copy, with your own work in it. Two people can start from the same template and end up with two different applications.</p>
@@ -136,6 +136,49 @@
 <li><strong>Your grants:</strong> what may run, with which model, how much and until when.</li>
 </ul>
 <p>StatePort offers exactly the actions a template declares, and nothing more. A template cannot give itself access to something StatePort has not built.</p>
+
+<h2 id="starter-prompts">Starter prompts for the three templates</h2>
+<p>These prompts work inside StatePort&rsquo;s template actions and also standalone in any coding CLI (command-line interface) after you clone the template repository directly. Replace each bracketed placeholder with your own details before you paste.</p>
+
+<h3 id="prompt-projectstate-setup">1. ProjectState setup brief</h3>
+<p>Use this with <strong>Set up this project</strong> in StatePort, or paste it into a standalone coding agent in a freshly cloned <code>ProjectState_Template</code> repository.</p>
+<pre><code>Set up this ProjectState repository using the brief below.
+Update PROJECT.md, STATE.yaml, the initial evidence summary, and README.md. Leave AGENTS.md untouched.
+
+- Project name: [your project name]
+- Who it is for: [target user or audience]
+- Target outcome: [one concrete sentence describing what works when the project succeeds]
+- Scope and non-goals: [what is in scope, and what is explicitly out of scope]
+- First piece of work (slice): [the smallest end-to-end step to tackle first]
+- Real user check for this slice: [how a person will verify the first step works]
+
+Keep the diff small and run the repository check script after editing so I can review the verdict alongside the changes.</code></pre>
+
+<h3 id="prompt-studystate-setup">2. StudyState study plan setup</h3>
+<p>Use this with <strong>Set up my study</strong> in StatePort, or paste it into a standalone coding agent in a freshly cloned <code>StudyState_Template</code> repository.</p>
+<pre><code>Set up this StudyState repository using my learning goal below.
+Create or update my learner profile, first learning target, and next study action in the study state files.
+
+- Learner name (optional): [your name or alias]
+- Goal: [skill, exam, or topic you want to master]
+- Deadline or target date: [date, or "no fixed deadline"]
+- Starting point: [what you already know and what still feels shaky]
+- Weekly time budget: [hours per week, for example 4 hours]
+- Preferred practice format: [labs, exercises, spaced review questions, or mixed]
+
+Keep the first target concrete and measurable, and leave the study files valid for the repository check.</code></pre>
+
+<h3 id="prompt-decision-log-draft">3. Decision Log: draft the oldest open decision</h3>
+<p>Use this with <strong>Draft the oldest open decision</strong> in StatePort, or paste it into a standalone coding agent in a repository cloned from the <code>templates/decision-log</code> branch.</p>
+<pre><code>Read state/DECISIONS.yaml and the existing files in decisions/.
+Find the oldest open decision (or focus on decision ID: [optional ID, or "oldest open"]).
+Draft a concise decision record that includes:
+- Context: [any extra background or constraints to consider]
+- Options considered: at least two realistic choices with trade-offs
+- Recommended choice and short reason
+- Open risks or follow-up checks before marking the decision settled
+
+Do not mark the decision as finally approved on my behalf. Leave the draft ready for my review and check that the decision log stays valid.</code></pre>
 
 <h2 id="import-heading">How import works</h2>
 <ol>
@@ -171,6 +214,7 @@
 <li>If an import result is uncertain, read Catalog and the records again before you try again.</li>
 </ul>
 <p>See <a href="getting-started.html">getting started</a> to install, <a href="everyday-work.html">your first session</a> for the daily loop, and <a href="limitations.html">current limitations</a> for what has not been measured.</p>
+<p><strong>Further reading:</strong> <a href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library" target="_blank" rel="noopener">Governing AI Agents (prompt library)</a>, <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/" target="_blank" rel="noopener">Copy-Paste Prompt Patterns</a>, <a href="project-state.html">ProjectState guide</a>, and <a href="study-state.html">StudyState guide</a>.</p>
 
 <div class="inline-actions">
 <a class="button button--ink" href="getting-started.html">Install StatePort</a>

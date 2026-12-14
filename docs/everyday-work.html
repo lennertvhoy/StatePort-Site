@@ -113,7 +113,7 @@
         </aside>
         <article class="prose">
 <p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data, and keep your own copies of anything you care about. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#choose-an-application">Choose an application</a></li><li data-level="2"><a href="#two-kinds-of-action">Two kinds of action</a></li><li data-level="2"><a href="#agent-actions">Agent actions: the model works on a copy</a></li><li data-level="2"><a href="#review-and-apply">Review and apply</a></li><li data-level="2"><a href="#reading-a-change-record">Reading a change record (receipt)</a></li><li data-level="2"><a href="#cancel-and-recover">Cancel and recover</a></li><li data-level="2"><a href="#chat">Chat</a></li><li data-level="2"><a href="#a-daily-loop">A daily loop</a></li><li data-level="2"><a href="#backup">Backup</a></li></ol></details>
+<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#choose-an-application">Choose an application</a></li><li data-level="2"><a href="#two-kinds-of-action">Two kinds of action</a></li><li data-level="2"><a href="#agent-actions">Agent actions: the model works on a copy</a></li><li data-level="2"><a href="#review-and-apply">Review and apply</a></li><li data-level="2"><a href="#reading-a-change-record">Reading a change record (receipt)</a></li><li data-level="2"><a href="#cancel-and-recover">Cancel and recover</a></li><li data-level="2"><a href="#chat">Chat</a></li><li data-level="2"><a href="#prompt-examples">Prompts you can paste into Chat (Ask)</a></li><li data-level="2"><a href="#a-daily-loop">A daily loop</a></li><li data-level="2"><a href="#backup">Backup</a></li></ol></details>
 
 <h2 id="choose-an-application">Choose an application</h2>
 <p>StatePort calls the things you work in <em>applications</em>. Each one is a folder of plain files with a name, a history, and a set of actions. There are two ways to get one:</p>
@@ -180,6 +180,40 @@
 </ul>
 <p>The model in chat has no tools: it cannot open a file, run a command or change anything. StatePort reads the application&rsquo;s own files and puts them in your question. They are the files that the template&rsquo;s own actions say a model may read: for ProjectState <code>PROJECT.md</code>, <code>STATE.yaml</code> and <code>AGENTS.md</code>; for StudyState its state files and next actions; for Decision Log <code>state/DECISIONS.yaml</code> and <code>decisions/</code>. That is at most about 12 KB, together with your pending approvals and the recent import or run records.</p>
 <p>Chat needs a model. <a href="models.html">Models and keeping up</a> explains how to get one, including a route that needs no account at all.</p>
+
+<h2 id="prompt-examples">Prompts you can paste into Chat (Ask)</h2>
+<p>Because Chat (Ask) is read-only, the model cannot run tools or edit files. Use it to read your application files with you, check a pending proposal before you approve it, or narrow down the next agent action.</p>
+
+<h3 id="prompt-session-orientation">1. Session orientation (cold resume)</h3>
+<p>Use this when you reopen an application after a break and want a plain summary grounded only in the saved files.</p>
+<pre><code>Read the saved state files, recent run records, and any pending approvals for this application.
+Summarize in plain language:
+1. The current goal and the single piece of work in progress.
+2. What the last check verdict and recent records show.
+3. Any pending approval or blocker that needs my attention first.
+4. The smallest useful next step.
+Do not invent details that are not in the attached files. If something is missing or unclear, list it explicitly.</code></pre>
+
+<h3 id="prompt-diff-review">2. Pre-approval diff review (before clicking Apply or Reject)</h3>
+<p>Use this while looking at an open proposal under <strong>Approvals</strong> so you can double-check scope and side effects before choosing <strong>Apply</strong> or <strong>Reject</strong>.</p>
+<pre><code>Review the pending proposal for this application against the current goal and working rules in the saved files.
+Answer these four questions concisely:
+1. Does every proposed edit stay within the requested scope?
+2. Are there any unintended edits, deleted lines, or missing updates in related files?
+3. What do the before and after check verdicts tell me, and what do they NOT verify?
+4. Should I click Apply, or Reject and ask for a narrower change? Give one concrete reason.</code></pre>
+
+<h3 id="prompt-scope-next-action">3. Scoping the next agent action (keeping work small)</h3>
+<p>Use this before starting an agent action so the model works on one bounded change that produces a readable diff.</p>
+<pre><code>Based on the current state files, help me write a tight brief for the next agent action.
+Keep the work to one small, reviewable step:
+- Goal for this single step: [describe what you want changed]
+- Files allowed to change: [list expected files, or ask the model to suggest them]
+- Out of scope for this step: [list anything the action must leave untouched]
+- Check that will confirm the result: [name the check action or manual verification]
+Draft the short instruction I can paste into the action, and flag anything in my request that is still too broad.</code></pre>
+
+<p>For more reusable prompts across coding agents and plain-file workflows, see the prompt library in <a href="https://lennertvhoy.github.io/governing-ai-agents/#prompt-library" target="_blank" rel="noopener">Governing AI Agents</a> and <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/" target="_blank" rel="noopener">Copy-Paste Prompt Patterns</a>.</p>
 
 <h2 id="a-daily-loop">A daily loop</h2>
 <ol>
