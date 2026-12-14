@@ -299,31 +299,31 @@ they run.</p>
 </thead>
 <tbody>
 <tr>
-<td>State</td>
-<td>the instance owner</td>
-<td>The record the application treats as authoritative: files, history,
+<td data-label="Part">State</td>
+<td data-label="Owned by">the instance owner</td>
+<td data-label="Meaning">The record the application treats as authoritative: files, history,
 decisions, and the durable log of what was asked and done</td>
 </tr>
 <tr>
-<td>Outcome</td>
-<td>the instance owner</td>
-<td>What the work is for, in the owner’s words</td>
+<td data-label="Part">Outcome</td>
+<td data-label="Owned by">the instance owner</td>
+<td data-label="Meaning">What the work is for, in the owner’s words</td>
 </tr>
 <tr>
-<td>Evaluator</td>
-<td>the template author</td>
-<td>A deterministic check of the state against the outcome’s structure:
+<td data-label="Part">Evaluator</td>
+<td data-label="Owned by">the template author</td>
+<td data-label="Meaning">A deterministic check of the state against the outcome’s structure:
 pass, not yet, or invalid, with reasons</td>
 </tr>
 <tr>
-<td>Actions</td>
-<td>the template author</td>
-<td>Named units of work: checks, and changes an agent proposes</td>
+<td data-label="Part">Actions</td>
+<td data-label="Owned by">the template author</td>
+<td data-label="Meaning">Named units of work: checks, and changes an agent proposes</td>
 </tr>
 <tr>
-<td>Grants</td>
-<td>the instance owner</td>
-<td>What may run, with which instruments, within which budget and time,
+<td data-label="Part">Grants</td>
+<td data-label="Owned by">the instance owner</td>
+<td data-label="Meaning">What may run, with which instruments, within which budget and time,
 and which changes may apply without asking</td>
 </tr>
 </tbody>
@@ -492,40 +492,40 @@ that durable record.</p>
 </thead>
 <tbody>
 <tr>
-<td>Application interaction</td>
-<td>Web interface and application views</td>
-<td>Present state, proposals and verdicts; submit requests; never
+<td data-label="Responsibility">Application interaction</td>
+<td data-label="Architectural role">Web interface and application views</td>
+<td data-label="Boundary">Present state, proposals and verdicts; submit requests; never
 receive host control sockets</td>
 </tr>
 <tr>
-<td>Control</td>
-<td>API and policy checks</td>
-<td>Validate requests against instance identity, grants, leases and
+<td data-label="Responsibility">Control</td>
+<td data-label="Architectural role">API and policy checks</td>
+<td data-label="Boundary">Validate requests against instance identity, grants, leases and
 operation rules</td>
 </tr>
 <tr>
-<td>Execution</td>
-<td>Execution host, sandbox and instrument adapters</td>
-<td>Run permitted work in the selected environment; return candidates;
+<td data-label="Responsibility">Execution</td>
+<td data-label="Architectural role">Execution host, sandbox and instrument adapters</td>
+<td data-label="Boundary">Run permitted work in the selected environment; return candidates;
 report effects and failures</td>
 </tr>
 <tr>
-<td>Judgment</td>
-<td>Evaluators and task suites</td>
-<td>Check state and candidates deterministically; owned outside the
+<td data-label="Responsibility">Judgment</td>
+<td data-label="Architectural role">Evaluators and task suites</td>
+<td data-label="Boundary">Check state and candidates deterministically; owned outside the
 instrument</td>
 </tr>
 <tr>
-<td>Lifecycle</td>
-<td>Template resolution, instance catalog, update and recovery
+<td data-label="Responsibility">Lifecycle</td>
+<td data-label="Architectural role">Template resolution, instance catalog, update and recovery
 mechanisms</td>
-<td>Preserve source identity, ownership, instance state, and recovery
+<td data-label="Boundary">Preserve source identity, ownership, instance state, and recovery
 boundaries</td>
 </tr>
 <tr>
-<td>Context and evidence</td>
-<td>Context preparation, approvals, receipts, and durable records</td>
-<td>Give instruments relevant inputs and owners an inspectable account
+<td data-label="Responsibility">Context and evidence</td>
+<td data-label="Architectural role">Context preparation, approvals, receipts, and durable records</td>
+<td data-label="Boundary">Give instruments relevant inputs and owners an inspectable account
 of changes</td>
 </tr>
 </tbody>
@@ -618,23 +618,23 @@ actually happened.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>PROJECT.md</code></td>
-<td>The user, outcome, scope, non-goals, and durable constraints owned
+<td data-label="Canonical artifact"><code>PROJECT.md</code></td>
+<td data-label="Responsibility">The user, outcome, scope, non-goals, and durable constraints owned
 by the human</td>
 </tr>
 <tr>
-<td><code>STATE.yaml</code></td>
-<td>One current slice, its acceptance criteria, primary journey,
+<td data-label="Canonical artifact"><code>STATE.yaml</code></td>
+<td data-label="Responsibility">One current slice, its acceptance criteria, primary journey,
 blockers, risks, and exact next action</td>
 </tr>
 <tr>
-<td><code>AGENTS.md</code></td>
-<td>Authority boundaries, working rules, and conditions for stopping and
+<td data-label="Canonical artifact"><code>AGENTS.md</code></td>
+<td data-label="Responsibility">Authority boundaries, working rules, and conditions for stopping and
 closure</td>
 </tr>
 <tr>
-<td><code>evidence/&lt;slice-id&gt;/summary.md</code></td>
-<td>Commands, environment, observed results, artifacts, and unresolved
+<td data-label="Canonical artifact"><code>evidence/&lt;slice-id&gt;/summary.md</code></td>
+<td data-label="Responsibility">Commands, environment, observed results, artifacts, and unresolved
 limitations</td>
 </tr>
 </tbody>
@@ -791,26 +791,26 @@ action’s reversibility and reach:</p>
 </thead>
 <tbody>
 <tr>
-<td>Reads state, changes nothing</td>
-<td>runs when asked</td>
+<td data-label="Effect of the action">Reads state, changes nothing</td>
+<td data-label="Default">runs when asked</td>
 </tr>
 <tr>
-<td>Proposes a change to instance files</td>
-<td>runs when asked; applying asks</td>
+<td data-label="Effect of the action">Proposes a change to instance files</td>
+<td data-label="Default">runs when asked; applying asks</td>
 </tr>
 <tr>
-<td>Applies a reversible instance-local change the evaluator does not
+<td data-label="Effect of the action">Applies a reversible instance-local change the evaluator does not
 judge worse</td>
-<td>may apply without asking inside a lease</td>
+<td data-label="Default">may apply without asking inside a lease</td>
 </tr>
 <tr>
-<td>Sends data outside the machine (for example to a model
+<td data-label="Effect of the action">Sends data outside the machine (for example to a model
 provider)</td>
-<td>asks once per destination, naming what leaves and on what terms</td>
+<td data-label="Default">asks once per destination, naming what leaves and on what terms</td>
 </tr>
 <tr>
-<td>Destructive, external, financial, or changes authority</td>
-<td>asks every time; never inside a lease</td>
+<td data-label="Effect of the action">Destructive, external, financial, or changes authority</td>
+<td data-label="Default">asks every time; never inside a lease</td>
 </tr>
 </tbody>
 </table>
@@ -867,27 +867,27 @@ differ only in what changes and who judges it.</p>
 </thead>
 <tbody>
 <tr>
-<td>Instruments</td>
-<td>which model and harness run which kind of action, with which
+<td data-label="Level">Instruments</td>
+<td data-label="What changes">which model and harness run which kind of action, with which
 settings</td>
-<td>a frozen task suite per kind of action, graded by deterministic
+<td data-label="Judged by">a frozen task suite per kind of action, graded by deterministic
 checks</td>
-<td>automatically inside an owner lease, reversibly; otherwise as a
+<td data-label="How it applies">automatically inside an owner lease, reversibly; otherwise as a
 proposal</td>
 </tr>
 <tr>
-<td>Definition</td>
-<td>the template: a new release, better action instructions, a stricter
+<td data-label="Level">Definition</td>
+<td data-label="What changes">the template: a new release, better action instructions, a stricter
 evaluator</td>
-<td>the template author’s tests, then the instance’s own evaluator
+<td data-label="Judged by">the template author’s tests, then the instance’s own evaluator
 before and after</td>
-<td>always as a proposal to the owner</td>
+<td data-label="How it applies">always as a proposal to the owner</td>
 </tr>
 <tr>
-<td>Platform</td>
-<td>the host itself</td>
-<td>the platform’s primary journey on a clean target machine</td>
-<td>only as a signed successor release that passed that journey; the
+<td data-label="Level">Platform</td>
+<td data-label="What changes">the host itself</td>
+<td data-label="Judged by">the platform’s primary journey on a clean target machine</td>
+<td data-label="How it applies">only as a signed successor release that passed that journey; the
 owner accepts</td>
 </tr>
 </tbody>

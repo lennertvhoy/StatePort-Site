@@ -1681,19 +1681,20 @@ figure.paper-diagram .paper-diagram-scroll img:hover {
 
   .site-nav {
     position: absolute;
-    top: calc(100% - 2px);
+    top: calc(100% + 4px);
     right: 0;
     display: grid;
-    width: min(280px, 100vw);
+    width: min(280px, 100%);
     padding: 0.8rem;
     border: 1px solid var(--line);
     color: var(--ink);
     background: var(--paper);
     box-shadow: 0 1.3rem 3rem rgba(21, 33, 61, 0.16);
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transform: translateY(-8px);
-    transition: opacity 180ms ease, transform 180ms var(--ease);
+    transform: translateY(-4px);
+    transition: opacity 180ms ease, transform 180ms var(--ease), visibility 180ms ease;
   }
 
   .site-header--light .site-nav {
@@ -1702,6 +1703,7 @@ figure.paper-diagram .paper-diagram-scroll img:hover {
 
   .site-nav[data-open="true"] {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
     transform: translateY(0);
   }
