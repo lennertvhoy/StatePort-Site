@@ -128,13 +128,13 @@
 <h2 id="supported">The one supported setup</h2>
 <ul>
 <li>Windows 11 (build 22000 or newer) on a 64-bit Intel or AMD (AMD64) computer.</li>
-<li>WSL2, not WSL1, with stock Ubuntu 24.04 and systemd running as the first process.</li>
+<li>WSL2 (Windows Subsystem for Linux 2), not WSL1, with stock Ubuntu 24.04 and systemd running as the first process.</li>
 <li>A normal Ubuntu user with <code>sudo</code>, not the root account.</li>
 </ul>
 <p>WSL1, ARM64, macOS, Docker Desktop, native Linux, Windows 10 and other Linux distributions are not supported. The installer checks your setup before it changes anything and stops with a message if it does not match. See <a href="getting-started.html#requirements">requirements in getting started</a>.</p>
 
 <h2 id="measured">What is measured, and what is not</h2>
-<p>Alpha.26 was measured on 22 October 2026 in a clean Windows 11 25H2 test virtual machine (KVM, 6 GiB RAM, 4 cores) with WSL2 and stock Ubuntu 24.04, not on bare-metal office hardware. The full breakdown is on the <a href="../releases/">release status page</a> and in the exact status statement above.</p>
+<p>Alpha.26 was measured on 22 October 2026 in a clean Windows 11 25H2 test virtual machine (KVM, Linux's Kernel-based Virtual Machine, 6 GiB RAM, 4 cores) with WSL2 and stock Ubuntu 24.04, not on bare-metal office hardware. The full breakdown is on the <a href="../releases/">release status page</a> and in the exact status statement above.</p>
 <p><strong>Measured on Alpha.26:</strong></p>
 <ul>
 <li><strong>Install and idempotency:</strong> exited 0 in 466 seconds (about 8 minutes); a second run over the finished install changed nothing. <!-- facts:install-seconds --></li>
