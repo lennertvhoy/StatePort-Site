@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="StatePort papers on durable AI work, comparing the historical Stateware v2.0 design paper with the practical implementation guide for Alpha.26 and Layer 9 Preview 1.">
+    <meta name="description" content="StatePort papers on durable AI work, comparing the historical Stateware v2.0 design paper with the practical implementation guide for Alpha.26 and Layer 9 Preview 1.1.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="Papers - StatePort">
-    <meta property="og:description" content="Read and download the Stateware v2.0 design paper and the practical guide covering Alpha.26 and the separate unsigned Layer 9 Preview 1 in HTML, Markdown, or PDF.">
+    <meta property="og:description" content="Read and download the Stateware v2.0 design paper and the practical guide covering Alpha.26 and the separate unsigned Layer 9 Preview 1.1 in HTML, Markdown, or PDF.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/papers/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="StatePort overview card showing AI-assisted work saved in files on your own computer with current release status.">
+    <meta property="og:image:alt" content="StatePort running a study sample. Keep your AI work in files you control. Run small apps locally on Linux or Windows 11 with Ubuntu.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/papers/">
@@ -32,7 +32,7 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "StatePort Papers",
-        "description": "StatePort papers covering the preserved Stateware v2.0 architectural design and the practical implementation guide for Alpha.26 and Layer 9 Preview 1.",
+        "description": "StatePort papers covering the preserved Stateware v2.0 architectural design and the practical implementation guide for Alpha.26 and Layer 9 Preview 1.1.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/papers/",
         "dateModified": "2026-12-20",
         "inLanguage": "en"
@@ -140,7 +140,7 @@
                 <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
               </div>
               <h3 id="paper-title-practical">From Stateware Design to Local Execution</h3>
-              <p class="paper-summary">A concise guide showing how standalone templates, immutable signed Windows Alpha.26, and the separate unsigned StatePort Layer 9 Preview 1 differ across platforms, loopback ports, workflows, and verification limits.</p>
+              <p class="paper-summary">A concise guide showing how standalone templates, immutable signed Windows Alpha.26, and the separate unsigned StatePort Layer 9 Preview 1.1 differ across platforms, loopback ports, workflows, and verification limits.</p>
               <ul class="paper-facts" aria-label="About the practical paper">
                 <li>About 10 minutes</li>
                 <li>3 diagrams</li>
@@ -195,7 +195,7 @@
                   <td data-label="Edition"><a href="stateport-local-implementation-v1.0.html">Local execution v1.0</a></td>
                   <td data-label="Date">20 December 2026</td>
                   <td data-label="Status">Current companion paper</td>
-                  <td data-label="Role">Maps Stateware ideas to standalone templates, signed Alpha.26, and unsigned Layer 9 Preview 1</td>
+                  <td data-label="Role">Maps Stateware ideas to standalone templates, signed Alpha.26, and unsigned Layer 9 Preview 1.1</td>
                 </tr>
                 <tr>
                   <td data-label="Edition"><a href="stateware-whitepaper-public-v2.0.html">Stateware v2.0</a></td>
@@ -224,8 +224,8 @@
           <h2 id="what-runs-today">What runs today</h2>
           <p>Keep the three public tracks distinct before installing anything.</p>
           <ul class="paper-artifact-list">
-            <li><strong>Signed Windows Alpha.26 (immutable release).</strong> Uses the published installer on the <a href="../download/">download page</a> for Windows 11 x64 with Windows Subsystem for Linux 2 (WSL2) and stock Ubuntu 24.04. Its public source snapshot <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only on 13 December 2026. Signed Alpha.26 does not include all features of the newer separate Layer 9 Preview 1.</li>
-            <li><strong>Unsigned Layer 9 Preview 1 (separate preview).</strong> Targets Linux x86-64 native and Windows 11 x64 via WSL2 with Ubuntu 24.04 and systemd (the Linux service manager). It serves a browser interface on <code>http://127.0.0.1:21780</code> with two additional loopback service ports (<code>21790</code> and <code>21791</code>), four local account-free starters with checks and a preview of each proposed change, a study sample, versioned goals, receipt search, exact work review and recheck, recovery, and state-only transfer to an independently approved fresh matching starter. Optional host or rootless Podman jobs use requested resources, and worker containers exit when done. Direct downloads under tag <code>layer9-preview-1</code> are <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>, and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle</a>. Starters live in the open <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> repository at release <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>, providing each starter <code>.zip</code> archive separately. No hardware minimum is measured, and no physical test or human acceptance is recorded.</li>
+            <li><strong>Signed Windows Alpha.26 (immutable release).</strong> Uses the published installer on the <a href="../download/">download page</a> for Windows 11 x64 with Windows Subsystem for Linux 2 (WSL2) and stock Ubuntu 24.04. Its public source snapshot <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only on 13 December 2026. Signed Alpha.26 does not include all features of the newer separate Layer 9 Preview 1.1.</li>
+            <li><strong>Unsigned Layer 9 Preview 1.1 (separate preview).</strong> Targets Linux x86-64 native and Windows 11 x64 via WSL2 with Ubuntu 24.04 and systemd (the Linux service manager). It serves a browser interface on <code>http://127.0.0.1:21780</code> with two additional loopback service ports (<code>21790</code> and <code>21791</code>), four local account-free starters with checks and a preview of each proposed change, a study sample, versioned goals, receipt search, exact work review and recheck, recovery, and state-only transfer to an independently approved fresh matching starter. Optional host or rootless Podman jobs use requested resources, and worker containers exit when done. Direct downloads under tag <code>layer9-preview-1.1</code> are <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>, and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle</a>. Starters live in the open <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> repository at release <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>, providing each starter <code>.zip</code> archive separately. No hardware minimum is measured, and no physical test or human acceptance is recorded.</li>
             <li><strong>Standalone plain-file templates.</strong> Clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template</a> directly from GitHub if you want readable files without installing a StatePort host.</li>
           </ul>
           <p class="paper-actions">

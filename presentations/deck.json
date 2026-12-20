@@ -29,7 +29,7 @@
       "title": "Start with the study example",
       "body": "Watch the 72-second StudyState walkthrough or read its transcript. Check the release status page for what has been measured and what remains pending.",
       "link": "https://lennertvhoy.github.io/StatePort-Site/docs/study-state.html#watch",
-      "note": "Layer 9 Preview 1 is an unsigned release for Linux and Windows 11 with WSL2. Alpha.26 has its own signed installer. The website lists test results and limitations separately."
+      "note": "Layer 9 Preview 1.1 is an unsigned release for Linux and Windows 11 with WSL2. Alpha.26 has its own signed installer. The website lists test results and limitations separately."
     }
   ]
 }

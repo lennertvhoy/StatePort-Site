@@ -4,7 +4,7 @@
 Checks the static site against the GitHub Pages project subpath, anchors,
 internal HTML/CSS/Markdown links, papers (HTML + Markdown), archive boundaries,
 absence of remote runtime dependencies, separate immutable Alpha.26 downloads,
-Layer 9 Preview 1 direct release contract, and CSS no-JS usability.
+Layer 9 Preview 1.1 direct release contract, and CSS no-JS usability.
 
 Rendered Playwright checks are optional and run only with an existing
 Playwright installation (Python ``playwright`` or Node ``PLAYWRIGHT_MODULE``)
@@ -39,7 +39,7 @@ PROJECT_SUBPATH = "/StatePort-Site/"
 PUBLIC_ORIGIN = "https://lennertvhoy.github.io"
 PUBLIC_BASE_URL = f"{PUBLIC_ORIGIN}{PROJECT_SUBPATH}"
 
-LAYER9_TAG = "layer9-preview-1"
+LAYER9_TAG = "layer9-preview-1.1"
 LAYER9_RELEASE_PREFIX = (
     f"https://github.com/lennertvhoy/StatePort-Site/releases/download/{LAYER9_TAG}/"
 )
@@ -174,7 +174,7 @@ FALSE_ALPHA26_PARITY = re.compile(
     re.IGNORECASE,
 )
 FALSE_LAYER9_SIGNED = re.compile(
-    r"layer\s*9(?:\s+preview\s*1)?[^.!?\n]{0,80}?\b(?P<neg>not\s+|never\s+|un)?signed(?:\s+(?:release|preview|download|installer|zip))?\b",
+    r"layer\s*9(?:\s+preview\s*1(?:\.\d+)?)?[^.!?\n]{0,80}?\b(?P<neg>not\s+|never\s+|un)?signed(?:\s+(?:release|preview|download|installer|zip))?\b",
     re.IGNORECASE,
 )
 NEGATED_ALPHA26_PARITY = re.compile(
@@ -1323,7 +1323,7 @@ def check_alpha26_and_layer9_downloads(
                         "layer9_contract",
                         "error",
                         rel.as_posix(),
-                        f"claims Alpha.26 matches Layer 9 Preview 1 features: {snippet}",
+                        f"claims Alpha.26 matches Layer 9 Preview 1.1 features: {snippet}",
                     )
                 )
         for match in FALSE_LAYER9_SIGNED.finditer(facts.visible_text):
@@ -1337,7 +1337,7 @@ def check_alpha26_and_layer9_downloads(
                     "layer9_contract",
                     "error",
                     rel.as_posix(),
-                    f"claims Layer 9 Preview 1 is signed (it is unsigned): {snippet}",
+                    f"claims Layer 9 Preview 1.1 is signed (it is unsigned): {snippet}",
                 )
             )
 
@@ -1350,7 +1350,7 @@ def check_alpha26_and_layer9_downloads(
                     "layer9_downloads",
                     gap_severity,
                     "download/index.html",
-                    f"missing Layer 9 Preview 1 direct release link: {url}",
+                    f"missing Layer 9 Preview 1.1 direct release link: {url}",
                 )
             )
 
@@ -1380,7 +1380,7 @@ def check_alpha26_and_layer9_downloads(
                     "layer9_contract",
                     "error",
                     "download/index.html",
-                    "Layer 9 Preview 1 must be labeled unsigned",
+                    "Layer 9 Preview 1.1 must be labeled unsigned",
                 )
             )
         if "http://127.0.0.1:21780" not in combined_text:
@@ -1389,7 +1389,7 @@ def check_alpha26_and_layer9_downloads(
                     "layer9_contract",
                     "error",
                     "download/index.html",
-                    "Layer 9 Preview 1 documentation must specify loopback UI http://127.0.0.1:21780",
+                    "Layer 9 Preview 1.1 documentation must specify loopback UI http://127.0.0.1:21780",
                 )
             )
         for port in ("21790", "21791"):
@@ -1399,7 +1399,7 @@ def check_alpha26_and_layer9_downloads(
                         "layer9_contract",
                         "error",
                         "download/index.html",
-                        f"Layer 9 Preview 1 documentation must mention loopback service port {port}",
+                        f"Layer 9 Preview 1.1 documentation must mention loopback service port {port}",
                     )
                 )
         if not (re.search(r"linux.*(?:x86[-_ ]?64|amd64)", combined_text, re.IGNORECASE)
@@ -1409,7 +1409,7 @@ def check_alpha26_and_layer9_downloads(
                     "layer9_contract",
                     "error",
                     "download/index.html",
-                    "Layer 9 Preview 1 must disclose Linux x86-64 native and Windows 11 WSL2 Ubuntu 24.04 systemd targets",
+                    "Layer 9 Preview 1.1 must disclose Linux x86-64 native and Windows 11 WSL2 Ubuntu 24.04 systemd targets",
                 )
             )
     else:
@@ -1418,7 +1418,7 @@ def check_alpha26_and_layer9_downloads(
                 "layer9_contract",
                 "gap",
                 "download/index.html",
-                "Layer 9 Preview 1 release section not yet present (unsigned, 127.0.0.1:21780, ports 21790/21791, Linux x86-64 & Windows 11 WSL2 Ubuntu 24.04 systemd)",
+                "Layer 9 Preview 1.1 release section not yet present (unsigned, 127.0.0.1:21780, ports 21790/21791, Linux x86-64 & Windows 11 WSL2 Ubuntu 24.04 systemd)",
             )
         )
 
@@ -1877,7 +1877,7 @@ def _print_report(report: dict[str, Any]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify StatePort-Site public contract offline and optionally via Playwright.")
     parser.add_argument("--root", type=Path, default=REPO_ROOT, help="Site root directory to verify.")
-    parser.add_argument("--require-layer9", action="store_true", help="Treat missing Layer 9 Preview 1 release links/contract as errors.")
+    parser.add_argument("--require-layer9", action="store_true", help="Treat missing Layer 9 Preview 1.1 release links/contract as errors.")
     parser.add_argument("--render", action="store_true", help="Run optional rendered Playwright checks if available.")
     parser.add_argument("--require-render", action="store_true", help="Fail if Playwright/Chromium is unavailable or rendered checks fail.")
     parser.add_argument("--pages", nargs="*", default=None, help="Override pages for rendered checks (relative paths).")

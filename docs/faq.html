@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="StatePort overview card: AI-assisted work saved in files on your own computer.">
+    <meta property="og:image:alt" content="StatePort running a study sample. Keep your AI work in files you control. Run small apps locally on Linux or Windows 11 with Ubuntu.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -99,7 +99,7 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1</a>
+            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
             <a href="../catalog/">Starter catalog</a>
             <a href="getting-started.html">Install and open (Alpha.26)</a>
             <a href="everyday-work.html">Your first session</a>
@@ -118,15 +118,15 @@
 
         <article class="prose">
 <p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. One setup is supported: Windows 11 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-is-stateport">What is StatePort?</a></li><li data-level="2"><a href="#layer9-vs-alpha26">How does Layer 9 Preview 1 differ from Alpha.26?</a></li><li data-level="2"><a href="#do-i-need-an-account">Do I need an account?</a></li><li data-level="2"><a href="#is-it-safe">Is it safe?</a></li><li data-level="2"><a href="#where-is-my-data">Where does my data live?</a></li><li data-level="2"><a href="#internet">Does it need internet?</a></li><li data-level="2"><a href="#cannot-do-yet">What can I not do yet?</a></li><li data-level="2"><a href="#report-a-bug">How do I report a bug?</a></li><li data-level="2"><a href="#who-builds-it">Who builds it?</a></li></ol></details>
+<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-is-stateport">What is StatePort?</a></li><li data-level="2"><a href="#layer9-vs-alpha26">How does Layer 9 Preview 1.1 differ from Alpha.26?</a></li><li data-level="2"><a href="#do-i-need-an-account">Do I need an account?</a></li><li data-level="2"><a href="#is-it-safe">Is it safe?</a></li><li data-level="2"><a href="#where-is-my-data">Where does my data live?</a></li><li data-level="2"><a href="#internet">Does it need internet?</a></li><li data-level="2"><a href="#cannot-do-yet">What can I not do yet?</a></li><li data-level="2"><a href="#report-a-bug">How do I report a bug?</a></li><li data-level="2"><a href="#who-builds-it">Who builds it?</a></li></ol></details>
 
 <h2 id="what-is-stateport">What is StatePort?</h2>
 <p>StatePort keeps the goals, progress, decisions and history of AI-assisted work in readable files on your own computer, not in one chat session. An AI tool can help with the work, but it does not own your data and it does not decide what it may do.</p>
 <p>You install it with one command, open it in your browser at an address on your own computer, and open an application: a folder of plain files with a name, a history, a check and a set of actions. The check reads your files and answers passed, not yet or invalid, with the reason. An agent action asks a model to work on a <em>copy</em> of the application and hands you the result as a proposal: the exact changes as a diff, and the check&rsquo;s verdict before and after. You apply it, and it becomes one commit in your application, or you reject it and nothing changes.</p>
 <p>Read the <a href="reference.html">glossary and core concepts</a>, explore the <a href="../papers/">Stateware paper</a>, or <a href="getting-started.html">install it</a> and look for yourself.</p>
 
-<h2 id="layer9-vs-alpha26">How does Layer 9 Preview 1 differ from Alpha.26?</h2>
-<p>They are two separate release channels. <strong>Alpha.26</strong> is the immutable signed release for Windows 11 with WSL2 Ubuntu 24.04 using the published installer. <strong>StatePort Layer 9 Preview 1</strong> is an additional unsigned preview for native Linux x86-64 and Windows 11 x64 via WSL2 Ubuntu 24.04 with systemd, running on <code>http://127.0.0.1:21780</code> with loopback service ports <code>21790</code> and <code>21791</code> and four account-free starters in the <a href="../catalog/">Starter catalog</a>. Alpha.26 does not include Layer 9 Preview 1 features, and you should not mix files or commands between the two channels. Read the <a href="layer9-preview.html">Layer 9 Preview 1 guide</a> for details.</p>
+<h2 id="layer9-vs-alpha26">How does Layer 9 Preview 1.1 differ from Alpha.26?</h2>
+<p>They are two separate release channels. <strong>Alpha.26</strong> is the immutable signed release for Windows 11 with WSL2 Ubuntu 24.04 using the published installer. <strong>StatePort Layer 9 Preview 1.1</strong> is an additional unsigned preview for native Linux x86-64 and Windows 11 x64 via WSL2 Ubuntu 24.04 with systemd, running on <code>http://127.0.0.1:21780</code> with loopback service ports <code>21790</code> and <code>21791</code> and four account-free starters in the <a href="../catalog/">Starter catalog</a>. Alpha.26 does not include Layer 9 Preview 1.1 features, and you should not mix files or commands between the two channels. Read the <a href="layer9-preview.html">Layer 9 Preview 1.1 guide</a> for details.</p>
 
 <h2 id="do-i-need-an-account">Do I need an account?</h2>
 <p>No. The whole product works without an account: opening an application, running its checks, applying a change you have reviewed, backups, and the rest of the interface.</p>
@@ -143,12 +143,12 @@
 <p>What it changes on your machine: it installs system packages and services inside the Ubuntu distribution you run it in, and it registers one Windows scheduled task named <code>StatePortKeepAlive</code> that keeps Ubuntu running so StatePort stays reachable. You can remove it again with the <code>uninstall</code> and <code>purge</code> commands in <a href="updates.html">updates and removal</a>. More detail is in <a href="security-and-privacy.html">security and privacy</a>.</p>
 
 <h2 id="where-is-my-data">Where does my data live?</h2>
-<p>On your own computer, inside the Ubuntu (WSL) distribution where you installed StatePort. It is not stored in a StatePort cloud service. The installer keeps its receipts and installation records in <code>~/.local/state/stateport-install</code> in that Ubuntu user&rsquo;s home folder, and the local services keep your applications in the same distribution.</p>
+<p>For Layer 9, look in <code>$HOME/stateport-layer9</code> on Linux or <code>$HOME/StatePort-Layer9</code> in Ubuntu on Windows, unless you chose a different location. Alpha.26 keeps its files on your own computer inside the Ubuntu (WSL) distribution where you installed StatePort. It is not stored in a StatePort cloud service. The installer keeps its receipts and installation records in <code>~/.local/state/stateport-install</code> in that Ubuntu user&rsquo;s home folder, and the local services keep your applications in the same distribution.</p>
 <p>Because it all sits inside one distribution, removing that distribution would remove it. Keep your own backups, and read <a href="updates.html#back-up-and-recover">updates, backup, and recovery</a> for what StatePort does and does not promise.</p>
 
 <h2 id="internet">Does it need internet?</h2>
 <ul>
-<li><strong>To install, yes.</strong> The installer downloads release files from this site and from GitHub, and downloads the container images anonymously.</li>
+<li><strong>To install, yes.</strong> The Alpha.26 installer downloads release files and container images. Layer 9 Preview 1.1 downloads its dependencies during setup. Afterwards the four included starters work offline.</li>
 <li><strong>To import a template from a public repository, yes.</strong> StatePort fetches the repository you name.</li>
 <li><strong>Daily model-list check (only after you accept OpenCode&rsquo;s free-model terms).</strong> Once you opt in to free models, StatePort refreshes OpenCode&rsquo;s free model list once a day and sends a fixed test prompt (never your files) to check whether the active model still responds.</li>
 <li><strong>After install,</strong> StatePort runs as local services on your computer and you open it at a local address. Everything works offline except public template import, agent actions, chat, and that daily model-list check once opted in.</li>

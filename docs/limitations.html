@@ -14,7 +14,7 @@
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="StatePort overview card: AI-assisted work saved in files on your own computer.">
+    <meta property="og:image:alt" content="StatePort running a study sample. Keep your AI work in files you control. Run small apps locally on Linux or Windows 11 with Ubuntu.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -99,7 +99,7 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1</a>
+            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
             <a href="../catalog/">Starter catalog</a>
             <a href="getting-started.html">Install and open (Alpha.26)</a>
             <a href="everyday-work.html">Your first session</a>
@@ -124,7 +124,7 @@
 <p>StatePort 0.1.0-alpha.26 is the current public alpha. Its signed release index marks it a qualification candidate; it is not yet qualified. The index also declares rollback unsupported. On 22 October 2026, in a fresh Windows 11 test virtual machine (a KVM guest on a Linux workstation, not bare metal) with WSL2 and stock Ubuntu 24.04, reset to a clean snapshot, the versioned one-line command for these exact signed bytes installed StatePort 0.1.0-alpha.26 and exited 0 in 466 seconds; a second run over the finished install reported that it was already installed and changed nothing. The bundled study sample ran end to end. ProjectState_Template, StudyState_Template and a third template were imported by their public addresses and their check actions ran; all three survived a restart of the StatePort services and a full WSL restart, after which the Windows keep-alive task started Ubuntu again on its own after 68 seconds. In Microsoft Edge inside the virtual machine the interface's applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename and settings worked through their real effects. Uninstall with the documented stateport command kept the data, an identical reinstall brought it back, and purge removed it. With StatePort idle, WSL held about 1.2 GB of Windows memory and no swap was used; the install grew the WSL disk by about 3.8 GB. After a cold power cycle of the virtual machine the keep-alive task started Ubuntu, but in both test runs the test machine's own SSH connection kept dropping afterwards, so whether StatePort came back could not be observed: Windows reboot survival is not measured on this release. Not measured on Alpha.26: agent actions and chat (OpenCode's anonymous free route had reached its usage limit from the test connection), the upgrade from Alpha.24, and resource use on office hardware.</p>
 </details>
 
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#early-alpha">Early alpha</a></li><li data-level="2"><a href="#supported">The one supported setup</a></li><li data-level="2"><a href="#measured">What is measured, and what is not</a></li><li data-level="2"><a href="#not-working">Not working yet</a></li><li data-level="2"><a href="#designed">Designed, not built</a></li><li data-level="2"><a href="#local-use">Local use</a></li><li data-level="2"><a href="#security">Security</a></li><li data-level="2"><a href="#applications-and-features">Applications and features</a></li><li data-level="2"><a href="#release-files">Release files</a></li><li data-level="2"><a href="#layer9-preview">Layer 9 Preview 1 boundaries</a></li></ol></details>
+<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#early-alpha">Early alpha</a></li><li data-level="2"><a href="#supported">The one supported setup</a></li><li data-level="2"><a href="#measured">What is measured, and what is not</a></li><li data-level="2"><a href="#not-working">Not working yet</a></li><li data-level="2"><a href="#designed">Designed, not built</a></li><li data-level="2"><a href="#local-use">Local use</a></li><li data-level="2"><a href="#security">Security</a></li><li data-level="2"><a href="#applications-and-features">Applications and features</a></li><li data-level="2"><a href="#release-files">Release files</a></li><li data-level="2"><a href="#layer9-preview">Layer 9 Preview 1.1 boundaries</a></li></ol></details>
 
 <h2 id="early-alpha">Early alpha</h2>
 <p>StatePort is an early alpha, and this page describes Alpha.26. It separates what has been measured on Alpha.26, what is not working yet, and what is designed but not built.</p>
@@ -211,8 +211,8 @@
 <h2 id="release-files">Release files</h2>
 <p>The <a href="../download/technical-release-files.html">technical release files</a> page has the source archive, signatures and licenses for developers and anyone who wants to check the files.</p>
 
-<h2 id="layer9-preview">Separate Layer 9 Preview 1 boundaries</h2>
-<p>StatePort Layer 9 Preview 1 is a separate unsigned release for native Linux x86-64 and Windows 11 x64 via WSL2 Ubuntu 24.04 with systemd. Official signed Windows Alpha.26 remains immutable and does not include all features of Layer 9 Preview 1. Layer 9 Preview 1 has no measured hardware minimum, has not been tested on physical hardware, is loopback only on ports <code>21780</code>, <code>21790</code>, and <code>21791</code>, and is not approved for general production use. Read the full <a href="layer9-preview.html#limitations">Layer 9 Preview 1 guide</a> and <a href="../catalog/">Starter catalog</a>.</p>
+<h2 id="layer9-preview">Separate Layer 9 Preview 1.1 boundaries</h2>
+<p>StatePort Layer 9 Preview 1.1 is a separate unsigned release for native Linux x86-64 and Windows 11 x64 via WSL2 Ubuntu 24.04 with systemd. Official signed Windows Alpha.26 remains immutable and does not include all features of Layer 9 Preview 1.1. Layer 9 Preview 1.1 has no measured hardware minimum, has not been tested on physical hardware, is loopback only on ports <code>21780</code>, <code>21790</code>, and <code>21791</code>, and is not approved for general production use. Read the full <a href="layer9-preview.html#limitations">Layer 9 Preview 1.1 guide</a> and <a href="../catalog/">Starter catalog</a>.</p>
 
 <div class="inline-actions">
 <a class="button button--ink" href="../releases/">View release status</a>

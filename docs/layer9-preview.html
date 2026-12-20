@@ -4,17 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Install, run, pause, upgrade, and back up StatePort Layer 9 Preview 1 on native Linux x86-64 or Windows 11 x64 with WSL2 Ubuntu 24.04 and systemd.">
+    <meta name="description" content="Install, run, pause, upgrade, and back up StatePort Layer 9 Preview 1.1 on native Linux x86-64 or Windows 11 x64 with WSL2 Ubuntu 24.04 and systemd.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
-    <meta property="og:title" content="Layer 9 Preview 1 Guide | StatePort">
-    <meta property="og:description" content="Setup commands, laptop-friendly starters, backup, offline use, and known limits for the separate unsigned StatePort Layer 9 Preview 1 release.">
+    <meta property="og:title" content="Layer 9 Preview 1.1 Guide | StatePort">
+    <meta property="og:description" content="Setup commands, laptop-friendly starters, backup, offline use, and known limits for the separate unsigned StatePort Layer 9 Preview 1.1 release.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/docs/layer9-preview.html">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="StatePort overview card showing AI-assisted work saved in files on your own computer.">
+    <meta property="og:image:alt" content="StatePort running a study sample. Keep your AI work in files you control. Run small apps locally on Linux or Windows 11 with Ubuntu.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/layer9-preview.html">
@@ -25,13 +25,13 @@
     <link rel="manifest" href="../site.webmanifest">
     <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
     <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
-    <title>Layer 9 Preview 1 Guide | StatePort</title>
+    <title>Layer 9 Preview 1.1 Guide | StatePort</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": "StatePort Layer 9 Preview 1",
-        "description": "Install, run, pause, upgrade, and back up StatePort Layer 9 Preview 1 on native Linux x86-64 or Windows 11 x64 with WSL2 Ubuntu 24.04 and systemd.",
+        "headline": "StatePort Layer 9 Preview 1.1",
+        "description": "Install, run, pause, upgrade, and back up StatePort Layer 9 Preview 1.1 on native Linux x86-64 or Windows 11 x64 with WSL2 Ubuntu 24.04 and systemd.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/docs/layer9-preview.html",
         "dateModified": "2026-12-20",
         "inLanguage": "en"
@@ -100,9 +100,9 @@
     <main id="main">
       <section class="article-hero" aria-labelledby="layer9-title">
         <div class="article-hero-inner">
-          <p class="document-kicker">Documentation / Layer 9 Preview 1</p>
-          <h1 id="layer9-title">StatePort Layer 9 Preview 1</h1>
-          <p>Run the separate unsigned preview locally on native Linux x86-64 or on Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2), Ubuntu 24.04, and systemd (the Linux service manager).</p>
+          <p class="document-kicker">Documentation / Layer 9 Preview 1.1</p>
+          <h1 id="layer9-title">StatePort Layer 9 Preview 1.1</h1>
+          <p>Run the separate unsigned preview locally on native Linux x86-64 or on Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2), Ubuntu 24.04, and systemd (the Linux service manager). You need internet access during setup. The four included starters work offline after installation.</p>
         </div>
       </section>
 
@@ -111,7 +111,7 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html" aria-current="page">Layer 9 Preview 1</a>
+            <a href="layer9-preview.html" aria-current="page">Layer 9 Preview 1.1</a>
             <a href="../catalog/">Starter catalog</a>
             <a href="getting-started.html">Install and open (Alpha.26)</a>
             <a href="everyday-work.html">Your first session</a>
@@ -129,7 +129,7 @@
         </aside>
 
         <article class="prose">
-          <p class="notice"><strong>Separate unsigned preview.</strong> StatePort Layer 9 Preview 1 is an additional unsigned release channel. The existing signed Windows <strong>Alpha.26</strong> release remains immutable with its published installer and does not include all features of this newer preview. Do not use either release for irreplaceable data.</p>
+          <p class="notice"><strong>Separate unsigned preview.</strong> StatePort Layer 9 Preview 1.1 is an additional unsigned release channel. The existing signed Windows <strong>Alpha.26</strong> release remains immutable with its published installer and does not include all features of this newer preview. Do not use either release for irreplaceable data.</p>
 
           <details class="page-toc" open>
             <summary>On this page</summary>
@@ -141,6 +141,7 @@
               <li data-level="2"><a href="#pause-restart">Pausing and restarting</a></li>
               <li data-level="2"><a href="#upgrade">Upgrading and state-only transfer</a></li>
               <li data-level="2"><a href="#backup">Backing up and recovery</a></li>
+              <li data-level="2"><a href="#remove">Removing the preview</a></li>
               <li data-level="2"><a href="#provider-and-offline">Provider data and offline use</a></li>
               <li data-level="2"><a href="#limitations">Known limitations</a></li>
               <li data-level="2"><a href="#report">Reporting issues</a></li>
@@ -148,20 +149,20 @@
           </details>
 
           <h2 id="downloads">Release downloads and source</h2>
-          <p>Download the archive for your platform from GitHub Releases and verify its checksum against <code>SHA256SUMS</code> before running anything. Because Layer 9 Preview 1 is unsigned, checksum verification checks file integrity only and does not provide a cryptographic publisher signature.</p>
+          <p>Download the archive for your platform from GitHub Releases and verify its checksum against <code>SHA256SUMS</code> before running anything. Because Layer 9 Preview 1.1 is unsigned, checksum verification checks file integrity only and does not provide a cryptographic publisher signature.</p>
           <ul>
-            <li><strong>Linux archive</strong> <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><strong>Windows archive</strong> <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><strong>Checksums</strong> <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><strong>Source bundle</strong> <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><strong>Linux archive</strong> <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><strong>Windows archive</strong> <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><strong>Checksums</strong> <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><strong>Source bundle</strong> <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
-          <p>The separate <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> repository remains archived read-only at Alpha.26. Use <code>StatePort-Layer9-Source.bundle</code> above when you want to inspect the Layer 9 Preview 1 source snapshot with Git. Open starter packages live in <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog<span class="sr-only"> (opens in a new tab)</span></a> at release <code>v1.0.0</code>.</p>
+          <p>The separate <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> repository remains archived read-only at Alpha.26. Use <code>StatePort-Layer9-Source.bundle</code> above when you want to inspect the Layer 9 Preview 1.1 source snapshot with Git. Open starter packages live in <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog<span class="sr-only"> (opens in a new tab)</span></a> at release <code>v1.0.0</code>.</p>
 
           <h2 id="prerequisites">Prerequisites and ports</h2>
           <ul>
             <li><strong>Supported platforms.</strong> Native Linux on x86-64, or Windows 11 x64 running WSL2 with Ubuntu 24.04 and systemd enabled.</li>
-            <li><strong>Linux tools.</strong> An x86-64 processor, Python 3.11 or newer, a systemd user session, Git, <code>bubblewrap</code> (a lightweight Linux sandboxing tool), <code>uv</code> (Python package and tool runner), Node.js 24 or newer, and <code>npm</code>.</li>
-            <li><strong>Windows WSL2 launcher.</strong> On Windows 11 x64, <code>Install-StatePort.cmd</code> installs missing Git, Python, and <code>bubblewrap</code> packages via Ubuntu <code>sudo</code>, plus user-local Node.js 24 and <code>uv</code> from pinned downloads into your Ubuntu environment. If prompted, enter your Ubuntu <code>sudo</code> password. No Microsoft login is required.</li>
+            <li><strong>Linux tools.</strong> Install Python 3.11 or newer, Git, <code>uv</code> (the Python package manager), Node.js 24 or newer and <code>npm</code>. Use a systemd user session. The commands below also use <code>unzip</code> and <code>sha256sum</code>. Importing or checking a coding task needs <code>bubblewrap</code> for isolation and Linux user namespaces. Only model-generated changes need a model connection.</li>
+            <li><strong>Windows WSL2 launcher.</strong> Use the standard Ubuntu 24.04 distribution with Python 3 and a regular user account. Setup installs missing Ubuntu packages, including Git and <code>bubblewrap</code>. It downloads Node.js 24 and <code>uv</code> for your user when needed. Enter your Ubuntu password if asked. No Microsoft sign-in is required by the launcher.</li>
             <li><strong>WSL2 install directory.</strong> The Windows launcher places StatePort inside <code>$HOME/StatePort-Layer9</code> in Ubuntu 24.04.</li>
             <li><strong>Loopback ports.</strong> The browser interface listens on <code>http://127.0.0.1:21780</code>. Two additional local service ports, <code>21790</code> and <code>21791</code>, are also reserved on loopback (<code>127.0.0.1</code>, your own computer only).</li>
             <li><strong>Hardware minimum.</strong> The Windows test used four virtual processors and 6 GiB of memory. This is a tested configuration, not a hardware minimum.</li>
@@ -170,35 +171,33 @@
           <p>All three ports bind to loopback only so other devices on your network cannot reach the interface. Do not expose them to the public internet.</p>
 
           <h2 id="install">Installation and first start</h2>
-          <p>Keep Alpha.26 and Layer 9 Preview 1 in separate directories. The two releases are distinct channels.</p>
+          <p>Keep Alpha.26 and Layer 9 Preview 1.1 in separate directories. The two releases are distinct channels.</p>
 
           <h3 id="install-linux">Native Linux x86-64</h3>
-          <ol>
-            <li>Download <code>StatePort-Layer9-Linux.zip</code> and <code>SHA256SUMS</code> into the same folder.</li>
-            <li>Verify the archive fingerprint against <code>SHA256SUMS</code>, extract the zip, and enter the extracted directory.</li>
-            <li>Start StatePort with Python isolated mode and a dedicated data directory.</li>
-          </ol>
-          <pre><code>sha256sum --check SHA256SUMS
-unzip StatePort-Layer9-Linux.zip -d stateport-layer9-bin
-cd stateport-layer9-bin
+          <p>Save <code>StatePort-Layer9-Linux.zip</code> and <code>SHA256SUMS</code> in a new folder. Open a terminal there. The first check verifies the ZIP. The second checks the files inside it. If either check fails, stop and download a fresh copy.</p>
+          <pre><code>sha256sum --check --ignore-missing SHA256SUMS &amp;&amp;
+unzip StatePort-Layer9-Linux.zip &amp;&amp;
+cd StatePort-Layer9 &amp;&amp;
+sha256sum --check SHA256SUMS &amp;&amp;
 python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code></pre>
-          <p>If you downloaded only <code>StatePort-Layer9-Linux.zip</code> and <code>SHA256SUMS</code> into the folder, run <code>sha256sum --check --ignore-missing SHA256SUMS</code> so missing sibling files are skipped. In the launch command, <code>-I</code> runs Python in isolated mode, <code>-B</code> skips writing bytecode files, <code>"$HOME/stateport-layer9"</code> is your local data directory, and <code>--port 21780</code> selects the browser port. Open <code>http://127.0.0.1:21780</code> once the launcher reports it is ready.</p>
+          <p>When setup finishes, open <code>http://127.0.0.1:21780</code>. The service runs in the background. Your data and the command to manage the service are in <code>$HOME/stateport-layer9</code>. To check the service, run <code>"$HOME/stateport-layer9/stateport" status</code>.</p>
 
           <h3 id="install-windows">Windows 11 x64 with WSL2 Ubuntu 24.04</h3>
           <ol>
             <li>Make sure WSL2 is installed with Ubuntu-24.04 and systemd enabled. If you need help preparing Ubuntu-24.04, follow the Microsoft WSL steps in <a href="getting-started.html#wsl">Step 1 of the getting started guide</a>.</li>
             <li>Download <code>StatePort-Layer9-Windows.zip</code> and <code>SHA256SUMS</code>, then verify the archive hash in PowerShell with <code>Get-FileHash StatePort-Layer9-Windows.zip -Algorithm SHA256</code> and compare it to the matching line in <code>SHA256SUMS</code>.</li>
             <li>Unzip <code>StatePort-Layer9-Windows.zip</code> to a normal local folder you plan to keep.</li>
-            <li>Run <code>Install-StatePort.cmd</code>. It installs missing Git, Python, and <code>bubblewrap</code> packages via Ubuntu <code>sudo</code>, installs user-local Node.js 24 and <code>uv</code> from pinned downloads, and sets up the preview in <code>$HOME/StatePort-Layer9</code> inside WSL2 Ubuntu-24.04. Enter your Ubuntu <code>sudo</code> password if prompted. No Microsoft login is needed.</li>
-            <li>Run <code>Start-StatePort.cmd</code> to launch the services on reserved loopback ports <code>21780</code>, <code>21790</code>, and <code>21791</code>, then open <code>http://127.0.0.1:21780</code> in your Windows browser.</li>
+            <li>Run <code>Install-StatePort.cmd</code>. Setup installs StatePort inside Ubuntu in <code>$HOME/StatePort-Layer9</code>. It needs internet access to install the supporting software. If the launcher asks for a password, use the one you set for your Ubuntu user.</li>
+            <li>Leave the launcher window open. The installer starts StatePort and opens your browser. If the browser stays closed, open <code>http://127.0.0.1:21780</code>. Use <code>Start-StatePort.cmd</code> when you return after stopping StatePort.</li>
           </ol>
           <p>Keep the extracted folder because <code>Start-StatePort.cmd</code> and <code>Stop-StatePort.cmd</code> live there.</p>
 
           <h2 id="laptop-apps">Laptop-friendly applications</h2>
-          <p>Layer 9 Preview 1 is designed for starting and inspecting small, plain-file applications on a single computer without leaving heavy background workers running.</p>
+          <p>Layer 9 Preview 1.1 is designed for starting and inspecting small, plain-file applications on a single computer without leaving heavy background workers running.</p>
           <ul>
             <li><strong>Four account-free starters.</strong> Browse the <a href="../catalog/">Starter catalog</a> for <strong>Project handoff</strong>, <strong>Recall practice</strong>, <strong>Renewal calendar</strong>, and <strong>Audience lab</strong> (which uses 24 invented people). Each starter provides checks and a preview of each proposed change without requiring an account.</li>
             <li><strong>Study sample and daily controls.</strong> Explore the built-in study sample, track versioned goals, use receipt search to trace earlier runs, review exact work proposals and recheck results, and recover interrupted workspaces.</li>
+            <li><strong>Finding an older receipt.</strong> Open <strong>Receipts</strong> in the application. Search filters the records already loaded. Choose <strong>Load older receipts</strong> to add up to 50 more and apply your current search to those as well.</li>
             <li><strong>On-demand worker containers.</strong> Optional host or rootless Podman jobs use only the resources you request. Worker containers exit when a job finishes so idle containers do not consume laptop memory.</li>
             <li><strong>Standalone plain files.</strong> You can also inspect the source bundle or use the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> repositories directly with Git and any editor.</li>
           </ul>
@@ -206,7 +205,7 @@ python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code></pr
           <h2 id="pause-restart">Pausing and restarting</h2>
           <ul>
             <li><strong>On Windows 11.</strong> Run <code>Stop-StatePort.cmd</code> from your extracted folder to stop the preview cleanly. Run <code>Start-StatePort.cmd</code> later to start it again with the same saved data.</li>
-            <li><strong>On native Linux.</strong> Press <code>Ctrl+C</code> in the terminal running <code>stateport-linux.pyz</code>. To start again later, run the same command pointing to <code>"$HOME/stateport-layer9"</code> and port <code>21780</code>.</li>
+            <li><strong>On native Linux.</strong> Run <code>"$HOME/stateport-layer9/stateport" stop</code> to stop the background service. Run <code>"$HOME/stateport-layer9/stateport" start</code> to reopen it. You only need the installer for installation or updates.</li>
             <li><strong>Checking ports before restart.</strong> Make sure ports <code>21780</code>, <code>21790</code>, and <code>21791</code> are not still held by an earlier process before starting a new instance.</li>
           </ul>
           <p>Your saved applications, versioned goals, and receipts remain in your local data directory while StatePort is stopped.</p>
@@ -215,8 +214,9 @@ python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code></pr
           <ol>
             <li><strong>Back up first.</strong> Stop StatePort and copy your entire data directory to a safe separate location.</li>
             <li><strong>Verify the new archive.</strong> Download the newer preview archive and compare its hash against its published <code>SHA256SUMS</code> file.</li>
-            <li><strong>Keep channels separate.</strong> Never run the Alpha.26 installer against a Layer 9 Preview 1 data directory, and do not assume Alpha.26 understands Layer 9 Preview 1 packages.</li>
-            <li><strong>Transfer starter state safely.</strong> When a newer starter version arrives in the catalog, create a fresh matching starter application, review and approve that exact version independently, and use state-only transfer to copy your saved state across. Keep the old copy until read checks and receipt searches confirm everything transferred cleanly.</li>
+            <li><strong>Keep channels separate.</strong> Never run the Alpha.26 installer against a Layer 9 Preview 1.1 data directory, and do not assume Alpha.26 understands Layer 9 Preview 1.1 packages.</li>
+            <li><strong>Update the app.</strong> Extract the new preview into a fresh folder. On Windows run its <code>Install-StatePort.cmd</code>. On Linux run its <code>stateport-linux.pyz</code> with the same installation folder and port as before. Open an existing application and check its saved work before discarding your backup.</li>
+            <li><strong>Move data between installations.</strong> In the original starter, open <strong>Transfer state between installations</strong> and choose <strong>Export state</strong>. Keep the downloaded file private. On the other installation, review and install a fresh copy of the exact same starter version. Choose <strong>Import file</strong> and <strong>Preview transfer</strong>. Check the destination before choosing <strong>Approve &amp; apply state</strong>. Verify the receipt and saved records before retiring the original. Only the four bundled starters support this transfer. The receiving copy must still have its initial data. Only <code>state/data.json</code> moves, up to 1 MiB (1,048,576 bytes). Code, approvals, permissions and credentials stay behind. Transfers between different starter versions are unsupported.</li>
           </ol>
 
           <h2 id="backup">Backing up and recovery</h2>
@@ -224,21 +224,30 @@ python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code></pr
           <ul>
             <li><strong>Linux backup.</strong> Copy <code>"$HOME/stateport-layer9"</code> to a separate drive or backup folder, for example with <code>cp -a "$HOME/stateport-layer9" "$HOME/stateport-layer9-backup"</code>.</li>
             <li><strong>Windows WSL2 backup.</strong> Stop StatePort with <code>Stop-StatePort.cmd</code>, then back up <code>$HOME/StatePort-Layer9</code> from inside Ubuntu-24.04 or export a copy outside the WSL distribution so removing Ubuntu does not remove your work.</li>
+            <li><strong>Restoring a folder.</strong> Stop the service and keep the current folder separately. Restore the backup under the same user at the original path, keeping file permissions and links. Paths to local models and connectors may need to be set again if you move the folder.</li>
             <li><strong>Workspace recovery.</strong> If a run or session stops abruptly, restart StatePort and use the built-in recovery path to inspect receipts and recheck exact work before applying any further changes.</li>
             <li><strong>Privacy of backups.</strong> Plain-file backups are not encrypted by StatePort. Store copies in a private folder or encrypted disk of your own.</li>
           </ul>
 
+          <h2 id="remove">Removing the preview</h2>
+          <p>Stop StatePort and make a private backup first. The installation folder contains your work. Check that the backup opens before removing anything.</p>
+          <ul>
+            <li><strong>Linux.</strong> Remove only the installation folder you chose. With the commands above it is <code>$HOME/stateport-layer9</code>. You can also remove the downloaded archive and the extracted files.</li>
+            <li><strong>Windows.</strong> Run <code>Stop-StatePort.cmd</code>. In Ubuntu, the default installation folder is <code>$HOME/StatePort-Layer9</code>. After saving a backup elsewhere, remove this folder and the extracted Windows folder. If no other installation uses them, you can remove the tools in <code>$HOME/.local/share/stateport-layer9/toolchain</code>. Leave shared Ubuntu packages and the distribution in place.</li>
+          </ul>
+          <p>The uninstall commands for Alpha.26 belong to that separate installer. They cannot remove the preview.</p>
+
           <h2 id="provider-and-offline">Provider data and offline use</h2>
           <ul>
-            <li><strong>What works offline.</strong> Once the release archive and any starter package are downloaded, all four local starters, the study sample, read checks, reviewed writes, versioned goals, receipt search, exact work recheck, and recovery work without internet access and without any account.</li>
-            <li><strong>When internet access is used.</strong> You need internet access to download release archives, the source bundle, or starter packages from <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog<span class="sr-only"> (opens in a new tab)</span></a>, or whenever you explicitly send a prompt to an external AI model provider.</li>
+            <li><strong>What works offline.</strong> After installation, the four bundled starters and study sample work without an account. You can run local checks, review changes, search receipts and recover saved work without a connection.</li>
+            <li><strong>When you need internet access.</strong> Setup downloads software for both Linux and Windows, even if you have the ZIP. Updates, remote repositories and requests to external model providers also need a connection. The four bundled starters need no additional download.</li>
             <li><strong>Provider terms.</strong> Sending work to an external model provider shares that prompt and attached context under the provider's own terms. Never send secrets, credentials, or private third-party records to external providers.</li>
             <li><strong>Synthetic demo data.</strong> Audience lab includes 24 invented people so you can practice locally without loading real personal data.</li>
           </ul>
 
           <h2 id="limitations">Known limitations</h2>
           <ul>
-            <li><strong>Unsigned preview.</strong> Layer 9 Preview 1 is not cryptographically signed. Verify downloads with <code>SHA256SUMS</code>.</li>
+            <li><strong>Unsigned preview.</strong> Layer 9 Preview 1.1 is not cryptographically signed. Verify downloads with <code>SHA256SUMS</code>.</li>
             <li><strong>No measured hardware minimum.</strong> Minimum RAM, CPU, and disk requirements have not been measured.</li>
             <li><strong>Test scope.</strong> We tested the preview on Linux and in a Windows 11 virtual machine. Physical Windows testing is still open. <a href="../releases/#layer9-test">Check the results</a>.</li>
             <li><strong>Loopback only.</strong> Designed for one person on one local computer. There are no team accounts or hosted remote access.</li>

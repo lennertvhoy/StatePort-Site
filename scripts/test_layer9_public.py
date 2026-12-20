@@ -119,11 +119,11 @@ def _write_synthetic_site(root: Path, *, include_layer9: bool = True, fix_nojs_c
     if include_layer9:
         links = "\n".join(f'<li><a href="{url}">{url.rsplit("/", 1)[-1]}</a></li>' for url in v.LAYER9_REQUIRED_URLS)
         layer9_html = f"""
-      <section id="layer9-preview-1">
-        <h2>Layer 9 Preview 1 (unsigned)</h2>
+      <section id="layer9-preview-1.1">
+        <h2>Layer 9 Preview 1.1 (unsigned)</h2>
         <p>This unsigned preview supports Linux x86-64 native and Windows 11 x64 via WSL2 with Ubuntu 24.04 and systemd.</p>
         <p>Browser interface: http://127.0.0.1:21780 with loopback service ports 21790 and 21791.</p>
-        <p>Signed Windows Alpha.26 is separate and does not include all features of Layer 9 Preview 1.</p>
+        <p>Signed Windows Alpha.26 is separate and does not include all features of Layer 9 Preview 1.1.</p>
         <ul>
           {links}
           <li><a href="{v.CATALOG_REPO_URL}/releases/tag/{v.CATALOG_RELEASE_TAG}">StatePort-Catalog {v.CATALOG_RELEASE_TAG}</a></li>
@@ -307,17 +307,17 @@ class Layer9VerifierFaultTests(unittest.TestCase):
         text = p.read_text(encoding="utf-8")
         text = text.replace(
             "This unsigned preview",
-            "Layer 9 Preview 1 is a signed release for testing. This preview",
+            "Layer 9 Preview 1.1 is a signed release for testing. This preview",
         )
         text = text.replace(
-            "Signed Windows Alpha.26 is separate and does not include all features of Layer 9 Preview 1.",
-            "Signed Windows Alpha.26 works with all features of Layer 9 Preview 1.",
+            "Signed Windows Alpha.26 is separate and does not include all features of Layer 9 Preview 1.1.",
+            "Signed Windows Alpha.26 works with all features of Layer 9 Preview 1.1.",
         )
         p.write_text(text, encoding="utf-8")
         report = v.verify_site(self.root, require_layer9=True)
         msgs = " ".join(f["message"] for f in report["findings"] if f["severity"] == "error")
-        self.assertIn("claims Layer 9 Preview 1 is signed", msgs)
-        self.assertIn("claims Alpha.26 matches Layer 9 Preview 1 features", msgs)
+        self.assertIn("claims Layer 9 Preview 1.1 is signed", msgs)
+        self.assertIn("claims Alpha.26 matches Layer 9 Preview 1.1 features", msgs)
 
     def test_papers_html_md_pair_and_md_links_checked(self) -> None:
         (self.root / "papers/stateware-sample.md").write_text(

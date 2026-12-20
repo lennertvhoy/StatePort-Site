@@ -28,7 +28,7 @@
 
   const documentationSequence = [
     ["", "Documentation home"],
-    ["layer9-preview.html", "Layer 9 Preview 1"],
+    ["layer9-preview.html", "Layer 9 Preview 1.1"],
     ["getting-started.html", "Install and open (Alpha.26)"],
     ["everyday-work.html", "Your first session"],
     ["templates.html", "Use a template"],
