@@ -55,4 +55,5 @@ risks:
     owner: human
     decision: mitigate
     expires: null
-next_action: "Keep the published Alpha.26 documentation, release status, and security reporting links accurate and verified via scripts/validate_repo.py, scripts/check_site_quality.py, and unit tests while StatePort-Source remains archived read-only."
+# Separate signed-channel-independent preview results are in evidence/alpha20-public-install-001/layer9-preview-1.md.
+next_action: "Check the Layer 9 Preview 1 downloads and keep the published Alpha.26 documentation, release status, and security reporting links accurate and verified via scripts/validate_repo.py, scripts/check_site_quality.py, and unit tests while StatePort-Source remains archived read-only."

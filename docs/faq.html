@@ -76,9 +76,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="../docs/layer9-preview.html">Layer 9</a>
+        <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
-        <a class="nav-download" href="../download/">Download</a> <a class="nav-release" href="../releases/">Release status</a>
-      <a href="../papers/">Papers</a>
+        <a class="nav-download" href="../download/">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
       </nav>
     </header>
 
@@ -96,7 +99,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="getting-started.html">Install and open</a>
+            <a href="layer9-preview.html">Layer 9 Preview 1</a>
+            <a href="../catalog/">Starter catalog</a>
+            <a href="getting-started.html">Install and open (Alpha.26)</a>
             <a href="everyday-work.html">Your first session</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
@@ -113,12 +118,15 @@
 
         <article class="prose">
 <p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. One setup is supported: Windows 11 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-is-stateport">What is StatePort?</a></li><li data-level="2"><a href="#do-i-need-an-account">Do I need an account?</a></li><li data-level="2"><a href="#is-it-safe">Is it safe?</a></li><li data-level="2"><a href="#where-is-my-data">Where does my data live?</a></li><li data-level="2"><a href="#internet">Does it need internet?</a></li><li data-level="2"><a href="#cannot-do-yet">What can I not do yet?</a></li><li data-level="2"><a href="#report-a-bug">How do I report a bug?</a></li><li data-level="2"><a href="#who-builds-it">Who builds it?</a></li></ol></details>
+<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-is-stateport">What is StatePort?</a></li><li data-level="2"><a href="#layer9-vs-alpha26">How does Layer 9 Preview 1 differ from Alpha.26?</a></li><li data-level="2"><a href="#do-i-need-an-account">Do I need an account?</a></li><li data-level="2"><a href="#is-it-safe">Is it safe?</a></li><li data-level="2"><a href="#where-is-my-data">Where does my data live?</a></li><li data-level="2"><a href="#internet">Does it need internet?</a></li><li data-level="2"><a href="#cannot-do-yet">What can I not do yet?</a></li><li data-level="2"><a href="#report-a-bug">How do I report a bug?</a></li><li data-level="2"><a href="#who-builds-it">Who builds it?</a></li></ol></details>
 
 <h2 id="what-is-stateport">What is StatePort?</h2>
 <p>StatePort keeps the goals, progress, decisions and history of AI-assisted work in readable files on your own computer, not in one chat session. An AI tool can help with the work, but it does not own your data and it does not decide what it may do.</p>
 <p>You install it with one command, open it in your browser at an address on your own computer, and open an application: a folder of plain files with a name, a history, a check and a set of actions. The check reads your files and answers passed, not yet or invalid, with the reason. An agent action asks a model to work on a <em>copy</em> of the application and hands you the result as a proposal: the exact changes as a diff, and the check&rsquo;s verdict before and after. You apply it, and it becomes one commit in your application, or you reject it and nothing changes.</p>
 <p>Read the <a href="reference.html">glossary and core concepts</a>, explore the <a href="../papers/">Stateware paper</a>, or <a href="getting-started.html">install it</a> and look for yourself.</p>
+
+<h2 id="layer9-vs-alpha26">How does Layer 9 Preview 1 differ from Alpha.26?</h2>
+<p>They are two separate release channels. <strong>Alpha.26</strong> is the immutable signed release for Windows 11 with WSL2 Ubuntu 24.04 using the published installer. <strong>StatePort Layer 9 Preview 1</strong> is an additional unsigned preview for native Linux x86-64 and Windows 11 x64 via WSL2 Ubuntu 24.04 with systemd, running on <code>http://127.0.0.1:21780</code> with loopback service ports <code>21790</code> and <code>21791</code> and four account-free starters in the <a href="../catalog/">Starter catalog</a>. Alpha.26 does not include Layer 9 Preview 1 features, and you should not mix files or commands between the two channels. Read the <a href="layer9-preview.html">Layer 9 Preview 1 guide</a> for details.</p>
 
 <h2 id="do-i-need-an-account">Do I need an account?</h2>
 <p>No. The whole product works without an account: opening an application, running its checks, applying a change you have reviewed, backups, and the rest of the interface.</p>

@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
-    <meta property="og:title" content="Stateware: State as the Application Boundary (version 2.0) — StatePort">
+    <meta property="og:title" content="Stateware: State as the Application Boundary (version 2.0) - StatePort">
     <meta property="og:description" content="Version 2.0 of the Stateware paper: durable AI applications with a declared outcome, an evaluator, and a way to keep up with better instruments without losing their work.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/papers/stateware-whitepaper-public-v2.0.html">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
@@ -25,9 +25,9 @@
     <link rel="manifest" href="../site.webmanifest">
     <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
     <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
-    <title>Stateware: State as the Application Boundary (version 2.0) — StatePort</title>
+    <title>Stateware: State as the Application Boundary (version 2.0) - StatePort</title>
     <link rel="stylesheet" href="../assets/whitepaper-diagrams.css?v=2026-09-09-svg-text">
-    <link rel="stylesheet" href="assets/papers.css?v=2026-09-30-1">
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-20-2">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -38,12 +38,12 @@
         "author": {"@type": "Person", "name": "Lennert Van Hoyweghen"},
         "version": "2.0",
         "datePublished": "2026-10-22",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-20",
         "inLanguage": "en"
       }
     </script>
   </head>
-  <body class="article-page">
+  <body class="article-page paper-has-cover" data-paper="whitepaper-v2">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
 <nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
@@ -93,13 +93,61 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="../docs/layer9-preview.html">Layer 9</a>
+        <a href="../catalog/">Catalog</a>
         <a href="../docs/">Docs</a>
-        <a class="nav-download" href="../download/">Download</a> <a class="nav-release" href="../releases/">Release status</a>
-      <a href="../papers/">Papers</a>
+        <a class="nav-download" href="../download/">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
       </nav>
     </header>
 
     <main id="main">
+      <header class="paper-print-cover" aria-hidden="true">
+        <div class="paper-cover-top">
+          <div class="paper-cover-brand">
+            <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="44" height="44">
+            <span>StatePort Papers</span>
+          </div>
+          <span class="paper-cover-edition">Version 2.0 · Preserved historical edition</span>
+        </div>
+        <div class="paper-cover-main">
+          <div class="paper-cover-badges">
+            <span class="paper-status-badge paper-status-badge--idea">Architectural design</span>
+            <span class="paper-status-badge paper-status-badge--history">Preserved edition v2.0</span>
+          </div>
+          <p class="paper-cover-kicker">Stateware idea paper</p>
+          <h2 class="paper-cover-title">Stateware: State as the Application Boundary</h2>
+          <p class="paper-cover-subtitle">Durable AI applications that know what good looks like, and keep up with better instruments without losing their work.</p>
+          <div class="paper-cover-notice paper-cover-notice--historical">
+            <p><strong>Historical status (note added 20 December 2026).</strong> The body text and Markdown source of Version 2.0 remain preserved verbatim from 22 October 2026. This paper presents an architectural model, not measured guarantees for any release.</p>
+            <p>For current tracks across standalone templates, immutable signed Windows Alpha.26, and the separate unsigned Layer 9 Preview 1, read the companion guide From Stateware Design to Local Execution (Version 1.0) or the release status page. A 6-minute audio overview is available on the web edition.</p>
+          </div>
+        </div>
+        <dl class="paper-cover-meta">
+          <div>
+            <dt>Author</dt>
+            <dd>Lennert Van Hoyweghen</dd>
+          </div>
+          <div>
+            <dt>Originally published</dt>
+            <dd>22 October 2026 (editorial notes 20 December 2026)</dd>
+          </div>
+          <div>
+            <dt>Format editions</dt>
+            <dd>HTML, Markdown (.md), and PDF (.pdf)</dd>
+          </div>
+          <div>
+            <dt>Diagrams</dt>
+            <dd>9 embedded Mermaid SVG figures</dd>
+          </div>
+          <div class="paper-cover-meta-wide">
+            <dt>Canonical URL</dt>
+            <dd>https://lennertvhoy.github.io/StatePort-Site/papers/stateware-whitepaper-public-v2.0.html</dd>
+          </div>
+        </dl>
+      </header>
+
       <section class="article-hero" aria-labelledby="paper-title">
         <div class="article-hero-inner">
           <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Papers</a></li><li><span aria-current="page">Stateware paper 2.0</span></li></ol></nav>
@@ -114,15 +162,51 @@
         <aside class="doc-sidebar doc-sidebar--wide-only" aria-label="Paper navigation">
           <h2>Stateware paper</h2>
           <nav>
-            <a href="./stateware-whitepaper-public-v2.0.html" aria-current="page">Read online</a>
-            <a href="./stateware-whitepaper-public-v2.0.md">Source Markdown</a>
-            <a href="./">Paper overview</a>
+            <a href="./stateware-whitepaper-public-v2.0.html" aria-current="page">HTML edition</a>
+            <a href="./stateware-whitepaper-public-v2.0.md" download>Markdown (.md)</a>
+            <a href="./stateware-whitepaper-public-v2.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
+            <a href="./stateport-local-implementation-v1.0.html">Practical guide v1.0</a>
+            <a href="#source-notes">Source notes</a>
+            <a href="#edition-citation">Citation</a>
+            <a href="./">Papers index</a>
             <a href="../docs/">Documentation</a>
             <a href="../releases/">Release status</a>
           </nav>
         </aside>
-        <article class="prose paper-prose">
-<p class="notice"><strong>Version 2.0</strong> This is version 2.0 (22 October 2026), the current public paper. For what StatePort does today, see the <a href="../releases/">release status</a>. <a href="./">Paper overview</a></p>
+        <article class="prose paper-prose" data-no-toc>
+<nav class="paper-format-bar" aria-label="Paper formats and downloads">
+  <span class="paper-format-label">Formats</span>
+  <div class="paper-format-links">
+    <a class="paper-format-link" href="stateware-whitepaper-public-v2.0.html" aria-current="page">HTML</a>
+    <a class="paper-format-link" href="stateware-whitepaper-public-v2.0.md" download>Markdown (.md)</a>
+    <a class="paper-format-link" href="stateware-whitepaper-public-v2.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
+    <a class="paper-format-link" href="#stateware-audio-heading">Listen (6 min)</a>
+  </div>
+</nav>
+<p class="notice"><strong>Version 2.0</strong> This is version 2.0 (22 October 2026), preserved as published architectural history. For what runs today across templates, signed Alpha.26, and the separate unsigned Layer 9 Preview 1, read the <a href="stateport-local-implementation-v1.0.html">practical guide v1.0</a> or the <a href="../releases/">release status</a>.</p>
+<aside class="paper-edition-note paper-edition-note--historical" aria-label="Edition status and companion guide">
+  <p><strong>Edition note (added 20 December 2026).</strong> The published Version 2.0 body text and Markdown source remain unchanged from 22 October 2026. This paper describes a conceptual architectural model, not a guarantee about any released build.</p>
+  <p><strong>Companion guide and releases.</strong> <a href="stateport-local-implementation-v1.0.html">From Stateware Design to Local Execution (Version 1.0)</a> explains what you can try today across standalone templates, signed Windows Alpha.26, and the separate unsigned Layer 9 Preview 1 on Linux and Windows WSL2. <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only at Alpha.26 on 13 December 2026. Report bugs on <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site Issues</a> and private vulnerabilities on <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">GitHub Security Advisories</a>.</p>
+</aside>
+<details class="paper-toc paper-toc--columns paper-toc--print-page" open>
+  <summary>Contents</summary>
+  <ol>
+    <li><a href="#stateware-audio-heading">Six-minute audio overview (web edition)</a></li>
+    <li><a href="#abstract-and-thesis">1. Abstract and thesis</a></li>
+    <li><a href="#why-the-boundary-matters">2. Why the boundary matters</a></li>
+    <li><a href="#the-application-model">3. The application model</a></li>
+    <li><a href="#stateport-hosting-the-lifecycle">4. StatePort, hosting the lifecycle</a></li>
+    <li><a href="#projectstate-developing-and-operating-projects">5. ProjectState, developing and operating projects</a></li>
+    <li><a href="#change-authority-and-evidence">6. Change, authority, and evidence</a></li>
+    <li><a href="#applications-that-keep-up">7. Applications that keep up</a></li>
+    <li><a href="#lifecycle-portability-and-recovery">8. Lifecycle, portability, and recovery</a></li>
+    <li><a href="#tradeoffs-and-questions-for-evaluation">9. Tradeoffs and questions for evaluation</a></li>
+    <li><a href="#the-bet">10. The bet</a></li>
+    <li><a href="#reading-and-provenance">Reading and provenance</a></li>
+    <li><a href="#source-notes">Source notes and historical status</a></li>
+    <li><a href="#edition-citation">Citation and companion reading</a></li>
+  </ol>
+</details>
 <section class="audio-companion" aria-labelledby="stateware-audio-heading" data-audio-player data-audio-id="stateware-v2" data-chapters-src="../assets/media/stateware-v2-chapters.json" data-duration="365.82">
   <p class="audio-kicker">Audio companion · 6 min · 4 chapters</p>
   <h2 id="stateware-audio-heading">Listen to the six-minute paper overview</h2>
@@ -284,6 +368,7 @@ actions.</p>
 <strong>outcome</strong>, its <strong>evaluator</strong>, its
 <strong>actions</strong>, and the <strong>grants</strong> under which
 they run.</p>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="Five parts of a Stateware application">
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -292,9 +377,9 @@ they run.</p>
 </colgroup>
 <thead>
 <tr>
-<th>Part</th>
-<th>Owned by</th>
-<th>Meaning</th>
+<th scope="col">Part</th>
+<th scope="col">Owned by</th>
+<th scope="col">Meaning</th>
 </tr>
 </thead>
 <tbody>
@@ -328,6 +413,7 @@ and which changes may apply without asking</td>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 id="durable-state-and-derived-views">3.1 Durable state and derived
 views</h3>
 <p><strong>Canonical state</strong> means the record the application
@@ -350,7 +436,7 @@ separate truth for state, another for receipts and a third for the
 conversation.</p>
 <figure class="paper-diagram" id="figure-1" data-mermaid-id="stateware-whitepaper-public-v2-0-01">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 1: The work stays; the tools can change">
-    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-01.svg" alt="Durable state supplies views and task context. The selected context informs a model or agent, which proposes a change. The evaluator judges the change, and authority decides whether it becomes the next revision of the same durable state." width="270" height="598" loading="lazy">
+    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-01.svg" alt="Durable state supplies views and task context. The selected context informs a model or agent, which proposes a change. The evaluator judges the change, and authority decides whether it becomes the next revision of the same durable state." width="270" height="598" loading="eager">
   </div>
   <figcaption><strong>Figure 1. The work stays; the tools can change</strong><span class="paper-diagram-links"><a href="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-01.svg">Open full diagram</a> · <a href="../assets/diagrams/src/paper/stateware-whitepaper-public-v2-0-01.mmd">Mermaid source</a></span></figcaption>
 </figure>
@@ -372,7 +458,7 @@ can use the same study template while keeping separate plans, histories,
 settings, and permissions.</p>
 <figure class="paper-diagram" id="figure-2" data-mermaid-id="stateware-whitepaper-public-v2-0-02">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 2: One definition, separate owned instances">
-    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-02.svg" alt="A shared StudyState definition creates Amira and Ben instances. Each instance contains its own plan, progress, and decisions; neither learner shares private state merely by using the same template." width="324" height="284" loading="lazy">
+    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-02.svg" alt="A shared StudyState definition creates Amira and Ben instances. Each instance contains its own plan, progress, and decisions; neither learner shares private state merely by using the same template." width="324" height="284" loading="eager">
   </div>
   <figcaption><strong>Figure 2. One definition, separate owned instances</strong><span class="paper-diagram-links"><a href="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-02.svg">Open full diagram</a> · <a href="../assets/diagrams/src/paper/stateware-whitepaper-public-v2-0-02.mmd">Mermaid source</a></span></figcaption>
 </figure>
@@ -434,7 +520,7 @@ advance that a bounded class of proposals may apply without asking
 (Section 6.5).</p>
 <figure class="paper-diagram" id="figure-3" data-mermaid-id="stateware-whitepaper-public-v2-0-03">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 3: An agent&#x27;s work becomes state only through a proposal">
-    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-03.svg" alt="An agent action runs on a copy of the state and returns a proposal with the exact diff and the evaluator verdict before and after. The owner or a standing grant decides. Applying binds to the proposal digest and base revision, re-runs the evaluator, and records the result." width="466" height="722" loading="lazy">
+    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-03.svg" alt="An agent action runs on a copy of the state and returns a proposal with the exact diff and the evaluator verdict before and after. The owner or a standing grant decides. Applying binds to the proposal digest and base revision, re-runs the evaluator, and records the result." width="466" height="722" loading="eager">
   </div>
   <figcaption><strong>Figure 3. An agent&#x27;s work becomes state only through a proposal</strong><span class="paper-diagram-links"><a href="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-03.svg">Open full diagram</a> · <a href="../assets/diagrams/src/paper/stateware-whitepaper-public-v2-0-03.mmd">Mermaid source</a></span></figcaption>
 </figure>
@@ -467,7 +553,7 @@ These are logical roles, not a requirement to create a separate service
 for every concern.</p>
 <figure class="paper-diagram" id="figure-4" data-mermaid-id="stateware-whitepaper-public-v2-0-04">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 4: How a work request moves through StatePort">
-    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-04.svg" alt="The interface submits a request to control checks. Admitted work runs on an execution host inside its boundary. The candidate result is judged by the evaluator, applied under authority, and recorded in durable state, then shown in the interface." width="262" height="668" loading="lazy">
+    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-04.svg" alt="The interface submits a request to control checks. Admitted work runs on an execution host inside its boundary. The candidate result is judged by the evaluator, applied under authority, and recorded in durable state, then shown in the interface." width="262" height="668" loading="eager">
   </div>
   <figcaption><strong>Figure 4. How a work request moves through StatePort</strong><span class="paper-diagram-links"><a href="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-04.svg">Open full diagram</a> · <a href="../assets/diagrams/src/paper/stateware-whitepaper-public-v2-0-04.mmd">Mermaid source</a></span></figcaption>
 </figure>
@@ -477,6 +563,7 @@ candidate; the evaluator judges it; the control layer applies what
 authority permits. The result must be recorded before a later session
 can reliably continue from it. A response in the interface alone is not
 that durable record.</p>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="StatePort architectural responsibilities and boundaries">
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -485,9 +572,9 @@ that durable record.</p>
 </colgroup>
 <thead>
 <tr>
-<th>Responsibility</th>
-<th>Architectural role</th>
-<th>Boundary</th>
+<th scope="col">Responsibility</th>
+<th scope="col">Architectural role</th>
+<th scope="col">Boundary</th>
 </tr>
 </thead>
 <tbody>
@@ -530,6 +617,7 @@ of changes</td>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 id="capability-is-an-intersection">4.1 Capability is an
 intersection</h3>
 <p>A template can request a terminal, file access, a model, or an
@@ -548,7 +636,7 @@ deciding what the machine allows at all. Keeping the roles distinct
 matters as soon as one person hosts another’s instance.</p>
 <figure class="paper-diagram" id="figure-5" data-mermaid-id="stateware-whitepaper-public-v2-0-05">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 5: A request alone gives no permission">
-    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-05.svg" alt="Effective authority is the shared scope of the template request, the instance grant, operator policy, host capability and the run&#x27;s lease. Each restricts the request; if no shared permission remains, the operation is unavailable." width="279" height="562" loading="lazy">
+    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-05.svg" alt="Effective authority is the shared scope of the template request, the instance grant, operator policy, host capability and the run&#x27;s lease. Each restricts the request; if no shared permission remains, the operation is unavailable." width="279" height="562" loading="eager">
   </div>
   <figcaption><strong>Figure 5. A request alone gives no permission</strong><span class="paper-diagram-links"><a href="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-05.svg">Open full diagram</a> · <a href="../assets/diagrams/src/paper/stateware-whitepaper-public-v2-0-05.mmd">Mermaid source</a></span></figcaption>
 </figure>
@@ -605,6 +693,7 @@ structure; an instance holds the actual project and its ongoing work.
 Its current six-file core (version 6 of the template) is intentionally small: a human-owned outcome, one current
 slice of work, one representative user journey, and evidence of what
 actually happened.</p>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="ProjectState canonical artifacts">
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -612,8 +701,8 @@ actually happened.</p>
 </colgroup>
 <thead>
 <tr>
-<th>Canonical artifact</th>
-<th>Responsibility</th>
+<th scope="col">Canonical artifact</th>
+<th scope="col">Responsibility</th>
 </tr>
 </thead>
 <tbody>
@@ -639,6 +728,7 @@ limitations</td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>The generated core also includes the outcome checker and a README.
 Those six files do not represent six competing sources of current truth.
 The README explains the product; the checker examines recorded
@@ -675,7 +765,7 @@ requires separate delivery evidence; <strong>accepted</strong> requires
 the human’s verdict.</p>
 <figure class="paper-diagram" id="figure-6" data-mermaid-id="stateware-whitepaper-public-v2-0-06">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 6: From the intended outcome to observed evidence">
-    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-06.svg" alt="The human-owned outcome defines a bounded slice. The real user journey produces evidence. That evidence informs two separate questions: whether the outcome is satisfied and whether another work increment is justified." width="350" height="448" loading="lazy">
+    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-06.svg" alt="The human-owned outcome defines a bounded slice. The real user journey produces evidence. That evidence informs two separate questions: whether the outcome is satisfied and whether another work increment is justified." width="350" height="448" loading="eager">
   </div>
   <figcaption><strong>Figure 6. From the intended outcome to observed evidence</strong><span class="paper-diagram-links"><a href="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-06.svg">Open full diagram</a> · <a href="../assets/diagrams/src/paper/stateware-whitepaper-public-v2-0-06.mmd">Mermaid source</a></span></figcaption>
 </figure>
@@ -727,7 +817,7 @@ Otherwise, an exact-looking approval interface can authorize something
 the owner never saw.</p>
 <figure class="paper-diagram" id="figure-7" data-mermaid-id="stateware-whitepaper-public-v2-0-07">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 7: An approved intention still needs a checked execution">
-    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-07.svg" alt="A proposal is checked against authority. A permitted proposal uses existing authority or receives any required approval, then passes validation before an execution attempt. The system records observed outcomes. Refusal or invalidation prevents the attempt; an attempted effect can still fail or remain uncertain." width="345" height="704" loading="lazy">
+    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-07.svg" alt="A proposal is checked against authority. A permitted proposal uses existing authority or receives any required approval, then passes validation before an execution attempt. The system records observed outcomes. Refusal or invalidation prevents the attempt; an attempted effect can still fail or remain uncertain." width="345" height="704" loading="eager">
   </div>
   <figcaption><strong>Figure 7. An approved intention still needs a checked execution</strong><span class="paper-diagram-links"><a href="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-07.svg">Open full diagram</a> · <a href="../assets/diagrams/src/paper/stateware-whitepaper-public-v2-0-07.mmd">Mermaid source</a></span></figcaption>
 </figure>
@@ -778,6 +868,7 @@ application. The same instance can let routine, reversible work proceed
 while the owner watches, stop at an approval for a consequential change,
 and refuse an external effect outright. One table decides it, from each
 action’s reversibility and reach:</p>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="Default authority by action effect">
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -785,8 +876,8 @@ action’s reversibility and reach:</p>
 </colgroup>
 <thead>
 <tr>
-<th>Effect of the action</th>
-<th>Default</th>
+<th scope="col">Effect of the action</th>
+<th scope="col">Default</th>
 </tr>
 </thead>
 <tbody>
@@ -814,6 +905,7 @@ provider)</td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>Unattended work runs only inside a <strong>lease</strong>: an owner
 grant with a holder, a scope (which actions, which instances), an
 instrument, a budget, an expiry, and an auto-apply scope from the
@@ -850,6 +942,7 @@ judgment, <strong>propose</strong> the better candidate,
 <strong>apply</strong> it where authority allows,
 <strong>record</strong> the result. The loop runs at three levels that
 differ only in what changes and who judges it.</p>
+<div class="paper-table-wrap" tabindex="0" role="region" aria-label="Three levels of the improvement loop">
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -859,10 +952,10 @@ differ only in what changes and who judges it.</p>
 </colgroup>
 <thead>
 <tr>
-<th>Level</th>
-<th>What changes</th>
-<th>Judged by</th>
-<th>How it applies</th>
+<th scope="col">Level</th>
+<th scope="col">What changes</th>
+<th scope="col">Judged by</th>
+<th scope="col">How it applies</th>
 </tr>
 </thead>
 <tbody>
@@ -892,9 +985,10 @@ owner accepts</td>
 </tr>
 </tbody>
 </table>
+</div>
 <figure class="paper-diagram" id="figure-8" data-mermaid-id="stateware-whitepaper-public-v2-0-08">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 8: One improvement loop at three levels">
-    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-08.svg" alt="Observe changes in the world, evaluate candidates against a judgment the loop cannot edit, propose the better one, apply it where authority allows, and record the result. Instruments may switch automatically inside a lease; definitions and the platform change only through proposals and signed releases." width="430" height="663" loading="lazy">
+    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-08.svg" alt="Observe changes in the world, evaluate candidates against a judgment the loop cannot edit, propose the better one, apply it where authority allows, and record the result. Instruments may switch automatically inside a lease; definitions and the platform change only through proposals and signed releases." width="430" height="663" loading="eager">
   </div>
   <figcaption><strong>Figure 8. One improvement loop at three levels</strong><span class="paper-diagram-links"><a href="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-08.svg">Open full diagram</a> · <a href="../assets/diagrams/src/paper/stateware-whitepaper-public-v2-0-08.mmd">Mermaid source</a></span></figcaption>
 </figure>
@@ -1010,7 +1104,7 @@ supported authentication paths, not silently copied into a portable
 bundle.</p>
 <figure class="paper-diagram" id="figure-9" data-mermaid-id="stateware-whitepaper-public-v2-0-09">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 9: Moving the files is only the first question">
-    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-09.svg" alt="Portability asks separate questions about retained data, preserved meaning, available execution, and comparable behavior. Passing one question does not prove the next." width="272" height="435" loading="lazy">
+    <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-09.svg" alt="Portability asks separate questions about retained data, preserved meaning, available execution, and comparable behavior. Passing one question does not prove the next." width="272" height="435" loading="eager">
   </div>
   <figcaption><strong>Figure 9. Moving the files is only the first question</strong><span class="paper-diagram-links"><a href="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-09.svg">Open full diagram</a> · <a href="../assets/diagrams/src/paper/stateware-whitepaper-public-v2-0-09.mmd">Mermaid source</a></span></figcaption>
 </figure>
@@ -1108,6 +1202,29 @@ This edition was drafted with AI assistance under the author’s
 direction. AI assistance does not transfer ownership of the outcome,
 acceptance criteria, or final product judgment from the human author.
 Version 2.0 was published on 22 October 2026 as the public edition.</p>
+<aside class="paper-source-note" id="source-notes" aria-label="Source notes and historical status">
+  <h3>Source notes and historical status (added 20 December 2026)</h3>
+  <p>This note sits outside the preserved 22 October 2026 paper body and its unchanged Markdown source.</p>
+  <ul>
+    <li><strong>Conceptual claims versus measured software.</strong> Sections 1 through 10 describe a conceptual architectural model. They contain no measured benchmarks, no invented external literature references, and no private research material.</li>
+    <li><strong>Alpha.26 and archived source.</strong> Signed Windows Alpha.26 remains immutable with its published installer on the <a href="../download/">download page</a>. Its public snapshot <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only on 13 December 2026.</li>
+    <li><strong>Separate unsigned Layer 9 Preview 1.</strong> Release assets under tag <code>layer9-preview-1</code> on <code>StatePort-Site</code> are <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>, and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle</a>. Starters live in the open <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> repository at release <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>.</li>
+    <li><strong>Unmeasured boundary.</strong> No hardware minimum, physical Windows 11 test, cold reboot check, independent audit, human acceptance, or universal production claim applies to this paper.</li>
+  </ul>
+</aside>
+<aside class="paper-afterword" id="edition-citation" aria-label="Citation and companion reading">
+  <h2>Citation and companion reading</h2>
+  <div class="paper-citation" aria-label="Suggested citation">
+    <p><strong>Suggested plain-text citation</strong></p>
+    <p>Van Hoyweghen, Lennert (2026). Stateware: State as the Application Boundary (Version 2.0, 22 October 2026). StatePort Papers. https://lennertvhoy.github.io/StatePort-Site/papers/stateware-whitepaper-public-v2.0.html</p>
+  </div>
+  <div class="paper-crosslinks">
+    <a href="stateport-local-implementation-v1.0.html"><strong>Practical guide v1.0</strong><span>Compare standalone templates, signed Alpha.26, and unsigned Layer 9 Preview 1.</span></a>
+    <a href="./"><strong>Papers index</strong><span>Version history, status overview, and reading room links.</span></a>
+    <a href="../docs/reference.html"><strong>Glossary and concepts</strong><span>Short plain-language definitions of terms used across the site.</span></a>
+    <a href="../releases/"><strong>Release status</strong><span>What has been measured and what remains pending.</span></a>
+  </div>
+</aside>
 </article>
       </div>
     </main>

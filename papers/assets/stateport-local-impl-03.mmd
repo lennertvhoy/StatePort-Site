@@ -1,0 +1,11 @@
+flowchart TB
+    accTitle: Local work cycle inside Layer 9 Preview 1
+    accDescr: A starter workspace supports read checks and reviewed writes. Changes pass through exact work review and recheck, leaving searchable receipts. Recovery and state-only transfer move saved state to an independently approved fresh matching starter.
+    starter["Local starter workspace"]
+    starter --> check["Read check"]
+    starter --> write["Reviewed write"]
+    write --> review["Exact work review and recheck"]
+    review --> receipt[("Searchable receipt record")]
+    check --> receipt
+    receipt --> recover["Recovery path"]
+    recover --> transfer["State-only transfer to approved fresh matching starter"]

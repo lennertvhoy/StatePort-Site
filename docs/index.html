@@ -8,13 +8,13 @@
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
-    <meta property="og:title" content="Documentation — StatePort">
+    <meta property="og:title" content="Documentation | StatePort">
     <meta property="og:description" content="Install guides, the study sample, approvals, backup and troubleshooting for StatePort.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/docs/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="StatePort overview card: AI-assisted work saved in files on your own computer.">
+    <meta property="og:image:alt" content="StatePort overview card showing AI-assisted work saved in files on your own computer.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/">
@@ -25,7 +25,7 @@
     <link rel="manifest" href="../site.webmanifest">
     <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
     <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
-    <title>Documentation — StatePort</title>
+    <title>Documentation | StatePort</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -33,7 +33,7 @@
         "headline": "StatePort documentation",
         "description": "A practical introduction to StatePort, from install and first session to storage, control, updates, and portability.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/docs/",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-20",
         "inLanguage": "en"
       }
     </script>
@@ -88,9 +88,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="layer9-preview.html">Layer 9</a>
+        <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
-        <a class="nav-download" href="../download/">Download</a> <a class="nav-release" href="../releases/">Release status</a>
-      <a href="../papers/">Papers</a>
+        <a class="nav-download" href="../download/">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
       </nav>
     </header>
 
@@ -108,7 +111,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./" aria-current="page">Documentation home</a>
-            <a href="getting-started.html">Install and open</a>
+            <a href="layer9-preview.html">Layer 9 Preview 1</a>
+            <a href="../catalog/">Starter catalog</a>
+            <a href="getting-started.html">Install and open (Alpha.26)</a>
             <a href="everyday-work.html">Your first session</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
@@ -124,30 +129,31 @@
         </aside>
 
         <article class="prose docs-overview" data-no-toc>
-<p class="notice"><strong>Early alpha. These pages describe Alpha.26.</strong> Do not use StatePort for important data. One setup is supported: Windows 11 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>. The Alpha.26 source repo (StatePort-Source) was archived read-only on 13 December 2026; standalone ProjectState and StudyState templates remain active on GitHub.</p>
-          <p class="notice notice--quiet"><strong>Ready to install?</strong> Follow <a href="getting-started.html">the step-by-step guide</a>. It covers the one supported setup, a dry run that installs nothing, and the one-line install.</p>
+<p class="notice"><strong>Early alpha. These pages describe Alpha.26.</strong> Do not use StatePort for important data. One setup is supported for Alpha.26, namely Windows 11 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>. The Alpha.26 source repo (StatePort-Source) was archived read-only on 13 December 2026. Standalone ProjectState and StudyState templates remain active on GitHub.</p>
+          <p class="notice notice--quiet"><strong>Separate preview channel.</strong> Looking for the newer unsigned <strong>StatePort Layer 9 Preview 1</strong> for native Linux x86-64 or Windows 11 x64 via WSL2 Ubuntu 24.04? Read the <a href="layer9-preview.html">Layer 9 Preview 1 guide</a> or browse the <a href="../catalog/">four-starter catalog</a>. Alpha.26 remains immutable as a separate signed release and does not include all Layer 9 Preview 1 features.</p>
+          <p class="notice notice--quiet"><strong>Ready to install Alpha.26?</strong> Follow <a href="getting-started.html">the step-by-step guide</a>. It covers the one supported setup, a dry run that installs nothing, and the one-line install.</p>
 
           <nav class="quick-routes" aria-label="Choose a documentation path">
+            <a href="layer9-preview.html"><strong>Try Layer 9 Preview 1</strong><span>Linux x86-64 or WSL2 Ubuntu 24.04 →</span></a>
+            <a href="../catalog/"><strong>Starter catalog</strong><span>Four local, account-free starters →</span></a>
             <a href="study-state.html#watch"><strong>New here?</strong><span>Watch the 72-second StudyState walkthrough →</span></a>
-            <a href="getting-started.html"><strong>Ready to install?</strong><span>Follow the step-by-step guide →</span></a>
+            <a href="getting-started.html"><strong>Ready for Alpha.26?</strong><span>Follow the signed WSL2 guide →</span></a>
             <a href="troubleshooting.html"><strong>Something stopped?</strong><span>Look up the message →</span></a>
-<a href="faq.html"><strong>Quick questions?</strong><span>Read the FAQ →</span></a>
-<a href="models.html"><strong>Need a model?</strong><span>See the free route and the terms →</span></a>
-<a href="reference.html"><strong>Looking up a term?</strong><span>Open the glossary →</span></a>
+            <a href="faq.html"><strong>Quick questions?</strong><span>Read the FAQ →</span></a>
           </nav>
           <h2 id="choose-your-next-task">Choose your next task</h2>
           <ol>
-<li><strong>Install it.</strong> Follow <a href="getting-started.html">getting started</a>: set up WSL2 and Ubuntu 24.04, check your setup, and install with one command.</li>
-<li><strong>Try the study sample.</strong> <a href="everyday-work.html">Your first session</a> walks through it: run a check, ask for one thing, read the proposal, apply it, and inspect the change record (receipt).</li>
+<li><strong>Install it.</strong> Follow <a href="getting-started.html">getting started</a> to set up WSL2 and Ubuntu 24.04, check your machine, and install with one command.</li>
+<li><strong>Try the study sample.</strong> <a href="everyday-work.html">Your first session</a> walks through running a check, asking for one thing, reading the proposal, applying it, and inspecting the change record (receipt).</li>
 <li><strong>Bring your own project.</strong> Read about <a href="templates.html">templates</a>. ProjectState is a template for tracking a project (<a href="project-state.html">guide</a>). StudyState is a template for a study plan (<a href="study-state.html">guide</a>). Decision Log is a template for keeping a decision log.</li>
 <li><strong>Choose a model.</strong> <a href="models.html">Models and keeping up</a> explains the free models that need no account, provider setup, the terms you accept before the first request, and how StatePort keeps itself on a good model.</li>
 <li><strong>Review before you apply.</strong> A model works on a copy and hands you a diff. <a href="everyday-work.html#review-and-apply">Review and apply</a> covers approvals, change records, and cancelling or recovering work.</li>
-<li><strong>Back up and maintain.</strong> <a href="updates.html">Updates, backup, and recovery</a> covers CLI (command-line interface) commands, backups, restores, upgrades, and removal; <a href="troubleshooting.html">troubleshooting</a> lists installer messages.</li>
+<li><strong>Back up and maintain.</strong> <a href="updates.html">Updates, backup, and recovery</a> covers CLI (command-line interface) commands, backups, restores, upgrades, and removal. <a href="troubleshooting.html">Troubleshooting</a> lists installer messages.</li>
 <li><strong>Get quick answers.</strong> The <a href="faq.html">FAQ</a> covers what StatePort is, whether you need an account, whether it is safe, where your data lives, and how to report a bug.</li>
 </ol>
           <h2>What is StatePort?</h2>
           <p>StatePort keeps the goals, progress and decisions of AI-assisted work in readable files on your machine, not in one chat session.</p>
-          <p>You install it with one command and open it in your browser. Inside, an application is a folder of plain files with a check that says whether those files agree with each other, and actions that do the work. An AI tool can help with the work, but it does not own your data and it does not decide what it may do: a model works on a copy of your application, hands you the exact changes as a diff, and only what you apply is written.</p>
+          <p>You install it and open it in your browser. Inside, an application is a folder of plain files with a check that says whether those files agree with each other, and actions that do the work. An AI tool can help with the work, but it does not own your data and it does not decide what it may do. A model works on a copy of your application, hands you the exact changes as a diff, and only what you apply is written.</p>
 
           <section class="docs-catalogue-section" aria-labelledby="catalogue-heading">
             <div class="docs-catalogue-heading">
@@ -166,7 +172,13 @@
               <section class="docs-group" aria-labelledby="docs-group-product">
                 <h3 id="docs-group-product">Start and work daily</h3>
                 <div class="docs-index-links">
-                  <a class="docs-index-link" href="getting-started.html" data-doc-entry data-keywords="install setup windows wsl ubuntu one line open first run platform support requirements">
+                  <a class="docs-index-link" href="layer9-preview.html" data-doc-entry data-keywords="layer 9 preview unsigned linux wsl2 21780 21790 21791 backup pause restart offline podman">
+                    <span><strong>Layer 9 Preview 1 guide</strong><small>Separate unsigned preview for native Linux x86-64 and Windows 11 WSL2 Ubuntu 24.04, including laptop apps, pause, backup, and limits.</small></span><i aria-hidden="true">↗</i>
+                  </a>
+                  <a class="docs-index-link" href="../catalog/" data-doc-entry data-keywords="catalog starters project handoff recall practice renewal calendar audience lab 24 invented people">
+                    <span><strong>Starter catalog (four local starters)</strong><small>Project handoff, Recall practice, Renewal calendar, and Audience lab with exact version trust rules.</small></span><i aria-hidden="true">↗</i>
+                  </a>
+                  <a class="docs-index-link" href="getting-started.html" data-doc-entry data-keywords="install setup windows wsl ubuntu one line open first run platform support requirements alpha.26">
                     <span><strong>Install and open StatePort</strong><small>Supported Windows 11 + WSL2 requirements, dry run, one-line install, and opening StatePort.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="everyday-work.html" data-doc-entry data-keywords="first session daily conversation proposal apply check readiness sandbox receipt approval cancel recover">
@@ -176,7 +188,7 @@
                     <span><strong>Use a template</strong><small>What ProjectState, StudyState, and Decision Log are, and how importing a template works.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="project-state.html" data-doc-entry data-keywords="projectstate project operating development outcome slice gate actions check">
-                    <span><strong>Work with ProjectState</strong><small>Track a project: the goal, the one piece of work you are on, and the evidence that it works.</small></span><i aria-hidden="true">↗</i>
+                    <span><strong>Work with ProjectState</strong><small>Track a project goal, the one piece of work you are on, and the evidence that it works.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="study-state.html" data-doc-entry data-keywords="studystate study plan application focus lifecycle reflection next session actions check video walkthrough">
                     <span><strong>StudyState</strong><small>The study-plan template, the bundled sample, and the 72-second narrated walkthrough video.</small></span><i aria-hidden="true">↗</i>
@@ -209,7 +221,7 @@
                 <h3 id="docs-group-reference">Reference and background</h3>
                 <div class="docs-index-links">
                   <a class="docs-index-link" href="faq.html" data-doc-entry data-keywords="faq questions account safe data internet bug report who builds what is">
-                    <span><strong>FAQ</strong><small>Short answers: what StatePort is, whether you need an account, whether it is safe, and where your data lives.</small></span><i aria-hidden="true">↗</i>
+                    <span><strong>FAQ</strong><small>Short answers on what StatePort is, whether you need an account, whether it is safe, and where your data lives.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="reference.html" data-doc-entry data-keywords="reference glossary concepts terms definition statespec stateware model instance receipt evaluator slice lease">
                     <span><strong>Glossary and concepts</strong><small>Plain-English definitions of Stateware, StateSpec, templates, instances, and change records (receipts).</small></span><i aria-hidden="true">↗</i>
@@ -217,8 +229,14 @@
                   <a class="docs-index-link" href="../releases/" data-doc-entry data-keywords="release status availability download source install roadmap evidence">
                     <span><strong>Release status and roadmap</strong><small>Measured Alpha.26 results, known limits, and what comes next.</small></span><i aria-hidden="true">↗</i>
                   </a>
+                  <a class="docs-index-link" href="../papers/" data-doc-entry data-keywords="papers whitepaper reading room research architecture implementation">
+                    <span><strong>Papers overview</strong><small>Browse both published papers on Stateware design and local execution.</small></span><i aria-hidden="true">↗</i>
+                  </a>
                   <a class="docs-index-link" href="../papers/stateware-whitepaper-public-v2.0.html" data-doc-entry data-keywords="paper whitepaper stateware architecture research thesis">
-                    <span><strong>Stateware paper (v2.0)</strong><small>The longer paper on Stateware: software that keeps its state in plain files.</small></span><i aria-hidden="true">↗</i>
+                    <span><strong>Stateware paper (v2.0)</strong><small>The longer paper on Stateware and software that keeps its state in plain files.</small></span><i aria-hidden="true">↗</i>
+                  </a>
+                  <a class="docs-index-link" href="../papers/stateport-local-implementation-v1.0.html" data-doc-entry data-keywords="paper implementation local execution layer 9 preview starters">
+                    <span><strong>Local implementation paper (v1.0)</strong><small>How Stateware design maps onto local execution in Layer 9 Preview 1.</small></span><i aria-hidden="true">↗</i>
                   </a>
                 </div>
               </section>
@@ -258,7 +276,10 @@
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           <a href="./" aria-current="page">Docs</a>
+          <a href="../catalog/">Catalog</a>
+          <a href="../download/">Download</a>
           <a href="../releases/">Release status</a>
+          <a href="../papers/">Papers</a>
         </nav>
         <p class="footer-meta"><span data-current-year></span> StatePort. Your work, on your machine.</p>
       </div>

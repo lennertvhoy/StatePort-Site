@@ -4,21 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="StatePort keeps the plan and progress of AI-assisted work in plain files on your computer. Early alpha: one command installs it on Windows 11 with WSL2.">
+    <meta name="description" content="StatePort keeps AI-assisted work in plain files on your computer. Download unsigned Layer 9 Preview 1 (Linux and WSL2) or separate signed Alpha.26.">
     <meta name="theme-color" content="#0B132B">
     <meta name="color-scheme" content="light">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="StatePort">
-    <meta property="og:title" content="StatePort: AI-assisted work saved in files on your computer">
-    <meta property="og:description" content="StatePort keeps the plan and progress of AI-assisted work in plain files on your computer. Early alpha for Windows 11 with WSL2.">
+    <meta property="og:title" content="StatePort — AI-assisted work saved in files on your computer">
+    <meta property="og:description" content="StatePort keeps the plan and progress of AI-assisted work in plain files on your computer. Layer 9 Preview 1 (unsigned, Linux and Windows WSL2) and separate signed Alpha.26.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="StatePort overview card: AI-assisted work saved in files on your own computer, with the current release status.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="StatePort: AI-assisted work saved in files on your computer">
-    <meta name="twitter:description" content="StatePort keeps the plan and progress of AI-assisted work in plain files on your computer. Early alpha for Windows 11 with WSL2.">
+    <meta name="twitter:title" content="StatePort — AI-assisted work saved in files on your computer">
+    <meta name="twitter:description" content="StatePort keeps the plan and progress of AI-assisted work in plain files on your computer. Layer 9 Preview 1 (unsigned, Linux and Windows WSL2) and separate signed Alpha.26.">
     <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -91,11 +91,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="#overview">Product</a>
-        <a href="#how-it-works">How it works</a>
+        <a href="docs/layer9-preview.html">Layer 9</a>
+        <a href="catalog/">Catalog</a>
         <a href="docs/">Docs</a>
-        <a class="nav-download" href="download/">Download</a> <a class="nav-release" href="releases/">Release status</a>
-      <a href="papers/">Papers</a>
+        <a class="nav-download" href="download/">Download</a>
+        <a class="nav-release" href="releases/">Release status</a>
+        <a href="papers/">Papers</a>
       </nav>
     </header>
 
@@ -103,22 +104,33 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow">Early alpha · Windows 11 + WSL2 (Windows Subsystem for Linux 2)</p>
+            <p class="eyebrow">Linux and Windows 11 · Local browser app</p>
             <h1 id="hero-title" aria-label="StatePort. AI-assisted work, kept in files on your computer.">StatePort<span aria-hidden="true">AI-assisted work, kept in files on your computer.</span></h1>
-            <p class="hero-deck">StatePort keeps the plan and progress of AI-assisted work in plain files on your own computer. Changes wait for your approval, and a receipt records what was done.</p>
+            <p class="hero-deck">Run a study plan, a project handoff or a coding task in your browser. Review the proposed change, check the result and reopen the saved work later. The four starter apps need no model account.</p>
             <div class="hero-actions">
-              <a class="button" href="#journey">Follow the study example</a>
-              <a class="button button--quiet" href="download/">Install on Windows 11</a>
+              <a class="button" href="download/">Download StatePort</a>
+              <a class="button button--quiet" href="#journey">Follow the study example</a>
             </div>
 <!-- support-section-link:start -->
 
 <!-- support-section-link:end -->
-            <p class="availability"><strong>Alpha.26 has a one-line installer for Windows 11 + WSL2. Early alpha, <a href="#status">known limits below</a>.</strong> <a href="download/">Get the install command →</a></p>
+            <div class="sp-track-strip" role="group" aria-label="Available releases">
+              <div class="sp-track-chip">
+                <strong>Layer 9 Preview 1 (unsigned)</strong>
+                <span>Linux x86-64 native and Windows 11 with WSL2 Ubuntu 24.04. Browser app on 127.0.0.1 port 21780.</span>
+                <a href="download/#layer9-preview">Get Layer 9 Preview 1 →</a>
+              </div>
+              <div class="sp-track-chip sp-track-chip--signed">
+                <strong>Alpha.26 (signed, immutable)</strong>
+                <span>Separate earlier Windows 11 WSL2 release with its one-line installer and known limits below.</span>
+                <a href="download/#alpha26">View Alpha.26 guide →</a>
+              </div>
+            </div>
           </div>
 
           <figure class="hero-visual">
-            <a class="hero-gallery-link" href="assets/media/stateport-hero-preview.png?v=2026-09-05-2" data-prototype-gallery-item data-gallery-label="StatePort application overview" data-gallery-summary="StudyState Sample, showing study progress and a saved reflection." aria-label="Open the StatePort application overview image in the full-size gallery">
-              <img src="assets/media/stateport-hero-preview.png?v=2026-09-05-2" alt="StudyState Sample showing saved progress and a reflection." width="1280" height="800" decoding="async" loading="eager">
+            <a class="hero-gallery-link" href="assets/media/stateport-hero-preview.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="StatePort application overview" data-gallery-summary="StudyState Sample, showing study progress and a saved reflection." aria-label="Open the StatePort application overview image in the full-size gallery">
+              <img src="assets/media/stateport-hero-preview.png?v=2026-12-20-1" alt="StudyState Sample showing saved progress and a reflection." width="1280" height="800" decoding="async" loading="eager">
               <span class="prototype-frame-zoom">View full size <span aria-hidden="true">↗</span></span>
             </a>
             <figcaption>The sample app (StudyState, a study-plan template): a study plan with progress and a saved reflection.</figcaption>
@@ -128,9 +140,9 @@
 
       <section class="home-section" id="what-is-it" aria-labelledby="what-is-it-heading">
         <div class="audience-intro reveal">
-          <p class="section-kicker">Start here · 15 seconds</p>
-          <h2 class="section-heading" id="what-is-it-heading">Do you even need StatePort?</h2>
-          <p>Three names appear on this site. You can use the plain-file templates right now with zero installer.</p>
+          <p class="section-kicker">Three ways to get started</p>
+          <h2 class="section-heading" id="what-is-it-heading">Choose how to work</h2>
+          <p>Use a template in an editor, try a starter from the catalog or install the browser app to review changes and keep receipts.</p>
         </div>
         <div class="try-grid">
           <article class="try-card reveal">
@@ -139,15 +151,84 @@
             <p>The architectural pattern of keeping AI-assisted goals, decisions, and progress in plain Git files on your computer instead of inside a disposable chat window.</p>
           </article>
           <article class="try-card reveal">
-            <p class="try-step">02 / TEMPLATES (START HERE)</p>
-            <h3>ProjectState &amp; StudyState</h3>
-            <p>Standalone plain-file repositories you can clone on GitHub right now (<a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a>). No installer needed; use them with any editor or AI tool.</p>
+            <p class="try-step">02 / STARTERS &amp; CATALOG</p>
+            <h3>Open starter folders</h3>
+            <p>Browse the standalone <a href="catalog/">StatePort catalog</a> or clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> directly. They work in any editor with no installer.</p>
           </article>
           <article class="try-card reveal">
-            <p class="try-step">03 / LOCAL UI (EARLY ALPHA)</p>
+            <p class="try-step">03 / LOCAL BROWSER APP</p>
             <h3>StatePort</h3>
-            <p>This early-alpha browser interface for Windows 11 with WSL2 (about 3.8 GB on disk) that wraps those templates with sandboxed diff review, explicit approvals, receipts, and backups.</p>
+            <p>A local browser app that wraps plain-file starters with read checks, reviewed writes, receipts, and recovery. Layer 9 Preview 1 is an unsigned preview for Linux x86-64 and Windows 11 with WSL2. Alpha.26 is a separate signed release for Windows 11 with WSL2.</p>
           </article>
+        </div>
+      </section>
+
+      <section class="sp-release-band" id="layer9-preview" aria-labelledby="layer9-home-heading">
+        <div class="sp-release-inner">
+          <div class="sp-section-head">
+            <div>
+              <p class="section-kicker">New unsigned preview · 2026-12-20</p>
+              <h2 class="section-heading" id="layer9-home-heading">Layer 9 Preview 1</h2>
+            </div>
+            <p class="sp-section-lead">An additional unsigned release separate from the signed Alpha.26 Windows installer. Runs locally on Linux x86-64 or on Windows 11 with WSL2 (Windows Subsystem for Linux 2), Ubuntu 24.04, and systemd (the Linux service manager).</p>
+          </div>
+
+          <dl class="sp-spec-grid">
+            <div class="sp-spec-item">
+              <dt>Browser address</dt>
+              <dd><code>http://127.0.0.1:21780</code></dd>
+            </div>
+            <div class="sp-spec-item">
+              <dt>Local service ports</dt>
+              <dd>Loopback 21790 and 21791</dd>
+            </div>
+            <div class="sp-spec-item">
+              <dt>Included starters</dt>
+              <dd>4 local account-free starters plus study sample</dd>
+            </div>
+            <div class="sp-spec-item">
+              <dt>Signing status</dt>
+              <dd>Unsigned preview with SHA-256 checksums</dd>
+            </div>
+          </dl>
+
+          <div class="sp-split-grid">
+            <article class="sp-card sp-card--primary">
+              <p class="sp-card-eyebrow">Windows 11 x64 · WSL2 Ubuntu 24.04</p>
+              <h3>Layer 9 for Windows</h3>
+              <p>Install WSL2 with Ubuntu 24.04 and systemd, verify the ZIP file against SHA256SUMS, extract the archive, and run <code>Install-StatePort.cmd</code>.</p>
+              <div class="sp-card-actions">
+                <a class="button button--primary" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Windows.zip">Download Windows ZIP</a>
+                <a class="button button--outlined" href="download/#layer9-windows">Windows steps</a>
+              </div>
+            </article>
+
+            <article class="sp-card sp-card--primary">
+              <p class="sp-card-eyebrow">Linux x86-64 native</p>
+              <h3>Layer 9 for Linux</h3>
+              <p>Requires Python 3.11+, a systemd user session, Git, <code>uv</code> (Python package runner), Node 24+, and <code>npm</code>. Verify checksums, extract, and launch from the extracted folder.</p>
+              <div class="sp-cmd-box">
+                <span class="sp-cmd-label">Extracted directory</span>
+                <code>python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code>
+              </div>
+              <div class="sp-card-actions">
+                <a class="button button--primary" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Linux.zip">Download Linux ZIP</a>
+                <a class="button button--outlined" href="download/#layer9-linux">Linux steps</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="sp-callout">
+            <p><strong>What Layer 9 Preview 1 adds.</strong> Four local account-free starters with checks and a preview of each proposed change, a study sample, versioned goals, receipt search, exact work review and recheck, recovery, and state-only transfer to an independently approved fresh matching starter. Optional host or rootless Podman (container tool that runs without root) jobs use requested resources and exit when finished.</p>
+            <p><strong>Known boundaries.</strong> This preview is unsigned and separate from signed Alpha.26. No hardware minimum has been measured. The starters were tested on Linux and in a Windows 11 virtual machine. <a href="releases/#layer9-test">Read the test results</a> before using important data.</p>
+          </div>
+
+          <div class="sp-inline-links">
+            <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/SHA256SUMS">SHA256SUMS checksums</a>
+            <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Source.bundle">Source Git bundle</a>
+            <a href="catalog/">Open starter catalog</a>
+            <a href="download/#layer9-preview">Full Layer 9 download guide</a>
+          </div>
         </div>
       </section>
 
@@ -160,22 +241,22 @@
         <p class="prototype-gallery-intro reveal">These screens show the sample. A receipt records the change you approved. The reflection is your own account of what you learned. Click a screen to enlarge it, or <a href="docs/study-state.html#watch">watch the 72-second walkthrough</a>.</p>
         <div class="prototype-frames" role="group" aria-label="StudyState Sample journey screens">
           <figure class="reveal">
-            <a class="prototype-frame-link" href="assets/media/frame-conversation.png?v=2026-09-05-2" data-prototype-gallery-item data-gallery-label="Review a change" data-gallery-summary="Review the exact proposed activity change before approving it." aria-label="Open the change review screenshot in the full-size gallery">
-              <img src="assets/media/frame-conversation.png?v=2026-09-05-2" alt="Review the proposed activity change from not started to in progress." width="1280" height="800" loading="lazy" decoding="async">
+            <a class="prototype-frame-link" href="assets/media/frame-conversation.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Review a change" data-gallery-summary="Review the exact proposed activity change before approving it." aria-label="Open the change review screenshot in the full-size gallery">
+              <img src="assets/media/frame-conversation.png?v=2026-12-20-1" alt="Review the proposed activity change from not started to in progress." width="1280" height="800" loading="lazy" decoding="async">
               <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
             </a>
               <figcaption><span>01 / REVIEW</span><strong>Review a change</strong><p>Before: the activity is not started. Review and approve the change to in progress.</p></figcaption>
           </figure>
           <figure class="reveal">
-            <a class="prototype-frame-link" href="assets/media/frame-result.png?v=2026-09-05-2" data-prototype-gallery-item data-gallery-label="Inspect the receipt" data-gallery-summary="A receipt records the change applied to your study activity." aria-label="Open the applied change receipt in the full-size gallery">
-              <img src="assets/media/frame-result.png?v=2026-09-05-2" alt="Receipt showing the change applied to a study activity." width="1280" height="800" loading="lazy" decoding="async">
+            <a class="prototype-frame-link" href="assets/media/frame-result.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Inspect the receipt" data-gallery-summary="A receipt records the change applied to your study activity." aria-label="Open the applied change receipt in the full-size gallery">
+              <img src="assets/media/frame-result.png?v=2026-12-20-1" alt="Receipt showing the change applied to a study activity." width="1280" height="800" loading="lazy" decoding="async">
               <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
             </a>
               <figcaption><span>02 / SAVE</span><strong>Inspect the receipt</strong><p>After reviewing and saving a reflection, inspect the receipt to see what was applied.</p></figcaption>
           </figure>
           <figure class="reveal">
-            <a class="prototype-frame-link" href="assets/media/frame-mobile.png?v=2026-09-05-2" data-prototype-gallery-item data-gallery-label="Continue on a smaller screen" data-gallery-summary="StudyState Sample in a narrow layout, showing saved progress and a reflection." aria-label="Open the mobile screenshot in the full-size gallery">
-              <img src="assets/media/frame-mobile.png?v=2026-09-05-2" alt="StudyState Sample in a narrow layout, showing saved progress." width="390" height="844" loading="lazy" decoding="async">
+            <a class="prototype-frame-link" href="assets/media/frame-mobile.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Continue on a smaller screen" data-gallery-summary="StudyState Sample in a narrow layout, showing saved progress and a reflection." aria-label="Open the mobile screenshot in the full-size gallery">
+              <img src="assets/media/frame-mobile.png?v=2026-12-20-1" alt="StudyState Sample in a narrow layout, showing saved progress." width="390" height="844" loading="lazy" decoding="async">
               <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
             </a>
               <figcaption><span>03 / SMALL SCREEN</span><strong>Use the same clear view</strong><p>Your progress and reflections in a narrow layout, as on a phone.</p></figcaption>
@@ -185,10 +266,11 @@
 
       <section class="reader-paths" aria-labelledby="reader-paths-heading">
         <div class="reader-paths-intro"><p class="section-kicker">More</p><h2 id="reader-paths-heading">Where to read next</h2></div>
-        <div class="reader-path-grid">
+        <div class="sp-four-grid">
           <a class="reader-path" href="docs/study-state.html"><span class="path-number">01 / STUDYSTATE</span><h3>The study sample</h3><p>What StudyState is and what the sample does.</p><span class="path-link">Read about StudyState <span aria-hidden="true">→</span></span></a>
-          <a class="reader-path" href="docs/"><span class="path-number">02 / DOCS</span><h3>The docs</h3><p>Setup, privacy, templates, backup and troubleshooting.</p><span class="path-link">Open the docs <span aria-hidden="true">→</span></span></a>
-          <a class="reader-path" href="papers/"><span class="path-number">03 / PAPERS</span><h3>The idea behind it</h3><p>Stateware is my name for software that keeps its state in plain files you own, so you can change the AI tool without losing the work.</p><span class="path-link">Read the papers <span aria-hidden="true">→</span></span></a>
+          <a class="reader-path" href="catalog/"><span class="path-number">02 / CATALOG</span><h3>Starter catalog</h3><p>Standalone starter folders published in StatePort-Catalog v1.0.0.</p><span class="path-link">Browse the catalog <span aria-hidden="true">→</span></span></a>
+          <a class="reader-path" href="docs/"><span class="path-number">03 / DOCS</span><h3>The docs</h3><p>Setup, privacy, templates, backup and troubleshooting.</p><span class="path-link">Open the docs <span aria-hidden="true">→</span></span></a>
+          <a class="reader-path" href="papers/"><span class="path-number">04 / PAPERS</span><h3>The idea behind it</h3><p>Plain-file architecture papers explaining why the saved folder outlives any chat tool.</p><span class="path-link">Read the papers <span aria-hidden="true">→</span></span></a>
         </div>
       </section>
 
@@ -257,9 +339,9 @@
 
       <section class="home-section try-section" id="try" aria-labelledby="try-heading">
         <div class="audience-intro reveal">
-          <p class="section-kicker">Try it</p>
-          <h2 class="section-heading" id="try-heading">Install it with one command.</h2>
-          <p>StatePort Alpha.26 is an early alpha. If you have a Windows 11 computer with WSL2 and Ubuntu 24.04, you can install it with one command. Use a test machine and test data only.</p>
+          <p class="section-kicker">Separate signed release · Alpha.26</p>
+          <h2 class="section-heading" id="try-heading">Install Alpha.26 with one command.</h2>
+          <p>This one-line installer is only for the separate signed Windows 11 WSL2 Alpha.26 release. It does not install Layer 9 Preview 1 or include preview features. Use a test machine and test data only.</p>
         </div>
         <div class="try-grid">
           <article class="try-card reveal">
@@ -427,7 +509,7 @@
 
         <div class="prototype-gallery-viewport">
           <button class="prototype-gallery-control prototype-gallery-control--previous" type="button" data-prototype-gallery-previous aria-label="Show previous screenshot"><span aria-hidden="true">←</span></button>
-          <img class="prototype-gallery-image" data-prototype-gallery-image alt="" width="1280" height="800">
+          <img class="prototype-gallery-image" decoding="async" loading="lazy" data-prototype-gallery-image src="assets/media/stateport-hero-preview.png?v=2026-12-20-1" alt="" width="1280" height="800">
           <button class="prototype-gallery-control prototype-gallery-control--next" type="button" data-prototype-gallery-next aria-label="Show next screenshot"><span aria-hidden="true">→</span></button>
         </div>
 
@@ -470,7 +552,10 @@
           <p><strong>StatePort</strong>AI-assisted work, saved in files on your computer.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="download/">Download</a>
+          <a href="catalog/">Catalog</a>
           <a href="docs/">Docs</a>
+          <a href="papers/">Papers</a>
           <a href="releases/">Release status</a>
           <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Report a problem<span class="sr-only"> (opens in a new tab)</span></a>
 <!-- support-footer-link:start -->

@@ -1,0 +1,16 @@
+flowchart LR
+    accTitle: Three separate public StatePort tracks
+    accDescr: Plain-file templates work without StatePort. Signed Alpha.26 is the immutable Windows 11 WSL2 release. Unsigned Layer 9 Preview 1 is a separate release for native Linux x86-64 and Windows 11 x64 via WSL2 with Ubuntu 24.04 and systemd.
+    subgraph T3["Track 3 · Unsigned preview"]
+        direction LR
+        layer9["Layer 9 Preview 1"] -->|"Linux zip"| l9Linux["Linux x86-64 native"]
+        layer9 -->|"Windows zip"| l9Win["Win 11 WSL2 Ubuntu 24.04 + systemd"]
+    end
+    subgraph T2["Track 2 · Signed release"]
+        direction LR
+        alpha26["Alpha.26 (immutable)"] -->|"published installer"| a26Target["Windows 11 WSL2 Ubuntu 24.04"]
+    end
+    subgraph T1["Track 1 · Plain files"]
+        direction LR
+        templates["Standalone templates"] -->|"clone directly"| noHost["No host required"]
+    end

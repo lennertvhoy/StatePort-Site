@@ -54,3 +54,7 @@ both sampling series, console capture).
   human logon was not performed, and the site status text does not claim one.
 - Windows reboot survival is explicitly not yet measured; the status text says so.
 - The measurement host is a KVM guest, truthfully recorded as such everywhere.
+
+## Separate Layer 9 preview
+
+The [Layer 9 Preview 1 check record](layer9-preview-1.md) covers the additional unsigned Linux and Windows packages. The Alpha.26 results above remain tied to its signed release.

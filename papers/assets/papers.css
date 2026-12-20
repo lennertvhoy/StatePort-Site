@@ -1,74 +1,461 @@
 /* Papers reading room: styles for papers/index.html and the paper pages.
    Loaded after the shared site styles; adds no scripts and no remote resources. */
 
-/* Featured paper card on the index */
-.paper-edition--primary {
-  margin: 1.5rem 0 2rem;
-  padding: clamp(1.4rem, 3vw, 2.1rem);
-  border: 2px solid var(--ink);
+/* Visibility helpers for screen versus print editions */
+.paper-print-only,
+.paper-print-cover {
+  display: none;
+}
+
+/* Reading room grid and edition cards */
+.paper-collection {
+  display: grid;
+  gap: 1.4rem;
+  margin: 1.4rem 0 2rem;
+}
+
+.paper-edition {
+  padding: clamp(1.3rem, 2.8vw, 2rem);
+  border: 1px solid var(--line);
   background: #fffdf7;
 }
-.paper-edition--primary h3 {
-  max-width: 24ch;
-  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
-  line-height: 1.08;
+
+.paper-edition--primary {
+  border: 2px solid var(--ink);
 }
-.paper-edition--primary .paper-summary {
-  max-width: 38rem;
-  font-size: 1.08rem;
+
+.paper-edition--secondary {
+  border: 1.5px solid var(--blue-deep);
+  background: #fbf8f2;
 }
+
+.paper-edition h3 {
+  max-width: 28ch;
+  margin-top: 0.45rem;
+  font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+  line-height: 1.12;
+}
+
+.paper-edition .paper-summary {
+  max-width: 44rem;
+  font-size: 1.05rem;
+}
+
+.paper-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 0.7rem;
+}
+
+.paper-status-badge {
+  display: inline-block;
+  padding: 0.22rem 0.6rem;
+  border: 1px solid currentColor;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.paper-status-badge--preview {
+  color: var(--iris-paper);
+  background: var(--iris-soft);
+}
+
+.paper-status-badge--idea {
+  color: var(--blue-deep);
+  background: rgba(36, 69, 116, 0.08);
+}
+
+.paper-status-badge--alpha {
+  color: var(--gold-paper);
+  background: var(--gold-soft);
+}
+
+.paper-status-badge--history {
+  color: var(--muted);
+  background: var(--paper-deep);
+}
+
 .prose .paper-facts {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1.3rem;
-  margin: 1.1rem 0;
+  margin: 1rem 0;
   padding: 0;
   list-style: none;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.76rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
 .prose .paper-facts li {
   margin: 0;
   padding: 0;
 }
+
 .prose .paper-facts li::before {
   content: none;
 }
+
 .paper-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.25rem 0;
+  gap: 0.65rem;
+  margin: 1.2rem 0 0.6rem;
 }
+
 .paper-actions .button {
   margin: 0;
+}
+
+.edition-note {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+/* Top format and download bar inside individual paper pages */
+.paper-format-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.75rem;
+  margin: 0 0 1.4rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  background: #fffdf7;
+}
+
+.paper-format-label {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-right: 0.25rem;
+}
+
+.paper-format-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.paper-format-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.15rem;
+  padding: 0.32rem 0.72rem;
+  border: 1px solid var(--blue-deep);
+  background: #fffdf7;
+  color: var(--blue-deep);
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.paper-format-link:hover {
+  background: rgba(24, 50, 84, 0.08);
+  color: var(--blue-deep);
+}
+
+.paper-format-link[aria-current="page"] {
+  background: var(--blue-deep);
+  color: #ffffff;
+}
+
+.paper-format-link[aria-current="page"]:hover {
+  background: #102440;
+  color: #ffffff;
+}
+
+.paper-format-link:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 2px;
+}
+
+/* Companion context banner, source notes, and collapsible TOC */
+.paper-edition-note {
+  margin: 1.2rem 0 1.6rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue-deep);
+  background: var(--paper-deep);
+}
+
+.paper-edition-note--historical {
+  border-left-color: var(--gold-paper);
+  background: #f6efe3;
+}
+
+.paper-edition-note p {
+  margin: 0.35rem 0;
+  font-size: 0.97rem;
+}
+
+.paper-edition-note p:first-child {
+  margin-top: 0;
+}
+
+.paper-edition-note p:last-child {
+  margin-bottom: 0;
+}
+
+.paper-source-note {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--ink);
+  background: #f8f5ef;
+}
+
+.paper-source-note h3 {
+  margin-top: 0;
+  margin-bottom: 0.45rem;
+  font-size: 1.08rem;
+}
+
+.paper-source-note p,
+.paper-source-note li {
+  font-size: 0.94rem;
+}
+
+.paper-source-note p:last-child,
+.paper-source-note ul:last-child {
+  margin-bottom: 0;
+}
+
+.paper-toc {
+  margin: 1.2rem 0 1.8rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  background: #fffdf7;
+}
+
+.paper-toc summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink);
+  list-style-position: inside;
+}
+
+.paper-toc summary:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 3px;
+}
+
+.paper-toc ol {
+  margin: 0.75rem 0 0;
+  padding-left: 0;
+  list-style: none;
+  columns: 1;
+}
+
+.paper-toc li {
+  margin: 0.25rem 0;
+  break-inside: avoid;
+}
+
+@media (min-width: 720px) {
+  .paper-toc--columns ol {
+    columns: 2;
+    column-gap: 2rem;
+  }
 }
 
 /* Reading-time line under the paper title */
 .article-hero .paper-hero-meta {
   margin-top: 1rem;
-  color: #c8d3e7;
+  color: #dbe4f3;
   font-family: var(--mono);
   font-size: 0.78rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
 .article-hero .paper-hero-meta a {
   color: inherit;
+  text-decoration: underline;
 }
 
-/* On a phone, lead with the paper: the header menu already covers navigation */
+/* Citation box and afterword panel */
+.paper-citation {
+  margin: 1.2rem 0;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.paper-citation p {
+  margin: 0.25rem 0;
+}
+
+.paper-citation p:first-child {
+  margin-top: 0;
+}
+
+.paper-citation p:last-child {
+  margin-bottom: 0;
+}
+
+.paper-afterword {
+  margin-top: 2.5rem;
+  padding: 1.35rem 1.4rem;
+  border-top: 2px solid var(--ink);
+  background: #fffdf7;
+}
+
+.paper-afterword h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}
+
+/* Cross-link cards */
+.paper-crosslinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1.2rem 0;
+}
+
+.paper-crosslinks a {
+  display: block;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--line);
+  background: #fffdf7;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.paper-crosslinks a:hover,
+.paper-crosslinks a:focus-visible {
+  border-color: var(--blue-deep);
+  color: var(--blue-deep);
+}
+
+.paper-crosslinks strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.paper-crosslinks span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+/* Diagram framing for clear contrast, scrolling, and print legibility */
+.paper-prose .paper-diagram {
+  margin: 1.8rem 0;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  background: #fffdf7;
+}
+
+.paper-prose .paper-diagram-scroll {
+  overflow-x: auto;
+  padding: 0.25rem;
+}
+
+.paper-prose .paper-diagram-scroll img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.paper-prose .paper-diagram-scroll:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 3px;
+}
+
+.paper-prose .paper-diagram figcaption {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.paper-prose .paper-diagram-links {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+/* Long loopback URLs, filenames, and hashes wrap cleanly on narrow viewports */
+.paper-prose code,
+.prose code,
+.paper-prose a,
+.prose a {
+  overflow-wrap: anywhere;
+}
+
+.paper-prose .paper-table-wrap {
+  overflow-x: auto;
+  margin: 1.2rem 0;
+}
+
+.paper-prose .paper-table-wrap:focus-visible {
+  outline: 3px solid var(--blue-deep);
+  outline-offset: 3px;
+}
+
+.paper-prose .paper-table-wrap table {
+  margin: 0;
+}
+
+.paper-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.95rem;
+}
+
+.paper-prose th,
+.paper-prose td {
+  padding: 0.65rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.paper-prose th {
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Subtle horizontal spacing for compact definition/release links */
+.paper-artifact-list li {
+  margin-bottom: 0.65rem;
+}
+
+/* On a phone, lead with the paper and stack tables cleanly */
 @media (max-width: 800px) {
   .doc-sidebar--wide-only {
     display: none;
   }
 }
 
-/* Tables in the papers: stack into readable rows on a phone */
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .paper-prose table,
   .paper-prose tbody,
   .paper-prose tr,
@@ -76,6 +463,7 @@
     display: block;
     width: 100%;
   }
+
   .paper-prose thead {
     position: absolute;
     width: 1px;
@@ -84,51 +472,780 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
+
   .paper-prose tr {
-    margin: 0 0 1rem;
-    padding: 0.9rem 0;
+    margin: 0 0 0.9rem;
+    padding: 0.75rem 0;
     border-top: 1px solid var(--line);
+    border-bottom: 0;
   }
+
   .paper-prose td {
-    padding: 0.15rem 0;
+    padding: 0.2rem 0;
     border: 0;
   }
+
   .paper-prose td:first-child {
     font-weight: 700;
   }
-  /* Stacked tables lose their header row on a phone; name each column from its data-label. */
+
+  /* Stacked tables lose their header row on a phone, so name each column from data-label. */
   .paper-prose td[data-label]::before {
-    content: attr(data-label) ": ";
+    content: attr(data-label) " ";
+    display: block;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.74rem;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 }
 
+/* Print / Chromium PDF styling */
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+  @bottom-left {
+    content: "StatePort Papers  ·  lennertvhoy.github.io/StatePort-Site/papers/";
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 7pt;
+    color: #4a5368;
+    border-top: 0.5pt solid #cbd2df;
+    padding-top: 3pt;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 7pt;
+    color: #252433;
+    border-top: 0.5pt solid #cbd2df;
+    padding-top: 3pt;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+}
+
+@page local-impl {
+  @top-left {
+    content: "From Stateware Design to Local Execution";
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 7.2pt;
+    font-weight: 600;
+    color: #4a5368;
+    border-bottom: 0.5pt solid #cbd2df;
+    padding-bottom: 3pt;
+    margin-bottom: 5pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  @top-right {
+    content: "VERSION 1.0  ·  20 DEC 2026";
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 6.8pt;
+    letter-spacing: 0.04em;
+    color: #4a5368;
+    border-bottom: 0.5pt solid #cbd2df;
+    padding-bottom: 3pt;
+    margin-bottom: 5pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+}
+
+@page whitepaper-v2 {
+  @top-left {
+    content: "Stateware: State as the Application Boundary";
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 7.2pt;
+    font-weight: 600;
+    color: #4a5368;
+    border-bottom: 0.5pt solid #cbd2df;
+    padding-bottom: 3pt;
+    margin-bottom: 5pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  @top-right {
+    content: "VERSION 2.0  ·  HISTORICAL (22 OCT 2026)";
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 6.8pt;
+    letter-spacing: 0.04em;
+    color: #4a5368;
+    border-bottom: 0.5pt solid #cbd2df;
+    padding-bottom: 3pt;
+    margin-bottom: 5pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+}
+
+@page papers-index {
+  @top-left {
+    content: "StatePort Papers Reading Room";
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 7.2pt;
+    font-weight: 600;
+    color: #4a5368;
+    border-bottom: 0.5pt solid #cbd2df;
+    padding-bottom: 3pt;
+    margin-bottom: 5pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  @top-right {
+    content: "INDEX  ·  20 DEC 2026";
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 6.8pt;
+    letter-spacing: 0.04em;
+    color: #4a5368;
+    border-bottom: 0.5pt solid #cbd2df;
+    padding-bottom: 3pt;
+    margin-bottom: 5pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+}
+
+@page local-impl:first {
+  margin: 15mm 16mm 15mm 16mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+@page whitepaper-v2:first {
+  margin: 15mm 16mm 15mm 16mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
+@page :first {
+  margin: 15mm 16mm 15mm 16mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
 @media print {
-  .skip-link {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body[data-paper="local-impl-v1"] {
+    page: local-impl;
+  }
+
+  body[data-paper="whitepaper-v2"] {
+    page: whitepaper-v2;
+  }
+
+  body[data-paper="papers-index"] {
+    page: papers-index;
+  }
+
+  .skip-link,
+  .lvh-eco-bar,
+  .lvh-eco-footer,
+  .site-header,
+  .site-footer,
+  .doc-sidebar,
+  .paper-actions,
+  .inline-actions,
+  .paper-format-bar,
+  .paper-diagram-links,
+  .paper-screen-only,
+  .audio-companion,
+  .audio-controls,
+  .audio-seek-row,
+  .audio-status,
+  .audio-chapters,
+  .nav-toggle {
     display: none !important;
   }
+
+  .paper-print-only {
+    display: block !important;
+  }
+
+  body.article-page {
+    background: #ffffff !important;
+    color: #141926 !important;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 9.4pt !important;
+    line-height: 1.46 !important;
+  }
+
+  /* Hide web hero on individual papers because the print cover replaces it */
+  body.paper-has-cover .article-hero {
+    display: none !important;
+  }
+
+  /* Cover page */
+  .paper-print-cover {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 255mm;
+    padding: 10mm 2mm 4mm;
+    border-top: 6pt solid #183254;
+    background: #ffffff;
+    color: #101b37;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .paper-cover-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 7mm;
+    border-bottom: 0.75pt solid #cbd2df;
+  }
+
+  .paper-cover-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 10.5pt;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #101b37;
+  }
+
+  .paper-cover-brand img {
+    width: 34pt;
+    height: 34pt;
+    display: block;
+  }
+
+  .paper-cover-edition {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 7.4pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #183254;
+  }
+
+  .paper-cover-main {
+    margin: auto 0;
+    padding: 12mm 0 10mm;
+  }
+
+  .paper-cover-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 6mm;
+  }
+
+  .paper-cover-kicker {
+    margin: 0 0 3.5mm;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4a5368;
+  }
+
+  .paper-cover-title {
+    margin: 0;
+    font-family: Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia, serif;
+    font-size: 30pt;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #101b37;
+    max-width: 17ch;
+  }
+
+  .paper-cover-subtitle {
+    margin: 6mm 0 0;
+    max-width: 44ch;
+    font-size: 12pt;
+    line-height: 1.48;
+    color: #2c364d;
+  }
+
+  .paper-cover-notice {
+    margin: 10mm 0 0;
+    padding: 4.5mm 5.5mm;
+    border-left: 3pt solid #183254;
+    background: #f2f5fa;
+    color: #18233a;
+    font-size: 9pt;
+    line-height: 1.46;
+  }
+
+  .paper-cover-notice--historical {
+    border-left-color: #6c3e08;
+    background: #f7f1e6;
+  }
+
+  .paper-cover-notice p {
+    margin: 0;
+  }
+
+  .paper-cover-notice p + p {
+    margin-top: 2.5mm;
+  }
+
+  .paper-cover-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4mm 8mm;
+    margin: 0;
+    padding-top: 6mm;
+    border-top: 1pt solid #183254;
+    font-size: 8.3pt;
+    line-height: 1.4;
+  }
+
+  .paper-cover-meta dt {
+    margin: 0 0 0.8mm;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4a5368;
+  }
+
+  .paper-cover-meta dd {
+    margin: 0;
+    color: #141926;
+    overflow-wrap: anywhere;
+  }
+
+  .paper-cover-meta .paper-cover-meta-wide {
+    grid-column: 1 / -1;
+  }
+
+  /* Hero styling when printed without a separate cover (papers/index.html) */
+  .article-hero {
+    padding: 0 0 1rem !important;
+    background: #ffffff !important;
+    color: #101b37 !important;
+    border-bottom: 1.5pt solid #183254;
+  }
+
+  .article-hero h1,
+  .article-hero p,
   .breadcrumbs,
   .breadcrumbs a,
   .breadcrumbs [aria-current="page"],
   .breadcrumbs li + li::before,
+  .article-hero .document-kicker,
   .article-hero .paper-hero-meta,
   .article-hero .paper-hero-meta a {
-    color: #000;
+    color: #101b37 !important;
   }
-  .paper-edition--primary {
-    border-width: 1px;
+
+  .article-shell,
+  .article-shell--docs-overview {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
-  .paper-actions,
-  .inline-actions {
+
+  /* Clear site.css max-width constraints so prose, headings, and notices use full A4 measure */
+  .prose,
+  .paper-prose,
+  .paper-prose > *,
+  .paper-prose h2,
+  .paper-prose h3,
+  .paper-prose h4,
+  .paper-prose p,
+  .paper-prose ul,
+  .paper-prose ol,
+  .paper-prose li,
+  .paper-prose dl,
+  .paper-prose blockquote,
+  .paper-prose .notice,
+  .paper-prose .paper-edition-note,
+  .paper-prose .paper-source-note,
+  .paper-prose .paper-citation,
+  .paper-prose .paper-afterword {
+    max-width: none !important;
+  }
+
+  .prose,
+  .paper-prose {
+    width: 100% !important;
+    font-size: 9.4pt !important;
+    line-height: 1.46 !important;
+  }
+
+  .paper-prose p,
+  .paper-prose li,
+  .paper-prose dd,
+  .paper-prose dt {
+    font-size: 9.4pt !important;
+    line-height: 1.46 !important;
+    orphans: 3;
+    widows: 3;
+    color: #141926 !important;
+  }
+
+  .paper-prose p {
+    margin: 0.52em 0 !important;
+  }
+
+  .paper-prose ul,
+  .paper-prose ol {
+    margin: 0.45em 0 0.65em !important;
+    padding-left: 1.25rem !important;
+  }
+
+  .paper-prose li {
+    margin: 0.24em 0 !important;
+  }
+
+  .paper-prose a {
+    color: #183254 !important;
+    font-weight: inherit !important;
+    text-decoration-thickness: 0.6pt;
+    text-underline-offset: 0.14em;
+  }
+
+  .paper-prose h2 {
+    margin-top: 1.35em !important;
+    margin-bottom: 0.45em !important;
+    padding-bottom: 2.5pt !important;
+    border-bottom: 0.75pt solid #cbd2df !important;
+    font-family: Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia, serif;
+    font-size: 13.8pt !important;
+    line-height: 1.2 !important;
+    color: #101b37 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .paper-prose h3 {
+    margin-top: 1.05em !important;
+    margin-bottom: 0.28em !important;
+    font-family: Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia, serif;
+    font-size: 10.9pt !important;
+    line-height: 1.24 !important;
+    color: #101b37 !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .paper-prose h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .paper-prose blockquote {
+    margin: 0.75em 0 !important;
+    padding: 0.48em 0.85em !important;
+    border-left: 2.5pt solid #183254 !important;
+    background: #f5f7fb !important;
+    color: #101b37 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .paper-prose code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 8.1pt !important;
+    background: #f2f4f8;
+    padding: 0.4pt 2pt;
+    border-radius: 2pt;
+  }
+
+  /* Table of contents displayed cleanly in print without duplicate numbering */
+  .paper-toc {
+    display: block !important;
+    margin: 0 0 1.2rem !important;
+    padding: 0.7rem 0.95rem !important;
+    border: 0.75pt solid #b8c1d1 !important;
+    background: #f8f9fc !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .paper-toc summary {
+    display: block;
+    list-style: none;
+    margin-bottom: 0.45rem;
+    padding-bottom: 0.28rem;
+    border-bottom: 0.5pt solid #cbd2df;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 7.6pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #101b37;
+  }
+
+  .paper-toc summary::-webkit-details-marker {
     display: none;
   }
-  .paper-prose h2,
-  .paper-prose h3 {
-    break-after: avoid;
+
+  .paper-toc ol {
+    margin: 0 !important;
+    padding-left: 0 !important;
+    list-style: none !important;
+    columns: 2;
+    column-gap: 1.5rem;
+    font-size: 8.4pt !important;
+    line-height: 1.48 !important;
   }
-  .paper-prose figure,
-  .paper-prose table,
+
+  .paper-toc li {
+    margin: 0.16rem 0 !important;
+    font-size: 8.4pt !important;
+    break-inside: avoid;
+  }
+
+  .paper-toc a {
+    color: #101b37 !important;
+    text-decoration: none;
+  }
+
+  .paper-toc--print-page {
+    margin-top: 3mm !important;
+    padding: 5.5mm 6mm !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .paper-section-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  /* Editorial panels */
+  .notice,
+  .paper-edition,
+  .paper-edition--primary,
+  .paper-edition--secondary,
+  .paper-edition-note,
+  .paper-source-note,
+  .paper-citation,
+  .paper-afterword {
+    width: 100% !important;
+    background: #f8f9fc !important;
+    border: 0.6pt solid #b8c1d1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .paper-edition-note,
+  .notice {
+    margin: 0.7rem 0 !important;
+    border-left: 2.5pt solid #183254 !important;
+    padding: 0.55rem 0.8rem !important;
+    font-size: 8.5pt !important;
+    line-height: 1.42 !important;
+  }
+
+  .paper-edition-note p,
+  .notice p {
+    font-size: 8.5pt !important;
+    line-height: 1.42 !important;
+  }
+
+  .paper-edition-note--historical {
+    background: #f8f3ea !important;
+    border-left-color: #6c3e08 !important;
+  }
+
+  .paper-source-note {
+    margin: 1rem 0 0 !important;
+    background: #f6f4ef !important;
+    border-left: 2.5pt solid #252433 !important;
+    padding: 0.6rem 0.85rem !important;
+  }
+
+  .paper-source-note p,
+  .paper-source-note li {
+    font-size: 8.2pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .paper-source-note h3 {
+    margin-top: 0 !important;
+    font-size: 10pt !important;
+  }
+
+  .paper-citation {
+    margin: 0.65rem 0 !important;
+    font-size: 7.7pt !important;
+    line-height: 1.44 !important;
+    padding: 0.55rem 0.8rem !important;
+  }
+
+  .paper-citation p {
+    font-size: 7.7pt !important;
+    line-height: 1.44 !important;
+    margin: 0.18rem 0 !important;
+  }
+
+  .paper-afterword {
+    margin-top: 1.1rem !important;
+    padding: 0.7rem 0.9rem !important;
+    border-top: 1.5pt solid #183254 !important;
+  }
+
+  .paper-afterword h2 {
+    margin-top: 0 !important;
+    margin-bottom: 0.45rem !important;
+    font-size: 11.8pt !important;
+    border-bottom: 0 !important;
+  }
+
+  .paper-status-badge {
+    background: #ffffff !important;
+    color: #101b37 !important;
+    border: 0.6pt solid #183254 !important;
+    font-size: 6.6pt;
+  }
+
+  .paper-crosslinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.4rem;
+    margin: 0.55rem 0 0;
+  }
+
+  .paper-crosslinks a {
+    padding: 0.4rem 0.55rem;
+    border: 0.5pt solid #cbd2df;
+    background: #ffffff !important;
+    font-size: 8pt;
+    break-inside: avoid;
+  }
+
+  .paper-crosslinks span {
+    font-size: 7.4pt;
+    color: #45475a;
+  }
+
+  /* Diagrams fitted cleanly on a single A4 page with caption */
+  .paper-prose .paper-diagram {
+    margin: 0.85rem 0 !important;
+    padding: 0.45rem !important;
+    border: 0.6pt solid #cbd2df !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .paper-prose .paper-diagram-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .paper-prose .paper-diagram-scroll img {
+    display: block;
+    width: auto !important;
+    max-width: 100% !important;
+    max-height: 11.8cm !important;
+    height: auto !important;
+    margin: 0 auto;
+    box-shadow: none !important;
+  }
+
+  .paper-prose .paper-diagram figcaption {
+    margin-top: 0.4rem;
+    padding-top: 0.3rem;
+    border-top: 0.5pt solid #d4dae5;
+    font-size: 8pt;
+    line-height: 1.36;
+    color: #141926 !important;
+  }
+
+  /* Tables: allow long tables to flow across pages while keeping rows intact */
+  .paper-prose .paper-table-wrap {
+    overflow: visible !important;
+    margin: 0.65rem 0 !important;
+  }
+
+  .paper-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.55rem 0 !important;
+    font-size: 8pt !important;
+    line-height: 1.36 !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .paper-prose thead {
+    display: table-header-group;
+  }
+
   .paper-prose tr {
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .paper-prose th {
+    background: #eef2f8 !important;
+    color: #101b37 !important;
+    border-top: 0.75pt solid #183254;
+    border-bottom: 1pt solid #183254;
+    padding: 0.36rem 0.45rem !important;
+    font-size: 7.4pt !important;
+    font-weight: 700;
+  }
+
+  .paper-prose td {
+    border-bottom: 0.5pt solid #d0d7e3;
+    padding: 0.36rem 0.45rem !important;
+    font-size: 8pt !important;
+    line-height: 1.36 !important;
+    color: #141926 !important;
+  }
+
+  /* Override stacked mobile tables if viewport happens to be narrow */
+  .paper-prose thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
+  /* Clean external URL annotations in print (avoiding duplicate printed URLs) */
+  .prose a[href^="http"]::after,
+  .paper-prose a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 6.6pt;
+    color: #4a5368;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .paper-prose a[data-print-url="off"]::after,
+  .paper-prose .paper-citation a::after,
+  .paper-prose .paper-crosslinks a::after,
+  .paper-prose .paper-print-cover a::after,
+  .paper-prose .paper-toc a::after,
+  .paper-prose .paper-diagram-links a::after {
+    content: none !important;
   }
 }

@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Install StatePort Alpha.26 on Windows 11 with WSL2 and Ubuntu 24.04 with one command. Prerequisites, what it asks, known limits, and how to report problems.">
+    <meta name="description" content="Download StatePort Layer 9 Preview 1 (unsigned, Linux x86-64 and Windows 11 WSL2 Ubuntu 24.04) or install the separate signed Alpha.26 Windows release.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
-    <meta property="og:title" content="Download StatePort Alpha.26">
-    <meta property="og:description" content="One command installs StatePort Alpha.26 on Windows 11 with WSL2 and Ubuntu 24.04. Early alpha: prerequisites, known limits, and how to report problems.">
+    <meta property="og:title" content="Download StatePort — Layer 9 Preview 1 and Alpha.26">
+    <meta property="og:description" content="Direct downloads for unsigned Layer 9 Preview 1 (Linux x86-64 and Windows 11 WSL2) plus the separate signed Alpha.26 Windows installer.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/download/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -25,15 +25,15 @@
     <link rel="manifest" href="../site.webmanifest">
     <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
     <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
-    <title>Download StatePort Alpha.26</title>
+    <title>Download StatePort — Layer 9 Preview 1 and Alpha.26</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Download StatePort Alpha.26",
-        "description": "Install steps, prerequisites, known limits, and how to report problems for StatePort Alpha.26 on Windows 11 with WSL2.",
+        "name": "Download StatePort — Layer 9 Preview 1 and Alpha.26",
+        "description": "Direct downloads, prerequisites, checksums, and known limits for unsigned StatePort Layer 9 Preview 1 and the separate signed Alpha.26 Windows release.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/download/",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-20",
         "inLanguage": "en"
       }
     </script>
@@ -88,9 +88,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="../docs/layer9-preview.html">Layer 9</a>
+        <a href="../catalog/">Catalog</a>
         <a href="../docs/">Docs</a>
-        <a class="nav-download" href="../download/" aria-current="page">Download</a> <a class="nav-release" href="../releases/">Release status</a>
-      <a href="../papers/">Papers</a>
+        <a class="nav-download" href="../download/" aria-current="page">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
       </nav>
     </header>
 
@@ -99,9 +102,14 @@
         <span id="alpha16"></span>
         <div class="article-hero-inner">
           <p class="document-kicker">Download</p>
-          <h1 id="download-title">Install StatePort Alpha.26</h1>
-          <p>One command installs StatePort on Windows 11 with WSL2 and Ubuntu 24.04. It sets up a web interface, an API, a background worker, storage and a sandbox where work runs.</p>
-          <p><strong>Alpha.26 installs on Windows 11 with WSL2 and Ubuntu 24.04. It is an early alpha with known limits, listed below.</strong></p>
+          <h1 id="download-title">Download StatePort</h1>
+          <p>Get the unsigned Layer 9 Preview 1 for Linux x86-64 or Windows 11 x64 with Windows Subsystem for Linux 2 (WSL2) and Ubuntu 24.04. Each download includes the four starters.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Windows.zip">Windows 11 ZIP</a>
+            <a class="button button--quiet" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Linux.zip">Linux ZIP</a>
+            <a class="button button--quiet" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/SHA256SUMS">Checksums</a>
+          </div>
+          <p>Looking for the <a href="#alpha26">signed Alpha.26 installer</a>? It uses different files and instructions.</p>
           <p>Found a bug or have feedback? <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue<span class="sr-only"> (opens in a new tab)</span></a>.</p>
         </div>
       </section>
@@ -110,22 +118,143 @@
         <aside class="doc-sidebar" aria-label="Download sections">
           <h2>Download</h2>
           <nav>
-            <a href="#current-release" aria-current="page">What to expect</a>
-            <a href="#status">Tested and not tested</a>
-            <a href="#requirements">Before you start</a>
-            <a href="#dry-run">Dry run (optional)</a>
-            <a href="#install">Install</a>
-            <a href="#after-install">After installation</a>
+            <a href="#layer9-preview" aria-current="page">Layer 9 Preview 1</a>
+            <a href="#layer9-windows">Layer 9 on Windows</a>
+            <a href="#layer9-linux">Layer 9 on Linux</a>
+            <a href="#alpha26">Alpha.26 (signed)</a>
+            <a href="#status">Alpha.26 test status</a>
+            <a href="#requirements">Alpha.26 prerequisites</a>
+            <a href="#dry-run">Alpha.26 dry run</a>
+            <a href="#install">Alpha.26 install</a>
+            <a href="#after-install">After Alpha.26 install</a>
             <a href="#wsl-behaviour">Closing WSL windows</a>
-            <a href="#stop">Stop or remove</a>
+            <a href="#stop">Stop or remove Alpha.26</a>
             <a href="#report">Report a problem</a>
             <a href="#release-files">Technical release files</a>
             <a href="#older-releases">Older releases</a>
+            <a href="../catalog/">Starter catalog</a>
+            <a href="../papers/">Papers</a>
             <a href="../releases/">Release status</a>
           </nav>
         </aside>
 
         <article class="prose release-overview" data-no-toc>
+          <section id="layer9-preview" aria-labelledby="layer9-preview-heading">
+            <div class="sp-badge-row">
+              <span class="sp-badge sp-badge--preview">Unsigned preview</span>
+              <span class="sp-badge sp-badge--neutral">Status date 2026-12-20</span>
+              <span class="sp-badge sp-badge--neutral">Linux x86-64 and Windows 11 WSL2</span>
+            </div>
+            <h2 id="layer9-preview-heading">Layer 9 Preview 1 (unsigned)</h2>
+            <p>Start with a local app or import a template. Inspect proposed changes before saving, open the exact receipt later and restore a backup as a new copy. To move a starter’s saved data, install the same starter version on the destination and review the transfer there.</p>
+
+            <dl class="sp-spec-grid">
+              <div class="sp-spec-item">
+                <dt>Browser UI</dt>
+                <dd><code>http://127.0.0.1:21780</code></dd>
+              </div>
+              <div class="sp-spec-item">
+                <dt>Service ports</dt>
+                <dd>Loopback 21790 and 21791</dd>
+              </div>
+              <div class="sp-spec-item">
+                <dt>Signing</dt>
+                <dd>Unsigned with SHA-256 sums</dd>
+              </div>
+              <div class="sp-spec-item">
+                <dt>Starter catalog</dt>
+                <dd><a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">StatePort-Catalog v1.0.0<span class="sr-only"> (opens in a new tab)</span></a></dd>
+              </div>
+            </dl>
+
+            <div class="sp-download-grid">
+              <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Windows.zip">
+                <span class="sp-dl-kind">Windows 11 x64 · WSL2</span>
+                <span class="sp-dl-name">StatePort-Layer9-Windows.zip</span>
+                <span class="sp-dl-desc">Extract after installing WSL2 Ubuntu 24.04 and run Install-StatePort.cmd.</span>
+              </a>
+              <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Linux.zip">
+                <span class="sp-dl-kind">Linux x86-64 native</span>
+                <span class="sp-dl-name">StatePort-Layer9-Linux.zip</span>
+                <span class="sp-dl-desc">Extract and launch stateport-linux.pyz with Python 3.11+ from that directory.</span>
+              </a>
+              <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/SHA256SUMS">
+                <span class="sp-dl-kind">Integrity check</span>
+                <span class="sp-dl-name">SHA256SUMS</span>
+                <span class="sp-dl-desc">SHA-256 checksums for verifying the downloaded ZIP archives and source bundle.</span>
+              </a>
+              <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Source.bundle">
+                <span class="sp-dl-kind">Preview source</span>
+                <span class="sp-dl-name">StatePort-Layer9-Source.bundle</span>
+                <span class="sp-dl-desc">Git bundle containing the source snapshot for Layer 9 Preview 1.</span>
+              </a>
+            </div>
+
+            <div class="sp-split-grid">
+              <section class="sp-card sp-card--primary" id="layer9-windows" aria-labelledby="layer9-windows-heading">
+                <p class="sp-card-eyebrow">Windows 11 x64 · WSL2 Ubuntu 24.04</p>
+                <h3 id="layer9-windows-heading">Install on Windows</h3>
+                <p>Requires Windows 11 64-bit with WSL2 (Windows Subsystem for Linux 2), Ubuntu 24.04, and systemd (Linux service manager) enabled inside Ubuntu.</p>
+                <ol>
+                  <li>If you do not have Ubuntu 24.04 under WSL2 yet, run this in PowerShell as administrator and create your Linux user when Ubuntu opens.</li>
+                </ol>
+                <div class="sp-cmd-box">
+                  <span class="sp-cmd-label">PowerShell (administrator)</span>
+                  <code>wsl --install -d Ubuntu-24.04</code>
+                </div>
+                <ol start="2">
+                  <li>Download <code>StatePort-Layer9-Windows.zip</code> and <code>SHA256SUMS</code> from the links above and verify the SHA-256 hash.</li>
+                  <li>Extract the ZIP archive to a folder you keep.</li>
+                  <li>Run <code>Install-StatePort.cmd</code> from the extracted folder.</li>
+                  <li>Open <code>http://127.0.0.1:21780</code> in your browser.</li>
+                </ol>
+                <div class="sp-card-actions">
+                  <a class="button button--primary" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Windows.zip">Download Windows ZIP</a>
+                </div>
+              </section>
+
+              <section class="sp-card sp-card--primary" id="layer9-linux" aria-labelledby="layer9-linux-heading">
+                <p class="sp-card-eyebrow">Linux x86-64 native</p>
+                <h3 id="layer9-linux-heading">Install on Linux</h3>
+                <p>Requires x86-64 Linux, Python 3.11+, a systemd user session, Git, <code>uv</code> (Python package and environment runner), Node 24+, and <code>npm</code>.</p>
+                <ol>
+                  <li>Download <code>StatePort-Layer9-Linux.zip</code> and <code>SHA256SUMS</code> into the same directory.</li>
+                  <li>Verify the downloaded checksum before extracting.</li>
+                </ol>
+                <div class="sp-cmd-box">
+                  <span class="sp-cmd-label">Verify checksum</span>
+                  <code>sha256sum -c SHA256SUMS --ignore-missing</code>
+                </div>
+                <ol start="3">
+                  <li>Extract <code>StatePort-Layer9-Linux.zip</code> and change into the extracted directory.</li>
+                  <li>Run the Python zipapp installer from that extracted directory.</li>
+                </ol>
+                <div class="sp-cmd-box">
+                  <span class="sp-cmd-label">Inside extracted directory</span>
+                  <code>python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code>
+                </div>
+                <p>Then open <code>http://127.0.0.1:21780</code> in your browser. Ports 21790 and 21791 stay bound to loopback (your own computer only).</p>
+                <div class="sp-card-actions">
+                  <a class="button button--primary" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Linux.zip">Download Linux ZIP</a>
+                </div>
+              </section>
+            </div>
+
+            <div class="sp-callout">
+              <p><strong>Honest limits for Layer 9 Preview 1.</strong> This release is unsigned and uses checksums rather than a cosign signature. No hardware minimum has been measured. The four starters ran on Linux and in a Windows 11 virtual machine. <a href="../releases/#layer9-test">See the test setup and results</a>. It is a separate release from signed Alpha.26, and there is no one-line curl installer for Layer 9 Preview 1.</p>
+              <p><strong>Starters and background reading.</strong> Browse standalone starter archives in the <a href="../catalog/">starter catalog</a> (or on GitHub at <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">StatePort-Catalog v1.0.0<span class="sr-only"> (opens in a new tab)</span></a>) and read the architecture notes in <a href="../papers/">Papers</a>.</p>
+            </div>
+          </section>
+
+          <div class="sp-divider" id="alpha26">
+            <div class="sp-badge-row">
+              <span class="sp-badge sp-badge--signed">Signed release</span>
+              <span class="sp-badge sp-badge--neutral">Windows 11 WSL2 only</span>
+            </div>
+            <h2>Separate signed release — Alpha.26</h2>
+            <p>The instructions below apply only to the existing signed, immutable Alpha.26 release for Windows 11 with WSL2 and Ubuntu 24.04. Do not use this one-line command if you want Layer 9 Preview 1, and do not assume Alpha.26 includes the features of that newer separate preview.</p>
+          </div>
+
           <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Use test data and keep your own backups. Alpha.26 is meant for one person on one Windows 11 computer; it is not production software, and there is no supported way back to an earlier release. If you only want the plain-file workflows without installing a 3.8 GB WSL2 alpha, clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> directly on GitHub instead.</p>
 
           <section id="status" aria-labelledby="status-heading">
@@ -267,7 +396,9 @@ systemd=true</code></pre>
           <p><strong>StatePort</strong>AI-assisted work, saved in files on your computer.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../catalog/">Catalog</a>
           <a href="../docs/">Docs</a>
+          <a href="../papers/">Papers</a>
           <a href="../releases/">Release status</a>
           <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Report a problem<span class="sr-only"> (opens in a new tab)</span></a>
         </nav>

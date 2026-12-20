@@ -166,6 +166,7 @@ html:not(.js) .site-nav {
    background: transparent;
    box-shadow: none;
    opacity: 1;
+   visibility: visible;
    pointer-events: auto;
    transform: none;
  }

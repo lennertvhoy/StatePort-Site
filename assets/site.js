@@ -16,49 +16,34 @@
   };
 
   const routeLabels = {
-    "papers/": "Reading room",
-    "download/": "Download and installation status",
-    "tutorials/site-orientation.html": "Video field guide",
-    "tutorials/": "Tutorials",
-    "tutorials/first-application.html": "First application",
-    "tutorials/reading-a-receipt.html": "Read a receipt",
-    "papers/stateware-whitepaper-public-v1.1.html": "Stateware paper",
+    "catalog/": "Starter catalog",
+    "papers/": "Papers",
+    "papers/stateware-whitepaper-public-v2.0.html": "Stateware paper (v2.0)",
+    "papers/stateport-local-implementation-v1.0.html": "Local implementation paper (v1.0)",
+    "download/": "Download",
+    "download/technical-release-files.html": "Technical release files",
     "releases/": "Release status",
     "404.html": "Page not found",
   };
 
   const documentationSequence = [
     ["", "Documentation home"],
-    ["getting-started.html", "Install and open"],
+    ["layer9-preview.html", "Layer 9 Preview 1"],
+    ["getting-started.html", "Install and open (Alpha.26)"],
     ["everyday-work.html", "Your first session"],
     ["templates.html", "Use a template"],
     ["project-state.html", "ProjectState"],
     ["study-state.html", "StudyState"],
+    ["models.html", "Models and keeping up"],
+    ["updates.html", "Updates, backup, and recovery"],
+    ["security-and-privacy.html", "Security and privacy"],
+    ["limitations.html", "Current limitations"],
     ["troubleshooting.html", "Troubleshooting"],
     ["faq.html", "FAQ"],
-    ["lifecycle.html", "Lifecycle"],
-    ["updates.html", "Updates and removal"],
-    ["governance.html", "Governed change"],
-    ["hosts-and-portability.html", "Hosts and portability"],
-    ["security-and-privacy.html", "Security and privacy"],
-    ["platform-support.html", "Platform support"],
-    ["limitations.html", "Current limitations"],
-    ["foundations.html", "Why StatePort exists"],
-    ["model.html", "Core model"],
-    ["deployments.html", "Container deployments"],
     ["reference.html", "Glossary and concepts"],
-    ["evidence-and-roadmap.html", "Roadmap"],
-    ["agent-kits.html", "Agent Kits roadmap"],
-    ["prototype-walkthrough.html", "Product walkthrough"],
   ].map(([p, l]) => [`docs/${p}`, l]);
 
   Object.assign(routeLabels, Object.fromEntries(documentationSequence));
-
-  const tutorialSequence = [
-    ["tutorials/", "Tutorials home"],
-    ["tutorials/first-application.html", "Design a first application"],
-    ["tutorials/reading-a-receipt.html", "Read a governed receipt"],
-  ];
 
   function relativePath(url = window.location.href) {
     const pathname = new URL(url, window.location.href).pathname;
@@ -324,7 +309,8 @@
     const label = routeLabels[path] || qs("h1")?.textContent?.trim() || "Current page";
     const crumbs = [["", "Home"]];
     if (path.startsWith("docs/") && path !== "docs/") crumbs.push(["docs/", "Documentation"]);
-    else if (path.startsWith("tutorials/") && path !== "tutorials/") crumbs.push(["tutorials/", "Tutorials"]);
+    else if (path.startsWith("papers/") && path !== "papers/") crumbs.push(["papers/", "Papers"]);
+    else if (path.startsWith("download/") && path !== "download/") crumbs.push(["download/", "Download"]);
     crumbs.push([path, label]);
 
     const nav = el("nav", "breadcrumbs");
@@ -349,10 +335,10 @@
 
   function classifyDocumentationLink(path) {
     const groups = [
-      ["Start", ["faq", "everyday-work", "project-state", "", "getting-started", "templates", "study-state", "foundations", "prototype-walkthrough"].map((n) => `docs/${n}${n ? ".html" : ""}`)],
-      ["Design", ["docs/model.html", "tutorials/", "tutorials/first-application.html", "tutorials/reading-a-receipt.html"]],
-      ["Operate", ["troubleshooting", "updates", "deployments", "limitations", "lifecycle", "governance", "security-and-privacy", "hosts-and-portability", "platform-support"].map((n) => `docs/${n}.html`)],
-      ["Evidence", ["docs/evidence-and-roadmap.html", "docs/reference.html", "docs/agent-kits.html", "papers/stateware-whitepaper-public-v1.1.html", "releases/"]],
+      ["Layer 9 Preview", ["docs/layer9-preview.html", "catalog/"]],
+      ["Start", ["", "getting-started", "everyday-work", "templates", "project-state", "study-state", "models"].map((n) => `docs/${n}${n ? ".html" : ""}`)],
+      ["Operate", ["updates", "security-and-privacy", "limitations", "troubleshooting"].map((n) => `docs/${n}.html`)],
+      ["Reference", ["docs/faq.html", "docs/reference.html", "papers/", "papers/stateware-whitepaper-public-v2.0.html", "papers/stateport-local-implementation-v1.0.html", "releases/"]],
     ];
     return groups.find(([, paths]) => paths.includes(path))?.[0] || "More";
   }
@@ -364,7 +350,7 @@
 
     const anchors = qsa(":scope > a", nav);
     if (anchors.length > 7) {
-      const orderedGroups = ["Start", "Design", "Operate", "Evidence", "More"];
+      const orderedGroups = ["Layer 9 Preview", "Start", "Operate", "Reference", "More"];
       const linksByGroup = new Map(orderedGroups.map((g) => [g, []]));
       anchors.forEach((a) => linksByGroup.get(classifyDocumentationLink(relativePath(a.href))).push(a));
 
@@ -391,10 +377,16 @@
     toggle.setAttribute("aria-expanded", "false");
     nav.dataset.open = "false";
     aside.insertBefore(toggle, nav);
-    toggle.addEventListener("click", () => {
-      const open = nav.dataset.open !== "true";
+    const setOpen = (open, restoreFocus = false) => {
       nav.dataset.open = String(open);
       toggle.setAttribute("aria-expanded", String(open));
+      if (restoreFocus) toggle.focus();
+    };
+    toggle.addEventListener("click", () => setOpen(nav.dataset.open !== "true"));
+    aside.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.dataset.open === "true" && window.matchMedia("(max-width: 800px)").matches) {
+        setOpen(false, true);
+      }
     });
   }
 
@@ -463,8 +455,8 @@
     if (!article || qs(".doc-pagination", article)) return;
 
     const path = relativePath();
-    const sequence = path.startsWith("docs/") ? documentationSequence : path.startsWith("tutorials/") ? tutorialSequence : null;
-    if (!sequence) return;
+    if (!path.startsWith("docs/")) return;
+    const sequence = documentationSequence;
     const index = sequence.findIndex(([route]) => route === path);
     if (index <= 0) return;
 

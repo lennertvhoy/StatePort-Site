@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Practical companion paper comparing standalone templates, signed Windows Alpha.26, and the separate unsigned StatePort Layer 9 Preview 1.">
+    <meta name="theme-color" content="#0B132B">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="StatePort">
+    <meta property="og:title" content="From Stateware Design to Local Execution (version 1.0) - StatePort">
+    <meta property="og:description" content="How StatePort separates standalone templates, immutable signed Alpha.26, and the unsigned Layer 9 Preview 1 for Linux and Windows WSL2.">
+    <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.html">
+    <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="StatePort overview card showing AI-assisted work saved in files on your own computer with current release status.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.html">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/whitepaper-diagrams.css?v=2026-09-09-svg-text">
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-20-2">
+    <title>From Stateware Design to Local Execution (version 1.0) - StatePort</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "From Stateware Design to Local Execution",
+        "description": "Practical companion paper comparing standalone templates, signed Windows Alpha.26, and the separate unsigned StatePort Layer 9 Preview 1.",
+        "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.html",
+        "author": {"@type": "Person", "name": "Lennert Van Hoyweghen"},
+        "version": "1.0",
+        "datePublished": "2026-12-20",
+        "dateModified": "2026-12-20",
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+  <body class="article-page paper-has-cover" data-paper="local-impl-v1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- lvh-ecosystem-bar:start -->
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-inner">
+    <div class="lvh-eco-left">
+      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
+        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
+        <span class="lvh-eco-home-full">lennertvhoy</span>
+        <span class="lvh-eco-home-short">Home</span>
+      </a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a>
+    </div>
+    <ul class="lvh-eco-links">
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a></li>
+    </ul>
+    <details class="lvh-eco-menu">
+      <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
+      <div class="lvh-eco-panel">
+        <div class="lvh-eco-panel-head">
+          <span class="lvh-eco-panel-title">All of lennertvhoy.github.io</span>
+          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
+        </div>
+        <div class="lvh-eco-grid">
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
+        </div>
+        <div class="lvh-eco-shortcuts">
+          <span class="lvh-eco-shortcuts-label">Quick links:</span>
+          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</nav>
+<!-- lvh-ecosystem-bar:end -->
+
+    <header class="site-header site-header--light">
+      <a class="brand" href="../" aria-label="StatePort home">
+        <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="105" height="105">
+        <span>StatePort</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
+      </button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="../docs/layer9-preview.html">Layer 9</a>
+        <a href="../catalog/">Catalog</a>
+        <a href="../docs/">Docs</a>
+        <a class="nav-download" href="../download/">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="paper-print-cover" aria-hidden="true">
+        <div class="paper-cover-top">
+          <div class="paper-cover-brand">
+            <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="44" height="44">
+            <span>StatePort Papers</span>
+          </div>
+          <span class="paper-cover-edition">Version 1.0 · Practical companion</span>
+        </div>
+        <div class="paper-cover-main">
+          <div class="paper-cover-badges">
+            <span class="paper-status-badge paper-status-badge--preview">Practical companion</span>
+            <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
+          </div>
+          <p class="paper-cover-kicker">StatePort implementation note</p>
+          <h2 class="paper-cover-title">From Stateware Design to Local Execution</h2>
+          <p class="paper-cover-subtitle">How StatePort splits standalone templates, immutable signed Alpha.26, and the separate unsigned Layer 9 Preview 1 on Linux and Windows.</p>
+          <div class="paper-cover-notice">
+            <p><strong>Scope and release boundary.</strong> Layer 9 Preview 1 is an additional unsigned preview release. Signed Windows Alpha.26 remains immutable with its published installer and does not include all features of Layer 9 Preview 1.</p>
+            <p>No hardware minimum is measured. No physical Windows 11 verification, cold reboot check, independent security audit, human acceptance, or universal production readiness is claimed.</p>
+          </div>
+        </div>
+        <dl class="paper-cover-meta">
+          <div>
+            <dt>Author</dt>
+            <dd>Lennert Van Hoyweghen</dd>
+          </div>
+          <div>
+            <dt>Published</dt>
+            <dd>20 December 2026</dd>
+          </div>
+          <div>
+            <dt>Format editions</dt>
+            <dd>HTML, Markdown (.md), and PDF (.pdf)</dd>
+          </div>
+          <div>
+            <dt>Diagrams</dt>
+            <dd>3 embedded Mermaid SVG figures</dd>
+          </div>
+          <div class="paper-cover-meta-wide">
+            <dt>Canonical URL</dt>
+            <dd>https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.html</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="article-hero" aria-labelledby="paper-title">
+        <div class="article-hero-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Papers</a></li><li><span aria-current="page">Local implementation 1.0</span></li></ol></nav>
+          <p class="document-kicker">Practical paper · Version 1.0 · Published 20 December 2026</p>
+          <h1 id="paper-title">From Stateware Design to Local Execution</h1>
+          <p>How StatePort splits standalone templates, signed Alpha.26, and the separate unsigned Layer 9 Preview 1 on Linux and Windows.</p>
+          <p class="paper-hero-meta">About 10 minutes · 3 diagrams · <a href="./">Papers index</a></p>
+        </div>
+      </section>
+
+      <div class="article-shell">
+        <aside class="doc-sidebar doc-sidebar--wide-only" aria-label="Paper navigation">
+          <h2>Local implementation</h2>
+          <nav>
+            <a href="./stateport-local-implementation-v1.0.html" aria-current="page">HTML edition</a>
+            <a href="./stateport-local-implementation-v1.0.md" download>Markdown (.md)</a>
+            <a href="./stateport-local-implementation-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
+            <a href="./stateware-whitepaper-public-v2.0.html">Stateware paper v2.0</a>
+            <a href="./">Papers index</a>
+            <a href="../docs/">Documentation</a>
+            <a href="../download/">Download</a>
+            <a href="../releases/">Release status</a>
+          </nav>
+        </aside>
+
+        <article class="prose paper-prose" data-no-toc>
+          <nav class="paper-format-bar" aria-label="Paper formats and downloads">
+            <span class="paper-format-label">Formats</span>
+            <div class="paper-format-links">
+              <a class="paper-format-link" href="stateport-local-implementation-v1.0.html" aria-current="page">HTML</a>
+              <a class="paper-format-link" href="stateport-local-implementation-v1.0.md" download>Markdown (.md)</a>
+              <a class="paper-format-link" href="stateport-local-implementation-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
+            </div>
+          </nav>
+
+          <p class="notice"><strong>Companion note, Version 1.0.</strong> Layer 9 Preview 1 is an additional unsigned preview release. Signed Windows Alpha.26 remains immutable with its published installer. Neither track carries a production claim, a measured hardware minimum, or recorded human acceptance.</p>
+
+          <details class="paper-toc paper-toc--columns" open>
+            <summary>Contents</summary>
+            <ol>
+              <li><a href="#purpose-and-scope">1. Purpose and scope</a></li>
+              <li><a href="#three-tracks">2. Three separate public tracks</a></li>
+              <li><a href="#loopback-runtime">3. How Layer 9 Preview 1 runs on your machine</a></li>
+              <li><a href="#local-workflow">4. The local workflow in Layer 9 Preview 1</a></li>
+              <li><a href="#design-to-today">5. Mapping Stateware v2.0 design to what exists today</a></li>
+              <li><a href="#artifacts-and-reporting">6. Artifacts, catalog, source history, and reporting</a></li>
+              <li><a href="#verification-boundary">7. Verification boundary and honest limits</a></li>
+              <li><a href="#source-notes">8. Source notes and claim classification</a></li>
+              <li><a href="#provenance-and-citation">9. Provenance and citation</a></li>
+            </ol>
+          </details>
+
+          <h2 id="purpose-and-scope">1. Purpose and scope</h2>
+          <p>Stateware is an architectural design described in <a href="stateware-whitepaper-public-v2.0.html">Version 2.0 of the Stateware paper</a>. That paper explains why durable files, explicit checks, and clear authority belong at the boundary of AI-assisted work. A design paper leaves a practical question open for readers who want to try software today. Which parts are available right now, on which operating system, and under what limits?</p>
+          <p>This short companion paper answers that question plainly. It compares three separate public tracks. The first track consists of standalone plain-file templates that require no StatePort host. The second track is the existing signed Windows Alpha.26 release with its published installer. The third track is StatePort Layer 9 Preview 1, a separate unsigned preview for Linux x86-64 native and Windows 11 x64 through Windows Subsystem for Linux 2 (WSL2) with Ubuntu 24.04 and systemd (the Linux service manager).</p>
+          <p>This paper distinguishes the released software from its design goals. The tests below cover a Linux installation and a Windows virtual machine.</p>
+
+          <h2 id="three-tracks">2. Three separate public tracks</h2>
+          <p>Readers frequently ask whether one installer gives them everything described in the Stateware paper. It does not. Each public track carries its own target platform, signing state, and feature boundary.</p>
+
+          <figure class="paper-diagram" id="figure-1" data-mermaid-id="stateport-local-impl-01">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 1 showing three separate public StatePort tracks">
+              <img src="assets/stateport-local-impl-01.svg" alt="Plain-file templates work without StatePort. Signed Alpha.26 is the immutable Windows 11 WSL2 release. Unsigned Layer 9 Preview 1 is a separate release for native Linux x86-64 and Windows 11 x64 via WSL2 with Ubuntu 24.04 and systemd." width="730" height="451" loading="eager">
+            </div>
+            <figcaption><strong>Figure 1. Three separate public StatePort tracks.</strong><span class="paper-diagram-links"><a href="assets/stateport-local-impl-01.svg">Open full diagram</a> · <a href="assets/stateport-local-impl-01.mmd">Mermaid source</a></span></figcaption>
+          </figure>
+
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Comparison of three public StatePort tracks">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Track</th>
+                  <th scope="col">Platforms</th>
+                  <th scope="col">Release identity and signing</th>
+                  <th scope="col">What it provides</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Track">Standalone templates</td>
+                  <td data-label="Platforms">Any system with Git and a text editor</td>
+                  <td data-label="Release identity and signing">Independent Git repositories, no host installer</td>
+                  <td data-label="What it provides">Plain-file workflows (<code>ProjectState_Template</code> and <code>StudyState_Template</code>) with no StatePort runtime required</td>
+                </tr>
+                <tr>
+                  <td data-label="Track">StatePort Alpha.26</td>
+                  <td data-label="Platforms">Windows 11 x64 via WSL2 with stock Ubuntu 24.04</td>
+                  <td data-label="Release identity and signing">Immutable signed release with published installer</td>
+                  <td data-label="What it provides">Early-alpha web UI, study sample, and Git template import. Does not include all features of Layer 9 Preview 1</td>
+                </tr>
+                <tr>
+                  <td data-label="Track">StatePort Layer 9 Preview 1</td>
+                  <td data-label="Platforms">Linux x86-64 native, or Windows 11 x64 via WSL2 with Ubuntu 24.04 and systemd</td>
+                  <td data-label="Release identity and signing">Additional unsigned release shipped as separate zip bundles</td>
+                  <td data-label="What it provides">Browser UI on loopback ports, four local account-free starters, versioned goals, receipt search, review and recheck, recovery, state-only transfer, and optional host or rootless Podman jobs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>The published Alpha.26 installer and versioned release tree remain immutable. Layer 9 Preview 1 sits beside Alpha.26 as an additional unsigned preview rather than replacing signed Alpha.26 in place.</p>
+
+          <h2 id="loopback-runtime">3. How Layer 9 Preview 1 runs on your machine</h2>
+          <p>Layer 9 Preview 1 is built for local browser use on a single machine. Loopback means the local network address <code>127.0.0.1</code>, which only your own computer can reach by default. No cloud account is required to explore the built-in starters.</p>
+
+          <figure class="paper-diagram" id="figure-2" data-mermaid-id="stateport-local-impl-02">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 2 showing loopback runtime layout for Layer 9 Preview 1">
+              <img src="assets/stateport-local-impl-02.svg" alt="Your browser opens the interface at 127.0.0.1 on port 21780. Two additional loopback service ports 21790 and 21791 support local operation. Work uses four local account-free starters plus a study sample, and optional host or rootless Podman worker containers exit when done." width="507" height="414" loading="eager">
+            </div>
+            <figcaption><strong>Figure 2. Loopback runtime layout for Layer 9 Preview 1.</strong><span class="paper-diagram-links"><a href="assets/stateport-local-impl-02.svg">Open full diagram</a> · <a href="assets/stateport-local-impl-02.mmd">Mermaid source</a></span></figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Interface address.</strong> Open <code>http://127.0.0.1:21780</code> in your browser.</li>
+            <li><strong>Supporting loopback ports.</strong> Two additional loopback service ports (<code>21790</code> and <code>21791</code>) support local operation behind the interface.</li>
+            <li><strong>Linux target.</strong> Native Linux x86-64.</li>
+            <li><strong>Windows target.</strong> Windows 11 x64 running WSL2 with Ubuntu 24.04 and systemd enabled.</li>
+            <li><strong>Optional job execution.</strong> Jobs can run either on the host or inside rootless Podman (a container tool that runs without administrator privileges). Worker jobs request only the resources configured for them, and worker containers exit when the job ends instead of remaining idle in the background.</li>
+            <li><strong>Hardware expectations.</strong> No minimum CPU, memory, or disk floor has been formally measured for Layer 9 Preview 1. Test on a laptop or virtual machine using non-critical data and your own backups.</li>
+          </ul>
+
+          <h2 id="local-workflow">4. The local workflow in Layer 9 Preview 1</h2>
+          <p>In the Stateware model, durable state lives in files you can inspect, while checks and approvals guard every change. Layer 9 Preview 1 turns that pattern into a concrete local workflow built around four account-free starters plus a study sample.</p>
+
+          <figure class="paper-diagram" id="figure-3" data-mermaid-id="stateport-local-impl-03">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 3 showing local work cycle inside Layer 9 Preview 1">
+              <img src="assets/stateport-local-impl-03.svg" alt="A starter workspace supports checks and a preview of each proposed change. Changes pass through exact work review and recheck, leaving searchable receipts. Recovery and state-only transfer move saved state to an independently approved fresh matching starter." width="413" height="543" loading="eager">
+            </div>
+            <figcaption><strong>Figure 3. Local work cycle inside Layer 9 Preview 1.</strong><span class="paper-diagram-links"><a href="assets/stateport-local-impl-03.svg">Open full diagram</a> · <a href="assets/stateport-local-impl-03.mmd">Mermaid source</a></span></figcaption>
+          </figure>
+
+          <p>Each part of the loop serves a specific job.</p>
+          <ul>
+            <li><strong>Four local account-free starters.</strong> Start working immediately without creating an external account or adding API keys.</li>
+            <li><strong>Study sample.</strong> Explore a concrete learning example before building or importing your own workspace.</li>
+            <li><strong>Read checks.</strong> Inspect workspace state without modifying files.</li>
+            <li><strong>Reviewed writes.</strong> Inspect proposed edits before they change the workspace.</li>
+            <li><strong>Versioned goals.</strong> Track what the work is aimed at across revisions instead of overwriting earlier intent silently.</li>
+            <li><strong>Exact work review and recheck.</strong> Review a concrete piece of work and run a fresh check against it.</li>
+            <li><strong>Receipt search.</strong> Search past operation records (receipts) to see what ran and what changed.</li>
+            <li><strong>Recovery.</strong> Restore usable workspace state after an interruption or mistake.</li>
+            <li><strong>State-only transfer.</strong> Move saved state from one instance into an independently approved fresh matching starter without silently copying unapproved definitions or host permissions.</li>
+          </ul>
+
+          <h2 id="design-to-today">5. Mapping Stateware v2.0 design to what exists today</h2>
+          <p>The table below separates long-term design concepts from what can be tested in Alpha.26 and Layer 9 Preview 1. Keep in mind that design claims in <a href="stateware-whitepaper-public-v2.0.html">Stateware Version 2.0</a> describe target architecture rather than current guarantees.</p>
+
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Mapping Stateware v2.0 concepts to current releases">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Stateware v2.0 concept</th>
+                  <th scope="col">Layer 9 Preview 1 (unsigned preview)</th>
+                  <th scope="col">Signed Alpha.26 (immutable release)</th>
+                  <th scope="col">Beyond current releases or unmeasured</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Stateware v2.0 concept">Durable instance state</td>
+                  <td data-label="Layer 9 Preview 1">Four local account-free starters, study sample, and versioned goals</td>
+                  <td data-label="Signed Alpha.26">Bundled study sample and imported Git template copies</td>
+                  <td data-label="Beyond or unmeasured">Cross-machine automatic sync and multi-writer conflict merging</td>
+                </tr>
+                <tr>
+                  <td data-label="Stateware v2.0 concept">Deterministic checks and reviewed writes</td>
+                  <td data-label="Layer 9 Preview 1">Read checks, reviewed writes, and exact work review and recheck</td>
+                  <td data-label="Signed Alpha.26">Template check actions and diff-based approvals</td>
+                  <td data-label="Beyond or unmeasured">Automated judgment for outcomes that resist mechanical checks</td>
+                </tr>
+                <tr>
+                  <td data-label="Stateware v2.0 concept">Receipts and inspection</td>
+                  <td data-label="Layer 9 Preview 1">Searchable receipt records</td>
+                  <td data-label="Signed Alpha.26">Operation receipts inside the early-alpha interface</td>
+                  <td data-label="Beyond or unmeasured">Independent third-party audit of recorder guarantees</td>
+                </tr>
+                <tr>
+                  <td data-label="Stateware v2.0 concept">Recovery and portability</td>
+                  <td data-label="Layer 9 Preview 1">Recovery path and state-only transfer to an independently approved fresh matching starter</td>
+                  <td data-label="Signed Alpha.26">Backup and restore as a new application in the virtual machine test</td>
+                  <td data-label="Beyond or unmeasured">Universal execution portability across arbitrary hosts</td>
+                </tr>
+                <tr>
+                  <td data-label="Stateware v2.0 concept">Optional execution boundary</td>
+                  <td data-label="Layer 9 Preview 1">Optional host or rootless Podman jobs with worker containers exiting when done</td>
+                  <td data-label="Signed Alpha.26">Containerized early-alpha runtime on WSL2 Ubuntu 24.04</td>
+                  <td data-label="Beyond or unmeasured">Full isolation proof against hostile code</td>
+                </tr>
+                <tr>
+                  <td data-label="Stateware v2.0 concept">Long-running agent work and resource leases</td>
+                  <td data-label="Layer 9 Preview 1">Outside the account-free core loop</td>
+                  <td data-label="Signed Alpha.26">Not measured on Alpha.26</td>
+                  <td data-label="Beyond or unmeasured">Unattended switching across models under enforced leases</td>
+                </tr>
+                <tr>
+                  <td data-label="Stateware v2.0 concept">Hardware and qualification</td>
+                  <td data-label="Layer 9 Preview 1">Unsigned preview with no measured hardware minimum</td>
+                  <td data-label="Signed Alpha.26">Virtual machine test recorded, physical Windows and cold reboot not yet measured</td>
+                  <td data-label="Beyond or unmeasured">Physical hardware verification, human acceptance, and production readiness</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="artifacts-and-reporting">6. Artifacts, catalog, source history, and reporting</h2>
+          <p>Published release files and source snapshots follow clear repository boundaries.</p>
+          <ul class="paper-artifact-list">
+            <li><strong>Signed Alpha.26.</strong> Download details stay on the <a href="../download/">StatePort download page</a> and status details stay on the <a href="../releases/">release status page</a>. The <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> repository was archived read-only at Alpha.26 on 13 December 2026.</li>
+            <li><strong>Layer 9 Preview 1 release bundle.</strong> Direct release assets under tag <code>layer9-preview-1</code> on <code>StatePort-Site</code> are <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>, and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle</a>. Because Layer 9 Preview 1 is unsigned, verify <code>SHA256SUMS</code> before unpacking either zip archive.</li>
+            <li><strong>Open starter catalog.</strong> Starter packages live in the public <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> repository under release <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>, providing each starter <code>.zip</code> archive separately.</li>
+            <li><strong>Standalone templates.</strong> Clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template</a> directly from GitHub when you want plain files without installing any host runtime.</li>
+            <li><strong>Issues and security reports.</strong> File bug reports on <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site Issues</a> and private vulnerability reports on <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">GitHub Security Advisories</a> rather than on the archived <code>StatePort-Source</code> repository.</li>
+          </ul>
+
+          <h2 id="verification-boundary">7. Verification boundary and honest limits</h2>
+          <p>On 20 December 2026, the four bundled starters ran in Microsoft Edge on a Windows 11 25H2 virtual machine with four virtual processors and 6 GiB of memory. Ubuntu 24.04 under WSL2 reported 2.8 GiB of memory. All four saved changes survived a full WSL shutdown and restart. This is one tested setup, not a minimum specification.</p>
+          <ul>
+            <li>Both versions are previews. Keep a backup and test recovery before relying on them.</li>
+            <li>No hardware minimum has been measured for Layer 9 Preview 1.</li>
+            <li>Physical Windows 11 testing, cold Windows reboot survival, and human acceptance are not yet recorded as complete.</li>
+            <li>A receipt records what the host saw. It does not prove an answer is factually right or that a person approved the outcome.</li>
+            <li>State-only transfer targets an independently approved fresh matching starter. It does not transfer host credentials or external provider permissions automatically.</li>
+            <li>Local loopback storage does not stop an external AI provider from receiving data if you deliberately connect one and send context to it.</li>
+          </ul>
+
+          <h2 id="source-notes">8. Source notes and claim classification</h2>
+          <p>The release status page records the tested setup. The source bundle and pinned catalog let readers inspect the implementation and reproduce a starter workflow.</p>
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Classification of claims in this paper">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Claim type</th>
+                  <th scope="col">Examples in this paper</th>
+                  <th scope="col">Basis and status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Claim type">Conceptual architecture</td>
+                  <td data-label="Examples in this paper">Durable state as the application boundary, evaluators, leases, and improvement loops</td>
+                  <td data-label="Basis and status">Design arguments in the preserved <a href="stateware-whitepaper-public-v2.0.html">Stateware Version 2.0</a> paper (22 October 2026). Conceptual only</td>
+                </tr>
+                <tr>
+                  <td data-label="Claim type">Release and repository specification</td>
+                  <td data-label="Examples in this paper">Three public tracks, loopback ports <code>21780</code>, <code>21790</code>, and <code>21791</code>, four starters, optional Podman worker exit behavior, and direct release or catalog URLs</td>
+                  <td data-label="Basis and status">Documented product scope in <code>StatePort-Site</code>, the <code>layer9-preview-1</code> release bundle definition, and <code>StatePort-Catalog</code> release <code>v1.0.0</code></td>
+                </tr>
+                <tr>
+                  <td data-label="Claim type">Observed virtual machine evidence</td>
+                  <td data-label="Examples in this paper">Alpha.26 backup and restore rehearsal inside a virtual machine</td>
+                  <td data-label="Basis and status">Recorded on the <a href="../releases/">release status page</a> for Alpha.26 only. Does not carry over to Layer 9 Preview 1 or physical hardware</td>
+                </tr>
+                <tr>
+                  <td data-label="Claim type">Unmeasured or not claimed</td>
+                  <td data-label="Examples in this paper">Hardware minimums, physical Windows 11 tests, cold reboot survival, human acceptance, independent security audits, and production readiness</td>
+                  <td data-label="Basis and status">Not measured and not claimed for either track</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="provenance-and-citation">9. Provenance and citation</h2>
+          <p>This practical paper was written on 20 December 2026 as Version 1.0 to bridge the historical architectural edition of <a href="stateware-whitepaper-public-v2.0.html">Stateware Version 2.0</a> (22 October 2026) and the public release structure covering signed Alpha.26 and unsigned Layer 9 Preview 1. Lennert Van Hoyweghen owns the product direction, scope, and acceptance boundaries.</p>
+          <div class="paper-citation" aria-label="Suggested citation">
+            <p><strong>Suggested plain-text citation</strong></p>
+            <p>Van Hoyweghen, Lennert (2026). From Stateware Design to Local Execution (Version 1.0, 20 December 2026). StatePort Papers. https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.html</p>
+          </div>
+
+          <aside class="paper-afterword" aria-label="Related reading">
+            <h2>Continue reading</h2>
+            <div class="paper-crosslinks">
+              <a href="stateware-whitepaper-public-v2.0.html"><strong>Stateware paper v2.0</strong><span>The preserved historical edition with 9 diagrams and a 6-minute audio companion.</span></a>
+              <a href="../docs/reference.html"><strong>Glossary and concepts</strong><span>Short plain-language definitions of Stateware, StateSpec, templates, and receipts.</span></a>
+              <a href="../docs/security-and-privacy.html"><strong>Security and privacy</strong><span>Local boundaries, sandbox rules, and when data leaves your machine.</span></a>
+              <a href="../releases/"><strong>Release status</strong><span>Current status and measured verification limits for published builds.</span></a>
+            </div>
+          </aside>
+        </article>
+      </div>
+    </main>
+
+    <!-- lvh-ecosystem-footer:start -->
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-footer-inner">
+    <div class="lvh-eco-footer-head">
+      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
+      <div class="lvh-eco-footer-quick">
+        <a href="https://lennertvhoy.github.io/">Home</a>
+        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
+        <a href="https://github.com/lennertvhoy">GitHub</a>
+      </div>
+    </div>
+    <div class="lvh-eco-footer-grid">
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
+    </div>
+  </div>
+</section>
+<!-- lvh-ecosystem-footer:end -->
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-mark">
+          <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="85" height="85">
+          <p><strong>StatePort</strong>AI-assisted work, saved in files on your computer.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../docs/">Docs</a>
+          <a href="../releases/">Release status</a>
+        </nav>
+        <p class="footer-meta"><span data-current-year></span> StatePort. Your work, on your machine.</p>
+      </div>
+    </footer>
+    <script src="../assets/site.js?v=2026-09-10-1"></script>
+  </body>
+</html>

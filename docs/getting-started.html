@@ -76,9 +76,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="../docs/layer9-preview.html">Layer 9</a>
+        <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
-        <a class="nav-download" href="../download/">Download</a> <a class="nav-release" href="../releases/">Release status</a>
-      <a href="../papers/">Papers</a>
+        <a class="nav-download" href="../download/">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
       </nav>
     </header>
 
@@ -97,7 +100,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="getting-started.html" aria-current="page">Install and open</a>
+            <a href="layer9-preview.html">Layer 9 Preview 1</a>
+            <a href="../catalog/">Starter catalog</a>
+            <a href="getting-started.html" aria-current="page">Install and open (Alpha.26)</a>
             <a href="everyday-work.html">Your first session</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
@@ -114,6 +119,7 @@
 
         <article class="prose">
 <p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. One setup is supported: Windows 11 with WSL2 and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>. The Alpha.26 source repo (StatePort-Source) was archived read-only on 13 December 2026; standalone ProjectState and StudyState templates remain active on GitHub.</p>
+<p class="notice notice--quiet"><strong>Separate Layer 9 Preview 1 channel.</strong> If you want the newer unsigned preview for native Linux x86-64 or Windows 11 x64 via WSL2 Ubuntu 24.04, follow the <a href="layer9-preview.html">Layer 9 Preview 1 guide</a> and browse the <a href="../catalog/">four-starter catalog</a>. Keep the signed Alpha.26 release described below separate, since Alpha.26 does not include all features of Layer 9 Preview 1.</p>
 <p class="notice notice--quiet"><strong>Before you run the 8-minute / 3.8 GB installer.</strong> The installer adds system packages and services inside Ubuntu and registers one Windows scheduled task. Also note two AI-route details upfront about OpenCode (the bundled AI coding tool): (1) your own OpenCode API key or sign-in only powers <em>read-only chat</em> in Alpha.26 (template agent actions use OpenCode&rsquo;s anonymous free tier), and (2) if <code>~/.local/share/opencode/auth.json</code> exists in your Ubuntu account, the installer copies its OpenCode entries via <code>sudo</code> with no opt-out, and <code>stateport purge</code> leaves those copies behind (<a href="security-and-privacy.html#opencode-sign-in">paths and manual cleanup command</a>). If you only want the plain-file templates with zero installer, clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> directly on GitHub. You can also copy the <a href="templates.html#starter-prompts">starter prompts for all three templates</a> or read <a href="https://lennertvhoy.github.io/governing-ai-agents/" target="_blank" rel="noopener">Governing AI Agents<span class="sr-only"> (opens in a new tab)</span></a> for the standalone plain-file workflow and prompt library without running the 3.8 GB WSL2 installer. Otherwise, try StatePort in a virtual machine if unsure, and see <a href="updates.html">updates, backup, and recovery</a> for <code>uninstall</code> and <code>purge</code>.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#requirements">What you need</a></li><li data-level="2"><a href="#wsl">Step 1. Set up WSL2 and Ubuntu 24.04</a></li><li data-level="2"><a href="#check">Step 2. Check your setup</a></li><li data-level="2"><a href="#dry-run">Step 3. Try it without installing</a></li><li data-level="2"><a href="#install">Step 4. Run the install</a></li><li data-level="2"><a href="#success">What success looks like</a></li><li data-level="2"><a href="#open">Step 5. Open StatePort</a></li><li data-level="2"><a href="#route">Step 6. Choose an AI route</a></li><li data-level="2"><a href="#first">What to try first</a></li><li data-level="2"><a href="#keeping-running">Keeping StatePort running</a></li><li data-level="2"><a href="#stops">If something stops</a></li></ol></details>
 <h2 id="requirements">What you need</h2>

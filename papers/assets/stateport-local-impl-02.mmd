@@ -1,0 +1,9 @@
+flowchart TB
+    accTitle: Loopback runtime layout for Layer 9 Preview 1
+    accDescr: Your browser opens the interface at 127.0.0.1 on port 21780. Two additional loopback service ports 21790 and 21791 support local operation. Work uses four local account-free starters plus a study sample, and optional host or rootless Podman worker containers exit when done.
+    browser["Browser UI on 127.0.0.1:21780"]
+    browser -->|"loopback"| svc["Additional loopback service ports 21790 and 21791"]
+    svc --> workspaces["Four local account-free starters + study sample"]
+    svc --> jobs["Optional host or rootless Podman job"]
+    jobs -->|"exit when done"| results["Recorded output and receipts"]
+    workspaces --> results
