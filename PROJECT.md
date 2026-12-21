@@ -11,45 +11,50 @@ historical preview labels.
 ## Outcome
 
 A visitor lands on the public StatePort site, immediately understands that StatePort is
-one open-source product (published prerelease `0.1.0-alpha.36`, early alpha) with one cockpit
+one open-source product (published prerelease `0.1.0-alpha.37`, early alpha) with one cockpit
 browser interface, finds clear prerequisites, platform install steps, checksum
-verification, and plain-file alternatives, and sees an honest release-status record
-separating current preparation from immutable historical archives.
+verification, `check-diff` restore-replay instructions, and plain-file alternatives, and
+sees an honest release-status record separating current preparation from immutable
+historical archives.
 
 ## Scope
 
-- One unified StatePort identity and version (`v0.1.0-alpha.36`, published unsigned
-  prerelease on GitHub Releases) across homepage, downloads, release status, metadata,
-  sitemap, and launch drafts.
-- Honest status for `v0.1.0-alpha.36`: unsigned prerelease with verified SHA-256
-  checksums (integrity only, not publisher signature); bundles 10 offline, stdlib-only
-  starters from `StatePort-Catalog` (`4bd149e`), an always-visible Composer
-  model/reasoning/Auto pill (`ModelSwitcherPopover.tsx`) synced with `OrchestrationBar`
-  and Coding provider settings, cached (300 s) `GET /v1/provider/models` live dropdowns
-  (`opencode`: 10 curated `free`/`subscription`, `agy`: 23, `pi`: 2 local, `claude`: 4
-  aliases, `codex`: 1, `gemini`: 3) plus Refresh and Custom ID, reasoning effort chips
-  (`Auto`, `Low`, `Med`, `High`, `XHigh`, `Max`) wired where supported, quota-safe `Auto`
-  routing (`opencode/deepseek-v4.1-flash-free` -> `agy/gemini-helium-low` ->
-  `pi/default`), `agy` read-only chat fix (`_AGY_READ_SETTINGS` allow-rules and
-  `provider_permission_denied` / `provider_timed_out` / `provider_upstream_unavailable`
-  error classifications), allowlisted egress across all 6 coding CLIs (`opencode`,
-  `codex`, `claude`, `agy`, `pi`, `gemini`), `ll_exec.py` Landlock (clamped to probed
-  ABI; ABI 11 adds `LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS`) and seccomp `io_uring` `EPERM`
-  block, `kernel_probe.py` `KERNEL`/`PARITY` Proof Card header, secret masking inside
-  mounted `/work` (hardlink rejection, `lstat` diff safety, orphan staging sweep),
-  `edit`-mode `workspaceDiff` bridged to `stateport.file-change-proposal/v1` with
-  `risk_tiers` badges, `backup_crypt` and `keyring_store` surfaced in status, hardened
-  `cli-paths.json` permissions, `mcp_server.py` `stateport_host_capabilities` and
-  `layer85.*` `_meta` validation, `#/updater` HTTP `200 OK` (`no_state`), and backed-up
-  app removal. Open limits: `agy` bash hits `EACCES` on `/dev/ptmx` inside `bwrap` and
-  falls back to read-only file lookup, brief (~1s) prior harness name when toggling
-  `Auto`, historical cancelled/error replies appearing out of order below newer replies,
-  `opencode` dropdown showing 10 curated `free`/`subscription` models (Custom ID for
-  others), same-UID compromise, kernel patch lag (`CVE-2026-145930` fixed in
-  `7.3.9`/`6.18.68`), `claim_verify.py` byte-range spans requiring tool/MCP wrappers (not
-  Landlock alone), per-conversation turn snapshots, physical 16 GB Windows 11 PC untested,
-  cold reboot survival unverified on `0.1.0-alpha.36`, hardware minimums unmeasured, blind
-  5-user test, and independent security review.
+- One unified StatePort identity and version (`v0.1.0-alpha.37`, unsigned prerelease on
+  GitHub Releases) across homepage, downloads, release status, docs, catalog, README,
+  PROJECT, and STATE (launch drafts and papers managed in their own scope).
+- Honest status for `v0.1.0-alpha.37`: unsigned prerelease (artifact
+  hashes/sizes: `4a895c08245a8638f37ad2aaf8bb18df7f6cffc4071783532042a3bddf832ad6`, `120659054797076372ae2d5eb1b5b75f31c861bfc67028483ae61c55a4a3177c`, `16e3ab5165e2d9606da183feae557f44d2edc2edc0825231f92a1db459e42e6c`, `9,806,766`,
+  `9,838,571`, `8,757,061`; source commit `cf11f12e7f43eec4514a2064dfcbd28ec202dc8b`; public snapshot
+  `a76db2c2b178de97c609e435fcad51664aa21fbb`); SHA-256 verifies integrity only, not publisher signature. Adds
+  Layer 8.5 `check-diff` regression comparison (`packages/persistent-app/.../check_diff.py`,
+  `stateport check-diff {restore-demo,compare,select}`, `GET /v1/layer85/restore-demo`,
+  `POST /v1/layer85/check-diff`, `ProposalReview.tsx` hidden-regression warnings), the
+  standalone Python 3.9+ stdlib `fixtures/layer85-restore/restore_replay.py` 4/6
+  equal-score regression demo (18 rows, 54 outcomes), runtime `claim_verify.py` wiring
+  recording `cli_uninstrumented` / `outside_observed_channel` when tools lack structured
+  read spans, complete candidate manifests (`manifestComplete`, `baseManifestDigest`,
+  `candidateManifestDigest`) independent of 256 KiB diff preview truncation,
+  `file_change_writer.py` `StaleBaseError` (`STALE_BASE:`) and `--journal` / `reconcile`
+  recovery states (`completed`, `unchanged`, `partial`, `unresolved`), `kernel_probe.py`
+  `enforcementLayers` separating `supported` from `requested`/`installed`/`tested`, and
+  `cli_harness_sandbox.py` `ll_status_file` mounting only the status parent writable.
+  Retains `0.1.0-alpha.36`'s 10 offline starters from `StatePort-Catalog` (`4bd149e`),
+  always-visible Composer model/reasoning/Auto pill (`ModelSwitcherPopover.tsx`), cached
+  (300 s) `GET /v1/provider/models` dropdowns across all 6 coding CLIs, quota-safe `Auto`
+  routing, `agy` read-only chat fix, allowlisted egress, Landlock and seccomp `io_uring`
+  controls, secret masking in mounted `/work`, `edit`-mode `workspaceDiff` proposals with
+  `risk_tiers` badges, `#/updater` HTTP `200 OK` (`no_state`), and backed-up app removal.
+  Open limits: `compare --fail-on-regression` exits `0` on `UNKNOWN` verdicts (missing,
+  invalid, timed-out, environment-mismatched, or requirement-changed cases), uninstrumented
+  CLIs emit no structured byte-range read spans, `agy` bash hits `EACCES` on `/dev/ptmx`
+  inside `bwrap` and falls back to read-only file lookup, brief (~1s) prior harness name
+  when toggling `Auto`, historical cancelled/error replies appearing out of order below
+  newer replies, `opencode` dropdown showing 10 curated `free`/`subscription` models
+  (Custom ID for others), same-UID compromise, kernel patch lag (`CVE-2026-145930` fixed in
+  `7.3.9`/`6.18.68`), per-conversation turn snapshots, held-out A-E multi-repository
+  benchmark, 5-maintainer Day 14 pilot, physical 16 GB Windows 11 PC untested, cold reboot
+  survival unverified on `0.1.0-alpha.37`, hardware minimums unmeasured, blind 5-user
+  test, and independent security review.
 - Clear explanation that Windows 11 uses WSL2 Ubuntu 24.04 because of Linux namespaces
   and POSIX permissions, while plain-file templates work without WSL and a remote Linux
   host browser client is an unbuilt future option.
