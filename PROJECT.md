@@ -11,17 +11,17 @@ historical preview labels.
 ## Outcome
 
 A visitor lands on the public StatePort site, immediately understands that StatePort is
-one open-source product (published prerelease `0.1.0-alpha.30`, early alpha) with one cockpit
+one open-source product (published prerelease `0.1.0-alpha.31`, early alpha) with one cockpit
 browser interface, finds clear prerequisites, platform install steps, checksum
 verification, and plain-file alternatives, and sees an honest release-status record
 separating current preparation from immutable historical archives.
 
 ## Scope
 
-- One unified StatePort identity and version (`v0.1.0-alpha.30`, published unsigned
+- One unified StatePort identity and version (`v0.1.0-alpha.31`, published unsigned
   prerelease on GitHub Releases) across homepage, downloads, release status, metadata,
   sitemap, and launch drafts.
-- Honest status for `v0.1.0-alpha.30`: unsigned prerelease with verified SHA-256
+- Honest status for `v0.1.0-alpha.31`: unsigned prerelease with verified SHA-256
   checksums (integrity only, not publisher signature); fresh Linux install measured at
   `117.0 MiB` idle memory, 6 tasks, and `1.01` CPU s startup-to-idle; physical 16 GB
   Windows 11 PC untested; cold reboot unverified; hands-on user, screen-reader, and

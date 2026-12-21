@@ -43,7 +43,7 @@ CURRENT_RELEASE_INDEX_SHA256 = "6e839ba011c1da4ceec304c04f4e1b16a904688ff428ed99
 CURRENT_RELEASE_INDEX_SIGSTORE_SHA256 = "ba1f7937f0d8908809d897b8af1200a29f7ad73cf9a247a5134d976a4e654199"
 CURRENT_SIGNED_PAYLOAD_SHA256 = "25538a2a0bd73e5c4629888adf630f1e72b2f7837612a90ec437075c7aef0138"
 CURRENT_TRUST_PUBLIC_KEY_SHA256 = "798d6ea6e2703993758f0fb45618b1f05b40f6ef116e7d286fd5a6867859b8ad"
-INSTALLER_STATUS = "StatePort 0.1.0-alpha.30 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. A fresh Linux install measured 117.0 MiB idle memory, 6 tasks, and 1.01 CPU seconds startup-to-idle with 4 bundled starters (StatePort-Catalog v1.0.0). Physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.30, hardware minimums, independent security review, and hands-on user, screen-reader, and touch testing remain open."
+INSTALLER_STATUS = "StatePort 0.1.0-alpha.31 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. A fresh Linux install measured 117.0 MiB idle memory, 6 tasks, and 1.01 CPU seconds startup-to-idle with 4 bundled starters (StatePort-Catalog v1.0.0). Physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.31, hardware minimums, independent security review, and hands-on user, screen-reader, and touch testing remain open."
 
 # These publication anchors are intentionally duplicated here instead of being
 # imported from build_immutable_manifest.py. The validator is an independent
@@ -1555,8 +1555,8 @@ def validate_release_semantics() -> None:
     )
     for surface in current_surfaces:
         surface_text = require(surface).read_text(encoding="utf-8")
-        if "0.1.0-alpha.30" not in surface_text.lower():
-            raise AssertionError(f"{surface} must identify 0.1.0-alpha.30 as the current release")
+        if "0.1.0-alpha.31" not in surface_text.lower():
+            raise AssertionError(f"{surface} must identify 0.1.0-alpha.31 as the current release")
         for line in surface_text.splitlines():
             if not current_release_claim.search(line):
                 continue

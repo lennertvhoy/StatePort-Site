@@ -116,7 +116,7 @@
         </aside>
 
         <article class="prose">
-<p class="notice"><strong>Early alpha (published prerelease: StatePort v0.1.0-alpha.30).</strong> StatePort is one product with its cockpit interface built in. The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.30" target="_blank" rel="noopener"><code>v0.1.0-alpha.30</code><span class="sr-only"> (opens in a new tab)</span></a> prerelease is live (unsigned; verify SHA-256 checksums before running). Do not use StatePort for irreplaceable data. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+<p class="notice"><strong>Early alpha (published prerelease: StatePort v0.1.0-alpha.31).</strong> StatePort is one product with its cockpit interface built in. The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.31" target="_blank" rel="noopener"><code>v0.1.0-alpha.31</code><span class="sr-only"> (opens in a new tab)</span></a> prerelease is live (unsigned; verify SHA-256 checksums before running). Do not use StatePort for irreplaceable data. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
 <p class="notice notice--quiet"><strong>Checking an existing install.</strong> On Windows with a historical Layer 9 Preview 1.1 folder, run <code>Status-StatePort.cmd /Doctor</code> from the extracted folder. On Linux, run <code>"$HOME/stateport-layer9/stateport" status</code> (or <code>~/.local/state/stateport-install/bin/stateport status</code> on historical Alpha.26). For a starter you already installed, <a href="../catalog/#local-install">open the original or create a separate copy</a>.</p>
 <p class="notice notice--quiet"><strong>Ground rules.</strong> Do not edit the installer, skip its checks, or run it with <code>sudo</code>. Do not delete folders you did not create, and do not remove package-manager lock files. After you fix a cause, run the same command again. A message that begins <code>StatePort install:</code> comes from the installer script and stops it.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#host-checks">Host checks</a></li><li data-level="2"><a href="#tools">Missing tools and temporary files</a></li><li data-level="2"><a href="#downloads">Downloads and checksums</a></li><li data-level="2"><a href="#confirmations">Confirmations, sudo, and packages</a></li><li data-level="2"><a href="#system-folders">System folder checks</a></li><li data-level="2"><a href="#refusals">Installer refusals and a leftover from an earlier attempt</a></li><li data-level="3"><a href="#package-installation-invalid">package_installation_invalid</a></li><li data-level="3"><a href="#image-archive-conflict">image_archive_conflict</a></li><li data-level="2"><a href="#after-install">After a successful install</a></li><li data-level="2"><a href="#models">Models and agent actions</a></li><li data-level="2"><a href="#report">Report a problem</a></li></ol></details>
@@ -299,7 +299,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <p><strong>What to do.</strong> Read what it prints first. If you want the newer version, type <code>upgrade</code> and let it run; your applications and their data are kept. If you would rather keep what you have, stop the run and start the older version's installer again. <a href="updates.html">Updates and removal</a> has the details.</p>
 <h3 id="http-400-concurrency">HTTP 400 error when triggering concurrent requests</h3>
 <p><strong>You see</strong> an HTTP 400 response when two requests or browser actions overlap.</p>
-<p><strong>Cause and status.</strong> Concurrent requests could trigger an HTTP 400 error in earlier builds. A concurrency fix is included in <code>v0.1.0-alpha.30</code> source and awaits dedicated release-level stress verification.</p>
+<p><strong>Cause and status.</strong> Concurrent requests could trigger an HTTP 400 error in earlier builds. A concurrency fix is included in <code>v0.1.0-alpha.31</code> source and awaits dedicated release-level stress verification.</p>
 <p><strong>What to do.</strong> Wait for the active check or action to finish before triggering the next one, and refresh the page (or check <strong>Runs</strong> and <strong>Receipts</strong>) before retrying.</p>
 
 <h3 id="command-missing">The command stateport is not found</h3>
@@ -328,7 +328,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <h2 id="report">Report a problem</h2>
 <p><a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue on GitHub</a> and include:</p>
 <ul>
-<li>the release version (for example <code>0.1.0-alpha.30</code>, or historical <code>Alpha.26</code> / <code>Layer 9 Preview 1.1</code>), and whether any dry run passed;</li>
+<li>the release version (for example <code>0.1.0-alpha.31</code>, or historical <code>Alpha.26</code> / <code>Layer 9 Preview 1.1</code>), and whether any dry run passed;</li>
 <li>the step you were on and the exact message, copied from the terminal;</li>
 <li>the output of the five checks in <a href="getting-started.html#check">Step 2</a>;</li>
 <li>the refusal record, if the installer printed one, after you check it for private content.</li>
