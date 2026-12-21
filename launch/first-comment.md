@@ -1,37 +1,43 @@
-# First comment (EN)
+# First comment (EN) — draft for 0.1.0-alpha.28
 
-StatePort (AI-assisted work saved in plain files on your own computer): https://lennertvhoy.github.io/StatePort-Site/
+StatePort (an open-source local browser app that keeps AI-assisted work in plain files on your own computer): https://lennertvhoy.github.io/StatePort-Site/
 
-Want the plain-file workflows right away with no installer? Clone the standalone templates on GitHub:
+Want plain-file workflows right away without installing StatePort or WSL? Clone the standalone templates on GitHub:
 - ProjectState: https://github.com/lennertvhoy/ProjectState_Template
 - StudyState: https://github.com/lennertvhoy/StudyState_Template
 
-Install Alpha.26 on Windows 11 with WSL2 (Ubuntu 24.04): open Ubuntu in WSL2 and run
-`bash <(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)`
-Alpha.26 installed in 466 seconds (about 8 minutes) in a clean Windows 11 test VM; the study sample, three public templates, Edge UI, service and WSL restarts, and uninstall/reinstall/purge passed. Physical Windows PCs, cold reboots, upgrades from Alpha.24, and live free-tier agent actions have not been measured on Alpha.26 yet. Note that StatePort-Source was archived read-only on 13 December 2026 as the Alpha.26 snapshot.
+StatePort 0.1.0-alpha.28 targets Linux x86-64 and Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 (systemd enabled). It keeps the four bundled starter apps usable offline without an AI account.
+Download guide and checksum verification: https://lennertvhoy.github.io/StatePort-Site/download/
+Status note: replace `RELEASE_DIGEST_PENDING` with the published `SHA256SUMS` link and release tag before posting.
 
-Known limits, stated plainly: https://lennertvhoy.github.io/StatePort-Site/releases/
-Verify the installer bytes yourself: `curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh | sha256sum` -> `a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a` (also shown on the download page).
+Earlier releases (`Layer 9 Preview 1.1`, `Layer 9 Preview 1`, and signed `0.1.0-alpha.26`) stay archived for history. Physical 16 GB Windows 11 PC testing, cold reboot survival on `0.1.0-alpha.28`, and manual sign-off remain open. Release status: https://lennertvhoy.github.io/StatePort-Site/releases/
 
-Bugs and reports: https://github.com/lennertvhoy/StatePort-Site/issues
+Verify downloads before extracting:
+- Linux: `sha256sum --check SHA256SUMS --ignore-missing`
+- Windows PowerShell: `Get-FileHash -Algorithm SHA256 .\StatePort-Windows.zip`
+
+Bugs and feedback: https://github.com/lennertvhoy/StatePort-Site/issues
 Private security reports: https://github.com/lennertvhoy/StatePort-Site/security/advisories/new
 
 ---
 
-# Eerste reactie (NL)
+# Eerste reactie (NL) — ontwerp voor 0.1.0-alpha.28
 
-StatePort (AI-ondersteund werk in gewone bestanden op je eigen computer): https://lennertvhoy.github.io/StatePort-Site/
+StatePort (een open-source lokale browserapp die AI-ondersteund werk in gewone bestanden op je eigen computer bewaart): https://lennertvhoy.github.io/StatePort-Site/
 
-Liever meteen werken met de gewone bestandstemplates zonder installer? Kloon ze rechtstreeks op GitHub:
+Liever meteen aan de slag met de losse sjablonen, zonder StatePort of WSL te installeren? Kloon ze rechtstreeks op GitHub:
 - ProjectState: https://github.com/lennertvhoy/ProjectState_Template
 - StudyState: https://github.com/lennertvhoy/StudyState_Template
 
-Alpha.26 installeren op Windows 11 met WSL2 (Ubuntu 24.04): open Ubuntu in WSL2 en draai
-`bash <(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)`
-Alpha.26 installeerde in 466 seconden (ongeveer 8 minuten) in een schone Windows 11-test-VM; het studievoorbeeld, drie publieke templates, de browserinterface in Edge, service- en WSL-herstarts en verwijderen/herinstalleren slaagden. Fysieke Windows-pc's, een volledige herstart, upgrades vanaf Alpha.24 en live agent-acties via de gratis route zijn op Alpha.26 nog niet gemeten. StatePort-Source is op 13 december 2026 als alleen-lezen Alpha.26-snapshot gearchiveerd.
+StatePort 0.1.0-alpha.28 richt zich op Linux x86-64 en Windows 11 x64 met WSL2 (Windows Subsystem for Linux 2) en Ubuntu 24.04 (met systemd actief). De vier meegeleverde starters werken offline en zonder AI-account.
+Downloadgids en controle van de checksums: https://lennertvhoy.github.io/StatePort-Site/download/
+Opmerking: vervang `RELEASE_DIGEST_PENDING` pas door de echte `SHA256SUMS`-link en releasetag zodra de build gepubliceerd is.
 
-Bekende beperkingen: https://lennertvhoy.github.io/StatePort-Site/releases/
-Controleer de installer-bytes zelf: `curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh | sha256sum` -> `a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a` (staat ook op de downloadpagina).
+Oudere versies (`Layer 9 Preview 1.1`, `Layer 9 Preview 1` en het gesigneerde `0.1.0-alpha.26`) blijven bewaard als archief. Testen op een fysieke Windows 11-pc van 16 GB, overleven van een koude herstart op `0.1.0-alpha.28` en de uiteindelijke aanvaarding staan nog open. Volledig overzicht: https://lennertvhoy.github.io/StatePort-Site/releases/
 
-Bugs en meldingen: https://github.com/lennertvhoy/StatePort-Site/issues
+Controleer downloads eerst voor je ze uitpakt:
+- Linux: `sha256sum --check SHA256SUMS --ignore-missing`
+- Windows PowerShell: `Get-FileHash -Algorithm SHA256 .\StatePort-Windows.zip`
+
+Fouten en suggesties: https://github.com/lennertvhoy/StatePort-Site/issues
 Beveiligingsproblemen privé melden: https://github.com/lennertvhoy/StatePort-Site/security/advisories/new

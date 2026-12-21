@@ -1,16 +1,16 @@
-# LinkedIn-post, Nederlands (Alpha.26)
+# LinkedIn-post, Nederlands (ontwerp voor 0.1.0-alpha.28)
 
-> Voeg `launch/demo/stateport-demo-19s.mp4` toe (19 s, echte productinterface). Post bij voorkeur di-do tussen 08:00 en 10:00.
+> Enkel een ontwerp. Wacht tot de definitieve bestanden, checksums en releasetag van `0.1.0-alpha.28` gepubliceerd zijn. Voeg `launch/demo/stateport-demo-19s.mp4` toe (19 s, eerdere ontwikkelversie, zonder installatie). Beste moment: di-do tussen 08:00 en 10:00.
 
 ---
 
-Zodra een AI-chat stopt, raakte ik steeds hetzelfde kwijt: het plan, de gemaakte keuzes en waarom we ze maakten. Alles zat in één chatvenster, en daarna was het weg.
+Zodra een AI-chat stopt, raakte ik steeds hetzelfde kwijt: het plan, de keuzes die we maakten en waarom. Alles zat in één chatvenster, en wanneer ik van tool wisselde, moest ik opnieuw beginnen.
 
-Daarom bouw ik StatePort. Je project of studieplan staat in gewone bestanden op je eigen computer. Elke voorgestelde wijziging wacht op jouw goedkeuring en laat een logbewijs achter op schijf, zodat een nieuwe sessie verdergaat vanaf wat er echt bewaard is.
+Daarom bouw ik StatePort: een open-source browserapp die lokaal draait en AI-ondersteund werk in gewone bestanden op je eigen computer bewaart. Elke voorgestelde wijziging wacht op jouw goedkeuring, en na afloop staat er op schijf precies wat er is aangepast. Een nieuwe sessie gaat dus gewoon verder vanaf wat er effectief bewaard is.
 
-Zo ver staan we met Alpha.26: goedgekeurde wijzigingen in het ingebouwde studievoorbeeld blijven bewaard na zowel een herstart van StatePort als een volledige WSL-herstart op Windows 11 (Ubuntu 24.04). Templates importeren vanaf GitHub, een back-up maken, terugzetten en proper verwijderen werken ook.
+Vanaf 0.1.0-alpha.28 is StatePort opnieuw één product met één interface, in plaats van losse preview- en alfaversies naast elkaar. De app draait op Linux x86-64 en op Windows 11 x64 via WSL2 (Windows Subsystem for Linux 2) met Ubuntu 24.04. De vier meegeleverde starters werken offline en zonder AI-account. Wil je liever gewoon bestanden in je eigen editor gebruiken zonder WSL, dan werken de losse ProjectState- en StudyState-sjablonen rechtstreeks op Windows, macOS en Linux.
 
-Het blijft een vroege alpha. De installatie is tot nu toe gemeten in een lokale Windows 11-VM en nog niet op een fysieke pc; live agent-acties, chat, upgrades vanaf Alpha.24 en een volledige Windows-herstart zijn op Alpha.26 nog niet getest. Gebruik er dus alleen testdata in.
+Het blijft wel vroege alfasoftware. In virtuele machines zijn de vier starters, het doorzoeken van oudere wijzigingsrecords en het overzetten van gegevens tussen Windows en Linux getest. Een fysieke Windows 11-pc van 16 GB is nog niet getest, een koude herstart op 0.1.0-alpha.28 is nog niet geverifieerd en de uiteindelijke aanvaarding staat nog open. Gebruik er dus alleen testdata in.
 
-Werk je met Windows 11 en WSL2 en wil je het installatiecommando eens uitproberen? Alle details en bekende beperkingen staan hier:
+Overzicht, downloads en bekende beperkingen vind je hier:
 https://lennertvhoy.github.io/StatePort-Site/

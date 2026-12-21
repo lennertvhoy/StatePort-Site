@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Layer 9 Preview 1.1 (unsigned, Linux and WSL2) and the separate signed Alpha.26 installer are available, with measured VM results and known limits.">
+    <meta name="description" content="Release status, test results, open gaps, and historical release records for StatePort 0.1.0-alpha.28 and earlier archives.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="StatePort release status">
-    <meta property="og:description" content="Layer 9 Preview 1.1 (unsigned, Linux x86-64 and Windows 11 WSL2) plus the separate signed Alpha.26 one-line installer for Windows 11 with WSL2. Known limits are listed plainly.">
+    <meta property="og:description" content="One product, one release line: StatePort 0.1.0-alpha.28 (in preparation) plus immutable historical records for Layer 9 Preview 1.1, Preview 1, and Alpha.26.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/releases/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -31,9 +31,9 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "StatePort release status",
-        "description": "StatePort Layer 9 Preview 1.1 (unsigned) and separate signed Alpha.26 for Windows 11 with WSL2 and Ubuntu 24.04.",
+        "description": "Current release status for StatePort 0.1.0-alpha.28 and immutable historical records for Layer 9 Preview 1.1, Layer 9 Preview 1, and Alpha.26.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/releases/",
-        "dateModified": "2026-12-20",
+        "dateModified": "2026-12-21",
         "inLanguage": "en"
       }
     </script>
@@ -88,7 +88,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="../docs/">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -101,8 +100,8 @@
       <section class="article-hero" aria-labelledby="releases-title">
         <div class="article-hero-inner">
           <p class="document-kicker">Release status</p>
-          <h1 id="releases-title">What's available today</h1>
-          <p>A plain-English view of what you can use, view, and download today.</p>
+          <h1 id="releases-title">StatePort release status</h1>
+          <p>One product and one release line, with plain records of what has been tested, what remains pending, and what earlier archives exist.</p>
         </div>
       </section>
 
@@ -110,10 +109,13 @@
         <aside class="doc-sidebar" aria-label="Release sections">
           <h2>Status</h2>
           <nav>
-            <a href="#layer9-preview" aria-current="page">Layer 9 Preview 1.1</a>
-            <a href="#current-status">Alpha.26 status</a>
-            <a href="#available-now">Alpha.26 at a glance</a>
-            <a href="#roadmap">Project status and paused roadmap</a>
+            <a href="#current-release" aria-current="page">0.1.0-alpha.28 (current)</a>
+            <a href="#history">Release history</a>
+            <a href="#layer9-preview">Layer 9 Preview 1.1</a>
+            <a href="#layer9-test">Preview VM test results</a>
+            <a href="#layer9-preview-1">Layer 9 Preview 1</a>
+            <a href="#alpha26">Alpha.26 (archive)</a>
+            <a href="#roadmap">Roadmap</a>
             <a href="../download/">Download page</a>
             <a href="../download/technical-release-files.html">Technical release files</a>
             <a href="../download/erratum-alpha3.html">Alpha.3 erratum</a>
@@ -125,160 +127,151 @@
         </aside>
 
         <article class="prose release-overview" data-no-toc>
-          <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Use test data and keep your own backups.</p>
+          <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Use sample or test data while evaluating it and keep your own backups.</p>
 
-          <section id="layer9-preview" aria-labelledby="layer9-status-heading">
+          <section id="current-release" aria-labelledby="current-release-heading">
             <div class="release-summary">
               <div>
                 <div class="sp-badge-row">
-                  <span class="sp-badge sp-badge--preview">Unsigned preview</span>
-                  <span class="sp-badge sp-badge--neutral">Separate from Alpha.26</span>
+                  <span class="sp-badge sp-badge--preview">In preparation</span>
+                  <span class="sp-badge sp-badge--neutral">Unified release line</span>
                 </div>
-                <h2 id="layer9-status-heading">Layer 9 Preview 1.1</h2>
-                <p>StatePort Layer 9 Preview 1.1 is an additional unsigned release for Linux x86-64 native and Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2), Ubuntu 24.04, and systemd. It runs locally in a browser on <code>http://127.0.0.1:21780</code> with two additional loopback service ports (<code>21790</code> and <code>21791</code>).</p>
-                <p>Included features are 4 local account-free starters with checks and a preview of each proposed change, the study sample, versioned goals, receipt search, exact work review and recheck, recovery, and state-only transfer to an independently approved fresh matching starter. Optional host or rootless Podman jobs use requested resources and exit when finished.</p>
-                <p>No hardware minimum has been measured for Layer 9 Preview 1.1. Use sample data while evaluating it. Standalone starter archives live in <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">StatePort-Catalog v1.0.0<span class="sr-only"> (opens in a new tab)</span></a> and on the <a href="../catalog/">starter catalog page</a>.</p>
+                <h2 id="current-release-heading">StatePort 0.1.0-alpha.28 (current line)</h2>
+                <p><strong>One product, one version.</strong> The cockpit browser layout (prototyped earlier as &ldquo;Layer 9&rdquo;) is simply StatePort&rsquo;s main interface, not a separate edition or parallel release channel. Version <code>0.1.0-alpha.28</code> unifies Linux x86-64, Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 (systemd enabled), the source bundle, and the optional container/Quadlet (systemd integration for rootless Podman containers) route.</p>
+                <p><strong>Publication state:</strong> being finalized locally. Final SHA-256 checksums, archive sizes, signatures, and the GitHub Release tag are pending publication (<code>RELEASE_DIGEST_PENDING</code>).</p>
+                <p><strong>Open verification gaps:</strong></p>
+                <ul>
+                  <li>Physical 16 GB Windows 11 PC: <strong>untested</strong>.</li>
+                  <li>Cold reboot survival on <code>0.1.0-alpha.28</code>: <strong>unverified</strong> (earlier Preview 1 and Preview 1.1 VM tests reopened saved work manually with <code>Start-StatePort.cmd</code>; Alpha.26 cold VM reboot observation was blocked by dropping SSH connections).</li>
+                  <li>Hardware minimum: <strong>not measured</strong>.</li>
+                  <li>Manual sign-off and independent security review: <strong>open / pending</strong>.</li>
+                  <li>Browser client connecting to a remote Linux host: <strong>unbuilt future option</strong>.</li>
+                </ul>
                 <div class="sp-inline-links">
-                  <a class="button button--primary" href="../download/#layer9-preview">Download Layer 9 Preview 1.1</a>
-                  <a href="../download/technical-release-files.html#layer9-preview-files">Preview release files</a>
+                  <a class="button button--primary" href="../download/">View download guide</a>
+                  <a href="../catalog/">Starter catalog</a>
                   <a href="../papers/">Papers</a>
                 </div>
               </div>
-              <p class="release-review-date">Preview status date<br><time datetime="2026-12-20">20 December 2026</time></p>
+              <p class="release-review-date">Status reviewed<br><time datetime="2026-12-21">21 December 2026</time></p>
             </div>
+          </section>
 
+          <section id="history" aria-labelledby="history-heading">
+            <h2 id="history-heading">Chronological release history</h2>
+            <p>Earlier releases below are immutable historical archives. Keep each version&rsquo;s files separate and never mix archives or installers across versions.</p>
             <div class="table-scroll">
               <table class="sp-compare-table">
-                <caption>How unsigned Layer 9 Preview 1.1 differs from Alpha.26</caption>
+                <caption>StatePort release line in chronological order</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Aspect</th>
-                    <th scope="col">Layer 9 Preview 1.1 (unsigned)</th>
-                    <th scope="col">Alpha.26 (signed, separate)</th>
+                    <th scope="col">Release</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Targets &amp; verification summary</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">Targets</th>
-                    <td>Linux x86-64 native and Windows 11 x64 WSL2 Ubuntu 24.04 with systemd</td>
-                    <td>Windows 11 x64 WSL2 Ubuntu 24.04 with systemd only</td>
+                    <th scope="row"><code>0.1.0-alpha.28</code></th>
+                    <td>2026-12-21 (target)</td>
+                    <td>In preparation</td>
+                    <td>Unified release for Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, source bundle, and container/Quadlet. Final checksums, signatures, and tag pending; physical 16 GB Windows PC untested; cold reboot unverified; manual sign-off open.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Signing</th>
-                    <td>Unsigned preview with <code>SHA256SUMS</code></td>
-                    <td>Signed release index (cosign)</td>
+                    <th scope="row">Layer 9 Preview 1.1</th>
+                    <td>2026-12-20</td>
+                    <td>Historical archive (unsigned)</td>
+                    <td>Pre-unification Linux x86-64 + Windows 11 WSL2 preview adding older-receipt pagination (106 receipts) and port detection. Tested in Linux and Windows 11 KVM (Linux virtual machine) guests; physical Windows PC untested.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Install path</th>
-                    <td>Extract ZIP, then <code>Install-StatePort.cmd</code> on Windows or <code>python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code> on Linux</td>
-                    <td>One-line <code>download/install.sh</code> command</td>
+                    <th scope="row">Layer 9 Preview 1</th>
+                    <td>2026-12-20</td>
+                    <td>Historical archive (unsigned)</td>
+                    <td>First pre-unification Linux x86-64 + Windows 11 WSL2 preview with four account-free starters and state-only transfer. Tested in Linux and Windows 11 KVM virtual machines.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Local ports</th>
-                    <td><code>21780</code> browser UI plus loopback <code>21790</code> and <code>21791</code></td>
-                    <td>Assigned local port printed by the installer</td>
+                    <th scope="row"><code>0.1.0-alpha.26</code></th>
+                    <td>2026-10-22</td>
+                    <td>Historical archive (signed)</td>
+                    <td>Windows 11 WSL2 Ubuntu 24.04 only; one-line <code>download/install.sh</code>. Source snapshot archived read-only in <code>StatePort-Source</code> (2026-12-13). Cold VM reboot observation blocked by SSH drops; live free-tier agent actions and physical PC unmeasured.</td>
                   </tr>
                   <tr>
-                    <th scope="row">Included scope</th>
-                    <td>4 account-free starters, study sample, versioned goals, receipt search, exact review and recheck, recovery, state-only transfer, optional host or rootless Podman jobs</td>
-                    <td>Study sample, template import, diff proposals, backups of one app, single undo in study sample</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Measured status</th>
-                    <td>Four starters tested on Linux and Windows 11 in a virtual machine. Saved data checked after a WSL restart.</td>
-                    <td>Clean Windows 11 KVM test VM measured on 22 Oct 2026, physical PC and cold reboot unmeasured</td>
+                    <th scope="row">Alpha.2 to Alpha.25</th>
+                    <td>2026</td>
+                    <td>Historical archives</td>
+                    <td>Superseded early alphas kept for provenance only. Do not install them (Alpha.2 and Alpha.3 have known bugs; see <a href="../download/erratum-alpha3.html">Alpha.3 erratum</a>).</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <h3 id="layer9-test">What was tested in the preview</h3>
-            <p>A Windows 11 Pro 25H2 virtual machine ran the four starters in Microsoft Edge. It had four virtual processors and 6 GiB of memory. Ubuntu 24.04 under WSL2 reported 2.8 GiB. During the original Preview 1 test, all four saved changes survived a WSL shutdown. After a Windows restart, launching Start-StatePort.cmd reopened the saved work.</p>
-            <p>A separate clean installation of Preview 1 created a second copy of each starter without changing the original files. All four saved records moved from Windows to Linux and matched after restarting both applications. The checks compared the data values, allowing for differences in JSON formatting.</p>
-            <p>Preview 1.1 adds access to older receipts. In a separate Linux test, an application accumulated 106 receipts. A search for the first installation record found it after two requests for older records. The test passed in a desktop browser and at widths of 320 and 390 pixels.</p>
-            <p>In a clean Windows 11 virtual machine with the same memory and processor settings, Preview 1.1 installed its missing Ubuntu packages, Node.js and uv, then reached its first successful health check in 230 seconds. Windows Subsystem for Linux 2 and Ubuntu 24.04 were already installed. Setup time varies with the connection and the computer.</p>
-            <p>Edge verified saved changes in the four starters and created four separate copies. The test connection dropped on the fourth save. After reconnecting, the test found that change already saved and continued without repeating it. A Linux installation received all four records. After a Windows restart, running <code>Start-StatePort.cmd</code> brought all eight copies back. The four transferred records still matched.</p>
-            <p>A separate upgrade from Preview 1 to 1.1 kept all eight applications. When the original installation used port 22660, the Windows launcher detected that port and checked the correct service.</p>
-            <p>In 75 samples taken while installing and using starters in Preview 1, median memory use for the whole Windows virtual machine was 4.86 GiB. The highest sample was 5.68 GiB. With eight applications listed, the browser made three background requests in 49 seconds. The memory figures include Windows, Edge, Ubuntu and other processes. They cannot establish a minimum for StatePort.</p>
-            <p>With eight apps listed in Edge, the four Preview 1.1 service processes in Ubuntu used 0.44 seconds of processor time over 45 seconds, about 1% of one core. At the end of that sample they used 148 MiB of proportional memory, which counts shared memory in proportion to each process’s share. This excludes the browser, the operating systems and optional jobs. Two browser observations recorded three requests in 52 seconds and 14 in 48 seconds. Windows and Ubuntu updates were running during testing.</p>
-            <p>The first <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/layer9-preview-1">Preview 1 release</a> remains available. Preview 1.1 adds clearer installation checks on both systems. Stop your current preview and back up your installation folder before updating.</p>
-            <p>To reproduce the copy check, open <strong>Catalog</strong>, select <strong>Review and install</strong> for an installed starter and choose <strong>Create separate copy</strong>. After approval, open each copy from <strong>Applications</strong> and compare the saved records. For the test scope and limitations, see the <a href="../papers/stateport-local-implementation-v1.0.html">implementation paper</a>.</p>
           </section>
 
-          <div class="sp-divider"></div>
+          <div class="sp-divider" id="layer9-preview"></div>
 
-          <div class="release-summary" id="current-status">
-            <div>
-              <p class="release-summary-label">Separate signed software status</p>
-              <h2>Alpha.26 is the current early alpha</h2>
-              <p><strong>Release label.</strong> Alpha.26 is the current public alpha, and it is an early alpha. There is no supported way back to an earlier release: you can move forward to a newer one, and data saved by one release may not be usable in another.</p>
-              <p>Alpha.26 is installed on Windows 11 with WSL2 and Ubuntu 24.04 from one command. It gives you a web interface, an API, storage and a sandbox on your own machine, and an address that only your computer can reach. It needs no account for anything except the agent actions and the chat, and for those you can use OpenCode's free models after accepting their terms. Alpha.26 (these exact signed bytes) was measured on 22 October 2026 in a local Windows 11 25H2 virtual machine (KVM, 6 GiB of memory, 4 cores) with WSL2 and a stock Ubuntu 24.04. It was installed with the versioned one-line command, which installs the same bytes as the public command. It is a virtual machine, not a laptop and not bare metal. The install took 466 seconds (about 8 minutes) once. <!-- facts:install-seconds --> Measured: the install; the study sample; ProjectState_Template, StudyState_Template and a third template imported by their public addresses, with their check actions run; the web interface in Microsoft Edge inside Windows (applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename, settings); a service restart and a full WSL restart with data intact; uninstall, identical reinstall and purge. Not measured: agent actions and chat (OpenCode's anonymous free route had reached its usage limit from the test connection), the upgrade from Alpha.24, and Windows restart survival. <!-- facts:journey-result --> <!-- facts:reboot-result --> With StatePort idle, WSL held about 1.2 GB of Windows memory (1.6 GB at the 95th percentile); while working about 1.1 to 1.8 GB. No swap was used. <!-- facts:memory-mb --> The install grew the WSL disk by about 3.8 GB and used about 3.2 GB of drive C:. <!-- facts:disk-gb --> The upgrade from Alpha.24 was not measured on this release. <!-- facts:upgrade-result --> Measured: uninstall (the documented stateport uninstall) removed StatePort and kept your data; installing again brought the same applications back; purge (stateport purge, with its typed confirmation) removed the data and records. Purge keeps a copied OpenCode sign-in (see <a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a>). <!-- facts:removal-result --> Measured: the three templates were imported by their public HTTPS addresses (the default branch resolved to one exact commit), and their check actions ran, also after a service restart. <!-- facts:import-result --></p>
-              <p><strong>Not working yet.</strong> You cannot go back to an older release. Chat answers questions, reading the files that the template's actions say a model may read, and never changes anything. One undo exists, for the last evidence update in the study sample. A backup holds the files of one application, not its history or its conversations. There is no team, no hosted version and no supported way to reach it over a network. Agent actions and chat, the upgrade from Alpha.24 and Windows restart survival were not measured on this release. The full list is on <a href="../docs/limitations.html">current limitations</a>.</p>
-              <p><strong>Public source status (archived 13 December 2026).</strong> The Alpha.26 source snapshot in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> is archived read-only (still inspectable and clonable). For active everyday plain-file AI workflows without installing a 3.8 GB WSL2 alpha, use the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> repositories directly on GitHub.</p>
-              <p><a class="button button--ink" href="../download/">Open the install guide <span aria-hidden="true">↗</span></a></p>
-            </div>
-            <p class="release-review-date">Status reviewed<br><time datetime="2026-12-20">20 December 2026</time></p>
-          </div>
+          <section aria-labelledby="layer9-status-heading">
+            <h2 id="layer9-status-heading">Historical archive: Layer 9 Preview 1.1 (2026-12-20, unsigned)</h2>
+            <p>Released prior to unifying under <code>0.1.0-alpha.28</code>. Files remain available on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/layer9-preview-1.1" target="_blank" rel="noopener">layer9-preview-1.1 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a> with SHA-256 checksums.</p>
+            <h3 id="layer9-test">Preview 1 and 1.1 virtual machine test results</h3>
+            <p>These historical tests used a Windows 11 Pro 25H2 virtual machine (4 virtual CPUs, 6 GiB memory, Ubuntu 24.04 under WSL2 reporting 2.8 GiB) and x86-64 Linux. They do not verify physical 16 GB Windows hardware, automatic restart after power loss, a hardware minimum, or manual sign-off.</p>
+            <ul>
+              <li><strong>Clean Windows install (Preview 1.1):</strong> installed missing Ubuntu packages, Node.js, and <code>uv</code>, reaching its first healthy check in 230 seconds. WSL2 and Ubuntu 24.04 were already present.</li>
+              <li><strong>Starters, copies, and transfer (Preview 1.1):</strong> Microsoft Edge verified saved changes in all four starters and created four separate copies without modifying originals. A test connection dropped on the fourth save; reconnecting found the change already saved without repeating it. A Linux installation received all four records. After a Windows VM restart, running <code>Start-StatePort.cmd</code> reopened all eight copies and the transferred records still matched.</li>
+              <li><strong>Upgrade and custom port (Preview 1.1):</strong> upgrading from Preview 1 preserved all eight applications and correctly detected custom port <code>22660</code>.</li>
+              <li><strong>Older receipt pagination (Preview 1.1, Linux):</strong> an app with 106 receipts returned pages of 50, 50, and 6 entries. Searching for the first installation receipt found it after loading two older pages, at desktop width and at 320 and 390 pixels.</li>
+              <li><strong>Resource observations:</strong> with eight apps listed in Edge, the four Preview 1.1 Ubuntu service processes used 0.44 seconds of CPU time over 45 seconds (about 1% of one core) and 148 MiB proportional memory (excluding browser, OS, and optional jobs). In earlier Preview 1 sampling across the whole Windows VM (75 samples), median VM memory was 4.86 GiB (peak 5.68 GiB).</li>
+            </ul>
+          </section>
 
-          <section id="available-now" aria-labelledby="available-now-heading">
-            <h2 id="available-now-heading">At a glance</h2>
-            <div class="table-scroll">
-              <table>
-                <caption>What is available and what has been measured on Alpha.26</caption>
-                <thead><tr><th scope="col">What</th><th scope="col">Status</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Website and documentation</th><td>Live</td></tr>
-                  <tr><th scope="row">Product preview (screens and video)</th><td>Available; recorded on an earlier development build</td></tr>
-                  <tr><th scope="row">Alpha.26 one-line installer</th><td>Available. Measured on 22 October 2026 in a clean Windows 11 test virtual machine (not bare metal): exited 0 in 466 seconds (about 8 minutes); a second run changed nothing. <!-- facts:install-seconds --> <!-- facts:journey-result --></td></tr>
-                  <tr><th scope="row">Study sample and browser UI</th><td>Measured on Alpha.26 in Microsoft Edge inside Windows: the study sample ran end to end, and applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename, and settings worked through their real effects; data stayed intact after a service restart and a full WSL restart.</td></tr>
-                  <tr><th scope="row">Reachable after the last WSL window closes</th><td>Measured: after a full WSL shutdown the Windows keep-alive task started Ubuntu again on its own after 68 seconds, and StatePort answered with its data intact. <!-- facts:keepalive-result --></td></tr>
-                  <tr><th scope="row">Windows reboot survival</th><td>Not measured for this release: after a cold VM power cycle the keep-alive task started Ubuntu, but the test VM&rsquo;s SSH connection dropped before StatePort could be observed. <!-- facts:reboot-result --></td></tr>
-                  <tr><th scope="row">Template import on Windows</th><td>Measured: ProjectState_Template, StudyState_Template, and Decision Log imported by their public HTTPS addresses (resolved once to exact commits), and their check actions ran before and after a service restart. <!-- facts:import-result --></td></tr>
-                  <tr><th scope="row">Backup and restore</th><td>A backup archives the files of one application (not Git history, conversations, change-record index, or approvals); restoring creates a new application. Measured in Edge: Back up now made a verified backup and Restore created a new application from it. <!-- facts:backup-result --></td></tr>
-                  <tr><th scope="row">Chat replies and agent runs</th><td>Requires a model route. Chat reads allowed template files (about 12 KB max) and never modifies files; template agent actions are implemented in Alpha.26 to run in a sandbox on a copy and return a file-change proposal that you apply as one Git commit or reject. Neither was measured in Alpha.26 VM testing because OpenCode&rsquo;s anonymous free route had reached its usage limit from the test connection. <!-- facts:agent-action-result --></td></tr>
-                  <tr><th scope="row">Undo and rollback</th><td>One undo exists (last evidence update in the study sample). Platform rollback to earlier releases is not supported.</td></tr>
-                  <tr><th scope="row">Uninstall, reinstall, and purge</th><td>Measured: <code>stateport uninstall</code> removed StatePort while keeping data; an identical reinstall brought the applications back; <code>stateport purge</code> (with typed confirmation) removed data and records while keeping any copied OpenCode sign-in (<a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a>).</td></tr>
-                  <tr><th scope="row">Speed and resource use</th><td>Measured on Alpha.26 in the test VM: idle WSL memory about 1.2 GB (peaking around 1.6 GB), active 1.1 to 1.8 GB, zero swap; WSL disk grew by about 3.8 GB (about 3.2 GB on drive C:). Physical Windows PC hardware not yet measured.</td></tr>
-                  <tr><th scope="row">Upgrade from Alpha.24</th><td>Not yet measured on Alpha.26. <!-- facts:upgrade-result --></td></tr>
-                  <tr><th scope="row">Earlier alphas (Alpha 2, 3, 5&ndash;25)</th><td>Kept for history only. Alpha.25 was an internal pre-Alpha.26 build never promoted as the public route; earlier public alphas remain archived on disk. Do not install them.</td></tr>
-                </tbody>
-              </table>
-            </div>
+          <section id="layer9-preview-1" aria-labelledby="layer9-p1-heading">
+            <h2 id="layer9-p1-heading">Historical archive: Layer 9 Preview 1 (2026-12-20, unsigned)</h2>
+            <p>The initial pre-unification preview for Linux x86-64 and Windows 11 WSL2 Ubuntu 24.04. In VM tests, all four saved starter changes survived a WSL shutdown and reopened after a Windows VM restart via <code>Start-StatePort.cmd</code>. Files remain on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/layer9-preview-1" target="_blank" rel="noopener">layer9-preview-1 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          </section>
+
+          <div class="sp-divider" id="alpha26"></div>
+
+          <section id="current-status" aria-labelledby="alpha26-heading">
+            <h2 id="alpha26-heading">Historical archive: Alpha.26 (0.1.0-alpha.26, 2026-10-22, signed)</h2>
+            <p><strong>Immutable historical release for Windows 11 WSL2 Ubuntu 24.04 only.</strong> Its signed index marks it a qualification candidate (not qualified) and declares rollback unsupported. Its source snapshot is archived read-only in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> (archived 13 December 2026). It does not include the unified cockpit interface or newer starter features from <code>0.1.0-alpha.28</code>.</p>
+            <p id="available-now"><strong>What was measured (22 October 2026, KVM Windows 11 25H2 VM, 6 GiB RAM, 4 cores):</strong></p>
+            <ul>
+              <li>One-line install exited 0 in 466 seconds (about 8 minutes); a second run changed nothing.</li>
+              <li>Bundled study sample end to end; <code>ProjectState_Template</code>, <code>StudyState_Template</code>, and Decision Log imported via public HTTPS URLs with check actions run.</li>
+              <li>Browser UI worked in Microsoft Edge (applications, catalog, approvals, runs, receipts, backup, restore as a new app, rename, settings).</li>
+              <li>Saved data survived a service restart and a full WSL shutdown; the Windows <code>StatePortKeepAlive</code> task restarted Ubuntu in 68 seconds.</li>
+              <li><code>stateport uninstall</code> kept data, identical reinstall restored it, and <code>stateport purge</code> removed data and records (leaving any copied OpenCode sign-in; see <a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a>).</li>
+              <li>Idle WSL memory was about 1.2 GB (1.6 GB at 95th percentile); WSL disk grew by about 3.8 GB (about 3.2 GB on drive C:).</li>
+            </ul>
+            <p><strong>Not measured on Alpha.26:</strong> cold Windows reboot survival (VM SSH connection dropped before observation in both runs), upgrade from Alpha.24, agent actions and chat (OpenCode&rsquo;s anonymous free route hit its usage limit during testing), and physical Windows PC hardware.</p>
             <details class="status-exact">
               <summary>Earlier alpha test runs (Alpha.20 to Alpha.24)</summary>
               <ul>
-                <li><strong>Alpha.24 (previous release):</strong> files remain available. Public one-line command exited 0 in 474 seconds on a clean Windows 11 test VM (one attempt); study sample, service restart, WSL restart, and GitHub template import worked.</li>
-                <li><strong>Alpha.23:</strong> files remain available. Public command exited 0 in about 9 minutes on 3 of 4 attempts in a clean test VM; 4th hit a keep-alive registration bug fixed in Alpha.24.</li>
-                <li><strong>Alpha.21:</strong> files remain available. Installed healthy on 2 of 3 fresh VM runs (12 to 15 minutes); 1 attempt was stopped by a package check racing Ubuntu background updates.</li>
-                <li><strong>Alpha.20:</strong> files remain available. Installed healthy on 7 fresh VM runs (6.5 to 15 minutes); measurement notes remain in <a href="https://github.com/lennertvhoy/StatePort-Site/tree/main/evidence/alpha20-public-install-001" target="_blank" rel="noopener">evidence/alpha20-public-install-001<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+                <li><strong>Alpha.24:</strong> files remain available. Public one-line command exited 0 in 474 seconds on a clean Windows 11 test VM (one attempt).</li>
+                <li><strong>Alpha.23:</strong> files remain available. Exited 0 in about 9 minutes on 3 of 4 VM attempts; the 4th hit a keep-alive registration bug fixed in Alpha.24.</li>
+                <li><strong>Alpha.21:</strong> files remain available. Healthy on 2 of 3 VM runs (12 to 15 minutes).</li>
+                <li><strong>Alpha.20:</strong> files remain available. Healthy on 7 fresh VM runs (6.5 to 15 minutes); notes in <a href="https://github.com/lennertvhoy/StatePort-Site/tree/main/evidence/alpha20-public-install-001" target="_blank" rel="noopener">evidence/alpha20-public-install-001<span class="sr-only"> (opens in a new tab)</span></a>.</li>
               </ul>
             </details>
           </section>
 
           <section id="roadmap" aria-labelledby="roadmap-heading">
-            <h2 id="roadmap-heading">Project status and paused roadmap</h2>
-            <p><strong>Alpha.26 is currently paused; <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> was archived read-only on 13 December 2026.</strong> No new StatePort platform releases are scheduled right now. If you want active plain-file AI workflows today, use the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> repositories directly with Git and your own editor or AI tool.</p>
-            <p>If platform work resumes later, these are the deferred items that remained after Alpha.26:</p>
+            <h2 id="roadmap-heading">Roadmap</h2>
+            <p>Work continues on finalizing the unified <code>0.1.0-alpha.28</code> release. Planned next steps after publication:</p>
             <ul>
-              <li><strong>Close the remaining Alpha.26 measurement gaps:</strong> observe cold Windows reboot survival, measure the in-place upgrade from Alpha.24, measure template agent actions (already implemented to produce reviewed Git commits) and chat on a fresh model quota, and test on a physical Windows 11 PC.</li>
-              <li><strong>Broaden local recovery and UI polish:</strong> extend undo beyond the study sample and complete remaining interface refinements.</li>
-              <li><strong>Strengthen backup, recovery, and portability:</strong> include Git history and change records in backups and document real-world upgrade and restore routines.</li>
-              <li><strong>Independent testing and security review:</strong> test with outside users and arrange an independent security review before recommending StatePort for important data.</li>
-              <li><strong>Longer-term expansion:</strong> additional templates, broader platform support beyond Windows 11 WSL2, and optional shared or hosted setups once the single-user local core is solid.</li>
+              <li><strong>Publish final 0.1.0-alpha.28 artifacts:</strong> generate verified SHA-256 digests, archive sizes, release tag, and signatures (where applicable) across Linux, Windows WSL2, source bundle, and container/Quadlet targets.</li>
+              <li><strong>Close real-hardware and reboot gaps:</strong> test on a physical 16 GB Windows 11 PC, verify cold reboot recovery, and complete manual sign-off testing.</li>
+              <li><strong>Independent review:</strong> run external user testing and an independent security review before recommending StatePort for important data.</li>
+              <li><strong>Broader backup and remote options:</strong> include full Git history in backups and explore an optional browser client connecting to a remote Linux host (currently unbuilt).</li>
             </ul>
           </section>
 
           <section id="release-evidence" aria-labelledby="release-evidence-heading">
-            <h2 id="release-evidence-heading">Before you use StatePort</h2>
-            <p>StatePort is in early alpha. Do not use it for important data.</p>
-            <p>It is built by one person, in the open. The measurement notes for the Alpha.20 runs are in the public repository under <a href="https://github.com/lennertvhoy/StatePort-Site/tree/main/evidence/alpha20-public-install-001" target="_blank" rel="noopener">evidence/alpha20-public-install-001<span class="sr-only"> (opens in a new tab)</span></a>, and <a href="../download/technical-release-files.html">technical release files</a> remain available for developers and anyone who wants to check them.</p>
-            <details class="status-exact">
-              <summary>Exact status statement (for reviewers)</summary>
-              <p>StatePort 0.1.0-alpha.26 is the current public alpha. Its signed release index marks it a qualification candidate; it is not yet qualified. The index also declares rollback unsupported. On 22 October 2026, in a fresh Windows 11 test virtual machine (a KVM guest on a Linux workstation, not bare metal) with WSL2 and stock Ubuntu 24.04, reset to a clean snapshot, the versioned one-line command for these exact signed bytes installed StatePort 0.1.0-alpha.26 and exited 0 in 466 seconds; a second run over the finished install reported that it was already installed and changed nothing. The bundled study sample ran end to end. ProjectState_Template, StudyState_Template and a third template were imported by their public addresses and their check actions ran; all three survived a restart of the StatePort services and a full WSL restart, after which the Windows keep-alive task started Ubuntu again on its own after 68 seconds. In Microsoft Edge inside the virtual machine the interface's applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename and settings worked through their real effects. Uninstall with the documented stateport command kept the data, an identical reinstall brought it back, and purge removed it. With StatePort idle, WSL held about 1.2 GB of Windows memory and no swap was used; the install grew the WSL disk by about 3.8 GB. After a cold power cycle of the virtual machine the keep-alive task started Ubuntu, but in both test runs the test machine's own SSH connection kept dropping afterwards, so whether StatePort came back could not be observed: Windows reboot survival is not measured on this release. Not measured on Alpha.26: agent actions and chat (OpenCode's anonymous free route had reached its usage limit from the test connection), the upgrade from Alpha.24, and resource use on office hardware.</p>
-            </details>
-            <p>Found a bug or have feedback? <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+            <h2 id="release-evidence-heading">Reporting and evidence</h2>
+            <p>Public test notes live in <a href="https://github.com/lennertvhoy/StatePort-Site/tree/main/evidence/alpha20-public-install-001" target="_blank" rel="noopener">evidence/alpha20-public-install-001<span class="sr-only"> (opens in a new tab)</span></a>. Historical manifests and checksums remain on <a href="../download/technical-release-files.html">technical release files</a>.</p>
+            <p>Report bugs at <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site issues<span class="sr-only"> (opens in a new tab)</span></a>. Report suspected security vulnerabilities privately via <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">GitHub private vulnerability reporting<span class="sr-only"> (opens in a new tab)</span></a>.</p>
           </section>
 
-          <p class="notice"><strong>Do not install Alpha 2 or Alpha 3. They contain known bugs.</strong> <a href="../download/erratum-alpha3.html">Read the Alpha.3 technical details</a>.</p>
+          <p class="notice"><strong>Do not install Alpha.2 or Alpha.3. They contain known bugs.</strong> <a href="../download/erratum-alpha3.html">Read the Alpha.3 technical details</a>.</p>
         </article>
       </div>
     </main>

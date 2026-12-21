@@ -1,48 +1,44 @@
-# StatePort launch kit (Alpha.26)
+# StatePort launch kit (draft for 0.1.0-alpha.28)
 
-Public announcement notes and verification commands for **StatePort Alpha.26** (`0.1.0-alpha.26`).
+Draft announcement notes and verification checks for **StatePort `0.1.0-alpha.28`**. Do not publish until final release archives, checksums, and the GitHub Release tag are published.
 
-## Current status (updated 2026-12-14)
+## Current status (updated 2026-12-21)
 
 - Live site: <https://lennertvhoy.github.io/StatePort-Site/>
 - Download guide: <https://lennertvhoy.github.io/StatePort-Site/download/>
-- Release status and known limits: <https://lennertvhoy.github.io/StatePort-Site/releases/>
-- Public source snapshot (archived read-only 2026-12-13): <https://github.com/lennertvhoy/StatePort-Source>
-- Standalone templates (no installer needed): <https://github.com/lennertvhoy/ProjectState_Template> and <https://github.com/lennertvhoy/StudyState_Template>
-- Alpha.26 installer SHA-256 (`download/install.sh`): `a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a`
+- Release status and historical archives: <https://lennertvhoy.github.io/StatePort-Site/releases/>
+- Starter catalog: <https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0>
+- Archived Alpha.26 source snapshot (read-only since 2026-12-13): <https://github.com/lennertvhoy/StatePort-Source>
+- Standalone templates (no WSL or installer required): <https://github.com/lennertvhoy/ProjectState_Template> and <https://github.com/lennertvhoy/StudyState_Template>
+- `0.1.0-alpha.28` checksums and release tag: `RELEASE_DIGEST_PENDING` (not published yet)
 
-## What was measured on Alpha.26
+## Release facts to keep consistent before posting
 
-Measured on 22 October 2026 in a clean Windows 11 25H2 test virtual machine (KVM, 6 GiB RAM, 4 cores) with WSL2 and stock Ubuntu 24.04 (not yet verified on a physical Windows PC):
+- StatePort is one open-source local browser app (`0.1.0-alpha.28`). The cockpit interface (prototyped earlier as "Layer 9") is simply StatePort's main interface, not a separate edition.
+- Targets: Linux x86-64 (native), Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 (systemd enabled), Git source bundle, and optional container/Quadlet route.
+- Windows uses WSL2 today because StatePort's sandbox and file checks rely on Linux namespaces and POSIX file permissions. A remote Linux host browser client is an unbuilt future option.
+- Included starters (Project handoff, Recall practice, Renewal calendar, and Audience lab using 24 invented people) work offline after setup without an AI account.
+- Open gaps: physical 16 GB Windows 11 PC untested, cold reboot survival unverified on `0.1.0-alpha.28`, hardware minimum unmeasured, manual sign-off and independent security review open.
 
-- One-line installer exited 0 in 466 seconds (about 8 minutes); a second run changed nothing.
-- Bundled study sample ran end to end; `ProjectState_Template`, `StudyState_Template`, and `Decision Log` imported from public HTTPS URLs and ran their check actions.
-- Browser interface worked in Microsoft Edge (applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename, settings).
-- Saved state survived a service restart and a full WSL shutdown (with `StatePortKeepAlive` restarting Ubuntu automatically in 68 seconds).
-- `stateport uninstall` kept data, identical reinstall restored it, and `stateport purge` removed data and records (leaving any copied OpenCode sign-in; see `docs/security-and-privacy.html`).
-- Idle WSL memory was about 1.2 GB (peaking around 1.6 GB), active 1.1 to 1.8 GB, zero swap; WSL disk grew by about 3.8 GB.
-
-Not measured on Alpha.26: cold Windows reboot survival (test VM SSH dropped before observation), in-place upgrade from Alpha.24, template agent actions and chat (OpenCode's anonymous free route hit its usage limit during testing), and physical Windows PC hardware.
-
-## Verification commands
+## Verification commands (run once 0.1.0-alpha.28 is published)
 
 ```sh
-curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh | sha256sum
-# Expected: a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a  -
+# Linux / WSL2 Ubuntu (folder containing downloaded archive and SHA256SUMS)
+sha256sum --check SHA256SUMS --ignore-missing
 
 curl -fsSI https://lennertvhoy.github.io/StatePort-Site/ | head -1          # 200
+curl -fsSI https://lennertvhoy.github.io/StatePort-Site/download/ | head -1 # 200
 curl -fsSI https://lennertvhoy.github.io/StatePort-Site/releases/ | head -1 # 200
 ```
 
-Dry run in Ubuntu 24.04 on WSL2 (changes nothing, no `sudo`):
-
-```sh
-bash <(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh) --transport-probe
+```powershell
+# Windows PowerShell
+Get-FileHash -Algorithm SHA256 .\StatePort-Windows.zip
 ```
 
-## Included files
+## Included draft files
 
-- `post-en.md` and `post-nl.md`: English and Dutch post copy for Alpha.26.
-- `first-comment.md`: English and Dutch follow-up comment with links and the Alpha.26 installer SHA-256.
+- `post-en.md` and `post-nl.md`: English and Dutch LinkedIn drafts for `0.1.0-alpha.28`.
+- `first-comment.md`: English and Dutch follow-up comments with links and verification placeholders.
 - `demo/stateport-demo-19s.mp4`: 19-second product UI clip (recorded on an earlier build; shows the study sample and receipt, no install).
 - `screenshots/`: Product UI screenshots used on the site.
