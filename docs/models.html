@@ -76,7 +76,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -99,10 +98,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
-            <a href="../catalog/">Starter catalog</a>
-            <a href="getting-started.html">Install and open (Alpha.26)</a>
+            <a href="getting-started.html">Install and open</a>
             <a href="everyday-work.html">Your first session</a>
+            <a href="../catalog/">Starter catalog</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
             <a href="study-state.html">StudyState</a>
@@ -113,9 +111,11 @@
             <a href="troubleshooting.html">Troubleshooting</a>
             <a href="faq.html">FAQ</a>
             <a href="reference.html">Glossary and concepts</a>
+            <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
         <article class="prose">
+<p class="notice"><strong>Early alpha (target release: StatePort 0.1.0-alpha.28).</strong> StatePort is one product with its cockpit interface built in. The <code>0.1.0-alpha.28</code> release is being finalized locally; do not use StatePort for irreplaceable data, and keep your own backups. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
 <p class="notice notice--quiet"><strong>You do not need an account to use StatePort.</strong> Only the AI actions and chat need a model. Everything else (opening an application, running its checks, applying a change you have reviewed, backups, and the rest of the interface) works without one.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#when-you-need-a-model">When you need a model</a></li><li data-level="2"><a href="#two-ways">Two ways to get a model</a></li><li data-level="2"><a href="#free-route">What the free route sends out</a></li><li data-level="2"><a href="#provider-setup">Provider setup and readiness</a></li><li data-level="2"><a href="#picking">How StatePort picks a model</a></li><li data-level="2"><a href="#keep-up">Keep up automatically</a></li><li data-level="2"><a href="#pinning">Pinning a model</a></li><li data-level="2"><a href="#no-model">When no free model is available</a></li><li data-level="2"><a href="#not-measured">What is not measured yet</a></li></ol></details>
 
@@ -146,9 +146,9 @@
 </ul>
 
 <h2 id="provider-setup">Provider setup and readiness</h2>
-<p>Open the <strong>Coding provider</strong> page from <strong>Settings &rarr; Models</strong> via <strong>connect your own OpenCode sign-in or API key</strong>. StatePort bundles OpenCode (a terminal AI coding tool) as its only supported coding agent; OpenAI Codex CLI is not bundled. Even if a provider selector appears in the interface, other coding tools are not supported in Alpha.26.</p>
+<p>Open the <strong>Coding provider</strong> page from <strong>Settings &rarr; Models</strong> via <strong>connect your own OpenCode sign-in or API key</strong>. StatePort bundles OpenCode (a terminal AI coding tool) as its supported coding agent; OpenAI Codex CLI (command-line interface) is not bundled by default. If you run Codex or another external coding agent separately against your plain-file repositories, its own sandbox settings apply and do not replace StatePort&rsquo;s copy-and-diff review boundary. Even if a provider selector appears in the interface, unbundled coding tools are not verified as part of the default install.</p>
 <p>The page reports separate readiness checks: <strong>Selected provider</strong>, <strong>Executable in this runtime</strong> (whether the program is installed), <strong>Model configuration</strong>, <strong>StatePort connection</strong>, <strong>Login presence</strong>, <strong>Bounded request</strong> (result of a test request), and <strong>Billing and quota</strong> (shown as unavailable). Each check is independent: installed does not mean logged in, and logged in does not mean a request succeeded. Saving a model name with <strong>Save model and enable</strong> is not logging in, and <strong>Check selected adapter</strong> only confirms that OpenCode runs in this environment without verifying a login or sending a provider request.</p>
-<p>You can store one API key for Anthropic, OpenAI, OpenRouter, Google (Gemini), Groq, or xAI (<strong>Connect API key</strong>), or copy an existing OpenCode sign-in (<strong>Adopt existing OpenCode sign-in</strong>). Both stay in a private provider directory outside StatePort backups and exports. In Alpha.26, only chat uses a connected account or API key; agent actions use the free route. Use <strong>Disconnect StatePort</strong> to stop active provider work and cancel queued requests (the transcript stays), and <strong>Refresh status</strong> when an observation is unavailable.</p>
+<p>You can store one API key for Anthropic, OpenAI, OpenRouter, Google (Gemini), Groq, or xAI (<strong>Connect API key</strong>), or copy an existing OpenCode sign-in (<strong>Adopt existing OpenCode sign-in</strong>). Both stay in a private provider directory outside StatePort backups and exports. In the historical Alpha.26 build, only chat used a connected account or API key; agent actions used the free route. Use <strong>Disconnect StatePort</strong> to stop active provider work and cancel queued requests (the transcript stays), and <strong>Refresh status</strong> when an observation is unavailable.</p>
 
 <h2 id="picking">How StatePort picks a model</h2>
 <p>Free models come and go. Their names change, they get better, and their free periods end. A hard-coded name would stop working within weeks, so StatePort watches the catalogue and measures what it finds.</p>
@@ -175,7 +175,7 @@
 <p>If the free models are refused because OpenCode's free allowance for this computer is used up, see <a href="troubleshooting.html#free-usage-limit">Free usage limit reached</a>. Nothing is lost, and trying again later is the remedy.</p>
 
 <h2 id="not-measured">What is not measured yet</h2>
-<p>The following model-routing behaviors have not yet been measured on Alpha.26:</p>
+<p>The following model-routing behaviors have not yet been measured on physical Windows 11 hardware (and were not measured in the historical Alpha.26 VM test):</p>
 <ul>
 <li>How long the free-route practice evaluation takes on a typical Windows 11 PC. <!-- facts:model-suite-seconds --></li>
 <li>How frequently OpenCode&rsquo;s free model catalogue changes in day-to-day use. <!-- facts:catalogue-change-rate --></li>

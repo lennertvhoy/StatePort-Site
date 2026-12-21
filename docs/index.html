@@ -33,7 +33,7 @@
         "headline": "StatePort documentation",
         "description": "A practical introduction to StatePort, from install and first session to storage, control, updates, and portability.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/docs/",
-        "dateModified": "2026-12-20",
+        "dateModified": "2026-12-21",
         "inLanguage": "en"
       }
     </script>
@@ -88,7 +88,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -111,10 +110,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./" aria-current="page">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
-            <a href="../catalog/">Starter catalog</a>
-            <a href="getting-started.html">Install and open (Alpha.26)</a>
+            <a href="getting-started.html">Install and open</a>
             <a href="everyday-work.html">Your first session</a>
+            <a href="../catalog/">Starter catalog</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
             <a href="study-state.html">StudyState</a>
@@ -125,19 +123,20 @@
             <a href="troubleshooting.html">Troubleshooting</a>
             <a href="faq.html">FAQ</a>
             <a href="reference.html">Glossary and concepts</a>
+            <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
 
         <article class="prose docs-overview" data-no-toc>
-<p class="notice"><strong>Early alpha. These pages describe Alpha.26.</strong> Do not use StatePort for important data. One setup is supported for Alpha.26, namely Windows 11 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>. The Alpha.26 source repo (StatePort-Source) was archived read-only on 13 December 2026. Standalone ProjectState and StudyState templates remain active on GitHub.</p>
-          <p class="notice notice--quiet"><strong>Separate preview channel.</strong> Looking for the newer unsigned <strong>StatePort Layer 9 Preview 1.1</strong> for native Linux x86-64 or Windows 11 x64 via WSL2 Ubuntu 24.04? Read the <a href="layer9-preview.html">Layer 9 Preview 1.1 guide</a> or browse the <a href="../catalog/">four-starter catalog</a>. Alpha.26 remains immutable as a separate signed release and does not include all Layer 9 Preview 1.1 features.</p>
-          <p class="notice notice--quiet"><strong>Ready to install Alpha.26?</strong> Follow <a href="getting-started.html">the step-by-step guide</a>. It covers the one supported setup, a dry run that installs nothing, and the one-line install.</p>
+<p class="notice"><strong>Early alpha (target release: StatePort 0.1.0-alpha.28).</strong> StatePort is one product with its cockpit interface built in. The <code>0.1.0-alpha.28</code> release is being finalized locally; do not use StatePort for irreplaceable data, and keep your own backups. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+          <p class="notice notice--quiet"><strong>Historical interface note.</strong> The cockpit interface tested earlier in the Layer 9 Preview 1 and 1.1 snapshots is now StatePort&rsquo;s main interface, not a separate edition or installer. Older snapshots (<code>Alpha.26</code>, <code>Layer 9 Preview 1</code>, and <code>Layer 9 Preview 1.1</code>) remain immutable history. For plain-file workflows with no installer or WSL (Windows Subsystem for Linux), clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template</a> directly on GitHub.</p>
+          <p class="notice notice--quiet"><strong>Ready to install?</strong> Follow <a href="getting-started.html">the step-by-step guide</a>. It covers Windows 11 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 (plus native Linux x86-64 notes), checksum verification, and how to check what is installed.</p>
 
           <nav class="quick-routes" aria-label="Choose a documentation path">
-            <a href="layer9-preview.html"><strong>Try Layer 9 Preview 1.1</strong><span>Linux x86-64 or WSL2 Ubuntu 24.04 →</span></a>
+            <a href="getting-started.html"><strong>Install StatePort</strong><span>Windows 11 WSL2 or Linux x86-64 →</span></a>
             <a href="../catalog/"><strong>Starter catalog</strong><span>Four local, account-free starters →</span></a>
             <a href="study-state.html#watch"><strong>New here?</strong><span>Watch the 72-second StudyState walkthrough →</span></a>
-            <a href="getting-started.html"><strong>Ready for Alpha.26?</strong><span>Follow the signed WSL2 guide →</span></a>
+            <a href="templates.html"><strong>Plain-file templates</strong><span>Use Git and any editor without WSL →</span></a>
             <a href="troubleshooting.html"><strong>Something stopped?</strong><span>Look up the message →</span></a>
             <a href="faq.html"><strong>Quick questions?</strong><span>Read the FAQ →</span></a>
           </nav>
@@ -172,14 +171,14 @@
               <section class="docs-group" aria-labelledby="docs-group-product">
                 <h3 id="docs-group-product">Start and work daily</h3>
                 <div class="docs-index-links">
-                  <a class="docs-index-link" href="layer9-preview.html" data-doc-entry data-keywords="layer 9 preview unsigned linux wsl2 21780 21790 21791 backup pause restart offline podman">
-                    <span><strong>Layer 9 Preview 1.1 guide</strong><small>Separate unsigned preview for native Linux x86-64 and Windows 11 WSL2 Ubuntu 24.04, including laptop apps, pause, backup, and limits.</small></span><i aria-hidden="true">↗</i>
+                  <a class="docs-index-link" href="getting-started.html" data-doc-entry data-keywords="install setup windows wsl ubuntu linux checksum open first run platform support requirements 0.1.0-alpha.28">
+                    <span><strong>Install and open StatePort</strong><small>Windows 11 + WSL2 Ubuntu 24.04 prerequisites, checksum verification, .wslconfig/DrvFs tips, and opening StatePort.</small></span><i aria-hidden="true">↗</i>
+                  </a>
+                  <a class="docs-index-link" href="layer9-preview.html" data-doc-entry data-keywords="layer 9 cockpit interface history preview 1.1 backup pause restart offline podman">
+                    <span><strong>Interface history (Layer 9)</strong><small>Historical reference for the Layer 9 Preview 1/1.1 builds whose cockpit interface is now built into StatePort.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="../catalog/" data-doc-entry data-keywords="catalog starters project handoff recall practice renewal calendar audience lab 24 invented people">
                     <span><strong>Starter catalog (four local starters)</strong><small>Project handoff, Recall practice, Renewal calendar, and Audience lab with exact version trust rules.</small></span><i aria-hidden="true">↗</i>
-                  </a>
-                  <a class="docs-index-link" href="getting-started.html" data-doc-entry data-keywords="install setup windows wsl ubuntu one line open first run platform support requirements alpha.26">
-                    <span><strong>Install and open StatePort</strong><small>Supported Windows 11 + WSL2 requirements, dry run, one-line install, and opening StatePort.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="everyday-work.html" data-doc-entry data-keywords="first session daily conversation proposal apply check readiness sandbox receipt approval cancel recover">
                     <span><strong>Your first session and everyday work</strong><small>Run checks, review proposals, read change records (receipts), and cancel or recover workloads.</small></span><i aria-hidden="true">↗</i>
@@ -208,8 +207,8 @@
                   <a class="docs-index-link" href="security-and-privacy.html" data-doc-entry data-keywords="security privacy sandbox egress allowlist data free models trust secrets risk">
                     <span><strong>Security and privacy</strong><small>What leaves your machine, what a model can reach, and the current limits.</small></span><i aria-hidden="true">↗</i>
                   </a>
-                  <a class="docs-index-link" href="limitations.html" data-doc-entry data-keywords="limitations boundaries alpha single user linux podman codex security review download measured">
-                    <span><strong>Current limitations</strong><small>What has and has not been measured on Alpha.26, and the limits of an early alpha.</small></span><i aria-hidden="true">↗</i>
+                  <a class="docs-index-link" href="limitations.html" data-doc-entry data-keywords="limitations boundaries alpha single user linux podman codex security review download measured 0.1.0-alpha.28">
+                    <span><strong>Current limitations</strong><small>What has been measured in historical builds, what is fixed in source, and what remains open for 0.1.0-alpha.28.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="troubleshooting.html" data-doc-entry data-keywords="troubleshooting error failure installer message wsl systemd checksum port unavailable recovery">
                     <span><strong>Troubleshooting</strong><small>Look up an installer message, what caused it, and what to do.</small></span><i aria-hidden="true">↗</i>
@@ -227,7 +226,7 @@
                     <span><strong>Glossary and concepts</strong><small>Plain-English definitions of Stateware, StateSpec, templates, instances, and change records (receipts).</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="../releases/" data-doc-entry data-keywords="release status availability download source install roadmap evidence">
-                    <span><strong>Release status and roadmap</strong><small>Measured Alpha.26 results, known limits, and what comes next.</small></span><i aria-hidden="true">↗</i>
+                    <span><strong>Release status and roadmap</strong><small>Target release 0.1.0-alpha.28 status, historical measurements, and open checks.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="../papers/" data-doc-entry data-keywords="papers whitepaper reading room research architecture implementation">
                     <span><strong>Papers overview</strong><small>Browse both published papers on Stateware design and local execution.</small></span><i aria-hidden="true">↗</i>
@@ -235,8 +234,8 @@
                   <a class="docs-index-link" href="../papers/stateware-whitepaper-public-v2.0.html" data-doc-entry data-keywords="paper whitepaper stateware architecture research thesis">
                     <span><strong>Stateware paper (v2.0)</strong><small>The longer paper on Stateware and software that keeps its state in plain files.</small></span><i aria-hidden="true">↗</i>
                   </a>
-                  <a class="docs-index-link" href="../papers/stateport-local-implementation-v1.0.html" data-doc-entry data-keywords="paper implementation local execution layer 9 preview starters">
-                    <span><strong>Local implementation paper (v1.0)</strong><small>How Stateware design maps onto local execution in Layer 9 Preview 1.1.</small></span><i aria-hidden="true">↗</i>
+                  <a class="docs-index-link" href="../papers/stateport-local-implementation-v1.0.html" data-doc-entry data-keywords="paper implementation local execution cockpit starters history">
+                    <span><strong>Local implementation paper (v1.0)</strong><small>How Stateware design maps onto unified StatePort and preserves December 2026 historical test evidence.</small></span><i aria-hidden="true">↗</i>
                   </a>
                 </div>
               </section>

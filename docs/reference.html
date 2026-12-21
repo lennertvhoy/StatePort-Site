@@ -76,7 +76,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -100,10 +99,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
-            <a href="../catalog/">Starter catalog</a>
-            <a href="getting-started.html">Install and open (Alpha.26)</a>
+            <a href="getting-started.html">Install and open</a>
             <a href="everyday-work.html">Your first session</a>
+            <a href="../catalog/">Starter catalog</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
             <a href="study-state.html">StudyState</a>
@@ -114,10 +112,11 @@
             <a href="troubleshooting.html">Troubleshooting</a>
             <a href="faq.html">FAQ</a>
             <a href="reference.html" aria-current="page">Glossary and concepts</a>
+            <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
         <article class="prose">
-          <p class="notice notice--quiet"><strong>Looking for installing, safety, or reporting a bug?</strong> See the <a href="faq.html">FAQ</a>. For availability, check the <a href="../releases/">release status</a>.</p>
+          <p class="notice notice--quiet"><strong>Early alpha (target release: StatePort 0.1.0-alpha.28).</strong> Looking for installing, safety, or reporting a bug? See the <a href="faq.html">FAQ</a>. For availability and historical measurements, check the <a href="../releases/">release status</a>.</p>
 
           <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#four-names">Four names, different jobs</a></li><li data-level="2"><a href="#glossary">Glossary</a></li><li data-level="3"><a href="#stateware">Stateware</a></li><li data-level="3"><a href="#statespec">StateSpec</a></li><li data-level="3"><a href="#canonical-state">Saved state</a></li><li data-level="3"><a href="#instance">Instance</a></li><li data-level="3"><a href="#change-record">Change record (receipt)</a></li><li data-level="3"><a href="#template">Template</a></li><li data-level="3"><a href="#study-sample-vs-template">Study sample vs Template</a></li><li data-level="3"><a href="#slice">Slice</a></li><li data-level="3"><a href="#evaluator">Evaluator</a></li><li data-level="3"><a href="#proposal">Proposal</a></li><li data-level="3"><a href="#grant-lease">Grant / Lease</a></li><li data-level="3"><a href="#readiness">Readiness</a></li><li data-level="3"><a href="#capability">Capability</a></li><li data-level="3"><a href="#validation">Validation</a></li><li data-level="3"><a href="#acceptance">Acceptance</a></li><li data-level="3"><a href="#source-revision">Source revision</a></li><li data-level="2"><a href="#concept-questions">Concept questions</a></li><li data-level="3"><a href="#where-can-i-check-availability">Where can I check availability?</a></li><li data-level="3"><a href="#is-a-conversation-the-applications-truth">Is a conversation the application’s truth?</a></li><li data-level="3"><a href="#does-portability-mean-identical-behavior-everywhere">Does portability mean identical behavior everywhere?</a></li><li data-level="3"><a href="#does-a-change-record-prove-a-decision-was-good">Does a change record prove a decision was good?</a></li><li data-level="3"><a href="#where-should-i-begin">Where should I begin?</a></li><li data-level="3"><a href="#sample-or-template">Is the StudyState sample the same as my imported StudyState?</a></li><li data-level="3"><a href="#does-chat-save-state">Does asking in conversation save a change?</a></li><li data-level="3"><a href="#why-action-unavailable">Why is an action unavailable?</a></li><li data-level="3"><a href="#does-undo-reverse-everything">Does Undo reverse everything?</a></li><li data-level="3"><a href="#can-i-use-projectstate-for-operations">Can I use ProjectState after development?</a></li></ol></details>
           <h2 id="four-names">Four names, different jobs</h2>
@@ -174,7 +173,7 @@
           <h3 id="where-can-i-check-availability">Where can I check availability?</h3>
           <p>Use the <a href="../releases/">release status</a> page.</p>
           <h3 id="is-a-conversation-the-applications-truth">Is a conversation the application’s truth?</h3>
-          <p>No. A conversation can help with work, but important facts live in the application&rsquo;s files. The conversation is its own record and never replaces saved application state. In Alpha.26, chat reads the files that the template&rsquo;s actions allow a model to read (about 12 KB max), plus pending approvals and recent change records (receipts), and never modifies files.</p>
+          <p>No. A conversation can help with work, but important facts live in the application&rsquo;s files. The conversation is its own record and never replaces saved application state. Chat reads the files that the template&rsquo;s actions allow a model to read (about 12 KB max), plus pending approvals and recent change records (receipts), and never modifies files.</p>
           <h3 id="does-portability-mean-identical-behavior-everywhere">Does portability mean identical behavior everywhere?</h3>
           <p>No. It means your application data and history can survive while each tool reports what it can and cannot do.</p>
           <h3 id="does-a-change-record-prove-a-decision-was-good">Does a change record prove a decision was good?</h3>
@@ -185,11 +184,11 @@
           <h3 id="sample-or-template">Is the StudyState sample the same as my imported StudyState?</h3>
 <p>No. The sample is a small worked example. An imported repository has its own source identity, contract, content, and available controls. Follow <a href="templates.html">the import guide</a> and inspect the resulting application.</p>
           <h3 id="does-chat-save-state">Does asking in conversation save a change?</h3>
-<p>No. Chat is strictly read-only in Alpha.26: it never runs tools, creates proposals, or modifies files. To propose a change, run an action. The <a href="everyday-work.html#review-and-apply">first-session guide</a> explains how review, approval, and change records work.</p>
+<p>No. Chat is strictly read-only: it never runs tools, creates proposals, or modifies files. To propose a change, run an action. The <a href="everyday-work.html#review-and-apply">first-session guide</a> explains how review, approval, and change records work.</p>
           <h3 id="why-action-unavailable">Why is an action unavailable?</h3>
 <p>The template may not declare it, your session may lack access, or a required service may be unavailable. Read the stated reason; changing models or resubmitting the same request is not a general fix. See <a href="models.html#provider-setup">provider setup and readiness</a>.</p>
           <h3 id="does-undo-reverse-everything">Does Undo reverse everything?</h3>
-<p>No. One Undo exists today: the last StudyState Sample evidence update. Most changes have no undo, and platform rollback is not supported in Alpha.26. An available Undo action has a defined local scope. It cannot automatically reverse an external effect such as a message or network request. Inspect what will change before approving it.</p>
+<p>No. One Undo exists today in the bundled study sample (the last evidence update). Most changes have no undo, and automatic platform rollback is not supported. An available Undo action has a defined local scope. It cannot automatically reverse an external effect such as a message or network request. Inspect what will change before approving it.</p>
           <h3 id="can-i-use-projectstate-for-operations">Can I use ProjectState after development?</h3>
 <p>Yes. A ProjectState instance (ProjectState is a project-tracking template) can track ongoing operations as well as development. Define the operating outcome and checks explicitly; this is a use of the template, not a separate UI mode. Read <a href="project-state.html">the ProjectState guide</a>.</p>
 

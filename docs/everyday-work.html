@@ -76,7 +76,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -100,10 +99,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
-            <a href="../catalog/">Starter catalog</a>
-            <a href="getting-started.html">Install and open (Alpha.26)</a>
+            <a href="getting-started.html">Install and open</a>
             <a href="everyday-work.html" aria-current="page">Your first session</a>
+            <a href="../catalog/">Starter catalog</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
             <a href="study-state.html">StudyState</a>
@@ -114,10 +112,11 @@
             <a href="troubleshooting.html">Troubleshooting</a>
             <a href="faq.html">FAQ</a>
             <a href="reference.html">Glossary and concepts</a>
+            <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
         <article class="prose">
-<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data, and keep your own copies of anything you care about. <a href="limitations.html#measured">See what is measured and what is not</a>. The Alpha.26 source repo (StatePort-Source) was archived read-only on 13 December 2026; standalone ProjectState and StudyState templates remain active on GitHub.</p>
+<p class="notice"><strong>Early alpha (target release: StatePort 0.1.0-alpha.28).</strong> StatePort is one product with its cockpit interface built in. The <code>0.1.0-alpha.28</code> release is being finalized locally; do not use StatePort for irreplaceable data, and keep your own backups. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#choose-an-application">Choose an application</a></li><li data-level="2"><a href="#two-kinds-of-action">Two kinds of action</a></li><li data-level="2"><a href="#agent-actions">Agent actions: the model works on a copy</a></li><li data-level="2"><a href="#review-and-apply">Review and apply</a></li><li data-level="2"><a href="#reading-a-change-record">Reading a change record (receipt)</a></li><li data-level="2"><a href="#cancel-and-recover">Cancel and recover</a></li><li data-level="2"><a href="#chat">Chat</a></li><li data-level="2"><a href="#prompt-examples">Prompts you can paste into Chat (Ask)</a></li><li data-level="2"><a href="#a-daily-loop">A daily loop</a></li><li data-level="2"><a href="#backup">Backup</a></li></ol></details>
 
 <h2 id="choose-an-application">Choose an application</h2>
@@ -173,7 +172,7 @@
 <p>A change record cannot tell you whether a choice was the right one for your goal, and it cannot promise that an outside service can undo a request once sent. If the browser loses its connection between applying and displaying the result, inspect the saved state and Receipts before applying again.</p>
 
 <h2 id="cancel-and-recover">Cancel and recover</h2>
-<p>Open <strong>Runs</strong> in the main navigation and use <strong>Cancel</strong> on a selected workload to interrupt it. Read the confirmation carefully: output may be incomplete, and StatePort does not resume a cancelled operation. A stopped workspace can usually be started again, while a cancelled operation requires a new request.</p>
+<p>Open <strong>Runs</strong> (the list of recorded actions, checks, and background executions) in the main navigation and use <strong>Cancel</strong> on a selected run to interrupt it. Read the confirmation carefully: output may be incomplete, and StatePort does not resume a cancelled operation. A stopped workspace can usually be started again, while a cancelled operation requires a new request.</p>
 <p>When the execution host (the sandboxed run environment, shown in the application&rsquo;s workspace panel) offers <strong>Recover application workspace</strong>, recovery reuses the workspace&rsquo;s saved profile and reattaches kept data without overwriting existing files. If provider work must stop, open <strong>Settings &rarr; Models &rarr; Coding provider</strong> and click <strong>Disconnect StatePort</strong> to stop the running assistant and cancel queued requests while keeping the transcript.</p>
 
 <h2 id="chat">Chat</h2>
@@ -187,7 +186,7 @@
 <p>Chat needs a model. <a href="models.html">Models and keeping up</a> explains how to get one, including a route that needs no account at all.</p>
 
 <h2 id="prompt-examples">Prompts you can paste into Chat (Ask)</h2>
-<p>Because Chat (Ask) is read-only, the model cannot run tools or edit files. Use it to read your application files with you, check a pending proposal before you approve it, or narrow down the next agent action. Replace any <code>[bracketed]</code> placeholders with your own details before pasting; Chat requires a configured model (unmeasured in Alpha.26 VM testing), and for large proposals beyond the ~12 KB auto-attached context, paste the specific diff hunk you want checked alongside Prompt 2.</p>
+<p>Because Chat (Ask) is read-only, the model cannot run tools or edit files. Use it to read your application files with you, check a pending proposal before you approve it, or narrow down the next agent action. Replace any <code>[bracketed]</code> placeholders with your own details before pasting; Chat requires a configured model (unmeasured in the historical Alpha.26 VM test), and for large proposals beyond the ~12 KB auto-attached context, paste the specific diff hunk you want checked alongside Prompt 2.</p>
 
 <h3 id="prompt-session-orientation">1. Session orientation (cold resume)</h3>
 <p>Use this when you reopen an application after a break and want a plain summary grounded only in the saved files.</p>
@@ -242,7 +241,7 @@ List only facts present in the attached files; mark anything not recorded in the
 </details>
 
 <h3 id="chained-stateport-workflow">Chained workflow: from scoped ask to clean close</h3>
-<p>Instead of pasting isolated questions, chain the read-only Chat (Ask) prompts around one agent action so each step checks the saved files produced by the step before it (Chat requires a configured model and was not measured in Alpha.26 VM testing):</p>
+<p>Instead of pasting isolated questions, chain the read-only Chat (Ask) prompts around one agent action so each step checks the saved files produced by the step before it (Chat requires a configured model and was not measured in the historical Alpha.26 VM test):</p>
 <ol>
   <li><strong>Scope before running an action:</strong> Start with <a href="#prompt-scope-next-action">Prompt 3 (Scoping the next agent action)</a> to turn a broad idea into one small instruction with an explicit file list and check, then run that instruction as an agent action on an isolated copy.</li>
   <li><strong>Review before clicking Apply or Reject:</strong> Open the pending proposal under <strong>Approvals</strong> and run <a href="#prompt-diff-review">Prompt 2 (Pre-approval diff review)</a>. If the diff touches more files than planned, follow up with <a href="#prompt-catch-scope-creep">Prompt 4 (Catch unrequested scope creep)</a> in the expandable drawer above, pasting any specific diff hunk beyond the ~12 KB auto-attached chat context.</li>

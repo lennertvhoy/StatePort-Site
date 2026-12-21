@@ -65,7 +65,6 @@
 
     <header class="site-header site-header--light"><a class="brand" href="../" aria-label="StatePort home"><img src="../assets/stateport-mascot-block-arch-light.svg" alt=""><span>StatePort</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="sr-only">Toggle navigation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg></button>
 <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -86,10 +85,9 @@
 <h2>Documentation</h2>
 <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
-            <a href="../catalog/">Starter catalog</a>
-            <a href="getting-started.html">Install and open (Alpha.26)</a>
+            <a href="getting-started.html">Install and open</a>
             <a href="everyday-work.html">Your first session</a>
+            <a href="../catalog/">Starter catalog</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html" aria-current="page">ProjectState</a>
             <a href="study-state.html">StudyState</a>
@@ -100,11 +98,12 @@
             <a href="troubleshooting.html">Troubleshooting</a>
             <a href="faq.html">FAQ</a>
             <a href="reference.html">Glossary and concepts</a>
+            <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
 </aside>
         <article class="prose">
-<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
-<p class="notice notice--quiet"><strong>Import it first.</strong> <a href="templates.html">The template guide</a> explains how to bring a ProjectState repository into StatePort: a public HTTPS address, with an optional branch, tag or commit, or a Git checkout under <code>/var/lib/stateport/imports</code>.</p>
+<p class="notice"><strong>Early alpha (target release: StatePort 0.1.0-alpha.28).</strong> StatePort is one product with its cockpit interface built in. The <code>0.1.0-alpha.28</code> release is being finalized locally; do not use StatePort for irreplaceable data. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+<p class="notice notice--quiet"><strong>Plain-file option (no WSL needed).</strong> You can clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> directly on any computer with Git and a text editor without installing StatePort or WSL (Windows Subsystem for Linux). To import it into StatePort, see <a href="templates.html">the template guide</a>.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-it-is">What ProjectState is</a></li><li data-level="2"><a href="#files">The ProjectState files</a></li><li data-level="2"><a href="#actions">The four actions</a></li><li data-level="2"><a href="#import">Import and review in StatePort</a></li><li data-level="2"><a href="#development">Use it while developing</a></li><li data-level="2"><a href="#operation">Use it while operating the project</a></li><li data-level="2"><a href="#validation">Tests are evidence; acceptance is your decision</a></li><li data-level="2"><a href="#limits">Limits and recovery</a></li></ol></details>
 <section>
 <h2 id="what-it-is">What ProjectState is</h2>

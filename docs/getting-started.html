@@ -76,7 +76,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -100,10 +99,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
-            <a href="../catalog/">Starter catalog</a>
-            <a href="getting-started.html" aria-current="page">Install and open (Alpha.26)</a>
+            <a href="getting-started.html" aria-current="page">Install and open</a>
             <a href="everyday-work.html">Your first session</a>
+            <a href="../catalog/">Starter catalog</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
             <a href="study-state.html">StudyState</a>
@@ -114,13 +112,14 @@
             <a href="troubleshooting.html">Troubleshooting</a>
             <a href="faq.html">FAQ</a>
             <a href="reference.html">Glossary and concepts</a>
+            <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
 
         <article class="prose">
-<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. One setup is supported: Windows 11 with WSL2 and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>. The Alpha.26 source repo (StatePort-Source) was archived read-only on 13 December 2026; standalone ProjectState and StudyState templates remain active on GitHub.</p>
-<p class="notice notice--quiet"><strong>Separate Layer 9 Preview 1.1 channel.</strong> If you want the newer unsigned preview for native Linux x86-64 or Windows 11 x64 via WSL2 Ubuntu 24.04, follow the <a href="layer9-preview.html">Layer 9 Preview 1.1 guide</a> and browse the <a href="../catalog/">four-starter catalog</a>. Keep the signed Alpha.26 release described below separate, since Alpha.26 does not include all features of Layer 9 Preview 1.1.</p>
-<p class="notice notice--quiet"><strong>Before you run the 8-minute / 3.8 GB installer.</strong> The installer adds system packages and services inside Ubuntu and registers one Windows scheduled task. Also note two AI-route details upfront about OpenCode (the bundled AI coding tool): (1) your own OpenCode API key or sign-in only powers <em>read-only chat</em> in Alpha.26 (template agent actions use OpenCode&rsquo;s anonymous free tier), and (2) if <code>~/.local/share/opencode/auth.json</code> exists in your Ubuntu account, the installer copies its OpenCode entries via <code>sudo</code> with no opt-out, and <code>stateport purge</code> leaves those copies behind (<a href="security-and-privacy.html#opencode-sign-in">paths and manual cleanup command</a>). If you only want the plain-file templates with zero installer, clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> directly on GitHub. You can also copy the <a href="templates.html#starter-prompts">starter prompts for all three templates</a> or read <a href="https://lennertvhoy.github.io/governing-ai-agents/" target="_blank" rel="noopener">Governing AI Agents<span class="sr-only"> (opens in a new tab)</span></a> for the standalone plain-file workflow and prompt library without running the 3.8 GB WSL2 installer. Otherwise, try StatePort in a virtual machine if unsure, and see <a href="updates.html">updates, backup, and recovery</a> for <code>uninstall</code> and <code>purge</code>.</p>
+<p class="notice"><strong>Early alpha (target release: StatePort 0.1.0-alpha.28).</strong> StatePort is one product with its cockpit interface built in. The <code>0.1.0-alpha.28</code> release is being finalized locally (hashes and signatures are published only when a release is cut; earlier <code>Alpha.26</code> and <code>Layer 9 Preview 1.1</code> releases remain immutable history). Do not use StatePort for irreplaceable data. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+<p class="notice notice--quiet"><strong>Windows prerequisite &amp; plain-file option.</strong> On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) is the verified execution substrate today. A remote Linux host client is an unbuilt future option. If you only want the plain-file templates with zero installer and no WSL required, clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> directly on GitHub, or copy the <a href="templates.html#starter-prompts">starter prompts</a>.</p>
+<p class="notice notice--quiet"><strong>Historical Alpha.26 installer note.</strong> The detailed one-line script walkthrough below reflects the immutable historical <code>0.1.0-alpha.26</code> Windows WSL2 installer (about 8 minutes / 3.8 GB). In that historical installer: (1) your own OpenCode API key or sign-in powered <em>read-only chat</em> only (template agent actions used OpenCode&rsquo;s anonymous free tier), and (2) if <code>~/.local/share/opencode/auth.json</code> existed in your Ubuntu account, the installer copied its OpenCode entries via <code>sudo</code> with no opt-out, and <code>stateport purge</code> left those copies behind (<a href="security-and-privacy.html#opencode-sign-in">paths and manual cleanup command</a>). Check the <a href="../download/">download page</a> for current <code>0.1.0-alpha.28</code> release assets once finalized.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#requirements">What you need</a></li><li data-level="2"><a href="#wsl">Step 1. Set up WSL2 and Ubuntu 24.04</a></li><li data-level="2"><a href="#check">Step 2. Check your setup</a></li><li data-level="2"><a href="#dry-run">Step 3. Try it without installing</a></li><li data-level="2"><a href="#install">Step 4. Run the install</a></li><li data-level="2"><a href="#success">What success looks like</a></li><li data-level="2"><a href="#open">Step 5. Open StatePort</a></li><li data-level="2"><a href="#route">Step 6. Choose an AI route</a></li><li data-level="2"><a href="#first">What to try first</a></li><li data-level="2"><a href="#keeping-running">Keeping StatePort running</a></li><li data-level="2"><a href="#stops">If something stops</a></li></ol></details>
 <h2 id="requirements">What you need</h2>
 <ul>
@@ -131,7 +130,8 @@
 <li><strong>Windows interoperability enabled</strong> (on by default in WSL) so Ubuntu can invoke <code>powershell.exe</code>.</li>
 <li><strong>An internet connection during the install</strong> to download the verified release files and container images.</li>
 </ul>
-<p><strong>Not supported in Alpha.26:</strong> WSL1, Windows 10, native Linux, macOS, Docker Desktop, ARM64, and other Linux distributions or Ubuntu versions. The installer checks these requirements before changing anything and refuses with an explanatory message. Support stays narrow until the full local storage, systemd, container, and restart path has been tested end to end on additional platforms.</p>
+<p><strong>Not supported on Windows without WSL2:</strong> WSL1, Windows 10, macOS, Docker Desktop, ARM64, and other Linux distributions or Ubuntu versions. On Windows, WSL2 with Ubuntu 24.04 (x86-64) is the verified execution substrate today; native Linux x86-64 is also targeted by the unified <code>0.1.0-alpha.28</code> build. A remote Linux host client is an unbuilt future option. Support stays narrow until the full local storage, systemd, container, and restart path has been verified on additional platforms (physical 16 GB Windows PC verification and human acceptance remain open).</p>
+<p><strong>WSL2 tips (DrvFs and <code>.wslconfig</code>):</strong> Keep StatePort&rsquo;s install and data folders inside the Linux filesystem (for example under <code>$HOME/</code> in Ubuntu), never under <code>/mnt/c/</code> (DrvFs, the Windows drive mount in WSL2, which is slower and handles Linux permissions poorly). If WSL2 uses more memory than desired on a 16 GB Windows PC, you can cap it in Windows at <code>%UserProfile%\.wslconfig</code> (for example <code>[wsl2]</code> followed by <code>memory=4GB</code>), then run <code>wsl --shutdown</code> in PowerShell and reopen Ubuntu.</p>
 
 <h2 id="wsl">Step 1. Set up WSL2 and Ubuntu 24.04</h2>
 <p class="notice notice--quiet"><strong>These are standard WSL steps from Microsoft, not StatePort commands.</strong> Skip any step you have already done. Microsoft documents them in <a href="https://learn.microsoft.com/windows/wsl/install" target="_blank" rel="noopener">How to install Linux on Windows with WSL</a> and <a href="https://learn.microsoft.com/windows/wsl/systemd" target="_blank" rel="noopener">Use systemd to manage Linux services with WSL</a>.</p>
@@ -181,7 +181,8 @@ id -u</code>
 </pre>
 <p>When it works, the last line says the transport probe passed and that the installer was not executed. If it stops instead, its message names the problem; look it up in <a href="troubleshooting.html">troubleshooting</a> before you go on.</p>
 <p>There is a second, optional dry run. It checks that the installer's helper can be fetched and verified and that its files would be created in a safe order, and it changes no packages or system files. Add <code>--materialization-preflight</code> in place of <code>--transport-probe</code>. It is not needed for a normal install.</p>
-<p>You can compare the installer script with its SHA-256 fingerprint on the <a href="../download/">download page</a> before you run anything.</p>
+<p>Before running any downloaded release archive or script, verify its integrity against the published <code>SHA256SUMS</code> file (for <code>0.1.0-alpha.28</code>, hashes appear on the <a href="../download/">download page</a> once finalized; do not skip verification). On Linux or inside Ubuntu WSL2, run <code>sha256sum --check --ignore-missing SHA256SUMS</code>. On Windows PowerShell, run <code>Get-FileHash &lt;archive&gt;.zip -Algorithm SHA256</code> and compare the output with the matching line in <code>SHA256SUMS</code>.</p>
+<p>Note that a SHA-256 checksum verifies file integrity only; it is not a publisher signature when an archive is unsigned.</p>
 
 <h2 id="install">Step 4. Run the install</h2>
 <p>Run this as your normal Ubuntu user, in an interactive Ubuntu window:</p>
@@ -199,7 +200,7 @@ id -u</code>
 <li>It prints the address to open and the commands you use to manage StatePort afterwards.</li>
 </ol>
 <p>Let it finish and keep the window open; an interrupted run can leave files behind (see <a href="troubleshooting.html#image-archive-conflict">troubleshooting</a>). Lines that start with <code>StatePort download retry</code> or <code>StatePort apt update retry</code> mean the installer is retrying a step by itself. A line saying StatePort held packages is normal: the installer pins the exact packages it installed so that ordinary updates do not change them.</p>
-<p>On the reference test machine (a local Windows 11 virtual machine) this release took 466 seconds (about 8 minutes) once. <!-- facts:install-seconds --> Allow more time on a slower computer or a slower connection.</p>
+<p>On the historical reference test machine (a local Windows 11 virtual machine), the Alpha.26 install took 466 seconds (about 8 minutes) once. <!-- facts:install-seconds --> Allow more time on a slower computer or a slower connection.</p>
 
 <h2 id="success">What success looks like</h2>
 <p>Near the end you see this, with your own port and your own paths:</p>
