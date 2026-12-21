@@ -5,18 +5,18 @@ project:
   outcome_ref: "PROJECT.md#outcome"
 current_slice:
   id: unified-alpha29-site-001
-  objective: "Present StatePort as one unified open-source product on published unsigned prerelease v0.1.0-alpha.29 across Linux x86-64, Windows 11 x64 + WSL2 Ubuntu 24.04, Git source bundle, and optional container/Quadlet route, while preserving immutable historical Alpha.16, Alpha.26, and Layer 9 Preview 1/1.1 archives and stating open verification gaps honestly."
+  objective: "Present StatePort as one unified open-source product on published unsigned prerelease v0.1.0-alpha.30 across Linux x86-64, Windows 11 x64 + WSL2 Ubuntu 24.04, Git source bundle, and optional container/Quadlet route, while preserving immutable historical Alpha.16, Alpha.26, and Layer 9 Preview 1/1.1 archives and stating open verification gaps honestly."
   status: implemented
   # Human-owned. Agents may report results but may not weaken these criteria.
   acceptance:
-    - "Homepage, download, releases, catalog, docs, papers, README, PROJECT, and launch drafts describe one StatePort product on published unsigned prerelease v0.1.0-alpha.29 with direct GitHub Release links and verified SHA-256 digests."
-    - "No fabricated signatures, hardware minimums, or physical Windows test claims exist; v0.1.0-alpha.29 is clearly labeled unsigned (SHA-256 verifies integrity only, not publisher identity)."
+    - "Homepage, download, releases, catalog, docs, papers, README, PROJECT, and launch drafts describe one StatePort product on published unsigned prerelease v0.1.0-alpha.30 with direct GitHub Release links and verified SHA-256 digests."
+    - "No fabricated signatures, hardware minimums, or physical Windows test claims exist; v0.1.0-alpha.30 is clearly labeled unsigned (SHA-256 verifies integrity only, not publisher identity)."
     - "All immutable historical archives under download/0.1.0-alpha.* (including 0.1.0-alpha.16 and 0.1.0-alpha.26), download/*-manifests/, and download/install.sh remain untouched."
-    - "Public pages honestly state that physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.29, hardware minimums, independent security review, hands-on user/screen-reader/touch testing, and remote Linux host browser client remain open or unbuilt."
+    - "Public pages honestly state that physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.30, hardware minimums, independent security review, hands-on user/screen-reader/touch testing, and remote Linux host browser client remain open or unbuilt."
     - "Issues and private vulnerability reporting route to StatePort-Site, and archived read-only StatePort-Source (2026-12-13) is disclosed clearly."
     - "Site remains static, JavaScript-optional, tracking-free, and zero-cold-reader-failure compliant."
   primary_journey:
-    description: "From StatePort-Site, choose a target (Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, Git source bundle, optional container/Quadlet, or plain-file templates without WSL), download v0.1.0-alpha.29 and SHA256SUMS, verify SHA-256 checksums, run StatePort locally on 127.0.0.1:21780, and inspect saved files and receipts."
+    description: "From StatePort-Site, choose a target (Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, Git source bundle, optional container/Quadlet, or plain-file templates without WSL), download v0.1.0-alpha.30 and SHA256SUMS, verify SHA-256 checksums, run StatePort locally on 127.0.0.1:21780, and inspect saved files and receipts."
     command: "python3 -IB stateport-linux.pyz \"$HOME/stateport\" --port 21780"
     environment: "Linux x86-64 or Windows 11 x64 + WSL2 Ubuntu 24.04 with systemd"
     status: not_run
@@ -29,17 +29,17 @@ delivery_boundary:
   name: unified_stateport_0_1_0_alpha_29
   failed_attempts:
     - evidence: "evidence/unified-alpha29-site-001/predecessor-notes.md"
-      cause: "Earlier Alpha.16/17/20 rehearsal failures and Alpha.26 SSH-blocked cold VM reboot observation are retained honestly; physical 16 GB Windows 11 PC testing and cold reboot verification remain open on v0.1.0-alpha.29."
+      cause: "Earlier Alpha.16/17/20 rehearsal failures and Alpha.26 SSH-blocked cold VM reboot observation are retained honestly; physical 16 GB Windows 11 PC testing and cold reboot verification remain open on v0.1.0-alpha.30."
   simplification_review: null
 blockers:
-  - "Physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.29, hardware minimum measurement, independent security review, and hands-on user, screen-reader, and touch testing remain open."
-  - "v0.1.0-alpha.29 is published as an unsigned prerelease (SHA-256 integrity verification only, no publisher signature)."
+  - "Physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.30, hardware minimum measurement, independent security review, and hands-on user, screen-reader, and touch testing remain open."
+  - "v0.1.0-alpha.30 is published as an unsigned prerelease (SHA-256 integrity verification only, no publisher signature)."
 risks:
   - id: alpha29-unsigned-prerelease
     category: delivery
     severity: medium
     exposure: unknown
-    affected_environment: "v0.1.0-alpha.29 GitHub Release downloads"
+    affected_environment: "v0.1.0-alpha.30 GitHub Release downloads"
     consequence: "Visitors must verify SHA-256 digests against SHA256SUMS and understand that unsigned prereleases verify file integrity only, not publisher identity."
     owner: human
     decision: mitigate
@@ -49,8 +49,8 @@ risks:
     severity: high
     exposure: unknown
     affected_environment: "Physical 16 GB Windows 11 WSL2 Ubuntu 24.04 PC"
-    consequence: "VM and fresh Linux measurements do not establish physical Windows hardware behavior, hardware minimums, or unattended cold reboot survival on 0.1.0-alpha.29."
+    consequence: "VM and fresh Linux measurements do not establish physical Windows hardware behavior, hardware minimums, or unattended cold reboot survival on 0.1.0-alpha.30."
     owner: human
     decision: mitigate
     expires: null
-next_action: "Run physical 16 GB Windows 11 WSL2 testing, unattended cold reboot survival verification, independent security review, and hands-on user, screen-reader, and touch testing on v0.1.0-alpha.29."
+next_action: "Run physical 16 GB Windows 11 WSL2 testing, unattended cold reboot survival verification, independent security review, and hands-on user, screen-reader, and touch testing on v0.1.0-alpha.30."
