@@ -38,7 +38,7 @@
         "author": {"@type": "Person", "name": "Lennert Van Hoyweghen"},
         "version": "2.0",
         "datePublished": "2026-10-22",
-        "dateModified": "2026-12-20",
+        "dateModified": "2026-12-21",
         "inLanguage": "en"
       }
     </script>
@@ -93,7 +93,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="../docs/">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -120,8 +119,8 @@
           <h2 class="paper-cover-title">Stateware: State as the Application Boundary</h2>
           <p class="paper-cover-subtitle">Durable AI applications that know what good looks like, and keep up with better instruments without losing their work.</p>
           <div class="paper-cover-notice paper-cover-notice--historical">
-            <p><strong>Historical status (note added 20 December 2026).</strong> The body text and Markdown source of Version 2.0 remain preserved verbatim from 22 October 2026. This paper presents an architectural model, not measured guarantees for any release.</p>
-            <p>For current tracks across standalone templates, immutable signed Windows Alpha.26, and the separate unsigned Layer 9 Preview 1.1, read the companion guide From Stateware Design to Local Execution (Version 1.0) or the release status page. A 6-minute audio overview is available on the web edition.</p>
+            <p><strong>Historical status (note updated 21 December 2026).</strong> The body text and Markdown source of Version 2.0 remain preserved verbatim from 22 October 2026. This paper presents an architectural model, not measured guarantees for any release.</p>
+            <p>StatePort is now one product targeting 0.1.0-alpha.28 with its cockpit interface (historically tested as Layer 9) built in. For current scope and preserved historical evidence from Alpha.26 and Layer 9 Preview 1.1, read the companion guide From Stateware Design to Local Execution (Version 1.0) or the release status page. A 6-minute audio overview is available on the web edition.</p>
           </div>
         </div>
         <dl class="paper-cover-meta">
@@ -183,10 +182,10 @@
     <a class="paper-format-link" href="#stateware-audio-heading">Listen (6 min)</a>
   </div>
 </nav>
-<p class="notice"><strong>Version 2.0</strong> This is version 2.0 (22 October 2026), preserved as published architectural history. For what runs today across templates, signed Alpha.26, and the separate unsigned Layer 9 Preview 1.1, read the <a href="stateport-local-implementation-v1.0.html">practical guide v1.0</a> or the <a href="../releases/">release status</a>.</p>
+<p class="notice"><strong>Version 2.0</strong> This is version 2.0 (22 October 2026), preserved as published architectural history. For unified StatePort (target <code>0.1.0-alpha.28</code> with its cockpit interface built in) and preserved historical snapshot notes, read the <a href="stateport-local-implementation-v1.0.html">practical guide v1.0</a> or the <a href="../releases/">release status</a>.</p>
 <aside class="paper-edition-note paper-edition-note--historical" aria-label="Edition status and companion guide">
-  <p><strong>Edition note (added 20 December 2026).</strong> The published Version 2.0 body text and Markdown source remain unchanged from 22 October 2026. This paper describes a conceptual architectural model, not a guarantee about any released build.</p>
-  <p><strong>Companion guide and releases.</strong> <a href="stateport-local-implementation-v1.0.html">From Stateware Design to Local Execution (Version 1.0)</a> explains what you can try today across standalone templates, signed Windows Alpha.26, and the separate unsigned Layer 9 Preview 1.1 on Linux and Windows WSL2. <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only at Alpha.26 on 13 December 2026. Report bugs on <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site Issues</a> and private vulnerabilities on <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">GitHub Security Advisories</a>.</p>
+  <p><strong>Edition note (updated 21 December 2026).</strong> The published Version 2.0 body text and Markdown source remain unchanged from 22 October 2026. This paper describes a conceptual architectural model, not a guarantee about any released build.</p>
+  <p><strong>Companion guide and releases.</strong> <a href="stateport-local-implementation-v1.0.html">From Stateware Design to Local Execution (Version 1.0)</a> maps these ideas onto unified StatePort (<code>0.1.0-alpha.28</code> target, being finalized locally) and standalone plain-file templates, while preserving historical observations from <code>Alpha.26</code> and <code>Layer 9 Preview 1/1.1</code>. <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only at Alpha.26 on 13 December 2026. Report bugs on <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site Issues</a> and private vulnerabilities on <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">GitHub Security Advisories</a>.</p>
 </aside>
 <details class="paper-toc paper-toc--columns paper-toc--print-page" open>
   <summary>Contents</summary>
@@ -1203,13 +1202,14 @@ direction. AI assistance does not transfer ownership of the outcome,
 acceptance criteria, or final product judgment from the human author.
 Version 2.0 was published on 22 October 2026 as the public edition.</p>
 <aside class="paper-source-note" id="source-notes" aria-label="Source notes and historical status">
-  <h3>Source notes and historical status (added 20 December 2026)</h3>
+  <h3>Source notes and historical status (updated 21 December 2026)</h3>
   <p>This note sits outside the preserved 22 October 2026 paper body and its unchanged Markdown source.</p>
   <ul>
     <li><strong>Conceptual claims versus measured software.</strong> Sections 1 through 10 describe a conceptual architectural model. They contain no measured benchmarks, no invented external literature references, and no private research material.</li>
-    <li><strong>Alpha.26 and archived source.</strong> Signed Windows Alpha.26 remains immutable with its published installer on the <a href="../download/">download page</a>. Its public snapshot <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only on 13 December 2026.</li>
-    <li><strong>Separate unsigned Layer 9 Preview 1.1.</strong> Release assets under tag <code>layer9-preview-1.1</code> on <code>StatePort-Site</code> are <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>, and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle</a>. Starters live in the open <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> repository at release <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>.</li>
-    <li><strong>Unmeasured boundary.</strong> No hardware minimum, physical Windows 11 test, cold reboot check, independent audit, human acceptance, or universal production claim applies to this paper.</li>
+    <li><strong>Unified StatePort target (<code>0.1.0-alpha.28</code>).</strong> StatePort is one product targeting <code>0.1.0-alpha.28</code> (being finalized locally) with its cockpit interface built in. On Windows 11, WSL2 with Ubuntu 24.04 (x86-64) is the verified execution substrate today; plain-file templates work without WSL.</li>
+    <li><strong>Historical Alpha.26 snapshot.</strong> Signed Windows <code>Alpha.26</code> remains immutable history. Its public snapshot <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only on 13 December 2026.</li>
+    <li><strong>Historical Layer 9 Preview 1.1 snapshot.</strong> Preserved release assets under tag <code>layer9-preview-1.1</code> on <code>StatePort-Site</code> are <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>, and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle</a>. Starters live in the open <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> repository at release <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>.</li>
+    <li><strong>Unmeasured boundary.</strong> No hardware minimum, physical 16 GB Windows 11 PC test, cold reboot check, independent audit, human acceptance, or universal production claim applies to this paper.</li>
   </ul>
 </aside>
 <aside class="paper-afterword" id="edition-citation" aria-label="Citation and companion reading">
@@ -1219,7 +1219,7 @@ Version 2.0 was published on 22 October 2026 as the public edition.</p>
     <p>Van Hoyweghen, Lennert (2026). Stateware: State as the Application Boundary (Version 2.0, 22 October 2026). StatePort Papers. https://lennertvhoy.github.io/StatePort-Site/papers/stateware-whitepaper-public-v2.0.html</p>
   </div>
   <div class="paper-crosslinks">
-    <a href="stateport-local-implementation-v1.0.html"><strong>Practical guide v1.0</strong><span>Compare standalone templates, signed Alpha.26, and unsigned Layer 9 Preview 1.1.</span></a>
+    <a href="stateport-local-implementation-v1.0.html"><strong>Practical guide v1.0</strong><span>Map Stateware onto unified StatePort (target 0.1.0-alpha.28) and historical snapshot evidence.</span></a>
     <a href="./"><strong>Papers index</strong><span>Version history, status overview, and reading room links.</span></a>
     <a href="../docs/reference.html"><strong>Glossary and concepts</strong><span>Short plain-language definitions of terms used across the site.</span></a>
     <a href="../releases/"><strong>Release status</strong><span>What has been measured and what remains pending.</span></a>

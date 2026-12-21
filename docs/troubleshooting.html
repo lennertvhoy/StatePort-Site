@@ -76,7 +76,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -99,10 +98,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
-            <a href="../catalog/">Starter catalog</a>
-            <a href="getting-started.html">Install and open (Alpha.26)</a>
+            <a href="getting-started.html">Install and open</a>
             <a href="everyday-work.html">Your first session</a>
+            <a href="../catalog/">Starter catalog</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
             <a href="study-state.html">StudyState</a>
@@ -113,12 +111,13 @@
             <a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
             <a href="faq.html">FAQ</a>
             <a href="reference.html">Glossary and concepts</a>
+            <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
 
         <article class="prose">
-<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. <a href="limitations.html#measured">See what is measured and what is not</a>. The Alpha.26 source repo (StatePort-Source) was archived read-only on 13 December 2026; standalone ProjectState and StudyState templates remain active on GitHub.</p>
-<p class="notice notice--quiet"><strong>Using the Layer 9 preview?</strong> Check the <a href="layer9-preview.html#prerequisites">preview requirements</a>. On Windows, run <code>Status-StatePort.cmd /Doctor</code> from the extracted folder. On Linux, run <code>"$HOME/stateport-layer9/stateport" status</code> for the default installation. For a starter you already installed, <a href="../catalog/#local-install">open the original or create a separate copy</a>.</p>
+<p class="notice"><strong>Early alpha (target release: StatePort 0.1.0-alpha.28).</strong> StatePort is one product with its cockpit interface built in. The <code>0.1.0-alpha.28</code> release is being finalized locally; do not use StatePort for irreplaceable data. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+<p class="notice notice--quiet"><strong>Checking an existing install.</strong> On Windows with a historical Layer 9 Preview 1.1 folder, run <code>Status-StatePort.cmd /Doctor</code> from the extracted folder. On Linux, run <code>"$HOME/stateport-layer9/stateport" status</code> (or <code>~/.local/state/stateport-install/bin/stateport status</code> on historical Alpha.26). For a starter you already installed, <a href="../catalog/#local-install">open the original or create a separate copy</a>.</p>
 <p class="notice notice--quiet"><strong>Ground rules.</strong> Do not edit the installer, skip its checks, or run it with <code>sudo</code>. Do not delete folders you did not create, and do not remove package-manager lock files. After you fix a cause, run the same command again. A message that begins <code>StatePort install:</code> comes from the installer script and stops it.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#host-checks">Host checks</a></li><li data-level="2"><a href="#tools">Missing tools and temporary files</a></li><li data-level="2"><a href="#downloads">Downloads and checksums</a></li><li data-level="2"><a href="#confirmations">Confirmations, sudo, and packages</a></li><li data-level="2"><a href="#system-folders">System folder checks</a></li><li data-level="2"><a href="#refusals">Installer refusals and a leftover from an earlier attempt</a></li><li data-level="3"><a href="#package-installation-invalid">package_installation_invalid</a></li><li data-level="3"><a href="#image-archive-conflict">image_archive_conflict</a></li><li data-level="2"><a href="#after-install">After a successful install</a></li><li data-level="2"><a href="#models">Models and agent actions</a></li><li data-level="2"><a href="#report">Report a problem</a></li></ol></details>
 
@@ -189,11 +188,14 @@
 <p><strong>Cause.</strong> A downloaded file does not match the checksum built into the installer. The download may have been damaged or altered on the way, for example by a network device that rewrites traffic, or the files on the site do not match the installer.</p>
 <p><strong>What to do.</strong> Do not bypass this check. Run the command again once. If it fails again with the same file, stop and report it with the file name shown.</p>
 
-<h3 id="cannot-chdir"><code>install refused (volume_create_failed): podman volume create ...: cannot chdir to /home/&lt;you&gt;: Permission denied</code> &mdash; Alpha.24 only</h3>
-<p><strong>This entry is for Alpha.24 only. It does not happen on this release.</strong></p>
-<p><strong>You see</strong> the installer stop with <code>volume_create_failed</code> and <code>cannot chdir to /home/&lt;you&gt;: Permission denied</code>.</p>
-<p><strong>Cause.</strong> The Alpha.24 installer ran part of its work as StatePort's own service account, and that account cannot enter your home folder, which Ubuntu 24.04 creates readable only by you. The installer no longer does this, so the problem is gone in this release and the <code>cd /tmp</code> workaround is not needed.</p>
-<p><strong>What to do.</strong> If you see this message, you are running the Alpha.24 installer. Run the one-line command of the current release instead. If you did nothing to make it happen and the message still appears, report it with the refusal record it names.</p>
+<h3 id="drvfs-wslconfig">Slow file operations or permission errors under <code>/mnt/c/</code> (DrvFs) and high WSL2 memory use</h3>
+<p><strong>Cause.</strong> Storing StatePort&rsquo;s install or application folders under <code>/mnt/c/...</code> uses DrvFs (the Windows drive mount inside WSL2), which is much slower and handles Linux file permissions differently from the native Linux filesystem.</p>
+<p><strong>What to do.</strong> Move or reinstall StatePort inside Ubuntu&rsquo;s Linux filesystem (for example under <code>$HOME/</code>). If WSL2 holds too much memory on a 16 GB Windows PC, add an optional limit in Windows at <code>%UserProfile%\.wslconfig</code> (for example <code>[wsl2]</code> followed by <code>memory=4GB</code>), run <code>wsl --shutdown</code> in PowerShell, and reopen Ubuntu.</p>
+
+<h3 id="cannot-chdir">Historical (Alpha.24 only): <code>install refused (volume_create_failed): cannot chdir to /home/&lt;you&gt;: Permission denied</code></h3>
+<p><strong>Historical entry kept for existing bookmarks. This Alpha.24 issue does not happen on Alpha.26 or later releases.</strong></p>
+<p><strong>Cause.</strong> The old Alpha.24 installer ran part of its work as StatePort&rsquo;s own service account, which could not enter a user home folder created readable only by you. That behavior was removed after Alpha.24, so the old <code>cd /tmp</code> workaround is no longer needed.</p>
+<p><strong>What to do.</strong> If you see this message, you are running an obsolete Alpha.24 installer. Use the current release instead. If it somehow appears on a newer release, report it with the refusal record it names.</p>
 
 <h2 id="confirmations">Confirmations, sudo, and packages</h2>
 <h3 id="confirm-packages"><code>Authenticated package plan not confirmed.</code></h3>
@@ -295,6 +297,11 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <p><strong>You see</strong> the installer offer an upgrade in place, and wait for you to type <code>upgrade</code>.</p>
 <p><strong>Cause.</strong> You ran the one-line command of a newer release over an install of an older release.</p>
 <p><strong>What to do.</strong> Read what it prints first. If you want the newer version, type <code>upgrade</code> and let it run; your applications and their data are kept. If you would rather keep what you have, stop the run and start the older version's installer again. <a href="updates.html">Updates and removal</a> has the details.</p>
+<h3 id="http-400-concurrency">HTTP 400 error when triggering concurrent requests</h3>
+<p><strong>You see</strong> an HTTP 400 response when two requests or browser actions overlap.</p>
+<p><strong>Cause and status.</strong> Concurrent requests could trigger an HTTP 400 error in earlier builds. A concurrency fix is in source and is <strong>pending release verification</strong> on the finalized <code>0.1.0-alpha.28</code> build (it is not yet claimed as verified on a published release).</p>
+<p><strong>What to do.</strong> Wait for the active check or action to finish before triggering the next one, and refresh the page (or check <strong>Runs</strong> and <strong>Receipts</strong>) before retrying.</p>
+
 <h3 id="command-missing">The command stateport is not found</h3>
 <p><strong>You see</strong> the shell says <code>stateport: command not found</code>, or <code>No such file or directory</code> for the path.</p>
 <p><strong>Cause.</strong> The command lives in your own home folder, at <code>~/.local/state/stateport-install/bin/stateport</code>, and that folder is not on your path.</p>
@@ -321,7 +328,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <h2 id="report">Report a problem</h2>
 <p><a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue on GitHub</a> and include:</p>
 <ul>
-<li>the release, Alpha.26, and whether the dry run passed;</li>
+<li>the release version (for example <code>0.1.0-alpha.28</code>, or historical <code>Alpha.26</code> / <code>Layer 9 Preview 1.1</code>), and whether any dry run passed;</li>
 <li>the step you were on and the exact message, copied from the terminal;</li>
 <li>the output of the five checks in <a href="getting-started.html#check">Step 2</a>;</li>
 <li>the refusal record, if the installer printed one, after you check it for private content.</li>

@@ -76,7 +76,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="./" aria-current="page">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -99,10 +98,9 @@
           <h2>Documentation</h2>
           <nav>
             <a href="./">Documentation home</a>
-            <a href="layer9-preview.html">Layer 9 Preview 1.1</a>
-            <a href="../catalog/">Starter catalog</a>
-            <a href="getting-started.html">Install and open (Alpha.26)</a>
+            <a href="getting-started.html">Install and open</a>
             <a href="everyday-work.html">Your first session</a>
+            <a href="../catalog/">Starter catalog</a>
             <a href="templates.html">Use a template</a>
             <a href="project-state.html">ProjectState</a>
             <a href="study-state.html">StudyState</a>
@@ -113,20 +111,21 @@
             <a href="troubleshooting.html">Troubleshooting</a>
             <a href="faq.html" aria-current="page">FAQ</a>
             <a href="reference.html">Glossary and concepts</a>
+            <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
 
         <article class="prose">
-<p class="notice"><strong>Early alpha. This page describes Alpha.26.</strong> Do not use StatePort for important data. One setup is supported: Windows 11 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 on a 64-bit Intel or AMD (AMD64) computer. <a href="limitations.html#measured">See what is measured and what is not</a>.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-is-stateport">What is StatePort?</a></li><li data-level="2"><a href="#layer9-vs-alpha26">How does Layer 9 Preview 1.1 differ from Alpha.26?</a></li><li data-level="2"><a href="#do-i-need-an-account">Do I need an account?</a></li><li data-level="2"><a href="#is-it-safe">Is it safe?</a></li><li data-level="2"><a href="#where-is-my-data">Where does my data live?</a></li><li data-level="2"><a href="#internet">Does it need internet?</a></li><li data-level="2"><a href="#cannot-do-yet">What can I not do yet?</a></li><li data-level="2"><a href="#report-a-bug">How do I report a bug?</a></li><li data-level="2"><a href="#who-builds-it">Who builds it?</a></li></ol></details>
+<p class="notice"><strong>Early alpha (target release: StatePort 0.1.0-alpha.28).</strong> StatePort is one product with its cockpit interface built in. The <code>0.1.0-alpha.28</code> release is being finalized locally; do not use StatePort for irreplaceable data, and keep your own backups. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-is-stateport">What is StatePort?</a></li><li data-level="2"><a href="#layer9-vs-alpha26">What happened to Layer 9 Preview 1.1 and Alpha.26?</a></li><li data-level="2"><a href="#do-i-need-an-account">Do I need an account?</a></li><li data-level="2"><a href="#is-it-safe">Is it safe?</a></li><li data-level="2"><a href="#where-is-my-data">Where does my data live?</a></li><li data-level="2"><a href="#internet">Does it need internet?</a></li><li data-level="2"><a href="#cannot-do-yet">What can I not do yet?</a></li><li data-level="2"><a href="#report-a-bug">How do I report a bug?</a></li><li data-level="2"><a href="#who-builds-it">Who builds it?</a></li></ol></details>
 
 <h2 id="what-is-stateport">What is StatePort?</h2>
 <p>StatePort keeps the goals, progress, decisions and history of AI-assisted work in readable files on your own computer, not in one chat session. An AI tool can help with the work, but it does not own your data and it does not decide what it may do.</p>
 <p>You install it with one command, open it in your browser at an address on your own computer, and open an application: a folder of plain files with a name, a history, a check and a set of actions. The check reads your files and answers passed, not yet or invalid, with the reason. An agent action asks a model to work on a <em>copy</em> of the application and hands you the result as a proposal: the exact changes as a diff, and the check&rsquo;s verdict before and after. You apply it, and it becomes one commit in your application, or you reject it and nothing changes.</p>
 <p>Read the <a href="reference.html">glossary and core concepts</a>, explore the <a href="../papers/">Stateware paper</a>, or <a href="getting-started.html">install it</a> and look for yourself.</p>
 
-<h2 id="layer9-vs-alpha26">How does Layer 9 Preview 1.1 differ from Alpha.26?</h2>
-<p>They are two separate release channels. <strong>Alpha.26</strong> is the immutable signed release for Windows 11 with WSL2 Ubuntu 24.04 using the published installer. <strong>StatePort Layer 9 Preview 1.1</strong> is an additional unsigned preview for native Linux x86-64 and Windows 11 x64 via WSL2 Ubuntu 24.04 with systemd, running on <code>http://127.0.0.1:21780</code> with loopback service ports <code>21790</code> and <code>21791</code> and four account-free starters in the <a href="../catalog/">Starter catalog</a>. Alpha.26 does not include Layer 9 Preview 1.1 features, and you should not mix files or commands between the two channels. Read the <a href="layer9-preview.html">Layer 9 Preview 1.1 guide</a> for details.</p>
+<h2 id="layer9-vs-alpha26">What happened to Layer 9 Preview 1.1 and Alpha.26?</h2>
+<p>StatePort is now <strong>one product</strong> with a single target release line, <strong><code>0.1.0-alpha.28</code></strong> (currently being finalized locally). The cockpit interface tested under the historical name <em>Layer 9</em> (Preview 1 and Preview 1.1) is simply StatePort&rsquo;s built-in main interface, not a separate edition or installer. Both <code>Alpha.26</code> and <code>Layer 9 Preview 1.1</code> remain immutable historical snapshots from October and December 2026. If you already have one of those older snapshots installed, keep its files separate rather than mixing directories between installers. Read the <a href="layer9-preview.html">historical Layer 9 reference</a> if you still run Preview 1.1.</p>
 
 <h2 id="do-i-need-an-account">Do I need an account?</h2>
 <p>No. The whole product works without an account: opening an application, running its checks, applying a change you have reviewed, backups, and the rest of the interface.</p>
@@ -143,12 +142,13 @@
 <p>What it changes on your machine: it installs system packages and services inside the Ubuntu distribution you run it in, and it registers one Windows scheduled task named <code>StatePortKeepAlive</code> that keeps Ubuntu running so StatePort stays reachable. You can remove it again with the <code>uninstall</code> and <code>purge</code> commands in <a href="updates.html">updates and removal</a>. More detail is in <a href="security-and-privacy.html">security and privacy</a>.</p>
 
 <h2 id="where-is-my-data">Where does my data live?</h2>
-<p>For Layer 9, look in <code>$HOME/stateport-layer9</code> on Linux or <code>$HOME/StatePort-Layer9</code> in Ubuntu on Windows, unless you chose a different location. Alpha.26 keeps its files on your own computer inside the Ubuntu (WSL) distribution where you installed StatePort. It is not stored in a StatePort cloud service. The installer keeps its receipts and installation records in <code>~/.local/state/stateport-install</code> in that Ubuntu user&rsquo;s home folder, and the local services keep your applications in the same distribution.</p>
+<p>On Linux and Windows WSL2, keep StatePort&rsquo;s folders on the Linux filesystem rather than under <code>/mnt/c/</code> (DrvFs, the Windows drive mount in WSL2). On historical Alpha.26 installs, records live under <code>~/.local/state/stateport-install</code>; on historical Layer 9 Preview 1.1 installs, look in <code>$HOME/stateport-layer9</code> on Linux or <code>$HOME/StatePort-Layer9</code> inside Ubuntu on Windows. Nothing is stored in a StatePort cloud service.</p>
 <p>Because it all sits inside one distribution, removing that distribution would remove it. Keep your own backups, and read <a href="updates.html#back-up-and-recover">updates, backup, and recovery</a> for what StatePort does and does not promise.</p>
 
 <h2 id="internet">Does it need internet?</h2>
 <ul>
-<li><strong>To install, yes.</strong> The Alpha.26 installer downloads release files and container images. Layer 9 Preview 1.1 downloads its dependencies during setup. Afterwards the four included starters work offline.</li>
+<li><strong>To install, yes.</strong> Setup downloads release files and required packages. Afterwards the four included starters and local checks work offline.</li>
+<li><strong>To use plain-file templates without WSL or any installer, no (after cloning).</strong> <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template</a> work with Git and any text editor on Windows, macOS, or Linux.</li>
 <li><strong>To import a template from a public repository, yes.</strong> StatePort fetches the repository you name.</li>
 <li><strong>Daily model-list check (only after you accept OpenCode&rsquo;s free-model terms).</strong> Once you opt in to free models, StatePort refreshes OpenCode&rsquo;s free model list once a day and sends a fixed test prompt (never your files) to check whether the active model still responds.</li>
 <li><strong>After install,</strong> StatePort runs as local services on your computer and you open it at a local address. Everything works offline except public template import, agent actions, chat, and that daily model-list check once opted in.</li>
@@ -157,22 +157,22 @@
 
 <h2 id="cannot-do-yet">What can I not do yet?</h2>
 <ul>
-<li>Use anything other than Windows 11 with WSL2 and Ubuntu 24.04 on 64-bit Intel or AMD (AMD64). WSL1, ARM64, macOS, native Linux, Docker Desktop, and other distributions are not supported.</li>
-<li>Go back to an older release. You can move forward to a newer one, but there is no way back.</li>
-<li>Rely on verified agent-action test results for the three templates: they are implemented in Alpha.26, but OpenCode&rsquo;s anonymous free-tier rate limit blocked measuring them during Alpha.26 testing.</li>
-<li>Undo most changes. One undo exists: the last evidence update in the study sample.</li>
-<li>Back up more than an application&rsquo;s files. A backup does not include the Git history, the conversations, the index of records or the approvals, and a restore recreates files only.</li>
-<li>Ask chat to do something. Chat answers questions about an application, reading the files that the template&rsquo;s actions say a model may read, and it never runs tools or changes anything.</li>
-<li>Move to another computer with everything attached. The files of an application can be exported and imported; permissions, records and provider logins do not travel.</li>
+<li>Run natively on Windows without WSL2 (Windows Subsystem for Linux 2). On Windows, WSL2 with Ubuntu 24.04 (x86-64) is the verified execution substrate today. A remote Linux host client is an unbuilt future option; plain-file templates work without WSL.</li>
+<li>Go back to an older release automatically. You can move forward to a newer one, but there is no automatic rollback.</li>
+<li>Rely on verified agent-action test results from the historical Alpha.26 run: OpenCode&rsquo;s anonymous free-tier rate limit blocked measuring them during that VM test.</li>
+<li>Undo most changes. One undo exists in the bundled study sample (the last evidence update).</li>
+<li>Back up more than an application&rsquo;s files in a single archive. A backup does not include Git history, conversations, the index of records or approvals, and a restore recreates files only.</li>
+<li>Ask chat to modify files directly. Chat answers questions about an application, reading allowed files, and never runs tools or changes anything.</li>
+<li>Move to another computer with everything attached. Application files (and state-only transfers for matching starters) can move; permissions, records and provider logins do not travel.</li>
 <li>Use it for a team, as a hosted service, or across the public internet. It is for one person on one local computer.</li>
-<li>Count on a complete set of measured results for this release. The install, the resource use, uninstall and purge were measured once in a Windows 11 test virtual machine; restarting Windows, the upgrade from Alpha.24, and agent actions and chat are not measured yet. <a href="limitations.html#measured">What is measured and what is not</a> lists the gaps.</li>
+<li>Rely on physical 16 GB Windows PC testing or human acceptance yet. Historical measurements ran in virtual machines; physical Windows 11 PC verification, cold reboot survival, and human acceptance remain open. <a href="limitations.html#measured">What is measured and what is open</a> lists the gaps.</li>
 </ul>
 
 <h2 id="report-a-bug">How do I report a bug?</h2>
-<p><a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>. Include the release (Alpha.26), the step you were on, and the exact message you saw. If the installer printed a <code>refusal record:</code> path, attach that file after checking it for anything private. Remove tokens, passwords, private URLs, and personal file contents from anything you share. Do not post secrets, and do not post details of a suspected vulnerability in public: <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">report a suspected vulnerability privately on GitHub</a> instead (<a href="security-and-privacy.html#reporting-a-security-issue">how that works</a>). <a href="troubleshooting.html#report">Troubleshooting</a> lists what helps most.</p>
+<p><a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue on GitHub</a>. Include the release version (for example <code>0.1.0-alpha.28</code>, or historical <code>Alpha.26</code> / <code>Layer 9 Preview 1.1</code>), the step you were on, and the exact message you saw. If the installer printed a <code>refusal record:</code> path, attach that file after checking it for anything private. Remove tokens, passwords, private URLs, and personal file contents from anything you share. Do not post secrets, and do not post details of a suspected vulnerability in public: <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">report a suspected vulnerability privately on GitHub</a> instead (<a href="security-and-privacy.html#reporting-a-security-issue">how that works</a>). <a href="troubleshooting.html#report">Troubleshooting</a> lists what helps most.</p>
 
 <h2 id="who-builds-it">Who builds it?</h2>
-<p>StatePort is built and maintained by Lennert Van Hoyweghen. AI coding agents help write the code, under the maintainer&rsquo;s direction. The Alpha.26 source snapshot is preserved in the archived, read-only <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source repository</a> (archived 13 December 2026; still inspectable and clonable). For active everyday plain-file AI workflows without installing this alpha, use the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template</a> repositories directly on GitHub. The code and template files use AGPL-3.0-or-later (a copyleft open-source license requiring shared modifications for networked use), and the docs use CC-BY-4.0 (a Creative Commons attribution license). The <a href="../download/technical-release-files.html">technical release files</a> page has the release files for developers.</p>
+<p>StatePort is built and maintained by Lennert Van Hoyweghen. AI coding agents help write the code, under the maintainer&rsquo;s direction. The historical Alpha.26 source snapshot is preserved in the archived, read-only <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source repository</a> (archived 13 December 2026; still inspectable and clonable). For active everyday plain-file AI workflows without installing a host runtime or WSL, use the standalone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template</a> repositories directly on GitHub. The code and template files use AGPL-3.0-or-later (a copyleft open-source license requiring shared modifications for networked use), and the docs use CC-BY-4.0 (a Creative Commons attribution license). The <a href="../download/technical-release-files.html">technical release files</a> page has the release files for developers.</p>
 
 <div class="inline-actions">
 <a class="button button--ink" href="getting-started.html">Install StatePort</a>
