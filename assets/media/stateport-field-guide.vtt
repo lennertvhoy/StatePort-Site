@@ -1,6 +1,6 @@
 WEBVTT
 
-NOTE Cues are the narration word for word. The recording shows an earlier development build. The same bundled study sample loop, service restart, and full WSL restart were measured end to end on Alpha.26 in a Windows 11 test virtual machine (22 October 2026); cold Windows reboot survival is not yet measured on Alpha.26.
+NOTE Cues are the narration word for word. The recording shows an earlier development build of StatePort. The bundled StudyState sample loop, service restarts, and WSL restarts were measured in virtual machines on earlier releases (including Layer 9 Preview 1.1 and Alpha.26). Cold reboot survival on StatePort 0.1.0-alpha.28 and testing on a physical 16 GB Windows 11 PC remain unverified.
 
 00:00:00.000 --> 00:00:05.960
 In this sample learning application, the goal and next activity are saved with the work.

@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Download StatePort Layer 9 Preview 1.1 (unsigned, Linux x86-64 and Windows 11 WSL2 Ubuntu 24.04) or install the separate signed Alpha.26 Windows release.">
+    <meta name="description" content="Download StatePort 0.1.0-alpha.28 (in preparation) for Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, source bundle, or Podman/Quadlet, plus archives.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
-    <meta property="og:title" content="Download StatePort — Layer 9 Preview 1.1 and Alpha.26">
-    <meta property="og:description" content="Direct downloads for unsigned Layer 9 Preview 1.1 (Linux x86-64 and Windows 11 WSL2) plus the separate signed Alpha.26 Windows installer.">
+    <meta property="og:title" content="Download StatePort 0.1.0-alpha.28">
+    <meta property="og:description" content="Install options, prerequisites, checksum verification, and historical release archives for StatePort 0.1.0-alpha.28.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/download/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -25,15 +25,15 @@
     <link rel="manifest" href="../site.webmanifest">
     <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
     <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
-    <title>Download StatePort — Layer 9 Preview 1.1 and Alpha.26</title>
+    <title>Download StatePort 0.1.0-alpha.28</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebPage",
-        "name": "Download StatePort — Layer 9 Preview 1.1 and Alpha.26",
-        "description": "Direct downloads, prerequisites, checksums, and known limits for unsigned StatePort Layer 9 Preview 1.1 and the separate signed Alpha.26 Windows release.",
+        "name": "Download StatePort 0.1.0-alpha.28",
+        "description": "Install targets, prerequisites, checksum verification, and immutable historical archives for StatePort.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/download/",
-        "dateModified": "2026-12-20",
+        "dateModified": "2026-12-21",
         "inLanguage": "en"
       }
     </script>
@@ -88,7 +88,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="../docs/">Docs</a>
         <a class="nav-download" href="../download/" aria-current="page">Download</a>
@@ -99,17 +98,16 @@
 
     <main id="main">
       <section class="article-hero" id="current-release" aria-labelledby="download-title">
-        <span id="alpha16"></span>
         <div class="article-hero-inner">
           <p class="document-kicker">Download</p>
-          <h1 id="download-title">Download StatePort</h1>
-          <p>Get the unsigned Layer 9 Preview 1.1 for Linux x86-64 or Windows 11 x64 with Windows Subsystem for Linux 2 (WSL2) and Ubuntu 24.04. Setup requires internet access. Both downloads include the four starters, which work offline after setup.</p>
+          <h1 id="download-title">Download StatePort 0.1.0-alpha.28</h1>
+          <p>StatePort is one open-source local browser app that keeps AI-assisted work in plain files on your computer. The current target release is <strong>0.1.0-alpha.28</strong>, currently being finalized locally. Earlier archives remain below for history only.</p>
           <div class="hero-actions">
-            <a class="button" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip">Windows 11 ZIP</a>
-            <a class="button button--quiet" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip">Linux ZIP</a>
-            <a class="button button--quiet" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS">Checksums</a>
+            <a class="button" href="#linux">Linux x86-64</a>
+            <a class="button button--quiet" href="#windows">Windows 11 + WSL2</a>
+            <a class="button button--quiet" href="#verify">Verify checksums</a>
           </div>
-          <p>Looking for the <a href="#alpha26">signed Alpha.26 installer</a>? It uses different files and instructions.</p>
+          <p>Want plain-file workflows without WSL2 or any installer? Jump to <a href="#templates-only">standalone templates</a>.</p>
           <p>Found a bug or have feedback? <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue<span class="sr-only"> (opens in a new tab)</span></a>.</p>
         </div>
       </section>
@@ -118,20 +116,16 @@
         <aside class="doc-sidebar" aria-label="Download sections">
           <h2>Download</h2>
           <nav>
-            <a href="#layer9-preview" aria-current="page">Layer 9 Preview 1.1</a>
-            <a href="#layer9-windows">Layer 9 on Windows</a>
-            <a href="#layer9-linux">Layer 9 on Linux</a>
-            <a href="#alpha26">Alpha.26 (signed)</a>
-            <a href="#status">Alpha.26 test status</a>
-            <a href="#requirements">Alpha.26 prerequisites</a>
-            <a href="#dry-run">Alpha.26 dry run</a>
-            <a href="#install">Alpha.26 install</a>
-            <a href="#after-install">After Alpha.26 install</a>
-            <a href="#wsl-behaviour">Closing WSL windows</a>
-            <a href="#stop">Stop or remove Alpha.26</a>
+            <a href="#alpha28" aria-current="page">0.1.0-alpha.28 overview</a>
+            <a href="#linux">Linux x86-64</a>
+            <a href="#windows">Windows 11 + WSL2</a>
+            <a href="#templates-only">Templates without WSL</a>
+            <a href="#source">Source bundle</a>
+            <a href="#container">Container / Quadlet</a>
+            <a href="#verify">Verify checksums</a>
             <a href="#report">Report a problem</a>
             <a href="#release-files">Technical release files</a>
-            <a href="#older-releases">Older releases</a>
+            <a href="#older-releases">Previous releases</a>
             <a href="../catalog/">Starter catalog</a>
             <a href="../papers/">Papers</a>
             <a href="../releases/">Release status</a>
@@ -139,27 +133,28 @@
         </aside>
 
         <article class="prose release-overview" data-no-toc>
-          <section id="layer9-preview" aria-labelledby="layer9-preview-heading">
+          <section id="alpha28" aria-labelledby="alpha28-heading">
             <div class="sp-badge-row">
-              <span class="sp-badge sp-badge--preview">Unsigned preview</span>
-              <span class="sp-badge sp-badge--neutral">Status date 2026-12-20</span>
-              <span class="sp-badge sp-badge--neutral">Linux x86-64 and Windows 11 WSL2</span>
+              <span class="sp-badge sp-badge--preview">Finalizing locally</span>
+              <span class="sp-badge sp-badge--neutral">Status date 2026-12-21</span>
+              <span class="sp-badge sp-badge--neutral">One product · Early alpha</span>
             </div>
-            <h2 id="layer9-preview-heading">Layer 9 Preview 1.1 (unsigned)</h2>
-            <p>Start with a local app or import a template. Inspect proposed changes before saving, open the exact receipt later and restore a backup as a new copy. To move a starter’s saved data, install the same starter version on the destination and review the transfer there.</p>
+            <h2 id="alpha28-heading">StatePort 0.1.0-alpha.28</h2>
+            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Final build archives, SHA-256 (cryptographic file fingerprint) digests, archive sizes, signatures, and the GitHub Release tag for <code>0.1.0-alpha.28</code> are still being finalized locally (<code>RELEASE_DIGEST_PENDING</code>). Do not treat this page as evidence that <code>0.1.0-alpha.28</code> is already signed or published. If you need downloadable bytes right now, use the <a href="#older-releases">historical archives</a> below for testing only.</p>
+            <p>StatePort uses one cockpit browser interface (prototyped earlier as &ldquo;Layer 9&rdquo;). There are no competing editions, preview tracks, or parallel versions to pick between. Start with a local starter app or import a template, inspect each proposed file change before saving, check the receipt afterwards, and back up or transfer saved state between matching starter versions.</p>
 
             <dl class="sp-spec-grid">
               <div class="sp-spec-item">
-                <dt>Browser UI</dt>
+                <dt>Browser address</dt>
                 <dd><code>http://127.0.0.1:21780</code></dd>
               </div>
               <div class="sp-spec-item">
-                <dt>Service ports</dt>
-                <dd>Loopback 21790 and 21791</dd>
+                <dt>Local service ports</dt>
+                <dd>Loopback <code>21790</code> and <code>21791</code></dd>
               </div>
               <div class="sp-spec-item">
-                <dt>Signing</dt>
-                <dd>Unsigned with SHA-256 sums</dd>
+                <dt>Integrity / signing</dt>
+                <dd><code>RELEASE_DIGEST_PENDING</code> (not signed yet)</dd>
               </div>
               <div class="sp-spec-item">
                 <dt>Starter catalog</dt>
@@ -168,201 +163,166 @@
             </dl>
 
             <div class="sp-download-grid">
-              <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip">
-                <span class="sp-dl-kind">Windows 11 x64 · WSL2</span>
-                <span class="sp-dl-name">StatePort-Layer9-Windows.zip</span>
-                <span class="sp-dl-desc">Extract after installing WSL2 Ubuntu 24.04 and run Install-StatePort.cmd.</span>
+              <a class="sp-download-link" href="#linux">
+                <span class="sp-dl-kind">Linux x86-64 (native)</span>
+                <span class="sp-dl-name">Linux archive</span>
+                <span class="sp-dl-desc">SHA-256: RELEASE_DIGEST_PENDING. Size and release tag pending publication.</span>
               </a>
-              <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip">
-                <span class="sp-dl-kind">Linux x86-64 native</span>
-                <span class="sp-dl-name">StatePort-Layer9-Linux.zip</span>
-                <span class="sp-dl-desc">Extract and launch stateport-linux.pyz with Python 3.11+ from that directory.</span>
+              <a class="sp-download-link" href="#windows">
+                <span class="sp-dl-kind">Windows 11 x64 + WSL2</span>
+                <span class="sp-dl-name">Lightweight Windows ZIP</span>
+                <span class="sp-dl-desc">SHA-256: RELEASE_DIGEST_PENDING. Runs through WSL2 Ubuntu 24.04.</span>
               </a>
-              <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS">
-                <span class="sp-dl-kind">Integrity check</span>
-                <span class="sp-dl-name">SHA256SUMS</span>
-                <span class="sp-dl-desc">SHA-256 checksums for verifying the downloaded ZIP archives and source bundle.</span>
+              <a class="sp-download-link" href="#source">
+                <span class="sp-dl-kind">Source snapshot</span>
+                <span class="sp-dl-name">Git source bundle</span>
+                <span class="sp-dl-desc">SHA-256: RELEASE_DIGEST_PENDING. Inspect or build StatePort locally.</span>
               </a>
-              <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle">
-                <span class="sp-dl-kind">Preview source</span>
-                <span class="sp-dl-name">StatePort-Layer9-Source.bundle</span>
-                <span class="sp-dl-desc">Git bundle containing the source snapshot for Layer 9 Preview 1.1.</span>
+              <a class="sp-download-link" href="#container">
+                <span class="sp-dl-kind">Linux containers</span>
+                <span class="sp-dl-name">Podman / Quadlet route</span>
+                <span class="sp-dl-desc">Optional rootless container service definition for systemd.</span>
               </a>
             </div>
+          </section>
 
-            <div class="sp-split-grid">
-              <section class="sp-card sp-card--primary" id="layer9-windows" aria-labelledby="layer9-windows-heading">
-                <p class="sp-card-eyebrow">Windows 11 x64 · WSL2 Ubuntu 24.04</p>
-                <h3 id="layer9-windows-heading">Install on Windows</h3>
-                <p>Requires Windows 11 64-bit with WSL2 (Windows Subsystem for Linux 2), Ubuntu 24.04, and systemd (Linux service manager) enabled inside Ubuntu.</p>
-                <ol>
-                  <li>If you do not have Ubuntu 24.04 under WSL2 yet, run this in PowerShell as administrator and create your Linux user when Ubuntu opens.</li>
-                </ol>
+          <section id="linux" class="sp-card sp-card--primary" aria-labelledby="linux-heading">
+            <p class="sp-card-eyebrow">Linux x86-64 (native)</p>
+            <h2 id="linux-heading">Install on Linux x86-64</h2>
+            <p><strong>Prerequisites:</strong> 64-bit x86-64 Linux, Python 3.11+, a systemd (Linux service manager) user session, Git, <code>uv</code> (Python package and environment runner), Node.js 24+, and <code>npm</code> (Node.js package manager). Setup requires internet access; the four bundled starters work offline afterwards.</p>
+            <ol>
+              <li>Once <code>0.1.0-alpha.28</code> is published, download the Linux ZIP archive and <code>SHA256SUMS</code> into the same folder.</li>
+              <li>Check the archive fingerprint before extracting:
+                <div class="sp-cmd-box">
+                  <span class="sp-cmd-label">Linux terminal (folder containing the downloaded files)</span>
+                  <code>sha256sum --check SHA256SUMS --ignore-missing</code>
+                </div>
+              </li>
+              <li>Extract the archive, enter the extracted directory containing <code>stateport-linux.pyz</code>, and launch StatePort:
+                <div class="sp-cmd-box">
+                  <span class="sp-cmd-label">Inside the extracted directory</span>
+                  <code>python3 -IB stateport-linux.pyz "$HOME/stateport" --port 21780</code>
+                </div>
+              </li>
+              <li>Open <code>http://127.0.0.1:21780</code> in your browser. Service ports <code>21790</code> and <code>21791</code> listen on loopback (your own computer only).</li>
+            </ol>
+          </section>
+
+          <section id="windows" class="sp-card sp-card--primary" aria-labelledby="windows-heading">
+            <p class="sp-card-eyebrow">Windows 11 x64 · WSL2 Ubuntu 24.04</p>
+            <h2 id="windows-heading">Install on Windows 11 (via WSL2)</h2>
+            <p><strong>Why WSL2 is required on Windows today:</strong> StatePort&rsquo;s sandbox and file checks rely on Linux namespaces (process and filesystem isolation) and POSIX file permissions, which native Windows processes do not provide directly. Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2), Ubuntu 24.04, and systemd is the verified Windows execution substrate today. A browser client connecting to a remote Linux host is an unbuilt future option.</p>
+            <ol>
+              <li>If Ubuntu 24.04 under WSL2 is not installed yet, run this in PowerShell as administrator, restart if Windows asks, and create your Linux user when Ubuntu opens:
                 <div class="sp-cmd-box">
                   <span class="sp-cmd-label">PowerShell (administrator)</span>
                   <code>wsl --install -d Ubuntu-24.04</code>
                 </div>
-                <ol start="2">
-                  <li>Download <code>StatePort-Layer9-Windows.zip</code> and <code>SHA256SUMS</code> from the links above and verify the SHA-256 hash.</li>
-                  <li>Extract the ZIP archive to a folder you keep.</li>
-                  <li>Run <code>Install-StatePort.cmd</code> from the extracted folder. Enter your Ubuntu password if asked to install missing software.</li>
-                  <li>Leave the window open. The launcher opens <code>http://127.0.0.1:21780</code> in your browser. Use <code>Stop-StatePort.cmd</code> to stop and <code>Start-StatePort.cmd</code> to return.</li>
-                </ol>
-                <div class="sp-card-actions">
-                  <a class="button button--primary" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip">Download Windows ZIP</a>
-                </div>
-              </section>
-
-              <section class="sp-card sp-card--primary" id="layer9-linux" aria-labelledby="layer9-linux-heading">
-                <p class="sp-card-eyebrow">Linux x86-64 native</p>
-                <h3 id="layer9-linux-heading">Install on Linux</h3>
-                <p>Requires x86-64 Linux, Python 3.11+, a systemd user session, Git, <code>uv</code> (Python package and environment runner), Node 24+, and <code>npm</code>.</p>
-                <ol>
-                  <li>Download <code>StatePort-Layer9-Linux.zip</code> and <code>SHA256SUMS</code> into the same directory.</li>
-                  <li>Verify the downloaded checksum before extracting.</li>
-                </ol>
-                <div class="sp-cmd-box">
-                  <span class="sp-cmd-label">Verify checksum</span>
-                  <code>sha256sum -c SHA256SUMS --ignore-missing</code>
-                </div>
-                <ol start="3">
-                  <li>Extract <code>StatePort-Layer9-Linux.zip</code> and open the <code>StatePort-Layer9</code> folder containing <code>stateport-linux.pyz</code>.</li>
-                  <li>Open a terminal in that folder and run the installer. See the <a href="../docs/layer9-preview.html#pause-restart">stop and restart commands</a> for later use.</li>
-                </ol>
-                <div class="sp-cmd-box">
-                  <span class="sp-cmd-label">Inside extracted directory</span>
-                  <code>python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code>
-                </div>
-                <p>Then open <code>http://127.0.0.1:21780</code> in your browser. Ports 21790 and 21791 stay bound to loopback (your own computer only).</p>
-                <div class="sp-card-actions">
-                  <a class="button button--primary" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip">Download Linux ZIP</a>
-                </div>
-              </section>
-            </div>
-
+                Confirm WSL2 mode with <code>wsl --list --verbose</code> (VERSION should show <code>2</code>).
+              </li>
+              <li>Check that systemd is active inside Ubuntu: <code>ps -p 1 -o comm=</code> should print <code>systemd</code>. If not, add <code>[boot]</code> and <code>systemd=true</code> to <code>/etc/wsl.conf</code>, then run <code>wsl --shutdown</code> in PowerShell and reopen Ubuntu.</li>
+              <li>Download the lightweight Windows ZIP archive and <code>SHA256SUMS</code> (pending final <code>0.1.0-alpha.28</code> publication), verify the hash in PowerShell (see <a href="#verify">Verify checksums</a>), extract the archive to a folder you keep, and run <code>Install-StatePort.cmd</code>. Enter your Ubuntu <code>sudo</code> password if asked to install missing packages.</li>
+              <li>Leave the launcher window open and visit <code>http://127.0.0.1:21780</code> in your Windows browser. Use <code>Stop-StatePort.cmd</code> to stop and <code>Start-StatePort.cmd</code> to resume.</li>
+            </ol>
             <div class="sp-callout">
-              <p><strong>Honest limits for Layer 9 Preview 1.1.</strong> This release is unsigned and uses checksums rather than a cosign signature. No hardware minimum has been measured. The four starters ran on Linux and in a Windows 11 virtual machine. <a href="../releases/#layer9-test">See the test setup and results</a>. It is a separate release from signed Alpha.26, and there is no one-line curl installer for Layer 9 Preview 1.1.</p>
-              <p><strong>Starters and background reading.</strong> Browse standalone starter archives in the <a href="../catalog/">starter catalog</a> (or on GitHub at <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">StatePort-Catalog v1.0.0<span class="sr-only"> (opens in a new tab)</span></a>) and read the architecture notes in <a href="../papers/">Papers</a>.</p>
+              <p><strong>Tip on <code>.wslconfig</code> and DrvFs:</strong> Keep StatePort&rsquo;s runtime folder and active project folders on the Linux filesystem inside Ubuntu (for example <code>~/stateport</code>), not under <code>/mnt/c/...</code>. Accessing Windows drives through DrvFs (WSL&rsquo;s bridge to NTFS drives) is much slower and can break POSIX file permissions. If you want to limit how much RAM or CPU WSL2 uses on Windows, create or edit <code>%UserProfile%\.wslconfig</code> with a <code>[wsl2]</code> section setting <code>memory=</code> and <code>processors=</code>, then run <code>wsl --shutdown</code> to apply it.</p>
+              <p><strong>Testing status:</strong> No hardware minimum has been measured. A physical 16 GB Windows 11 PC has not been tested, and cold reboot survival is unverified on <code>0.1.0-alpha.28</code>.</p>
             </div>
           </section>
 
-          <div class="sp-divider" id="alpha26">
-            <div class="sp-badge-row">
-              <span class="sp-badge sp-badge--signed">Signed release</span>
-              <span class="sp-badge sp-badge--neutral">Windows 11 WSL2 only</span>
+          <section id="templates-only" aria-labelledby="templates-only-heading">
+            <h2 id="templates-only-heading">Plain-file templates (no WSL or installer required)</h2>
+            <p>If you only want the plain-file workflow on Windows, macOS, or Linux, you do not need WSL2 or StatePort at all. Clone either standalone repository and open it in any text editor or AI coding tool:</p>
+            <ul>
+              <li><a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> for software and project tracking.</li>
+              <li><a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> for structured study plans and reflections.</li>
+            </ul>
+            <p>You can also browse the four account-free starter archives on the <a href="../catalog/">starter catalog</a> page (published at <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">StatePort-Catalog v1.0.0<span class="sr-only"> (opens in a new tab)</span></a>).</p>
+          </section>
+
+          <section id="source" aria-labelledby="source-heading">
+            <h2 id="source-heading">Source bundle</h2>
+            <p>The unified <code>0.1.0-alpha.28</code> Git source bundle is pending final build and publication (<code>RELEASE_DIGEST_PENDING</code>). It lets you inspect the exact packaged source commit or run StatePort from a verified local clone.</p>
+            <p>The earlier <code>0.1.0-alpha.26</code> source snapshot remains archived read-only at <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> (archived 13 December 2026, still inspectable and clonable).</p>
+          </section>
+
+          <section id="container" aria-labelledby="container-heading">
+            <h2 id="container-heading">Container / Quadlet route (Linux)</h2>
+            <p>On Linux systems running rootless Podman (a container tool that runs without administrator privileges) with systemd, StatePort supports running optional isolated jobs and services via Quadlet (systemd&rsquo;s unit generator for Podman containers). Container images and final Quadlet definitions for <code>0.1.0-alpha.28</code> are pending final release publication (<code>RELEASE_DIGEST_PENDING</code>). Native Linux x86-64 remains the simplest path for a single local machine.</p>
+          </section>
+
+          <section id="verify" aria-labelledby="verify-heading">
+            <h2 id="verify-heading">Verify download checksums</h2>
+            <p>Always verify the SHA-256 checksum of any downloaded archive before running it. For <code>0.1.0-alpha.28</code>, checksums are currently <code>RELEASE_DIGEST_PENDING</code> until final build publication completes. When <code>SHA256SUMS</code> is published alongside the release archives, run the matching check for your platform:</p>
+            <div class="sp-split-grid">
+              <div class="sp-card sp-card--subtle">
+                <p class="sp-card-eyebrow">Linux / WSL2 Ubuntu</p>
+                <h3>Verify with <code>sha256sum</code></h3>
+                <p>Run from the folder containing both the downloaded archive and <code>SHA256SUMS</code>:</p>
+                <div class="sp-cmd-box">
+                  <span class="sp-cmd-label">Bash</span>
+                  <code>sha256sum --check SHA256SUMS --ignore-missing</code>
+                </div>
+                <p>Expected output ends with <code>: OK</code> for every archive present in the folder.</p>
+              </div>
+              <div class="sp-card sp-card--subtle">
+                <p class="sp-card-eyebrow">Windows PowerShell</p>
+                <h3>Verify with <code>Get-FileHash</code></h3>
+                <p>Print the hash of the downloaded ZIP and compare it character by character with the matching line in <code>SHA256SUMS</code>:</p>
+                <div class="sp-cmd-box">
+                  <span class="sp-cmd-label">PowerShell</span>
+                  <code>Get-FileHash -Algorithm SHA256 .\StatePort-Windows.zip</code>
+                </div>
+                <p>Replace the filename if the published archive uses a versioned name. Do not extract or run an archive whose hash does not match.</p>
+              </div>
             </div>
-            <h2>Separate signed release — Alpha.26</h2>
-            <p>The instructions below apply only to the existing signed, immutable Alpha.26 release for Windows 11 with WSL2 and Ubuntu 24.04. Do not use this one-line command if you want Layer 9 Preview 1.1, and do not assume Alpha.26 includes the features of that newer separate preview.</p>
-          </div>
-
-          <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Use test data and keep your own backups. Alpha.26 is meant for one person on one Windows 11 computer; it is not production software, and there is no supported way back to an earlier release. If you only want the plain-file workflows without installing a 3.8 GB WSL2 alpha, clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a> directly on GitHub instead.</p>
-
-          <section id="status" aria-labelledby="status-heading">
-            <h2 id="status-heading">What has and has not been tested</h2>
-            <ul>
-              <li><strong>What this release does.</strong> One command installs it. It asks for your password and for two typed confirmations, then prints the address to open and the commands that manage it. You open an application, run its check, ask a model to work on a copy, and apply or reject what it proposes.</li>
-              <li><strong>Measured on the previous release.</strong> The install, the study sample, a service restart, a full WSL restart and an import from GitHub, in a Windows 11 test virtual machine. The public command took 474 seconds there, once.</li>
-              <li><strong>Measured on this release.</strong> Alpha.26 (these exact signed bytes) was measured on 22 October 2026 in a local Windows 11 25H2 virtual machine (KVM, 6 GiB of memory, 4 cores) with WSL2 and a stock Ubuntu 24.04. It was installed with the versioned one-line command, which installs the same bytes as the public command. It is a virtual machine, not a laptop and not bare metal. The install took 466 seconds (about 8 minutes) once. <!-- facts:install-seconds --> Measured: the install; the study sample; ProjectState_Template, StudyState_Template and a third template imported by their public addresses, with their check actions run; the web interface in Microsoft Edge inside Windows (applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename, settings); a service restart and a full WSL restart with data intact; uninstall, identical reinstall and purge. Not measured: agent actions and chat (OpenCode's anonymous free route had reached its usage limit from the test connection), the upgrade from Alpha.24, and Windows restart survival. <!-- facts:journey-result --> With StatePort idle, WSL held about 1.2 GB of Windows memory (1.6 GB at the 95th percentile); while working about 1.1 to 1.8 GB. No swap was used. <!-- facts:memory-mb --> The install grew the WSL disk by about 3.8 GB and used about 3.2 GB of drive C:. <!-- facts:disk-gb --> Measured: uninstall (the documented stateport uninstall) removed StatePort and kept your data; installing again brought the same applications back; purge (stateport purge, with its typed confirmation) removed the data and records. Purge keeps a copied OpenCode sign-in (see <a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a>). <!-- facts:removal-result --> Measured: the three templates were imported by their public HTTPS addresses (the default branch resolved to one exact commit), and their check actions ran, also after a service restart. <!-- facts:import-result --></li>
-              <li><strong>Not measured yet for this release.</strong> What happens after a Windows restart. <!-- facts:reboot-result --> Upgrading in place from Alpha.24. <!-- facts:upgrade-result --> Agent actions and chat: OpenCode's anonymous free route had reached its usage limit from the test connection.</li>
-              <li><strong>Not working yet.</strong> You cannot go back to an older release. Chat answers questions, reading the files that the template's actions say a model may read, and never changes anything. One undo exists. A backup holds the files of one application. The full list is on <a href="../docs/limitations.html">current limitations</a>.</li>
-            </ul>
-            <details class="status-exact">
-              <summary>Exact status statement (for reviewers)</summary>
-              <p>StatePort 0.1.0-alpha.26 is the current public alpha. Its signed release index marks it a qualification candidate; it is not yet qualified. The index also declares rollback unsupported. On 22 October 2026, in a fresh Windows 11 test virtual machine (a KVM guest on a Linux workstation, not bare metal) with WSL2 and stock Ubuntu 24.04, reset to a clean snapshot, the versioned one-line command for these exact signed bytes installed StatePort 0.1.0-alpha.26 and exited 0 in 466 seconds; a second run over the finished install reported that it was already installed and changed nothing. The bundled study sample ran end to end. ProjectState_Template, StudyState_Template and a third template were imported by their public addresses and their check actions ran; all three survived a restart of the StatePort services and a full WSL restart, after which the Windows keep-alive task started Ubuntu again on its own after 68 seconds. In Microsoft Edge inside the virtual machine the interface's applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename and settings worked through their real effects. Uninstall with the documented stateport command kept the data, an identical reinstall brought it back, and purge removed it. With StatePort idle, WSL held about 1.2 GB of Windows memory and no swap was used; the install grew the WSL disk by about 3.8 GB. After a cold power cycle of the virtual machine the keep-alive task started Ubuntu, but in both test runs the test machine's own SSH connection kept dropping afterwards, so whether StatePort came back could not be observed: Windows reboot survival is not measured on this release. Not measured on Alpha.26: agent actions and chat (OpenCode's anonymous free route had reached its usage limit from the test connection), the upgrade from Alpha.24, and resource use on office hardware.</p>
-            </details>
-          </section>
-
-          <section id="requirements" aria-labelledby="requirements-heading">
-            <h2 id="requirements-heading">Before you start</h2>
-            <p>Work through these in order. Each one is a check you can run in a minute.</p>
-            <ol>
-              <li><strong>Windows 11</strong> on a 64-bit Intel or AMD (AMD64) computer, with an internet connection and about 4 GB of free disk space (the install grew the WSL disk by about 3.8 GB in VM testing).</li>
-              <li><strong>WSL2 with Ubuntu 24.04.</strong> If you do not have it yet, open PowerShell as administrator and run the command below, restart if Windows asks, then open Ubuntu and create your Linux user. To confirm Ubuntu runs as WSL2, run <code>wsl --list --verbose</code> in PowerShell and look for <code>2</code> in the VERSION column.
-<pre class="snippet"><code>wsl --install -d Ubuntu-24.04</code></pre></li>
-              <li><strong>A normal Ubuntu user with <code>sudo</code>.</strong> Do not run the installer as root.</li>
-              <li><strong>systemd switched on inside Ubuntu.</strong> In Ubuntu, run the command below. It should print <code>systemd</code>.
-<pre class="snippet"><code>ps -p 1 -o comm=</code></pre>
-                If it prints anything else, open <code>/etc/wsl.conf</code> with <code>sudo nano /etc/wsl.conf</code>, keep any lines already there, and add these two lines (skip the first if a <code>[boot]</code> section already exists):
-<pre class="snippet"><code>[boot]
-systemd=true</code></pre>
-                Then run <code>wsl --shutdown</code> in PowerShell and reopen Ubuntu. This stops every running WSL distribution, so save your work first.</li>
-            </ol>
-            <p class="notice notice--quiet"><strong>Know these two AI-route details before you run the 8-minute / 3.8 GB installer:</strong> (1) Your own OpenCode API key or sign-in only powers <em>read-only chat</em> in Alpha.26; template agent actions use OpenCode&rsquo;s anonymous free tier (which requires accepting OpenCode&rsquo;s free-model terms). (2) If <code>~/.local/share/opencode/auth.json</code> already exists in your Ubuntu account, the installer copies its OpenCode entries via <code>sudo</code> into StatePort&rsquo;s private folders with no opt-out, and <code>stateport purge</code> leaves those copies behind. See <a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a> for the exact paths and manual cleanup command.</p>
-            <p><a href="../docs/getting-started.html">Read the longer getting-started guide</a> for the same checks in more detail.</p>
-          </section>
-
-          <section id="dry-run" aria-labelledby="dry-run-heading">
-            <h2 id="dry-run-heading">Optional: run a dry run first</h2>
-            <p>Add <code>--transport-probe</code> to the command. It installs nothing and does not ask for <code>sudo</code>: it checks your machine (WSL2, Ubuntu 24.04, systemd, Windows 11), downloads the list of container images with their fingerprints, and checks those fingerprints. If a prerequisite is missing, it stops and names it.</p>
-<pre class="snippet"><code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh) --transport-probe</code></pre>
-            <p>A passing dry run ends with a line that says the transport probe passed and that the installer was not executed.</p>
-          </section>
-
-          <section id="install" aria-labelledby="install-heading">
-            <h2 id="install-heading">Install</h2>
-            <p>Open Ubuntu 24.04 in WSL2 and run this as your normal Ubuntu user from your home folder or any other working directory.</p>
-<pre class="snippet"><code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)</code></pre>
-            <p>What the installer does and asks, in order:</p>
-            <ol>
-              <li>Checks your machine before changing anything, then downloads the release and checks each file against a fingerprint.</li>
-              <li>Asks for your Ubuntu password (<code>sudo</code>) to install a few system packages.</li>
-              <li>Shows the package plan and asks you to type <code>install-packages</code> to approve it.</li>
-              <li>Shows the exact install plan and asks you to type <code>install-exact</code> to approve it.</li>
-              <li>Installs and starts StatePort, then prints the result.</li>
-            </ol>
-            <p>Expect it to take several minutes. On this release the install took 466 seconds (about 8 minutes) once, on a local Windows 11 test virtual machine; the previous release's public command took 474 seconds there. <!-- facts:install-seconds --> Allow more on a slow connection or a slower computer. If it stops with <code>package_installation_invalid</code>, wait a minute and run the same command again; <a href="../docs/troubleshooting.html#package-installation-invalid">troubleshooting</a> explains why.</p>
-            <p>You can check the installer before you run it. Its SHA-256 fingerprint is <code>a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a</code>. To compare, run <code>curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh | sha256sum</code>. The two should match.</p>
-          </section>
-
-          <section id="after-install" aria-labelledby="after-install-heading">
-            <h2 id="after-install-heading">After installation</h2>
-            <p>Success looks like this: the installer prints <strong>StatePort is installed and healthy</strong>, a local address such as <code>http://127.0.0.1:18216/</code> (your port may differ), and the path of an install receipt (a small file that records what was installed) below <code>~/.local/state/stateport-install</code>.</p>
-            <ol>
-              <li>Open the printed <code>http://127.0.0.1:…/</code> address in your Windows browser. The first screen opens empty: no applications installed, worker execution disabled, provider not configured. That is normal.</li>
-              <li>Click <strong>Open the study sample</strong> (a small study-plan app). It installs the bundled sample, records a receipt and opens it after about ten seconds. The Applications list at the left may keep saying that no applications exist until you reload. The <a href="../docs/study-state.html#watch">72-second StudyState walkthrough</a> shows what to look for.</li>
-              <li>To try your own project, place a Git repository below <code>/var/lib/stateport/imports</code> and use <strong>Catalog → Import a repository</strong>, or give a public repository address and, if you want one, a branch, tag or commit. If it does not appear, see <a href="../docs/troubleshooting.html#template-import-ownership">troubleshooting</a>.</li>
-            </ol>
-            <p>The study sample needs no provider login. Chat and the agent actions need a model, and you can use OpenCode's free models without an account, after accepting their terms. Importing a template gives you that template's own check and its own actions.</p>
-            <p><a href="../docs/templates.html">Open the template workflow</a> or <a href="../docs/getting-started.html">read the full getting-started guide</a>.</p>
-          </section>
-
-          <section id="wsl-behaviour" aria-labelledby="wsl-behaviour-heading">
-            <h2 id="wsl-behaviour-heading">What happens when you close WSL windows</h2>
-            <p>StatePort runs inside WSL. Windows normally stops WSL when the last window closes, so the installer adds a small Windows scheduled task named <code>StatePortKeepAlive</code> that keeps Ubuntu running in the background once you have signed in to Windows.</p>
-            <p><strong>Be aware:</strong> the Windows task that keeps Ubuntu running is registered to start at Windows start-up, at sign-in and every 10 minutes. After a full WSL shutdown on the test virtual machine, the task started Ubuntu again on its own after 68 seconds, and StatePort answered with its data intact. <!-- facts:keepalive-result --> What happens after a Windows restart is not measured yet for this release. <!-- facts:reboot-result --> If the local address stops answering, open an Ubuntu window and reload after a few minutes, or sign out of Windows and back in, then reload the page.</p>
-          </section>
-
-          <section id="stop" aria-labelledby="stop-heading">
-            <h2 id="stop-heading">Stop or remove StatePort</h2>
-            <ul>
-              <li><strong>Stop it for now:</strong> running <code>wsl --shutdown</code> in PowerShell stops every WSL distribution (StatePort included) immediately, <strong>but</strong> the <code>StatePortKeepAlive</code> scheduled task restarts Ubuntu within about 10 minutes unless you also disable <code>StatePortKeepAlive</code> in Windows Task Scheduler. To stop only StatePort without shutting down WSL, run <code>systemctl --user stop stateport-accepted.target</code> inside Ubuntu.</li>
-              <li><strong>Remove it:</strong> <code>~/.local/state/stateport-install/bin/stateport uninstall</code> removes StatePort and keeps your data; <code>~/.local/state/stateport-install/bin/stateport purge</code> deletes the data as well, after you type a confirmation, and needs your <code>sudo</code> password. Measured: uninstall (the documented stateport uninstall) removed StatePort and kept your data; installing again brought the same applications back; purge (stateport purge, with its typed confirmation) removed the data and records. Purge keeps a copied OpenCode sign-in (see <a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a>). <!-- facts:removal-result --> The <a href="../docs/updates.html">update and removal guide</a> has the details. Do not run an installer from another release against a newer install.</li>
-              <li><strong>Cleanest option:</strong> try StatePort in a throwaway WSL distribution or virtual machine and delete that when you are done. Deleting a distribution deletes everything inside it, so only do this with a test one.</li>
-              <li><strong>Keep-alive task:</strong> if you remove StatePort, also delete the <code>StatePortKeepAlive</code> task in Windows Task Scheduler (or run <code>schtasks /Delete /TN StatePortKeepAlive /F</code> in PowerShell). This removal path is untested.</li>
-            </ul>
           </section>
 
           <section id="report" aria-labelledby="report-heading">
-            <h2 id="report-heading">Something went wrong? Report a problem</h2>
-            <p>Open an issue at <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">github.com/lennertvhoy/StatePort-Site/issues<span class="sr-only"> (opens in a new tab)</span></a>. Please include:</p>
-            <ul>
-              <li>the version (Alpha.26) and the last lines of the installer&rsquo;s output; failures start with <code>StatePort install:</code>;</li>
-              <li>the output of <code>ps -p 1 -o comm=</code> in Ubuntu and of <code>wsl --list --verbose</code> in PowerShell;</li>
-              <li>which step it stopped at.</li>
-            </ul>
-            <p>Remove passwords, tokens, private URLs, and personal file contents before you post.</p>
+            <h2 id="report-heading">Report a problem or security issue</h2>
+            <p>Report bugs, unclear instructions, or test results at <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">github.com/lennertvhoy/StatePort-Site/issues<span class="sr-only"> (opens in a new tab)</span></a>. Include the version, the step that failed, your OS/WSL details (for example <code>ps -p 1 -o comm=</code> and <code>wsl --list --verbose</code>), and the relevant error lines. Remove passwords, tokens, private URLs, and personal file contents before posting.</p>
+            <p>Suspected security vulnerability? Do not post it publicly. Use <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">GitHub private vulnerability reporting<span class="sr-only"> (opens in a new tab)</span></a>.</p>
           </section>
 
           <section id="release-files" aria-labelledby="release-files-heading">
             <h2 id="release-files-heading">Technical release files</h2>
-            <p>Developers, and anyone who wants to check the files, can inspect the release files, the source archive and the signatures on a separate page.</p>
-            <p><a href="technical-release-files.html">Open technical release files</a></p>
+            <p>Developers and reviewers can inspect immutable historical manifests, source archives, and signatures on the <a href="technical-release-files.html">technical release files</a> page.</p>
           </section>
 
-          <section id="older-releases" aria-labelledby="older-releases-heading">
-            <h2 id="older-releases-heading">Older releases</h2>
-            <p><strong>Earlier alphas are kept only for history. Do not install them, and do not mix files from different releases.</strong></p>
-            <p><a href="technical-release-files.html#older-releases">Inspect retained release records</a> or <a href="erratum-alpha3.html">read the Alpha.3 technical details</a>.</p>
+          <div class="sp-divider" id="older-releases">
+            <div class="sp-badge-row">
+              <span class="sp-badge sp-badge--neutral">Historical archives</span>
+              <span class="sp-badge sp-badge--neutral">Immutable</span>
+            </div>
+            <h2>Previous releases (historical archives)</h2>
+            <p><strong>These earlier releases are preserved for history and reproducibility only. Do not mix files or installers from different versions.</strong></p>
+          </div>
+
+          <section id="layer9-preview" aria-labelledby="layer9-archive-heading">
+            <h3 id="layer9-archive-heading">Layer 9 Preview 1.1 (unsigned, 2026-12-20)</h3>
+            <p>Pre-unification unsigned release for Linux x86-64 and Windows 11 WSL2 Ubuntu 24.04. Files on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/layer9-preview-1.1" target="_blank" rel="noopener">layer9-preview-1.1 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a>:</p>
+            <ul>
+              <li><a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip">StatePort-Layer9-Windows.zip</a> (SHA-256 <code>7d2f35abb3e072f59eb7d5da0da11a8db883985086f89207ad5c75febd732781</code>)</li>
+              <li><a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip">StatePort-Layer9-Linux.zip</a> (SHA-256 <code>022e426b02944efe635becb97d8c830e658407858ecaea6a98677bf33d572e93</code>)</li>
+              <li><a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle">StatePort-Layer9-Source.bundle</a> (SHA-256 <code>b118f40d8665a0a280c1e30b7dc037e01b6d7e8c3c02c71900c1a0f4af85fe39</code>)</li>
+              <li><a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS">SHA256SUMS</a></li>
+            </ul>
+            <p id="layer9-preview-1"><strong>Layer 9 Preview 1 (unsigned, 2026-12-20):</strong> earlier preview snapshot preserved on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/layer9-preview-1" target="_blank" rel="noopener">layer9-preview-1 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+          </section>
+
+          <section id="alpha26" aria-labelledby="alpha26-archive-heading">
+            <span id="alpha16"></span>
+            <h3 id="alpha26-archive-heading">Alpha.26 (0.1.0-alpha.26, signed, 2026-10-22)</h3>
+            <p>Earlier immutable signed release for Windows 11 x64 with WSL2 Ubuntu 24.04 and systemd only. Its source snapshot is archived read-only in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a>. It does not include the unified cockpit interface or newer starter features.</p>
+            <p>The historical Alpha.26 installer remains at <code>download/install.sh</code> (SHA-256 <code>a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a</code>) and installs <strong>only <code>0.1.0-alpha.26</code></strong>, never <code>0.1.0-alpha.28</code>.</p>
+            <details class="status-exact">
+              <summary>Archived Alpha.26 install &amp; removal notes (historical reference)</summary>
+              <p><strong>Dry run (WSL2 Ubuntu 24.04, no sudo):</strong> <code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh) --transport-probe</code></p>
+              <p><strong>Install (WSL2 Ubuntu 24.04, normal sudo user, ~8 min, ~3.8 GB WSL disk):</strong> <code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)</code></p>
+              <p>Alpha.26 registers a Windows scheduled task named <code>StatePortKeepAlive</code>, copies any existing <code>~/.local/share/opencode/auth.json</code> into StatePort&rsquo;s private folders without an opt-out, and leaves that copied sign-in behind on <code>stateport purge</code> (see <a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a>).</p>
+              <p>Uninstall: <code>~/.local/state/stateport-install/bin/stateport uninstall</code> (keeps data) or <code>stateport purge</code> (deletes data). Delete the keep-alive task in PowerShell with <code>schtasks /Delete /TN StatePortKeepAlive /F</code>.</p>
+            </details>
+            <p>Earlier alphas (Alpha.2, Alpha.3, Alpha.5 through Alpha.25) remain preserved in <a href="technical-release-files.html#older-releases">technical release files</a>. Do not install Alpha.2 or Alpha.3; see the <a href="erratum-alpha3.html">Alpha.3 erratum</a>.</p>
           </section>
         </article>
       </div>

@@ -1,18 +1,19 @@
 # StatePort Site
 
-The public product overview, documentation, architecture papers, and release-status home for StatePort.
+The public website, documentation, architecture papers, and release-status record for StatePort.
 
 Live site: <https://lennertvhoy.github.io/StatePort-Site/>  
-Public source snapshot (archived read-only on 2026-12-13): <https://github.com/lennertvhoy/StatePort-Source>
+Archived Alpha.26 source snapshot (read-only since 2026-12-13): <https://github.com/lennertvhoy/StatePort-Source>
 
-This repository hosts the public website for StatePort, a local browser UI for plain-file AI workflows. Two separate release channels exist.
+StatePort is one open-source local browser app that keeps AI-assisted work, study plans, and project handoffs in plain files on your own computer. It checks proposed changes, waits for your explicit approval before writing, and records a receipt on disk.
 
-- **Alpha.26 (`0.1.0-alpha.26`, signed, immutable)** is published under `download/0.1.0-alpha.26/` for Windows 11 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04. Its read-only source snapshot stays in [StatePort-Source](https://github.com/lennertvhoy/StatePort-Source) (archived 2026-12-13, still inspectable and clonable). The release status page (`releases/`) tracks Alpha.26 evidence. Alpha.26 does not include all features of Layer 9 Preview 1.1.
-- **StatePort Layer 9 Preview 1.1 (unsigned separate preview)** targets native Linux x86-64 and Windows 11 x64 via WSL2 Ubuntu 24.04 with systemd. The browser interface listens on `http://127.0.0.1:21780` with two additional loopback service ports (`21790` and `21791`). Downloads are published on GitHub Releases as [StatePort-Layer9-Linux.zip](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip), [StatePort-Layer9-Windows.zip](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip), [SHA256SUMS](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS), and [StatePort-Layer9-Source.bundle](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle). Four account-free local starters (Project handoff, Recall practice, Renewal calendar, and Audience lab using 24 invented people) live in [StatePort-Catalog](https://github.com/lennertvhoy/StatePort-Catalog) at release `v1.0.0`. No hardware minimum has been measured, and this preview has not been tested on physical hardware. See `docs/layer9-preview.html` and `catalog/`.
+- **Current target release (`0.1.0-alpha.28`, in preparation):** One unified StatePort product across Linux x86-64 (native), Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet (systemd integration for rootless Podman containers) route. The browser interface listens on `http://127.0.0.1:21780` with loopback-only service ports `21790` and `21791`. Final SHA-256 digests, archive sizes, signatures, and the GitHub Release tag are pending publication (`RELEASE_DIGEST_PENDING`).
+- **Four included starters:** Project handoff, Recall practice, Renewal calendar, and Audience lab (using 24 invented people), published in [StatePort-Catalog v1.0.0](https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0). They need no AI account and work offline after setup.
+- **Why WSL2 on Windows today:** StatePort's sandbox and file checks rely on Linux namespaces and POSIX file permissions. A remote Linux host browser client is an unbuilt future option.
+- **Plain-file templates (no WSL required):** Clone [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) or [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) directly on Windows, macOS, or Linux in any editor or AI tool.
+- **Historical archives (immutable):** Earlier releases (`Layer 9 Preview 1.1`, `Layer 9 Preview 1`, signed `0.1.0-alpha.26`, and older alphas) remain preserved under `releases/` and `download/` for history only. Do not mix files across versions.
 
-If you want active everyday plain-file AI workflows without installing either release, clone the standalone [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) or [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) repositories directly on GitHub.
-
-Report bugs in [GitHub issues](https://github.com/lennertvhoy/StatePort-Site/issues) and suspected security vulnerabilities privately via [GitHub private vulnerability reporting](https://github.com/lennertvhoy/StatePort-Site/security/advisories/new) on this repository.
+Report bugs in [GitHub issues](https://github.com/lennertvhoy/StatePort-Site/issues) and suspected security vulnerabilities privately via [GitHub private vulnerability reporting](https://github.com/lennertvhoy/StatePort-Site/security/advisories/new).
 
 ## Architecture
 
@@ -21,14 +22,16 @@ The site uses static HTML, CSS, and small progressive-enhancement JavaScript. Th
 - `assets/site.css` contains the visual system.
 - `assets/site-enhancements.css` contains additive product, documentation, audio-player, responsive, print, and accessibility refinements.
 - `assets/site.js` adds navigation, breadcrumbs, documentation grouping, page tables of contents, previous/next links, code copy, and the documentation filter.
-- `assets/audio-player.js` powers the chaptered audio companions on the homepage and the Stateware v2.0 paper without inline scripts or event handlers.
-- `papers/` is the public reading room for the Stateware v2.0 architecture paper.
-- `docs/` holds setup, privacy, templates, backup, troubleshooting, and the StudyState walkthrough.
-- `releases/` is the authoritative public release-status record.
+- `assets/audio-player.js` powers the chaptered audio companions on the homepage and papers without inline scripts or event handlers.
+- `papers/` holds the architecture and implementation papers.
+- `docs/` holds setup, privacy, templates, backup, troubleshooting, and walkthrough guides.
+- `releases/` is the public release-status record and chronological history.
 
 ## Run locally
 
 ```bash
+git clone https://github.com/lennertvhoy/StatePort-Site.git
+cd StatePort-Site
 python3 -m http.server 4173
 ```
 
@@ -42,12 +45,10 @@ python3 scripts/check_site_quality.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-The first script checks repository shape, local references, workflow integrity, contrast, and the public/private source boundary. The second checks page structure, entry-point metadata, image hints, captions, fragment links, the sitemap and manifest, tracking absence, and static asset budgets. The unit tests cover containment, contrast, support rendering, and site runtime contracts.
-
 ## Publishing
 
-GitHub Pages serves the site from the `main` branch through GitHub's managed legacy Pages build: a push to `main` is picked up and served directly. `.github/workflows/deploy-pages.yml` is a manual-only custom workflow and is not the deployment provider. Pull requests run the non-deploying validation workflow.
+GitHub Pages serves the site from the `main` branch through GitHub's managed legacy Pages build. `.github/workflows/deploy-pages.yml` is manual-only. Pull requests run the non-deploying validation workflow.
 
 ## License
 
-This repository has its own licensing boundary, independent of the StatePort implementation repository: site source code under MIT, written content and media under CC BY 4.0, and brand assets (name, shell mascot, and derivatives) all rights reserved. See `LICENSE` for the boundary, `NOTICE` for the asset inventory and attribution review, and `LICENSES/` for the full license texts.
+This repository has its own licensing boundary, independent of the StatePort application repository: site source code under MIT, written content and media under CC BY 4.0, and brand assets (name, shell mascot, and derivatives) all rights reserved. See `LICENSE`, `NOTICE`, and `LICENSES/`.
