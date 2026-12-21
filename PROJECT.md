@@ -11,7 +11,7 @@ historical preview labels.
 ## Outcome
 
 A visitor lands on the public StatePort site, immediately understands that StatePort is
-one open-source product (target release `0.1.0-alpha.29`, early alpha) with one cockpit
+one open-source product (published prerelease `0.1.0-alpha.29`, early alpha) with one cockpit
 browser interface, finds clear prerequisites, platform install steps, checksum
 verification, and plain-file alternatives, and sees an honest release-status record
 separating current preparation from immutable historical archives.

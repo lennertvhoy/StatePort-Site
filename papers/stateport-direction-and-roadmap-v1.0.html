@@ -219,7 +219,7 @@
                 <tr>
                   <td data-label="Component">Built-in native runtime (<code>web</code>, <code>api</code>, <code>worker</code>) and cockpit interface</td>
                   <td data-label="Decision"><strong>Keep (sole default)</strong></td>
-                  <td data-label="Reason">Measured at 120.8 to 117.0 MiB idle memory and 6 tasks on Linux x86-64.</td>
+                  <td data-label="Reason">Measured at 117.0 MiB idle memory (down from 120.8 to 123.0 MiB in <code>0.1.0-alpha.28</code>) and 6 tasks on Linux x86-64.</td>
                 </tr>
                 <tr>
                   <td data-label="Component">Standalone <code>ProjectState_Template</code> and <code>StudyState_Template</code></td>
@@ -337,7 +337,7 @@
           <h2 id="installs-signing-code">6. Faster installs, keyless signing, and modular code</h2>
           <p>Three straightforward engineering changes remove more friction than any new feature:</p>
           <ol>
-            <li><strong>Prebuilt web assets inside the release artifact (zero Node.js on install).</strong> Currently the installer runs <code>npm ci</code> and a Vite build on the user&rsquo;s machine. Shipping the compiled static frontend (<code>apps/web/dist</code>, about 2.65 MB uncompressed and under 1 MB compressed) directly inside the release zip and Python zipapp removes Node.js, npm, hundreds of transitive JavaScript packages, and client-side npm supply-chain exposure (highlighted by the March 2026 Axios npm compromise) from end-user installs. Datasette, Open WebUI, and Home Assistant (<code>home-assistant-frontend</code> wheels) follow this pattern. In CI, keep <code>npm ci</code> with a release-age cooldown (<code>min-release-age=7</code> on npm <code>v11.10+</code>).</li>
+            <li><strong>Prebuilt web assets inside the release artifact (zero Node.js on install, shipped in <code>v0.1.0-alpha.29</code>.</strong> Release archives now embed the compiled static frontend (<code>apps/web/dist</code>, 88 files, about 2.65 MB uncompressed and under 1 MB compressed) directly inside <code>stateport-linux.pyz</code>. Fresh zero-Node Linux install verified in <strong>2 seconds</strong> with no <code>node</code> and no <code>npm</code> on <code>PATH</code>, removing hundreds of transitive JavaScript packages and client-side npm supply-chain exposure (highlighted by the March 2026 Axios npm compromise). Datasette, Open WebUI, and Home Assistant (<code>home-assistant-frontend</code> wheels) follow this pattern. In CI and raw source checkouts, <code>apps/web/.npmrc</code> sets <code>min-release-age=7</code> (npm <code>v11.10+</code>).</li>
             <li><strong>Keyless public signing and provenance.</strong> <code>v0.1.0-alpha.29</code> shipped unsigned with SHA-256 checksums only because earlier manual private-key signing did not scale reliably across releases. Sigstore <strong>Rekor v2</strong> (generally available October 2025, tile-backed transparency log) and <strong>Cosign v3</strong> unified signing into a single <code>.sigstore.json</code> bundle, and <strong>GitHub Artifact Attestations</strong> (<code>actions/attest@v4</code>, which supersedes <code>actions/attest-build-provenance</code>) are <strong>free for all public repositories</strong> (private repositories require GitHub Enterprise Cloud). Building releases in a public GitHub Actions workflow gives verifiable SLSA (Supply-chain Levels for Software Artifacts) provenance without managing long-lived private keys.</li>
             <li><strong>Incremental modular-monolith consolidation.</strong> Maintaining 44 separate internal Python packages fragments a single-user local app. Over Phase 3, StatePort will consolidate toward 6 to 8 clear internal domains (core, runtime, approvals, catalog, providers, backup, API, CLI) enforced by import-boundary tests, following the modular-monolith approach proven by Datasette and Home Assistant. No big-bang rewrite is planned.</li>
           </ol>
@@ -357,44 +357,41 @@
             <li><strong>Stateless MCP boundary instead of becoming an OS.</strong> Rather than growing into a personal operating system, StatePort will expose a narrow local interface aligned with the <strong>28 July 2026 Model Context Protocol (MCP) specification</strong> (stateless core without legacy <code>Mcp-Session-Id</code> handshakes, per-request <code>_meta</code> metadata, <code>stdio</code> as Tier 1 for local tools, Streamable HTTP with OAuth 2.1, RFC 9728, and RFC 8707 for optional remote access, and Tasks as an optional extension).</li>
           </ul>
 
-          <h2 id="roadmap">9. Concrete 90-day roadmap and stop conditions</h2>
-          <p>Total planned solo effort: roughly <strong>110 to 140 engineering hours</strong> across three phases.</p>
-          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="90-day roadmap table">
+          <h2 id="roadmap">9. Updated 90-day roadmap (starting from <code>v0.1.0-alpha.29</code>)</h2>
+          <p><strong>Already shipped in <code>v0.1.0-alpha.29</code> (21 December 2026):</strong> prebuilt <code>apps/web/dist</code> (2-second zero-Node install, 117.0 MiB idle), <code>apps/web/.npmrc</code> (<code>min-release-age=7</code>), the keyless GitHub Actions workflow (<code>actions/attest@v4</code> + Cosign v3 via <code>sigstore/cosign-installer@v4</code>), atomic <code>stateport rollback</code>, the collapsed &ldquo;Show AI note&rdquo; disclosure and honest <code>SandboxBadge</code>, optional <code>age</code> (<code>backup_crypt.py</code>) and OS keyring (<code>keyring_store.py</code>) helpers, the stateless MCP <code>2026-07-28</code> <code>stdio</code> adapter (<code>stateport mcp</code>), <code>risk_tiers.py</code> (3 tiers, 2-failure circuit breaker, <code>UNKNOWN_RECONCILE</code>, atomic JSON), the SQLite WAL delete-and-rebuild test, updated Windows <code>.wslconfig</code> guidance (<code>memory=4GB</code> + <code>swap=2GB</code> under <code>[wsl2]</code>; <code>autoMemoryReclaim=gradual</code> + <code>sparseVhd=true</code> under <code>[experimental]</code>), and the printable blind human test pack (<code>docs/USER_TEST_PROTOCOL_ALPHA29.md</code>).</p>
+          <p>What remains from 21 December 2026 to 21 March 2027:</p>
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Updated 90-day roadmap table">
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Phase</th>
                   <th scope="col">Window</th>
-                  <th scope="col">Hours</th>
-                  <th scope="col">Key deliverables</th>
+                  <th scope="col">Focus</th>
+                  <th scope="col">Remaining work</th>
                   <th scope="col">Measurable outcome</th>
                   <th scope="col">Stop or pivot condition</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td data-label="Phase"><strong>Phase 1: De-friction and trust</strong></td>
-                  <td data-label="Window">Weeks 1 to 2</td>
-                  <td data-label="Hours">25 to 35 h</td>
-                  <td data-label="Deliverables">Prebuilt <code>apps/web/dist</code> in release archives (zero Node.js/npm on install, CI <code>min-release-age=7</code>); public GitHub Actions keyless provenance (<code>actions/attest@v4</code> + Cosign v3 <code>.sigstore.json</code> + <code>SHA256SUMS</code>); tuned <code>.wslconfig</code> guidance; retire zero-import stubs and freeze the multi-instance control plane proposal</td>
-                  <td data-label="Outcome">Clean install finishes in under 60 seconds on Linux and WSL2 without Node.js/npm, verified by keyless attestation</td>
-                  <td data-label="Stop condition">If prebuilt static packaging fails reproducible build checks twice, pause new features until resolved</td>
+                  <td data-label="Window"><strong>Days 1 to 14</strong></td>
+                  <td data-label="Focus">First real keyless release and physical Windows PC</td>
+                  <td data-label="Work">Trigger <code>.github/workflows/release-alpha.yml</code> on a public code release tag (<code>actions/attest@v4</code> + Cosign v3 <code>.sigstore.json</code> + <code>SHA256SUMS</code>); run <code>v0.1.0-alpha.29</code> on <strong>one physical 16 GB Windows 11 PC</strong> (install time, <code>vmmemWSL</code> before/after <code>.wslconfig</code>, cold reboot, upgrade + <code>rollback</code>); post 3 good first issues on GitHub</td>
+                  <td data-label="Outcome">Anonymous <code>gh attestation verify</code> passes + 1 physical 16 GB Windows 11 test report published</td>
+                  <td data-label="Stop condition">If cold reboot or <code>.wslconfig</code> fails on physical Windows 11, fix Windows reliability before adding features</td>
                 </tr>
                 <tr>
-                  <td data-label="Phase"><strong>Phase 2: Real hardware and real users</strong></td>
-                  <td data-label="Window">Weeks 3 to 6</td>
-                  <td data-label="Hours">40 to 50 h</td>
-                  <td data-label="Deliverables">Physical 16 GB Windows 11 PC test and unattended cold reboot; iterative rounds of 5 blind 1-hour human test sessions (install, checksum, read check, diff approval with <strong>1 planted subtle error</strong>, restore/transfer); screen-reader and touch checks; fix top 5 UX blockers (run pagination, missing reject route, remaining timestamp fallbacks); AI advice prose default-off; 3-tier approvals, rollback UI, atomic transfer hardening</td>
-                  <td data-label="Outcome">At least 5 blind or external users complete the 5-task protocol unassisted with at most 1 blocker and zero silent data loss on a physical 16 GB Windows 11 PC</td>
-                  <td data-label="Stop condition">If 3 or more of 5 blind users cannot explain StatePort&rsquo;s value over plain Git and templates, narrow strictly to plain-file starters plus a lightweight viewer</td>
+                  <td data-label="Window"><strong>Days 15 to 45</strong></td>
+                  <td data-label="Focus">Real humans and UI wiring</td>
+                  <td data-label="Work">Run <strong>5 blind 1-hour tests</strong> (Cards A to E, <strong>1 planted subtle error</strong> on Card C; measure catch rate, not satisfaction); fix top blockers found; wire existing <code>backup_crypt.py</code>, <code>keyring_store.py</code>, and <code>risk_tiers.py</code> into live UI/CLI flows (plus <code>GET /v1/agent/runs</code> pagination and <code>/v1/runs/&lt;id&gt;/reject</code>); retest with a second round of 5 users</td>
+                  <td data-label="Outcome">At least 5 blind or external users finish unassisted with at most 1 blocker and catch the planted error; zero data loss</td>
+                  <td data-label="Stop condition">If 3 or more of 5 blind users cannot explain StatePort&rsquo;s value over plain Git and templates, narrow focus to starters plus a lightweight viewer</td>
                 </tr>
                 <tr>
-                  <td data-label="Phase"><strong>Phase 3: Durability, MCP, and MXC spike</strong></td>
-                  <td data-label="Window">Weeks 7 to 12</td>
-                  <td data-label="Hours">45 to 55 h</td>
-                  <td data-label="Deliverables">Optional <code>age</code> encrypted backup export and OS keyring integration; stateless MCP (2026-07-28 spec) <code>stdio</code> adapter; incremental consolidation of 44 internal packages toward 6 to 8 domains; honest provider sandbox badges; time-boxed 2-day <code>microsoft/mxc</code> (<code>wxc-exec.exe</code>) Windows 11 24H2/25H2 read-only starter spike</td>
-                  <td data-label="Outcome">At least 10 weekly ordinary-laptop users, zero unrecoverable data loss, and published peer or independent security review notes</td>
-                  <td data-label="Stop condition">If recurring active users remain below 5 after Phase 3, freeze runtime expansion and maintain standalone templates and documentation only</td>
+                  <td data-label="Window"><strong>Days 46 to 90</strong></td>
+                  <td data-label="Focus">Security review and Windows MXC spike</td>
+                  <td data-label="Work">Publish peer or independent security review notes (same-user boundary, loopback auth, sandbox limits); run a time-boxed <strong>2-day <code>microsoft/mxc</code> (<code>wxc-exec.exe</code>) spike</strong> on Windows 11 24H2/25H2 for read-only starter checks <em>(adopt only if upstream leaks and ACE bugs are fixed)</em>; evaluate remote Linux host mode if Windows users request zero-WSL; incremental domain cleanup where files are already edited</td>
+                  <td data-label="Outcome">At least 10 weekly ordinary-laptop users, zero unrecoverable data loss, published security review notes</td>
+                  <td data-label="Stop condition">If recurring active users remain below 5 after Day 90, freeze runtime expansion and maintain standalone templates and docs only</td>
                 </tr>
               </tbody>
             </table>

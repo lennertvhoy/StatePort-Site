@@ -20,7 +20,7 @@ This short companion paper answers that question plainly. **StatePort is one pro
 
 On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) is the verified execution substrate today. Native Linux x86-64 is also targeted. A remote Linux host client for Windows is an unbuilt future option.
 
-This paper distinguishes the unified target release, its immutable historical test snapshots (`Alpha.26`, `Layer 9 Preview 1`, and `Layer 9 Preview 1.1`), and the broader design goals. The measurements in Section 7 are **historical observations** from December 2026 virtual-machine and Linux tests of those earlier snapshots.
+This paper distinguishes the unified published prerelease, its immutable historical test snapshots (`Alpha.26`, `Layer 9 Preview 1`, and `Layer 9 Preview 1.1`), and the broader design goals. The measurements in Section 7 are **historical observations** from December 2026 virtual-machine and Linux tests of those earlier snapshots.
 
 # 2. One product line and historical snapshots
 
@@ -110,7 +110,7 @@ Each part of the loop serves a specific job.
 
 # 5. Mapping Stateware v2.0 design to historical and unified StatePort
 
-The table below separates long-term design concepts from what was historically exercised in `Alpha.26` and `Layer 9 Preview 1.1` (now unified into the `0.1.0-alpha.29` target release). Keep in mind that design claims in [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) describe target architecture rather than current guarantees.
+The table below separates long-term design concepts from what was historically exercised in `Alpha.26` and `Layer 9 Preview 1.1` (now unified into the `0.1.0-alpha.29` published prerelease). Keep in mind that design claims in [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) describe target architecture rather than current guarantees.
 
 | Stateware v2.0 concept | Unified target (`0.1.0-alpha.29` / historical Preview 1.1) | Historical Alpha.26 snapshot (immutable) | Beyond current releases or unmeasured |
 | --- | --- | --- | --- |
@@ -169,7 +169,7 @@ The release status page records the tested setup. The source bundle and pinned c
 
 # 9. Provenance and citation
 
-This practical paper was written on 20 December 2026 as Version 1.0 and updated on 21 December 2026 to bridge the historical architectural edition of [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) (22 October 2026) and unified StatePort (`0.1.0-alpha.29` target release with the cockpit interface built in), while preserving historical observations from `Alpha.26` and `Layer 9 Preview 1/1.1`. Lennert Van Hoyweghen owns the product direction, scope, and acceptance boundaries.
+This practical paper was written on 20 December 2026 as Version 1.0 and updated on 21 December 2026 to bridge the historical architectural edition of [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) (22 October 2026) and unified StatePort (`0.1.0-alpha.29` published prerelease with the cockpit interface built in), while preserving historical observations from `Alpha.26` and `Layer 9 Preview 1/1.1`. Lennert Van Hoyweghen owns the product direction, scope, and acceptance boundaries.
 
 Suggested plain-text citation.
 
