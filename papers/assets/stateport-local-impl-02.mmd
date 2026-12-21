@@ -1,9 +1,9 @@
 flowchart TB
-    accTitle: Loopback runtime layout for StatePort 0.1.0-alpha.35
-    accDescr: Your browser opens the prebuilt interface at 127.0.0.1 on port 21780. Two additional loopback service ports 21790 and 21791 support local operation. Work uses ten bundled offline stdlib-only starters plus a study sample, mounted workspace tool modes (none, read-only default, or staged edit with file-change proposals and risk-tier badges), and all six coding CLIs running inside unshare-net or network-none sandboxes with allowlisted multi-relay egress, masked secrets, Landlock plus seccomp io_uring blocking, and kernel-probe proof checks.
-    browser["Prebuilt browser UI on 127.0.0.1:21780"]
+    accTitle: Loopback runtime layout for StatePort 0.1.0-alpha.36
+    accDescr: Your browser opens the prebuilt interface at 127.0.0.1 on port 21780 with an always-visible Composer model, reasoning effort, and quota-safe Auto pill synced with the orchestration bar. Two additional loopback service ports 21790 and 21791 support local operation. Work uses ten bundled offline stdlib-only starters plus a study sample, mounted workspace tool modes (none, read-only default, or staged edit with file-change proposals and risk-tier badges), cached model discovery across all six coding CLIs running inside unshare-net or network-none sandboxes with allowlisted multi-relay egress, masked secrets, Landlock plus seccomp io_uring blocking, and kernel-probe proof checks.
+    browser["Prebuilt browser UI on 127.0.0.1:21780 (model/effort/Auto pill)"]
     browser -->|"loopback"| svc["Additional loopback service ports 21790 and 21791"]
     svc --> workspaces["10 offline stdlib-only starters + study sample"]
-    svc --> jobs["Workspace modes (none / read / staged edit) + 6 CLIs"]
+    svc --> jobs["Cached model picker + quota-safe Auto + 6 CLIs"]
     jobs -->|"unshare-net + allowlist relay + Landlock/seccomp"| results["File-change proposals, risk-tier badges, and receipts"]
     workspaces --> results
