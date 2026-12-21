@@ -140,7 +140,7 @@
               <span class="sp-badge sp-badge--neutral">One product · Early alpha</span>
             </div>
             <h2 id="alpha28-heading">StatePort 0.1.0-alpha.28</h2>
-            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Final build archives, SHA-256 (cryptographic file fingerprint) digests, archive sizes, signatures, and the GitHub Release tag for <code>0.1.0-alpha.28</code> are still being finalized locally (<code>RELEASE_DIGEST_PENDING</code>). Do not treat this page as evidence that <code>0.1.0-alpha.28</code> is already signed or published. If you need downloadable bytes right now, use the <a href="#older-releases">historical archives</a> below for testing only.</p>
+            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> The unified <code>0.1.0-alpha.28</code> archives below were built and SHA-256 verified locally (unsigned; GitHub Release tag publication is pending). Do not treat these checksums as a signature or as published GitHub download links yet. For currently published archives, see <a href="#older-releases">historical archives</a> below.</p>
             <p>StatePort uses one cockpit browser interface (prototyped earlier as &ldquo;Layer 9&rdquo;). There are no competing editions, preview tracks, or parallel versions to pick between. Start with a local starter app or import a template, inspect each proposed file change before saving, check the receipt afterwards, and back up or transfer saved state between matching starter versions.</p>
 
             <dl class="sp-spec-grid">
@@ -154,7 +154,7 @@
               </div>
               <div class="sp-spec-item">
                 <dt>Integrity / signing</dt>
-                <dd><code>RELEASE_DIGEST_PENDING</code> (not signed yet)</dd>
+                <dd>SHA-256 verified local build (unsigned; publication pending)</dd>
               </div>
               <div class="sp-spec-item">
                 <dt>Starter catalog</dt>
@@ -165,18 +165,18 @@
             <div class="sp-download-grid">
               <a class="sp-download-link" href="#linux">
                 <span class="sp-dl-kind">Linux x86-64 (native)</span>
-                <span class="sp-dl-name">Linux archive</span>
-                <span class="sp-dl-desc">SHA-256: RELEASE_DIGEST_PENDING. Size and release tag pending publication.</span>
+                <span class="sp-dl-name">StatePort-0.1.0-alpha.28-Linux.zip</span>
+                <span class="sp-dl-desc">8,502,466 bytes · unsigned local build · SHA-256: <code>2ba5f3ef…68956faf</code> (full hash below).</span>
               </a>
               <a class="sp-download-link" href="#windows">
                 <span class="sp-dl-kind">Windows 11 x64 + WSL2</span>
-                <span class="sp-dl-name">Lightweight Windows ZIP</span>
-                <span class="sp-dl-desc">SHA-256: RELEASE_DIGEST_PENDING. Runs through WSL2 Ubuntu 24.04.</span>
+                <span class="sp-dl-name">StatePort-0.1.0-alpha.28-Windows.zip</span>
+                <span class="sp-dl-desc">8,609,138 bytes · unsigned local build · runs through WSL2 Ubuntu 24.04.</span>
               </a>
               <a class="sp-download-link" href="#source">
                 <span class="sp-dl-kind">Source snapshot</span>
-                <span class="sp-dl-name">Git source bundle</span>
-                <span class="sp-dl-desc">SHA-256: RELEASE_DIGEST_PENDING. Inspect or build StatePort locally.</span>
+                <span class="sp-dl-name">StatePort-0.1.0-alpha.28-Source.bundle</span>
+                <span class="sp-dl-desc">8,308,834 bytes · single-commit public Git bundle.</span>
               </a>
               <a class="sp-download-link" href="#container">
                 <span class="sp-dl-kind">Linux containers</span>
@@ -242,7 +242,7 @@
 
           <section id="source" aria-labelledby="source-heading">
             <h2 id="source-heading">Source bundle</h2>
-            <p>The unified <code>0.1.0-alpha.28</code> Git source bundle is pending final build and publication (<code>RELEASE_DIGEST_PENDING</code>). It lets you inspect the exact packaged source commit or run StatePort from a verified local clone.</p>
+            <p>The unified <code>0.1.0-alpha.28</code> Git source bundle (8,308,834 bytes, SHA-256 <code>ffe1b27ac799c830e6d9561958af90f4ae1c8ee5cd45517074bacd5f1388fdb5</code>) is built locally and pending GitHub Release publication. It lets you inspect the exact packaged source commit or run StatePort from a verified local clone.</p>
             <p>The earlier <code>0.1.0-alpha.26</code> source snapshot remains archived read-only at <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> (archived 13 December 2026, still inspectable and clonable).</p>
           </section>
 
@@ -253,7 +253,7 @@
 
           <section id="verify" aria-labelledby="verify-heading">
             <h2 id="verify-heading">Verify download checksums</h2>
-            <p>Always verify the SHA-256 checksum of any downloaded archive before running it. For <code>0.1.0-alpha.28</code>, checksums are currently <code>RELEASE_DIGEST_PENDING</code> until final build publication completes. When <code>SHA256SUMS</code> is published alongside the release archives, run the matching check for your platform:</p>
+            <p>Always verify the SHA-256 checksum of any downloaded archive before running it. Local <code>0.1.0-alpha.28</code> build digests (unsigned; GitHub Release publication pending) are listed on <a href="technical-release-files.html#alpha28-files">technical release files</a>: Linux ZIP <code>2ba5f3efb2c4b84e0c87dac77c81e77085f044247685adf6405c4e9a68956faf</code>, Windows ZIP <code>45c3b77640906830405938093b7097a789788eeb545666a46e1d7ba651264819</code>, Source bundle <code>ffe1b27ac799c830e6d9561958af90f4ae1c8ee5cd45517074bacd5f1388fdb5</code>. Checksums confirm file integrity, not publisher identity. Run the matching check for your platform:</p>
             <div class="sp-split-grid">
               <div class="sp-card sp-card--subtle">
                 <p class="sp-card-eyebrow">Linux / WSL2 Ubuntu</p>

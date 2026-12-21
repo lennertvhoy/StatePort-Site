@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Technical release files for unsigned StatePort Layer 9 Preview 1.1 and the separate signed Alpha.26 release, plus retained records of earlier releases.">
+    <meta name="description" content="Technical release files for StatePort releases, including the unified 0.1.0-alpha.28 build metadata and immutable historical archives (Layer 9 Preview 1.1, Alpha.26, and earlier).">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
@@ -77,7 +77,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
       </button>
       <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
         <a href="../catalog/">Catalog</a>
         <a href="../docs/">Docs</a>
         <a class="nav-download" href="../download/">Download</a>
@@ -99,8 +98,9 @@
         <aside class="doc-sidebar" aria-label="Technical release file sections">
           <h2>Release files</h2>
           <nav>
-            <a href="#layer9-preview-files" aria-current="page">Layer 9 Preview 1.1 (unsigned)</a>
-            <a href="#alpha26-files-heading">Alpha.26 (signed)</a>
+            <a href="#alpha28-files" aria-current="page">0.1.0-alpha.28 (local build)</a>
+            <a href="#layer9-preview-files">Layer 9 Preview 1.1 (historical)</a>
+            <a href="#alpha26-files-heading">Alpha.26 (historical signed)</a>
             <a href="#alpha24-files-heading">Alpha.24 (superseded)</a>
             <a href="#alpha23-files-heading">Alpha.23 (superseded)</a>
             <a href="#alpha22-files-heading">Alpha.22 (superseded)</a>
@@ -119,13 +119,27 @@
         </aside>
 
         <article class="prose" data-no-toc>
-          <section id="layer9-preview-files" aria-labelledby="layer9-preview-files-heading">
+          <section id="alpha28-files" aria-labelledby="alpha28-files-heading">
             <div class="sp-badge-row">
-              <span class="sp-badge sp-badge--preview">Unsigned preview</span>
+              <span class="sp-badge sp-badge--preview">Local build · unsigned</span>
+              <span class="sp-badge sp-badge--neutral">Status date 2026-12-21</span>
+            </div>
+            <h2 id="alpha28-files-heading">StatePort 0.1.0-alpha.28 (publication pending)</h2>
+            <p>These SHA-256 digests were generated from the local verified build of unified StatePort <code>0.1.0-alpha.28</code> (unsigned; GitHub Release publication pending). Do not treat these checksums as a signature or as published download URLs yet.</p>
+            <ul>
+              <li><code>StatePort-0.1.0-alpha.28-Linux.zip</code> (8,502,466 bytes): <code>2ba5f3efb2c4b84e0c87dac77c81e77085f044247685adf6405c4e9a68956faf</code></li>
+              <li><code>StatePort-0.1.0-alpha.28-Windows.zip</code> (8,609,138 bytes): <code>45c3b77640906830405938093b7097a789788eeb545666a46e1d7ba651264819</code></li>
+              <li><code>StatePort-0.1.0-alpha.28-Source.bundle</code> (8,308,834 bytes): <code>ffe1b27ac799c830e6d9561958af90f4ae1c8ee5cd45517074bacd5f1388fdb5</code></li>
+            </ul>
+          </section>
+
+          <section id="layer9-preview-files" aria-labelledby="layer9-preview-files-heading" class="sp-divider">
+            <div class="sp-badge-row">
+              <span class="sp-badge sp-badge--neutral">Historical archive</span>
               <span class="sp-badge sp-badge--neutral">Status date 2026-12-20</span>
             </div>
-            <h2 id="layer9-preview-files-heading">Layer 9 Preview 1.1 (unsigned)</h2>
-            <p>These four files are published on GitHub Releases for the separate, unsigned Layer 9 Preview 1.1 release targeting Linux x86-64 native and Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2), Ubuntu 24.04, and systemd. Verify downloaded archives against <code>SHA256SUMS</code> before running them. This release is separate from the signed Alpha.26 files below.</p>
+            <h2 id="layer9-preview-files-heading">Layer 9 Preview 1.1 (historical unsigned snapshot)</h2>
+            <p>Immutable historical release published on 20 December 2026 for Linux x86-64 native and Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2), Ubuntu 24.04, and systemd. Its interface design is now StatePort&rsquo;s built-in main interface. Verify downloaded archives against <code>SHA256SUMS</code> before running them.</p>
             <div class="sp-download-grid">
               <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip">
                 <span class="sp-dl-kind">Linux x86-64 native</span>
@@ -151,7 +165,7 @@
             <div class="sp-callout sp-callout--muted">
               <p><strong>Catalog and source boundary.</strong> Standalone starter ZIP archives live in the open <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">StatePort-Catalog v1.0.0<span class="sr-only"> (opens in a new tab)</span></a> release and on the <a href="../catalog/">starter catalog page</a>. The earlier Alpha.26 snapshot in <code>StatePort-Source</code> stays archived read-only.</p>
             </div>
-            <p><a href="./#layer9-preview">Return to Layer 9 Preview 1.1 install steps</a> or report issues at <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site issues<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+            <p><a href="./#older-releases">Return to previous releases</a> or report issues at <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site issues<span class="sr-only"> (opens in a new tab)</span></a>.</p>
           </section>
 
           <section id="alpha26-files" aria-labelledby="alpha26-files-heading" class="sp-divider">
@@ -254,7 +268,7 @@
             <p>The Alpha.20 signed candidate declares the published Alpha.17 predecessor; rollback remains unsupported.</p>
 
             <h2 id="alpha16-files-heading">Alpha.16</h2>
-            <p><strong>Previously published candidate:</strong> complete WSL2 control plane and execution host, exact Podman and crun runtime package set, public digest-pinned images, and governed ProjectState, StudyState, and generic StateSpec template imports. The installer reports the live reconciled web port after provisioning. Its fresh installation was blocked by a signature-check defect; Alpha.26 is the current install path.</p>
+            <p><strong>Previously published candidate:</strong> complete WSL2 control plane and execution host, exact Podman and crun runtime package set, public digest-pinned images, and governed ProjectState, StudyState, and generic StateSpec template imports. The installer reports the live reconciled web port after provisioning. Its fresh installation was blocked by a signature-check defect; this release is superseded by newer archives.</p>
             <ul>
               <li><a href="0.1.0-alpha.16/release-index.json">Signed release index</a></li>
               <li><a href="0.1.0-alpha.16/release-index.sigstore.json">Release index signature</a></li>
@@ -271,7 +285,7 @@
 
           <section id="alpha15" aria-labelledby="alpha15-files-heading">
             <h2 id="alpha15-files-heading">Alpha.15 (superseded)</h2>
-            <p><strong>Superseded:</strong> these immutable files remain available for inspection only. The Alpha.15 installer had a stale printed web-port URL on one native provisioning path. Alpha.26 is the current install path.</p>
+            <p><strong>Superseded:</strong> these immutable files remain available for inspection only. The Alpha.15 installer had a stale printed web-port URL on one native provisioning path; this release is superseded by newer archives.</p>
             <ul>
               <li><a href="0.1.0-alpha.15/release-index.json">Signed release index</a></li>
               <li><a href="0.1.0-alpha.15/release-index.sigstore.json">Release index signature</a></li>

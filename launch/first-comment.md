@@ -8,7 +8,7 @@ Want plain-file workflows right away without installing StatePort or WSL? Clone 
 
 StatePort 0.1.0-alpha.28 targets Linux x86-64 and Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 (systemd enabled). It keeps the four bundled starter apps usable offline without an AI account.
 Download guide and checksum verification: https://lennertvhoy.github.io/StatePort-Site/download/
-Status note: replace `RELEASE_DIGEST_PENDING` with the published `SHA256SUMS` link and release tag before posting.
+Status note: local `0.1.0-alpha.28` build checksums are verified (unsigned); replace with the live GitHub Release tag and `SHA256SUMS` link after publication before posting.
 
 Earlier releases (`Layer 9 Preview 1.1`, `Layer 9 Preview 1`, and signed `0.1.0-alpha.26`) stay archived for history. Physical 16 GB Windows 11 PC testing, cold reboot survival on `0.1.0-alpha.28`, and manual sign-off remain open. Release status: https://lennertvhoy.github.io/StatePort-Site/releases/
 

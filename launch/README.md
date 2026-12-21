@@ -10,7 +10,7 @@ Draft announcement notes and verification checks for **StatePort `0.1.0-alpha.28
 - Starter catalog: <https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0>
 - Archived Alpha.26 source snapshot (read-only since 2026-12-13): <https://github.com/lennertvhoy/StatePort-Source>
 - Standalone templates (no WSL or installer required): <https://github.com/lennertvhoy/ProjectState_Template> and <https://github.com/lennertvhoy/StudyState_Template>
-- `0.1.0-alpha.28` checksums and release tag: `RELEASE_DIGEST_PENDING` (not published yet)
+- `0.1.0-alpha.28` local build digests (unsigned; GitHub Release publication pending): Linux ZIP `2ba5f3efb2c4b84e0c87dac77c81e77085f044247685adf6405c4e9a68956faf` · Windows ZIP `45c3b77640906830405938093b7097a789788eeb545666a46e1d7ba651264819` · Source bundle `ffe1b27ac799c830e6d9561958af90f4ae1c8ee5cd45517074bacd5f1388fdb5`
 
 ## Release facts to keep consistent before posting
 
