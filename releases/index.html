@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Release status, test results, open gaps, and historical records for StatePort v0.1.0-alpha.39 (unsigned prerelease; historical Alpha.26 installer available).">
+    <meta name="description" content="Release status, test results, open gaps, and historical records for StatePort v0.1.0-alpha.40 (unsigned prerelease; historical Alpha.26 installer available).">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="StatePort release status">
-    <meta property="og:description" content="One product, one release line: StatePort v0.1.0-alpha.39 (unsigned prerelease, Layer 8.5 check-diff) plus immutable historical records for Alpha.36, Layer 9 Preview 1.1, Preview 1, and signed Alpha.26.">
+    <meta property="og:description" content="One product, one release line: StatePort v0.1.0-alpha.40 (unsigned prerelease, Layer 8.5 check-diff) plus immutable historical records for Alpha.36, Layer 9 Preview 1.1, Preview 1, and signed Alpha.26.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/releases/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "StatePort release status",
-        "description": "Current release status for StatePort 0.1.0-alpha.39 and immutable historical records for Alpha.36, Layer 9 Preview 1.1, Layer 9 Preview 1, and Alpha.26.",
+        "description": "Current release status for StatePort 0.1.0-alpha.40 and immutable historical records for Alpha.36, Layer 9 Preview 1.1, Layer 9 Preview 1, and Alpha.26.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/releases/",
         "dateModified": "2026-12-21",
         "inLanguage": "en"
@@ -109,7 +109,7 @@
         <aside class="doc-sidebar" aria-label="Release sections">
           <h2>Status</h2>
           <nav>
-            <a href="#current-release" aria-current="page">0.1.0-alpha.39 (current)</a>
+            <a href="#current-release" aria-current="page">0.1.0-alpha.40 (current)</a>
             <a href="#history">Release history</a>
             <a href="#layer9-preview">Layer 9 Preview 1.1</a>
             <a href="#layer9-test">Preview VM test results</a>
@@ -136,14 +136,17 @@
                   <span class="sp-badge sp-badge--preview">Published prerelease · unsigned</span>
                   <span class="sp-badge sp-badge--neutral">Unified release line</span>
                 </div>
-                <h2 id="current-release-heading">StatePort v0.1.0-alpha.39 (current line)</h2>
-                <p>StatePort 0.1.0-alpha.39 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. It includes 10 offline starters. Open Work review and choose Compare checks to see which faults a replacement checker misses. Try the built-in restore example or compare your own results. The example uses invented records. Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open.</p>
-                <p><strong>21 December 2026 · Compare checks in Work review.</strong> Two sets of tests can both catch four faults out of six and still miss different mistakes. Open the built-in example or <a href="../docs/everyday-work.html#check-diff">compare your own results</a>. The installed launcher also supports <code>check-diff</code> without starting a model. Empty comparisons report unknown and a repeated case identifier in a list is rejected.</p>
+                <h2 id="current-release-heading">StatePort v0.1.0-alpha.40 (current line)</h2>
+                <p>StatePort 0.1.0-alpha.40 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. It includes 10 offline starters. Open Work review and choose Compare checks to see which faults a replacement checker misses. Try the built-in restore example or compare your own results. The example uses invented records. Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open.</p>
+                <p><strong>21 December 2026 · Staged edit closure, auto-fixing Repair agent, fallback visibility, and 18-action Audience lab.</strong> Staged assistant edits now approve, apply, seal with typed <code>stateport.assistant-edit-closure-receipt/v1</code> receipts, and survive restarts cleanly (leaving older pre-fix runs intact rather than crashing or quarantining). The Repair agent drawer opens safely in read-only mode and executes the chosen safe fix (including <code>clear_stale_leases</code>) with read-back verification and a receipt when clicked. A compact <code>Fallback: &lt;provider&gt; · &lt;model&gt;</code> pill (and <code>{N} starts</code>) appears when a real provider fallback happens. Remaining UI audit fixes are complete, and the bundled <code>audience-lab</code> starter is upgraded to 18 actions on a synthetic Belgian SME B2B SQLite dataset (pure Python standard library, local-fixture sinks only).</p>
                 <p>The <a href="../download/technical-release-files.html">technical release files</a> identify the source and audited public snapshot. See the <a href="../download/">download page</a> for the packages and checksums.</p>
-                <p>On 21 December 2026 a fresh Linux installation from the public download and an upgraded Linux installation both passed the Work review comparison at browser widths of 390 and 1,440 pixels. The restore example exposed lost archive and project fingerprint checks despite equal scores of four out of six. Two custom comparisons showed a loss and then a gain. The release revision passed 234 backend tests and 1,996 frontend tests in 144 files.</p>
+                <p>Verification on 21 December 2026: backend <code>ruff check</code> clean, pytest <strong>140 passed</strong> across <code>test_assistant_edit_apply.py</code> and 4 regression suites, <code>verify_starter_catalog.py</code> <strong>10/10 verified</strong> (<code>test_verify_starter_catalog</code> <strong>11/11</strong>, <code>test_catalog_seed</code> <strong>14/14</strong>, <code>test_web_control</code> <strong>23/23</strong>, seeded <code>audience-lab</code> <strong>16/16</strong>); frontend <code>npm run check:frontend</code> exit 0 (<strong>147/147 Vitest files / 2,017/2,017 tests</strong>, TypeScript, ESLint, Vite build, bundle <code>2,797,301</code> bytes, 0 violations); live multi-turn test on a fresh <code>Audience lab</code> install (read, automatic fallback, staged edit approved and applied to disk, live Repair agent fixed budget and issued receipt); and upgraded local Linux install healthy with all three systemd services active.</p>
                 <p><strong>Limitations</strong></p>
                 <ul>
 
+                  <li><strong>HTTP <code>/v1/approvals</code> pending-only:</strong> returns pending rows only (no decided-history endpoint yet); the UI honestly labels the toggle <code>Decided (not projected)</code>.</li>
+                  <li><strong>Context chips forwarded as text:</strong> non-default structured <code>contextChips</code> are preserved as a bounded <code>[Attached context]</code> text prefix rather than stored separately.</li>
+                  <li><strong>Historical pre-fix <code>assistant.edit</code> run:</strong> a run created before the typed closure-receipt fix remains <code>INTERRUPTED</code> in historical logs (its applied file stayed intact).</li>
                   <li><strong><code>compare --fail-on-regression</code> exit code on <code>UNKNOWN</code>:</strong> exits <code>1</code> only when <code>verdict</code> is <code>REGRESSION</code> and <code>--fail-on-regression</code> is passed; exits <code>0</code> for <code>CLEAN</code>, <code>GAINED</code>, and <code>UNKNOWN</code> (missing, invalid, timed-out, environment-mismatched, or requirement-changed cases), and <code>restore-demo</code> always exits <code>0</code>.</li>
                   <li><strong>Uninstrumented CLI claim spans:</strong> <code>claim_verify.py</code> byte-range spans require tool or MCP (Model Context Protocol) wrappers; uninstrumented CLI runs honestly record <code>outside_observed_channel</code> because Landlock operates at path granularity.</li>
                   <li><strong>Synthetic fixture scope:</strong> <code>restore_replay.py</code> uses invented records for projects <code>A</code> and <code>B</code>; it demonstrates check-comparison logic and does not certify any live installation.</li>
@@ -155,7 +158,7 @@
                   <li><strong>Per-conversation turn snapshots:</strong> isolating switcher settings per conversation turn (rather than updating shared routing config) remains open.</li>
                   <li><strong>Empirical benchmarks &amp; pilot:</strong> held-out multi-repository benchmark (arms A-E) and 5-maintainer Day 14 pilot remain unrun.</li>
                   <li><strong>Physical 16 GB Windows 11 PC:</strong> <strong>untested</strong>.</li>
-                  <li><strong>Cold reboot survival on <code>0.1.0-alpha.39</code>:</strong> <strong>unverified</strong> (earlier Preview 1 and Preview 1.1 VM tests reopened saved work manually with <code>Start-StatePort.cmd</code>; Alpha.26 cold VM reboot observation was blocked by dropping SSH connections).</li>
+                  <li><strong>Cold reboot survival on <code>0.1.0-alpha.40</code>:</strong> <strong>unverified</strong> (earlier Preview 1 and Preview 1.1 VM tests reopened saved work manually with <code>Start-StatePort.cmd</code>; Alpha.26 cold VM reboot observation was blocked by dropping SSH connections).</li>
                   <li><strong>Hardware minimum:</strong> <strong>not measured</strong>.</li>
                   <li><strong>Independent security review, blind 5-user usability test, and hands-on screen-reader and touch testing:</strong> <strong>open</strong>.</li>
                   <li><strong>Browser client connecting to a remote Linux host:</strong> <strong>unbuilt future option</strong>.</li>
@@ -186,10 +189,22 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row"><code>v0.1.0-alpha.39</code></th>
+                    <th scope="row"><code>v0.1.0-alpha.40</code></th>
                     <td>2026-12-21</td>
                     <td>Current prerelease (unsigned)</td>
-                    <td>Work review compares the faults detected by two sets of checks. The <a href="../docs/everyday-work.html#check-diff">restore example</a> shows how an unchanged score can hide lost detections. The installed command also works offline.</td>
+                    <td>Completed <code>assistant.edit</code> approval/apply with typed closure receipts and restart survival; safe read-only-on-open Repair agent with auto-fix execution (including <code>clear_stale_leases</code>); fallback provider pill (<code>Fallback: &lt;provider&gt; · &lt;model&gt;</code> plus <code>{N} starts</code>); remaining UI audit fixes (<code>Ctrl+Shift+Enter</code> composer focus, rebindable <code>conversation.*</code> shortcuts, busy guards, honest HTTP <code>Decided (not projected)</code> toggle, model-fetch Retry, budget Reset, bounded <code>[Attached context]</code> prefix); and upgraded 18-action <code>audience-lab</code> (pure Python stdlib + SQLite, synthetic Belgian SME B2B data). Backend pytest 140 passed, catalog 10/10, frontend 147/147 files (2,017 tests, bundle 2,797,301 bytes, 0 violations).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>v0.1.0-alpha.39</code></th>
+                    <td>2026-12-21</td>
+                    <td>Superseded prerelease (unsigned)</td>
+                    <td>Added live execution trace strip during streaming replies, narrowed Focus Mode restore pill (<code>Exit focus · Esc</code>), and timeout recovery classification (<code>provider_timed_out</code>) in the Repair agent. Backend pytest 111 passed; frontend 147/147 files (2,002 tests, bundle 2,785,566 bytes); headless browser suite 205/205 moves passed.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>v0.1.0-alpha.38</code></th>
+                    <td>2026-12-21</td>
+                    <td>Superseded prerelease (unsigned)</td>
+                    <td>Added the integrated <strong>Fix with agent</strong> repair drawer, all-instance private GitHub repository sync with optional automatic write-back, full-screen Focus Mode, and fixes from a 7-subagent UI audit. Backend pytest 240 passed; frontend 146/146 files (1,999 tests, bundle 2,780,812 bytes).</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>v0.1.0-alpha.36</code></th>
@@ -248,7 +263,7 @@
 
           <section aria-labelledby="layer9-status-heading">
             <h2 id="layer9-status-heading">Historical archive: Layer 9 Preview 1.1 (2026-12-20, unsigned)</h2>
-            <p>Released prior to unifying under <code>0.1.0-alpha.39</code>. Files remain available on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/layer9-preview-1.1" target="_blank" rel="noopener">layer9-preview-1.1 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a> with SHA-256 checksums.</p>
+            <p>Released prior to unifying under <code>0.1.0-alpha.40</code>. Files remain available on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/layer9-preview-1.1" target="_blank" rel="noopener">layer9-preview-1.1 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a> with SHA-256 checksums.</p>
             <h3 id="layer9-test">Preview 1 and 1.1 virtual machine test results</h3>
             <p>These historical tests used a Windows 11 Pro 25H2 virtual machine (4 virtual CPUs, 6 GiB memory, Ubuntu 24.04 under WSL2 reporting 2.8 GiB) and x86-64 Linux. They do not verify physical 16 GB Windows hardware, automatic restart after power loss, a hardware minimum, or manual sign-off.</p>
             <ul>
@@ -269,7 +284,7 @@
 
           <section id="current-status" aria-labelledby="alpha26-heading">
             <h2 id="alpha26-heading">Historical archive: Alpha.26 (0.1.0-alpha.26, 2026-10-22, signed)</h2>
-            <p><strong>Immutable historical release for Windows 11 WSL2 Ubuntu 24.04 only.</strong> Its signed index marks it a qualification candidate (not qualified) and declares rollback unsupported. Its source snapshot is archived read-only in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> (archived 13 December 2026). It does not include the unified cockpit interface or newer starter features from <code>0.1.0-alpha.39</code>.</p>
+            <p><strong>Immutable historical release for Windows 11 WSL2 Ubuntu 24.04 only.</strong> Its signed index marks it a qualification candidate (not qualified) and declares rollback unsupported. Its source snapshot is archived read-only in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> (archived 13 December 2026). It does not include the unified cockpit interface or newer starter features from <code>0.1.0-alpha.40</code>.</p>
             <p id="available-now"><strong>What was measured (22 October 2026, KVM Windows 11 25H2 VM, 6 GiB RAM, 4 cores):</strong></p>
             <ul>
               <li>One-line install exited 0 in 466 seconds (about 8 minutes); a second run changed nothing.</li>
@@ -293,10 +308,10 @@
 
           <section id="roadmap" aria-labelledby="roadmap-heading">
             <h2 id="roadmap-heading">Roadmap</h2>
-            <p>Planned next steps after <code>0.1.0-alpha.39</code>:</p>
+            <p>Planned next steps after <code>0.1.0-alpha.40</code>:</p>
             <ul>
               <li><strong>Turn snapshots, wrapper spans, and strict CI exit option:</strong> add per-conversation turn snapshots (replacing shared routing config edits), wrap <code>claim_verify.py</code> byte-range spans in tool/MCP wrappers rather than relying on path-level Landlock alone, and evaluate an optional non-zero exit mode for <code>UNKNOWN</code> outcomes in <code>check-diff compare</code>.</li>
-              <li><strong>Benchmarks and real-hardware gaps:</strong> run the held-out multi-repository benchmark (arms A-E) and 5-maintainer Day 14 pilot, test on a physical 16 GB Windows 11 PC, verify cold reboot recovery on <code>0.1.0-alpha.39</code>, track host kernel updates past <code>CVE-2026-145930</code> (<code>7.3.9</code> / <code>6.18.68</code>), and complete manual sign-off testing.</li>
+              <li><strong>Benchmarks and real-hardware gaps:</strong> run the held-out multi-repository benchmark (arms A-E) and 5-maintainer Day 14 pilot, test on a physical 16 GB Windows 11 PC, verify cold reboot recovery on <code>0.1.0-alpha.40</code>, track host kernel updates past <code>CVE-2026-145930</code> (<code>7.3.9</code> / <code>6.18.68</code>), and complete manual sign-off testing.</li>
               <li><strong>Independent review:</strong> run a blind 5-user usability test, screen-reader and touch testing, and an independent security review before recommending StatePort for important data.</li>
               <li><strong>Broader backup and remote options:</strong> include full Git history in backups and explore an optional browser client connecting to a remote Linux host (currently unbuilt).</li>
             </ul>

@@ -1,0 +1,27 @@
+WEBVTT
+
+NOTE Silent UI walkthrough recorded live against StatePort 0.1.0-alpha.40. Inspects an existing synthetic-data conversation and controls without sending a new model turn.
+
+1
+00:00:00.000 --> 00:00:04.800
+In Audience lab Conversation, a top banner confirms edits run in an isolated staged copy first.
+
+2
+00:00:04.800 --> 00:00:09.700
+Scroll the existing synthetic-data thread showing customer counts and notes prepared without modifying raw data.
+
+3
+00:00:09.700 --> 00:00:13.100
+The always-visible composer pill opens the model switcher with Auto routing and available local tools.
+
+4
+00:00:13.100 --> 00:00:17.500
+Sandbox and budgets exposes isolation mode, tool access, time limit, step cap, and Reset controls.
+
+5
+00:00:17.500 --> 00:00:22.800
+Toggle the Runs drawer in the orchestration bar to review recorded attempts, diffs, and token usage.
+
+6
+00:00:22.800 --> 00:00:25.400
+Press Ctrl+Shift+Enter from anywhere to jump focus straight back into the message composer.

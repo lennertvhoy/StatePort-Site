@@ -1,0 +1,27 @@
+WEBVTT
+
+NOTE Silent UI walkthrough recorded live against StatePort 0.1.0-alpha.40. No approval is accepted or rejected during the recording.
+
+1
+00:00:00.000 --> 00:00:04.800
+Approvals collects pending change proposals waiting for your decision before files are modified.
+
+2
+00:00:04.800 --> 00:00:10.200
+Open a pending request to review its scope, reversibility, target files, and affected run details.
+
+3
+00:00:10.200 --> 00:00:14.400
+Select Decided to see that this local service returns pending approvals only, not decided history.
+
+4
+00:00:14.400 --> 00:00:19.600
+In Audience lab Runs, inspect a completed read-only check run recorded with no application changes.
+
+5
+00:00:19.600 --> 00:00:23.600
+Switch to Receipts to view the recorded application history, actor, status, and timestamp.
+
+6
+00:00:23.600 --> 00:00:27.240
+Click the Template import receipt to open its drawer showing validation scope and exact record details.

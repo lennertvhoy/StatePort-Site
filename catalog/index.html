@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Ten account-free offline local starters bundled with StatePort v0.1.0-alpha.39, with plain-file checks, reviewed writes, and exact version trust rules.">
+    <meta name="description" content="Ten account-free offline local starters bundled with StatePort v0.1.0-alpha.40, with plain-file checks, reviewed writes, and exact version trust rules.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="Starter Catalog | StatePort">
-    <meta property="og:description" content="Ten offline, stdlib-only local starter apps bundled with StatePort v0.1.0-alpha.39: Audience lab, Decision log, Expense ledger, Project handoff, Incident postmortem, Lesson prep, Meeting notes, Reading queue, Recall practice, and Renewal calendar.">
+    <meta property="og:description" content="Ten offline, stdlib-only local starter apps bundled with StatePort v0.1.0-alpha.40: Audience lab, Decision log, Expense ledger, Project handoff, Incident postmortem, Lesson prep, Meeting notes, Reading queue, Recall practice, and Renewal calendar.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/catalog/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "headline": "StatePort Starter Catalog",
-        "description": "Ten account-free offline starter applications bundled with StatePort v0.1.0-alpha.39.",
+        "description": "Ten account-free offline starter applications bundled with StatePort v0.1.0-alpha.40.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/catalog/",
         "dateModified": "2026-12-21",
         "inLanguage": "en"
@@ -101,7 +101,7 @@
         <div class="article-hero-inner">
           <p class="document-kicker">Open catalog / StatePort</p>
           <h1 id="catalog-title">Ten apps to run locally.</h1>
-          <p>StatePort runs small applications on your computer. The Linux and Windows downloads bundle all 10 offline, stdlib-only starters from <code>StatePort-Catalog</code> (<code>4bd149e</code>). After setup, you can try them without a model account or an internet connection.</p>
+          <p>StatePort runs small applications on your computer. The Linux and Windows downloads bundle all 10 offline, stdlib-only starters from <code>StatePort-Catalog</code> (base <code>4bd149e</code>, with <code>audience-lab</code> upgraded to <code>5c1e0384</code> in <code>0.1.0-alpha.40</code>). After setup, you can try them without a model account or an internet connection.</p>
         </div>
       </section>
 
@@ -128,7 +128,7 @@
         </aside>
 
         <article class="prose docs-overview">
-          <p class="notice"><strong>One product, early alpha.</strong> All 10 starters ship inside <strong>StatePort</strong> (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.39" target="_blank" rel="noopener"><code>v0.1.0-alpha.39</code><span class="sr-only"> (opens in a new tab)</span></a>, unsigned prerelease, zero Node.js/npm required) for native Linux x86-64 and Windows 11 x64 via WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager). Earlier releases (signed <code>Alpha.26</code> and unsigned <code>Layer 9 Preview 1.1</code>) remain immutable historical archives.</p>
+          <p class="notice"><strong>One product, early alpha.</strong> All 10 starters ship inside <strong>StatePort</strong> (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40" target="_blank" rel="noopener"><code>v0.1.0-alpha.40</code><span class="sr-only"> (opens in a new tab)</span></a>, unsigned prerelease, zero Node.js/npm required) for native Linux x86-64 and Windows 11 x64 via WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager). Earlier releases (signed <code>Alpha.26</code> and unsigned <code>Layer 9 Preview 1.1</code>) remain immutable historical archives.</p>
 
           <details class="page-toc" open>
             <summary>On this page</summary>
@@ -147,10 +147,10 @@
 
           <div class="docs-catalogue">
             <section class="docs-group" aria-labelledby="starter-group-heading">
-              <h3 id="starter-group-heading">StatePort Catalog (10 bundled starters, <code>main</code> @ <code>4bd149e</code>)</h3>
+              <h3 id="starter-group-heading">StatePort Catalog (10 bundled starters; <code>audience-lab</code> upgraded to 18 actions in <code>0.1.0-alpha.40</code>)</h3>
               <div class="docs-index-links">
                 <a class="docs-index-link" href="https://github.com/lennertvhoy/StatePort-Catalog/tree/main/apps/audience-lab" target="_blank" rel="noopener">
-                  <span><strong>Audience lab</strong><small>Data &middot; Query a local database of 24 invented customers, orders, refunds, events and contact preferences.</small></span>
+                  <span><strong>Audience lab</strong><small>Data &middot; 18 actions on a synthetic Belgian SME B2B SQLite dataset: Today summary, Company 360 with address history, duplicate merge/unmerge approvals, immutable approvals ledger, 48-hour stale segment refresh, gated CSV export, local JSONL sink loop, and explainable rules-first scores.</small></span>
                   <span class="sr-only"> (opens in a new tab)</span><i aria-hidden="true">↗</i>
                 </a>
                 <a class="docs-index-link" href="https://github.com/lennertvhoy/StatePort-Catalog/tree/main/apps/decision-log" target="_blank" rel="noopener">
@@ -202,7 +202,7 @@
           </ul>
 
           <h2 id="catalog-repository">Open catalog repository</h2>
-          <p>The starter packages live in the public repository <a href="https://github.com/lennertvhoy/StatePort-Catalog/tree/main" target="_blank" rel="noopener">lennertvhoy/StatePort-Catalog (<code>main</code> @ <code>4bd149e</code>)<span class="sr-only"> (opens in a new tab)</span></a>. All 10 offline, Python standard-library-only starters are bundled deterministically in <code>0.1.0-alpha.39</code>. The earlier <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener"><code>v1.0.0</code> release tag<span class="sr-only"> (opens in a new tab)</span></a> holds only the original 4 individual <code>.zip</code> archives (Audience lab, Project handoff, Recall practice, and Renewal calendar).</p>
+          <p>The starter packages live in the public repository <a href="https://github.com/lennertvhoy/StatePort-Catalog/tree/main" target="_blank" rel="noopener">lennertvhoy/StatePort-Catalog (<code>main</code> @ <code>4bd149e</code>, with <code>audience-lab</code> upgraded to <code>5c1e0384</code> in <code>0.1.0-alpha.40</code>)<span class="sr-only"> (opens in a new tab)</span></a>. All 10 offline, Python standard-library-only starters are bundled deterministically in <code>0.1.0-alpha.40</code> (zero external services; <code>audience-lab</code> uses synthetic data and marks sinks as local-fixture, not live-proven). The earlier <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener"><code>v1.0.0</code> release tag<span class="sr-only"> (opens in a new tab)</span></a> holds only the original 4 individual <code>.zip</code> archives (Audience lab, Project handoff, Recall practice, and Renewal calendar).</p>
           <p>Use the separate archives to read the files or work with them outside StatePort. To try a starter in the app, use the built-in Catalog.</p>
 
           <h2 id="local-install">How local install works</h2>
@@ -228,8 +228,8 @@
           <h2 id="boundaries">Boundaries and reporting</h2>
           <ul>
             <li>No hardware minimum has been measured for StatePort or these starters.</li>
-            <li>All 10 starters passed offline catalog validation (<code>10/10</code>, 0 findings) in the earlier <code>0.1.0-alpha.34</code> check against the same <code>StatePort-Catalog</code> <code>4bd149e</code> commit bundled in <code>0.1.0-alpha.39</code>. The original 4 starters were also exercised in earlier Windows 11 virtual machine runs. Physical 16 GB Windows 11 PC testing remains open; use sample data to try them.</li>
-            <li>Audience lab uses 24 invented people only. Do not load confidential or third-party personal records into test starters or external AI providers.</li>
+            <li>All 10 starters passed offline catalog validation (<code>10/10</code>, 0 findings) in <code>0.1.0-alpha.40</code> (including the upgraded 18-action <code>audience-lab</code> at <code>5c1e0384</code>, <code>test_verify_starter_catalog</code> 11/11, <code>test_catalog_seed</code> 14/14, seeded <code>audience-lab</code> 16/16). The original 4 starters were also exercised in earlier Windows 11 virtual machine runs. Physical 16 GB Windows 11 PC testing remains open; use sample data to try them.</li>
+            <li>Audience lab uses synthetic Belgian SME B2B records only, with local JSONL sinks marked local-fixture (not live-proven). Do not load confidential or third-party personal records into test starters or external AI providers.</li>
             <li>Report bugs and catalog feedback in <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site issues<span class="sr-only"> (opens in a new tab)</span></a>. Report suspected security vulnerabilities privately through <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">StatePort-Site security advisories<span class="sr-only"> (opens in a new tab)</span></a>.</li>
           </ul>
 

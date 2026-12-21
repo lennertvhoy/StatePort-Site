@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Five short, silent, captioned feature walkthroughs recorded live on StatePort 0.1.0-alpha.40 (Linux) with no paid model turns or file changes.">
+    <meta name="theme-color" content="#0B132B">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="StatePort">
+    <meta property="og:title" content="Feature Walkthrough Demos | StatePort">
+    <meta property="og:description" content="Five short, silent, captioned feature walkthroughs recorded live on StatePort 0.1.0-alpha.40 (Linux): catalog, conversation controls, approvals, recovery, and mobile layout.">
+    <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/demos/">
+    <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="StatePort running a study sample. Keep your AI work in files you control. Run small apps locally on Linux or Windows 11 with Ubuntu.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/demos/">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
+    <title>Feature Walkthrough Demos | StatePort</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "headline": "StatePort 0.1.0-alpha.40 feature walkthrough demos",
+        "description": "Five silent, captioned walkthrough videos recorded live against StatePort 0.1.0-alpha.40 on Linux using local synthetic starter data.",
+        "url": "https://lennertvhoy.github.io/StatePort-Site/demos/",
+        "dateModified": "2026-12-21",
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+  <body class="article-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- lvh-ecosystem-bar:start -->
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-inner">
+    <div class="lvh-eco-left">
+      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
+        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
+        <span class="lvh-eco-home-full">lennertvhoy</span>
+        <span class="lvh-eco-home-short">Home</span>
+      </a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a>
+    </div>
+    <ul class="lvh-eco-links">
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a></li>
+    </ul>
+    <details class="lvh-eco-menu">
+      <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
+      <div class="lvh-eco-panel">
+        <div class="lvh-eco-panel-head">
+          <span class="lvh-eco-panel-title">All of lennertvhoy.github.io</span>
+          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
+        </div>
+        <div class="lvh-eco-grid">
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
+        </div>
+        <div class="lvh-eco-shortcuts">
+          <span class="lvh-eco-shortcuts-label">Quick links:</span>
+          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</nav>
+<!-- lvh-ecosystem-bar:end -->
+
+    <header class="site-header site-header--light">
+      <a class="brand" href="../" aria-label="StatePort home">
+        <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="105" height="105">
+        <span>StatePort</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span class="sr-only">Open navigation</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
+      </button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="../catalog/">Catalog</a>
+        <a href="../docs/">Docs</a>
+        <a class="nav-download" href="../download/">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="article-hero" aria-labelledby="demos-title">
+        <div class="article-hero-inner">
+          <p class="document-kicker">Walkthroughs / StatePort 0.1.0-alpha.40</p>
+          <h1 id="demos-title">Five short feature walkthroughs.</h1>
+          <p>StatePort is a local browser app for running and reviewing small plain-file applications with optional AI coding assistants on your computer. These five silent, captioned clips show the live <code>0.1.0-alpha.40</code> Linux interface using bundled synthetic data.</p>
+        </div>
+      </section>
+
+      <div class="article-shell article-shell--docs-overview">
+        <aside class="doc-sidebar" aria-label="Walkthrough sections">
+          <h2>Walkthroughs</h2>
+          <nav>
+            <a href="./" aria-current="page">All walkthroughs</a>
+            <a href="catalog-and-overview.html">1. Catalog and overview</a>
+            <a href="conversation-and-models.html">2. Conversation and models</a>
+            <a href="approvals-and-receipts.html">3. Approvals and receipts</a>
+            <a href="recovery-and-governance.html">4. Recovery and governance</a>
+            <a href="settings-shortcuts-mobile.html">5. Shortcuts and mobile</a>
+            <a href="../docs/">Documentation home</a>
+            <a href="../catalog/">Starter catalog</a>
+            <a href="../download/">Download</a>
+          </nav>
+        </aside>
+
+        <article class="prose docs-overview" data-no-toc>
+          <p class="notice"><strong>Recording scope.</strong> All five videos are silent, English-captioned H.264 recordings (1280&times;720) captured live on <strong>StatePort 0.1.0-alpha.40</strong> (Linux x86-64, unsigned early-alpha prerelease). Each clip inspects bundled synthetic data from <strong>Audience lab</strong> (a synthetic Belgian small-business B2B sample app) without sending any paid model turn or modifying saved files. Full transcripts and direct <code>.mp4</code>/<code>.vtt</code> downloads sit on each clip&rsquo;s page.</p>
+
+          <h2 id="walkthrough-list">Choose a walkthrough</h2>
+          <div class="sp-split-grid">
+            <article class="sp-card sp-card--primary">
+              <a class="demo-card-link" href="catalog-and-overview.html">
+                <img class="demo-card-thumb" src="../assets/media/demo-01-catalog-and-overview-poster.jpg" alt="Preview frame from the Catalog and installed app overview walkthrough." width="1280" height="720" loading="lazy" decoding="async">
+              </a>
+              <p class="sp-card-eyebrow">Walkthrough 01 &middot; 0:30</p>
+              <h3>Catalog and installed app overview</h3>
+              <p>Browse the 10 offline community starters, inspect Audience lab&rsquo;s pinned package details, review its healthy Overview checks, and open its declared actions in Runs.</p>
+              <div class="sp-card-actions">
+                <a class="button button--ink" href="catalog-and-overview.html">Watch clip (0:30)</a>
+              </div>
+            </article>
+
+            <article class="sp-card sp-card--primary">
+              <a class="demo-card-link" href="conversation-and-models.html">
+                <img class="demo-card-thumb" src="../assets/media/demo-02-conversation-and-models-poster.jpg" alt="Preview frame from the Conversation controls and model switcher walkthrough." width="1280" height="720" loading="lazy" decoding="async">
+              </a>
+              <p class="sp-card-eyebrow">Walkthrough 02 &middot; 0:25</p>
+              <h3>Conversation controls and model switcher</h3>
+              <p>Inspect the staged-copy banner, existing synthetic-data thread, model switcher popover, sandbox and budget controls, Runs drawer, and <code>Ctrl+Shift+Enter</code> composer focus.</p>
+              <div class="sp-card-actions">
+                <a class="button button--ink" href="conversation-and-models.html">Watch clip (0:25)</a>
+              </div>
+            </article>
+
+            <article class="sp-card sp-card--primary">
+              <a class="demo-card-link" href="approvals-and-receipts.html">
+                <img class="demo-card-thumb" src="../assets/media/demo-03-approvals-and-receipts-poster.jpg" alt="Preview frame from the Approvals queue, runs, and receipts walkthrough." width="1280" height="720" loading="lazy" decoding="async">
+              </a>
+              <p class="sp-card-eyebrow">Walkthrough 03 &middot; 0:27</p>
+              <h3>Approvals queue, runs, and receipts</h3>
+              <p>Review pending change proposals, see the honest pending-only Decided state, inspect a completed read-only check run, and open the Template import receipt drawer.</p>
+              <div class="sp-card-actions">
+                <a class="button button--ink" href="approvals-and-receipts.html">Watch clip (0:27)</a>
+              </div>
+            </article>
+
+            <article class="sp-card sp-card--primary">
+              <a class="demo-card-link" href="recovery-and-governance.html">
+                <img class="demo-card-thumb" src="../assets/media/demo-04-recovery-and-governance-poster.jpg" alt="Preview frame from the Standing authority, execution host, and repair agent walkthrough." width="1280" height="720" loading="lazy" decoding="async">
+              </a>
+              <p class="sp-card-eyebrow">Walkthrough 04 &middot; 0:25</p>
+              <h3>Standing authority, execution host, and repair agent</h3>
+              <p>Check the Standing authority pause control and rules, refresh live Execution host health, inspect an interrupted apply warning, and open the read-only Repair agent drawer.</p>
+              <div class="sp-card-actions">
+                <a class="button button--ink" href="recovery-and-governance.html">Watch clip (0:25)</a>
+              </div>
+            </article>
+
+            <article class="sp-card sp-card--primary">
+              <a class="demo-card-link" href="settings-shortcuts-mobile.html">
+                <img class="demo-card-thumb" src="../assets/media/demo-05-settings-shortcuts-mobile-poster.jpg" alt="Preview frame from the Shortcuts, build info, focus mode, and mobile layout walkthrough." width="1280" height="720" loading="lazy" decoding="async">
+              </a>
+              <p class="sp-card-eyebrow">Walkthrough 05 &middot; 0:32</p>
+              <h3>Shortcuts, build info, focus mode, and mobile layout</h3>
+              <p>View keyboard bindings, verify build <code>0.1.0-alpha.40</code> and updater status, toggle Focus mode with Escape exit, and check the 390&times;844 mobile layout.</p>
+              <div class="sp-card-actions">
+                <a class="button button--ink" href="settings-shortcuts-mobile.html">Watch clip (0:32)</a>
+              </div>
+            </article>
+          </div>
+
+          <h2 id="more-walkthroughs">Related pages</h2>
+          <p>For the earlier 72-second StudyState sample loop, see <a href="../docs/study-state.html#watch">Watch the 72-second sample walkthrough</a>. To try the 10 bundled starters yourself, visit the <a href="../catalog/">starter catalog</a> or the <a href="../download/">download guide</a>.</p>
+          <div class="inline-actions">
+            <a class="button button--ink" href="../download/">Download v0.1.0-alpha.40</a>
+            <a class="button button--outlined" href="../docs/">Open documentation</a>
+            <a class="button button--outlined" href="../releases/">Release status</a>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <!-- lvh-ecosystem-footer:start -->
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-footer-inner">
+    <div class="lvh-eco-footer-head">
+      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
+      <div class="lvh-eco-footer-quick">
+        <a href="https://lennertvhoy.github.io/">Home</a>
+        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
+        <a href="https://github.com/lennertvhoy">GitHub</a>
+      </div>
+    </div>
+    <div class="lvh-eco-footer-grid">
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
+    </div>
+  </div>
+</section>
+<!-- lvh-ecosystem-footer:end -->
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-mark">
+          <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="85" height="85">
+          <p><strong>StatePort</strong>AI-assisted work, saved in files on your computer.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../docs/">Docs</a>
+          <a href="../catalog/">Catalog</a>
+          <a href="../download/">Download</a>
+          <a href="../releases/">Release status</a>
+          <a href="../papers/">Papers</a>
+        </nav>
+        <p class="footer-meta"><span data-current-year></span> StatePort. Your work, on your machine.</p>
+      </div>
+    </footer>
+    <script src="../assets/site.js?v=2026-09-10-1"></script>
+  </body>
+</html>

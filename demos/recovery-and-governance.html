@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Silent 25-second walkthrough of Standing authority, Execution host refresh, an interrupted apply warning, and the read-only Repair agent drawer.">
+    <meta name="theme-color" content="#0B132B">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="StatePort">
+    <meta property="og:title" content="Standing Authority, Execution Host, and Repair Agent | StatePort Demos">
+    <meta property="og:description" content="Silent walkthrough of Standing authority, Execution host status refresh, an interrupted apply warning, and the read-only Repair agent diagnosis drawer on StatePort 0.1.0-alpha.40.">
+    <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/demos/recovery-and-governance.html">
+    <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="StatePort running a study sample. Keep your AI work in files you control. Run small apps locally on Linux or Windows 11 with Ubuntu.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/demos/recovery-and-governance.html">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
+    <title>Standing Authority, Execution Host, and Repair Agent | StatePort Demos</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "Standing authority, execution host, and repair agent",
+        "description": "Silent walkthrough of Standing authority, Execution host status refresh, an interrupted apply warning, and the read-only Repair agent diagnosis drawer on StatePort 0.1.0-alpha.40 without applying changes.",
+        "thumbnailUrl": "https://lennertvhoy.github.io/StatePort-Site/assets/media/demo-04-recovery-and-governance-poster.jpg",
+        "contentUrl": "https://lennertvhoy.github.io/StatePort-Site/assets/media/demo-04-recovery-and-governance.mp4",
+        "duration": "PT25S",
+        "uploadDate": "2026-12-21"
+      }
+    </script>
+  </head>
+  <body class="article-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- lvh-ecosystem-bar:start -->
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-inner">
+    <div class="lvh-eco-left">
+      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
+        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
+        <span class="lvh-eco-home-full">lennertvhoy</span>
+        <span class="lvh-eco-home-short">Home</span>
+      </a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a>
+    </div>
+    <ul class="lvh-eco-links">
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a></li>
+    </ul>
+    <details class="lvh-eco-menu">
+      <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
+      <div class="lvh-eco-panel">
+        <div class="lvh-eco-panel-head">
+          <span class="lvh-eco-panel-title">All of lennertvhoy.github.io</span>
+          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
+        </div>
+        <div class="lvh-eco-grid">
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
+        </div>
+        <div class="lvh-eco-shortcuts">
+          <span class="lvh-eco-shortcuts-label">Quick links:</span>
+          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</nav>
+<!-- lvh-ecosystem-bar:end -->
+
+    <header class="site-header site-header--light">
+      <a class="brand" href="../" aria-label="StatePort home">
+        <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="105" height="105">
+        <span>StatePort</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span class="sr-only">Open navigation</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
+      </button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="../catalog/">Catalog</a>
+        <a href="../docs/">Docs</a>
+        <a class="nav-download" href="../download/">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="article-hero" aria-labelledby="demo-title">
+        <div class="article-hero-inner">
+          <p class="document-kicker">Walkthrough 04 of 05 / StatePort 0.1.0-alpha.40</p>
+          <h1 id="demo-title">Standing authority, execution host, and repair agent</h1>
+          <p>Check the Standing authority pause control, refresh live Execution host health (including Podman, a rootless container tool), inspect an interrupted apply warning, and open the read-only Repair agent drawer.</p>
+        </div>
+      </section>
+
+      <div class="article-shell">
+        <aside class="doc-sidebar" aria-label="Walkthrough sections">
+          <h2>Walkthroughs</h2>
+          <nav>
+            <a href="./">All walkthroughs</a>
+            <a href="catalog-and-overview.html">1. Catalog and overview</a>
+            <a href="conversation-and-models.html">2. Conversation and models</a>
+            <a href="approvals-and-receipts.html">3. Approvals and receipts</a>
+            <a href="recovery-and-governance.html" aria-current="page">4. Recovery and governance</a>
+            <a href="settings-shortcuts-mobile.html">5. Shortcuts and mobile</a>
+            <a href="../docs/">Documentation home</a>
+            <a href="../catalog/">Starter catalog</a>
+            <a href="../download/">Download</a>
+          </nav>
+        </aside>
+
+        <article class="prose" data-no-toc>
+          <p class="demo-meta"><span>Duration: 25s</span><span>Silent + English captions</span><span>Recorded on Linux · 0.1.0-alpha.40</span><span>1280&times;720 H.264</span></p>
+          <p>The Repair agent drawer opens in safe read-only mode without running fixes or changing host settings. This clip checks governance rules, runtime health, and interrupted-run recovery options.</p>
+
+          <div class="media-player">
+            <video controls preload="metadata" playsinline width="1280" height="720" poster="../assets/media/demo-04-recovery-and-governance-poster.jpg" aria-describedby="demo-04-caption">
+              <source src="../assets/media/demo-04-recovery-and-governance.mp4" type="video/mp4">
+              <track kind="captions" srclang="en" label="English" src="../assets/media/demo-04-recovery-and-governance.vtt" default>
+              Your browser cannot play this video. Read the transcript below.
+            </video>
+            <p id="demo-04-caption">Silent walkthrough of Standing authority, Execution host status refresh, an interrupted apply warning, and the read-only Repair agent diagnosis drawer on StatePort 0.1.0-alpha.40 without applying changes.</p>
+            <details class="video-transcript" id="demo-04-transcript">
+              <summary>Read the full transcript</summary>
+              <p>Standing authority shows the active pause control, policy digest, hard-denied actions, and default rules. Execution host reports read-only runtime health for approved work, including Podman 6.2.1 availability. Click Refresh status to query live runtime health and inspect workspace isolation and history.</p>
+              <p>In Audience lab Runs, an interrupted apply warns that automatic replay is refused until inspected. Fix with agent opens the Repair agent drawer with read-only diagnosis and optional recovery steps.</p>
+            </details>
+          </div>
+
+          <p><a href="../assets/media/demo-04-recovery-and-governance.mp4" download>Download MP4 (632 KB)</a> &middot; <a href="../assets/media/demo-04-recovery-and-governance.vtt" download>Download English captions (.vtt)</a> &middot; <a href="./">All walkthroughs</a></p>
+
+          <nav class="doc-pagination" aria-label="Walkthrough navigation">
+            <a href="approvals-and-receipts.html"><small>Previous walkthrough</small><strong>3. Approvals and receipts</strong></a>
+            <a href="settings-shortcuts-mobile.html"><small>Next walkthrough</small><strong>5. Shortcuts and mobile</strong></a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <!-- lvh-ecosystem-footer:start -->
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-footer-inner">
+    <div class="lvh-eco-footer-head">
+      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
+      <div class="lvh-eco-footer-quick">
+        <a href="https://lennertvhoy.github.io/">Home</a>
+        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
+        <a href="https://github.com/lennertvhoy">GitHub</a>
+      </div>
+    </div>
+    <div class="lvh-eco-footer-grid">
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
+    </div>
+  </div>
+</section>
+<!-- lvh-ecosystem-footer:end -->
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-mark">
+          <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="85" height="85">
+          <p><strong>StatePort</strong>AI-assisted work, saved in files on your computer.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../docs/">Docs</a>
+          <a href="../catalog/">Catalog</a>
+          <a href="../download/">Download</a>
+          <a href="../releases/">Release status</a>
+          <a href="../papers/">Papers</a>
+        </nav>
+        <p class="footer-meta"><span data-current-year></span> StatePort. Your work, on your machine.</p>
+      </div>
+    </footer>
+    <script src="../assets/site.js?v=2026-09-10-1"></script>
+  </body>
+</html>

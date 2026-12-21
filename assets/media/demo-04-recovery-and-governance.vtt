@@ -1,0 +1,23 @@
+WEBVTT
+
+NOTE Silent UI walkthrough recorded live against StatePort 0.1.0-alpha.40. Opens the Repair agent drawer read-only without running fixes or changing host settings.
+
+1
+00:00:00.000 --> 00:00:06.500
+Standing authority shows the active pause control, policy digest, hard-denied actions, and default rules.
+
+2
+00:00:06.500 --> 00:00:11.400
+Execution host reports read-only runtime health for approved work, including Podman 6.2.1 availability.
+
+3
+00:00:11.400 --> 00:00:14.500
+Click Refresh status to query live runtime health and inspect workspace isolation and history.
+
+4
+00:00:14.500 --> 00:00:19.300
+In Audience lab Runs, an interrupted apply warns that automatic replay is refused until inspected.
+
+5
+00:00:19.300 --> 00:00:25.440
+Fix with agent opens the Repair agent drawer with read-only diagnosis and optional recovery steps.

@@ -1,0 +1,27 @@
+WEBVTT
+
+NOTE Silent UI walkthrough recorded live against StatePort 0.1.0-alpha.40 using local synthetic starter data.
+
+1
+00:00:00.000 --> 00:00:05.200
+Open Catalog to browse 10 offline community starter applications bundled for this device.
+
+2
+00:00:05.200 --> 00:00:10.800
+Each card states its version, synthetic data scope, and pinned commit so nothing fetches remotely.
+
+3
+00:00:10.800 --> 00:00:15.600
+Source and contribution details verify Audience lab v1.0.0 offline before any copy is installed.
+
+4
+00:00:15.600 --> 00:00:20.400
+In the installed Audience lab overview, local checks and status appear without a false provider warning.
+
+5
+00:00:20.400 --> 00:00:25.000
+The read-only status check reports 24 synthetic customers, 38 orders, 7 refunds, and consent counts.
+
+6
+00:00:25.000 --> 00:00:30.150
+Open Runs to inspect the four declared actions, available execution engines, and recent run history.

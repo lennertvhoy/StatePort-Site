@@ -1,0 +1,31 @@
+WEBVTT
+
+NOTE Silent UI walkthrough recorded live against StatePort 0.1.0-alpha.40. Combines a 1280×720 desktop capture with a 390×844 mobile viewport centered on a dark canvas.
+
+1
+00:00:00.000 --> 00:00:06.500
+Settings Shortcuts lists global and conversation bindings, including Ctrl+Shift+Enter to focus the composer.
+
+2
+00:00:06.500 --> 00:00:12.600
+Open Advanced settings to confirm build 0.1.0-alpha.40, production mode, and diagnostic export.
+
+3
+00:00:12.600 --> 00:00:15.100
+Installed updater displays read-only update policy and rollback status when an update has run.
+
+4
+00:00:15.100 --> 00:00:21.300
+From a conversation menu, toggle Focus mode for a distraction-free thread with full composer access.
+
+5
+00:00:21.300 --> 00:00:24.100
+Press Escape to exit Focus mode and return to the sidebar and application navigation.
+
+6
+00:00:24.100 --> 00:00:28.900
+At a 390 by 844 phone width, the Applications home fits cleanly with zero horizontal overflow.
+
+7
+00:00:28.900 --> 00:00:32.480
+Audience lab Conversation adapts cleanly to mobile width while keeping tabs and composer usable.
