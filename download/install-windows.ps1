@@ -23,6 +23,13 @@ try {
     if ($ActualHash -ne $ExpectedHash) {
         throw "SHA-256 mismatch for $Archive (expected $ExpectedHash, got $ActualHash)."
     }
+    if (Get-Command cosign -ErrorAction SilentlyContinue) {
+        Write-Host "Verifying cosign signature (key stateport-alpha-private-2026-08, offline bundle)..."
+        Invoke-WebRequest -Uri "$BaseUrl/stateport-alpha-2026-08-cosign.pub" -OutFile (Join-Path $Tmp "cosign.pub") -UseBasicParsing
+        Invoke-WebRequest -Uri "$BaseUrl/SHA256SUMS.sigstore.json" -OutFile (Join-Path $Tmp "SHA256SUMS.sigstore.json") -UseBasicParsing
+        & cosign verify-blob --key (Join-Path $Tmp "cosign.pub") --bundle (Join-Path $Tmp "SHA256SUMS.sigstore.json") --insecure-ignore-tlog=true (Join-Path $Tmp "SHA256SUMS")
+        if ($LASTEXITCODE -ne 0) { throw "cosign signature verification failed for SHA256SUMS." }
+    }
 
     if (Test-Path $DistDir) { Remove-Item -Recurse -Force $DistDir }
     New-Item -ItemType Directory -Force -Path $DistDir | Out-Null

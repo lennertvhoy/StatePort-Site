@@ -21,6 +21,11 @@ mkdir -p "$INSTALL_DIR"
 curl -fsSL "${BASE_URL}/compose.release.yaml" -o "${INSTALL_DIR}/compose.release.yaml"
 curl -fsSL "${BASE_URL}/SHA256SUMS" -o "${INSTALL_DIR}/SHA256SUMS"
 (cd "$INSTALL_DIR" && sha256sum --check --ignore-missing SHA256SUMS)
+if command -v cosign >/dev/null 2>&1; then
+  curl -fsSL "${BASE_URL}/stateport-alpha-2026-08-cosign.pub" -o "${INSTALL_DIR}/cosign.pub"
+  curl -fsSL "${BASE_URL}/SHA256SUMS.sigstore.json" -o "${INSTALL_DIR}/SHA256SUMS.sigstore.json"
+  cosign verify-blob --key "${INSTALL_DIR}/cosign.pub" --bundle "${INSTALL_DIR}/SHA256SUMS.sigstore.json" --insecure-ignore-tlog=true "${INSTALL_DIR}/SHA256SUMS"
+fi
 
 echo "Starting StatePort ${VERSION} via ${COMPOSE[*]} ..."
 "${COMPOSE[@]}" -f "${INSTALL_DIR}/compose.release.yaml" up -d

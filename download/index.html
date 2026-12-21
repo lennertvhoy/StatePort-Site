@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Download StatePort v0.1.0-alpha.41 (unsigned prerelease) with one-line installers for Linux, WSL-free native Windows, WSL2, Podman Compose, Quadlet, and source bundle.">
+    <meta name="description" content="Download StatePort v0.1.0-alpha.41 (cosign-signed prerelease) with one-line installers for Linux, WSL-free native Windows, WSL2, Podman Compose, Quadlet, and source bundle.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
@@ -101,7 +101,7 @@
         <div class="article-hero-inner">
           <p class="document-kicker">Download</p>
           <h1 id="download-title">Download StatePort 0.1.0-alpha.41</h1>
-          <p>StatePort is one open-source local browser app that keeps AI-assisted work in plain files on your computer. The current prerelease is <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><strong>v0.1.0-alpha.41</strong><span class="sr-only"> (opens in a new tab)</span></a> (unsigned; SHA-256 checksums verify integrity only). Want to see it first? Watch the <a href="../demos/">five short captioned walkthrough videos</a>.</p>
+          <p>StatePort is one open-source local browser app that keeps AI-assisted work in plain files on your computer. The current prerelease is <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><strong>v0.1.0-alpha.41</strong><span class="sr-only"> (opens in a new tab)</span></a> (cosign-signed; offline Sigstore bundles, no Rekor log / no Windows Authenticode). Want to see it first? Watch the <a href="../demos/">five short captioned walkthrough videos</a>.</p>
           <div class="hero-actions">
             <a class="button" href="#linux">Linux x86-64</a>
             <a class="button button--quiet" href="#windows">Windows 11 + WSL2</a>
@@ -135,12 +135,12 @@
         <article class="prose release-overview" data-no-toc>
           <section id="alpha28" aria-labelledby="alpha28-heading">
             <div class="sp-badge-row">
-              <span class="sp-badge sp-badge--preview">Published prerelease · unsigned</span>
+              <span class="sp-badge sp-badge--preview">Published prerelease · cosign-signed</span>
               <span class="sp-badge sp-badge--neutral">Published 2026-12-21</span>
               <span class="sp-badge sp-badge--neutral">One product · Early alpha</span>
             </div>
             <h2 id="alpha28-heading">StatePort v0.1.0-alpha.41</h2>
-            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open.</p>
+            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open.</p>
             <p>After installation, open <strong>Work review</strong> and select <strong>Compare checks</strong> to try the <a href="../docs/everyday-work.html#check-diff">built-in restore example</a>, or open the upgraded 18-action <strong>Audience lab</strong> starter (pure Python standard library plus SQLite). Neither needs a model account. Both native archives embed the compiled browser interface (<code>stateport-linux.pyz</code>, 9,927,776 bytes, SHA-256 <code>279814f4989eae37cc8a3103cc27a9833a2482f0c39b0a0e4073501bb0d65729</code>).</p>
 
             <dl class="sp-spec-grid">
@@ -154,7 +154,7 @@
               </div>
               <div class="sp-spec-item">
                 <dt>Integrity / signing</dt>
-                <dd>Unsigned prerelease (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS<span class="sr-only"> (opens in a new tab)</span></a> verifies integrity only)</dd>
+                <dd>Cosign-signed (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub" target="_blank" rel="noopener">public key<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json" target="_blank" rel="noopener">bundle<span class="sr-only"> (opens in a new tab)</span></a> · no Rekor / no Authenticode)</dd>
               </div>
               <div class="sp-spec-item">
                 <dt>Starter catalog</dt>
@@ -166,12 +166,12 @@
               <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">
                 <span class="sp-dl-kind">Linux x86-64 (native)</span>
                 <span class="sp-dl-name">StatePort-0.1.0-alpha.41-Linux.zip</span>
-                <span class="sp-dl-desc">9,961,816 bytes · unsigned · zero Node.js/npm · SHA-256: <code>693c08593bb8e9c506cca6d7e9f227cd8a5b1195a6afdb07d60d60248bb67c82</code>.</span>
+                <span class="sp-dl-desc">9,961,816 bytes · cosign-signed · zero Node.js/npm · SHA-256: <code>693c08593bb8e9c506cca6d7e9f227cd8a5b1195a6afdb07d60d60248bb67c82</code>.</span>
               </a>
               <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">
                 <span class="sp-dl-kind">Windows 10/11 x64 (WSL-free native)</span>
                 <span class="sp-dl-name">StatePort-0.1.0-alpha.41-Windows.zip</span>
-                <span class="sp-dl-desc">9,994,323 bytes · unsigned · runs on <code>python.exe</code> (<code>degraded_windows_host</code>); optional WSL2 scripts in <code>wsl2-optional/</code> · SHA-256: <code>18a646b91b0302e246c5004bcccd54772ead65db33f369091a1f02fc57977601</code>.</span>
+                <span class="sp-dl-desc">9,994,323 bytes · cosign-signed · runs on <code>python.exe</code> (<code>degraded_windows_host</code>); optional WSL2 scripts in <code>wsl2-optional/</code> · SHA-256: <code>18a646b91b0302e246c5004bcccd54772ead65db33f369091a1f02fc57977601</code>.</span>
               </a>
               <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Source.bundle">
                 <span class="sp-dl-kind">Source snapshot</span>
@@ -272,7 +272,7 @@
 
           <section id="verify" aria-labelledby="verify-heading">
             <h2 id="verify-heading">Verify download checksums</h2>
-            <p>Always verify the SHA-256 checksum of any downloaded archive before running it. Target <code>v0.1.0-alpha.41</code> digests (unsigned; see <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>): Linux ZIP <code>693c08593bb8e9c506cca6d7e9f227cd8a5b1195a6afdb07d60d60248bb67c82</code>, Windows ZIP <code>18a646b91b0302e246c5004bcccd54772ead65db33f369091a1f02fc57977601</code>, Source bundle <code>b0c15480021f7a8fcd6f4805ac9aa237b8896ed70de5c269f1b2a1ebd343f46e</code>, Compose <code>312360e516104c64353f95a0283a081164d1b34c15d3b7f74130e19cc7474c3e</code>, Quadlet tarball <code>1882e467acc795756906818bbc564455362b90d7bba33e8ebb11e1f8c48ef481</code>. Checksums confirm file integrity, not publisher identity. Run the matching check for your platform:</p>
+            <p>Always verify the SHA-256 checksum of any downloaded archive before running it. Target <code>v0.1.0-alpha.41</code> digests (cosign-signed with <code>stateport-alpha-private-2026-08</code>, offline bundle verification via <code>cosign verify-blob --key stateport-alpha-2026-08-cosign.pub --bundle SHA256SUMS.sigstore.json --insecure-ignore-tlog=true SHA256SUMS</code>; see <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>): Linux ZIP <code>693c08593bb8e9c506cca6d7e9f227cd8a5b1195a6afdb07d60d60248bb67c82</code>, Windows ZIP <code>18a646b91b0302e246c5004bcccd54772ead65db33f369091a1f02fc57977601</code>, Source bundle <code>b0c15480021f7a8fcd6f4805ac9aa237b8896ed70de5c269f1b2a1ebd343f46e</code>, Compose <code>312360e516104c64353f95a0283a081164d1b34c15d3b7f74130e19cc7474c3e</code>, Quadlet tarball <code>1882e467acc795756906818bbc564455362b90d7bba33e8ebb11e1f8c48ef481</code>. Checksums confirm file integrity, not publisher identity. Run the matching check for your platform:</p>
             <div class="sp-split-grid">
               <div class="sp-card sp-card--subtle">
                 <p class="sp-card-eyebrow">Linux / WSL2 Ubuntu</p>

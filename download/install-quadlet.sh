@@ -21,6 +21,11 @@ trap 'rm -rf "$TMP"' EXIT
 curl -fsSL "${BASE_URL}/quadlet-${VERSION}.tar.gz" -o "${TMP}/quadlet-${VERSION}.tar.gz"
 curl -fsSL "${BASE_URL}/SHA256SUMS" -o "${TMP}/SHA256SUMS"
 (cd "$TMP" && sha256sum --check --ignore-missing SHA256SUMS)
+if command -v cosign >/dev/null 2>&1; then
+  curl -fsSL "${BASE_URL}/stateport-alpha-2026-08-cosign.pub" -o "${TMP}/cosign.pub"
+  curl -fsSL "${BASE_URL}/SHA256SUMS.sigstore.json" -o "${TMP}/SHA256SUMS.sigstore.json"
+  cosign verify-blob --key "${TMP}/cosign.pub" --bundle "${TMP}/SHA256SUMS.sigstore.json" --insecure-ignore-tlog=true "${TMP}/SHA256SUMS"
+fi
 
 mkdir -p "$UNIT_DIR"
 tar -xzf "${TMP}/quadlet-${VERSION}.tar.gz" -C "$UNIT_DIR"

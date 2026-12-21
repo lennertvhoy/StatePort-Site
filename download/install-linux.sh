@@ -25,8 +25,14 @@ echo "Downloading StatePort ${VERSION} for Linux..."
 curl -fsSL "${BASE_URL}/${ARCHIVE}" -o "${TMP}/${ARCHIVE}"
 curl -fsSL "${BASE_URL}/SHA256SUMS" -o "${TMP}/SHA256SUMS"
 
-echo "Verifying SHA-256 checksum (unsigned prerelease; integrity only)..."
+echo "Verifying SHA-256 checksum..."
 (cd "$TMP" && sha256sum --check --ignore-missing SHA256SUMS)
+if command -v cosign >/dev/null 2>&1; then
+  echo "Verifying cosign signature (key stateport-alpha-private-2026-08, offline bundle)..."
+  curl -fsSL "${BASE_URL}/stateport-alpha-2026-08-cosign.pub" -o "${TMP}/cosign.pub"
+  curl -fsSL "${BASE_URL}/SHA256SUMS.sigstore.json" -o "${TMP}/SHA256SUMS.sigstore.json"
+  cosign verify-blob --key "${TMP}/cosign.pub" --bundle "${TMP}/SHA256SUMS.sigstore.json" --insecure-ignore-tlog=true "${TMP}/SHA256SUMS"
+fi
 
 rm -rf "$DIST_DIR"
 mkdir -p "$DIST_DIR"
