@@ -116,7 +116,7 @@
         </aside>
 
         <article class="prose">
-<p class="notice"><strong>Early alpha (target release: StatePort 0.1.0-alpha.28).</strong> StatePort is one product with its cockpit interface built in. The <code>0.1.0-alpha.28</code> release is being finalized locally; do not use StatePort for irreplaceable data. Use a computer or virtual machine where a mistake would not matter, use test data, and keep your own backups.</p>
+<p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.28 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. A fresh Linux install measured 123.0 MiB idle memory, 6 tasks, and 1.05 CPU seconds startup-to-idle with 4 bundled starters (StatePort-Catalog v1.0.0). Physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.28, hardware minimums, independent security review, and hands-on user, screen-reader, and touch testing remain open. Use a computer or virtual machine where a mistake would not matter, use test data, and keep your own backups.</p>
 <details class="status-exact">
 <summary>Historical Alpha.26 status statement (22 October 2026 snapshot)</summary>
 <p>The block below preserves the exact historical status statement of the immutable <code>0.1.0-alpha.26</code> snapshot word for word. It mentions KVM (Linux's Kernel-based Virtual Machine) and WSL2 (Windows Subsystem for Linux 2). It does <strong>not</strong> describe the unified <code>0.1.0-alpha.28</code> target release.</p>
@@ -126,7 +126,7 @@
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#early-alpha">Early alpha (unified target 0.1.0-alpha.28)</a></li><li data-level="2"><a href="#supported">Supported platforms and WSL2 substrate</a></li><li data-level="2"><a href="#measured">What is measured, and what is open</a></li><li data-level="2"><a href="#not-working">Not working yet (and pending source fixes)</a></li><li data-level="2"><a href="#designed">Designed, not built</a></li><li data-level="2"><a href="#local-use">Local use</a></li><li data-level="2"><a href="#security">Security</a></li><li data-level="2"><a href="#applications-and-features">Applications and features</a></li><li data-level="2"><a href="#release-files">Release files</a></li><li data-level="2"><a href="#layer9-preview">Historical Layer 9 Preview 1.1 boundaries</a></li></ol></details>
 
 <h2 id="early-alpha">Early alpha (unified target 0.1.0-alpha.28)</h2>
-<p>StatePort is <strong>one product</strong> with a single target release line, <strong><code>0.1.0-alpha.28</code></strong>, being finalized locally. The cockpit interface historically tested as <em>Layer 9</em> is simply StatePort&rsquo;s built-in main interface. This page separates historical observations (from immutable <code>Alpha.26</code> and <code>Layer 9 Preview 1/1.1</code> builds), source fixes pending release verification, items not yet built, and open hardware checks.</p>
+<p>StatePort is <strong>one product</strong> with a single published prerelease line, <strong><a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28" target="_blank" rel="noopener"><code>v0.1.0-alpha.28</code><span class="sr-only"> (opens in a new tab)</span></a></strong> (unsigned; SHA-256 verified). The cockpit interface historically tested as <em>Layer 9</em> is simply StatePort&rsquo;s built-in main interface. This page separates historical observations (from immutable <code>Alpha.26</code> and unsigned <code>Layer 9 Preview 1/1.1</code> builds), measured fresh Linux checks, items not yet built, and open hardware checks.</p>
 
 <h2 id="supported">Supported platforms and WSL2 substrate</h2>
 <ul>
@@ -149,10 +149,10 @@
 <p><strong>Open verification items for <code>0.1.0-alpha.28</code>:</strong></p>
 <ul>
 <li><strong>Physical 16 GB Windows 11 PC testing:</strong> historical runs used virtual machines; bare-metal testing on a physical 16 GB Windows 11 PC remains open.</li>
-<li><strong>Human acceptance:</strong> independent human acceptance testing of the finalized <code>0.1.0-alpha.28</code> release remains open.</li>
+<li><strong>Real-user review:</strong> independent hands-on user, screen-reader, and touch testing of <code>v0.1.0-alpha.28</code> remain open.</li>
 <li><strong>Windows reboot and sign-out survival:</strong> unattended survival after a cold Windows reboot has not been verified end to end (in the historical Alpha.26 VM test, SSH dropped before StatePort could be observed). <!-- facts:reboot-result --></li>
-<li><strong>HTTP 400 concurrency fix:</strong> concurrent requests could previously trigger an HTTP 400 response. A concurrency fix is in source and is <strong>pending release verification</strong> on the finalized <code>0.1.0-alpha.28</code> build.</li>
-<li><strong>Final release signing and checksums:</strong> <code>0.1.0-alpha.28</code> is being finalized locally; do not treat it as signed or published until the <a href="../download/">download page</a> publishes verified hashes and signatures.</li>
+<li><strong>HTTP 400 concurrency fix:</strong> concurrent requests could previously trigger an HTTP 400 response. A concurrency fix is included in <code>v0.1.0-alpha.28</code> source and awaits dedicated release-level stress verification.</li>
+<li><strong>Unsigned prerelease:</strong> <code>v0.1.0-alpha.28</code> is published with verified SHA-256 checksums on the <a href="../download/">download page</a>, but it is <strong>unsigned</strong> (checksums confirm file integrity, not publisher identity).</li>
 <li><strong>Agent actions and chat under live load:</strong> OpenCode&rsquo;s anonymous free route hit its usage limit during historical Alpha.26 VM testing.</li>
 <li><strong>Historical Alpha.24 upgrade:</strong> upgrading in place from Alpha.24 was never measured. <!-- facts:upgrade-result --></li>
 </ul>
@@ -160,7 +160,7 @@
 <h2 id="not-working">Not working yet (and pending source fixes)</h2>
 <p>These are the current functional limits:</p>
 <ul>
-<li><strong>Concurrent requests (HTTP 400):</strong> a fix addressing HTTP 400 errors under concurrent requests exists in source, pending release verification on <code>0.1.0-alpha.28</code>.</li>
+<li><strong>Concurrent requests (HTTP 400):</strong> a fix addressing HTTP 400 errors under concurrent requests is included in <code>v0.1.0-alpha.28</code> source and awaits dedicated release-level stress verification.</li>
 <li><strong>No automatic rollback.</strong> You can move forward to a newer release, but there is no automatic rollback, and data saved by one release may not be usable in another.</li>
 <li><strong>The agent actions of the three templates were not measured in historical Alpha.26 testing.</strong> OpenCode&rsquo;s anonymous free route hit its usage limit during VM testing. The Decision Log template is published; its four actions are described in <a href="templates.html">the template guide</a>.</li>
 <li><strong>Chat only answers questions.</strong> It reads the files that the template&rsquo;s actions say a model may read, at most about 12 KB of them. It never runs tools and never changes anything. If you want a change, use an action.</li>

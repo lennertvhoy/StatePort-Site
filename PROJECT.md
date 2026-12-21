@@ -18,18 +18,20 @@ separating current preparation from immutable historical archives.
 
 ## Scope
 
-- One unified StatePort identity and version (`0.1.0-alpha.28`, pending final build and
-  publication) across homepage, downloads, release status, metadata, sitemap, and launch
-  drafts.
-- Honest status for `0.1.0-alpha.28`: `RELEASE_DIGEST_PENDING` until final checksums,
-  sizes, signatures, and GitHub Release tag are published; physical 16 GB Windows 11 PC
-  untested; cold reboot unverified; human acceptance and independent security review open.
+- One unified StatePort identity and version (`v0.1.0-alpha.28`, published unsigned
+  prerelease on GitHub Releases) across homepage, downloads, release status, metadata,
+  sitemap, and launch drafts.
+- Honest status for `v0.1.0-alpha.28`: unsigned prerelease with verified SHA-256
+  checksums (integrity only, not publisher signature); fresh Linux install measured at
+  `123.0 MiB` idle memory, 6 tasks, and `1.05` CPU s startup-to-idle; physical 16 GB
+  Windows 11 PC untested; cold reboot unverified; hands-on user, screen-reader, and
+  touch testing and independent security review open.
 - Clear explanation that Windows 11 uses WSL2 Ubuntu 24.04 because of Linux namespaces
   and POSIX permissions, while plain-file templates work without WSL and a remote Linux
   host browser client is an unbuilt future option.
 - Preservation of every immutable historical release tree (`download/0.1.0-alpha.*`,
-  `download/*-manifests/`, `layer9-preview-1`, `layer9-preview-1.1`) and archived
-  `StatePort-Source` disclosure (2026-12-13).
+  including `Alpha.16` and `Alpha.26`, `download/*-manifests/`, `layer9-preview-1`,
+  `layer9-preview-1.1`) and archived `StatePort-Source` disclosure (2026-12-13).
 - Issue and private security reporting routed to `StatePort-Site`.
 - Static, privacy-preserving, JavaScript-optional site delivery.
 

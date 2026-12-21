@@ -1,6 +1,6 @@
 # LinkedIn post, English (draft for 0.1.0-alpha.28)
 
-> Draft only. Wait until final `0.1.0-alpha.28` archives, checksums, and release tag are published before posting. Attach `launch/demo/stateport-demo-19s.mp4` (19 s, earlier development build, no install shown). Best time: Tue-Thu 08:00-10:00 Brussels.
+> Draft only (never posted). `v0.1.0-alpha.28` is live as an unsigned GitHub Release prerelease (`https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28`). Attach `launch/demo/stateport-demo-19s.mp4` (19 s, earlier development build, no install shown). Best time: Tue-Thu 08:00-10:00 Brussels.
 
 ---
 

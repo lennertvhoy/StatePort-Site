@@ -119,8 +119,8 @@
           <h2 class="paper-cover-title">From Stateware Design to Local Execution</h2>
           <p class="paper-cover-subtitle">Mapping Stateware onto unified StatePort (target 0.1.0-alpha.28) and standalone templates, while preserving historical Alpha.26 and Layer 9 Preview 1/1.1 evidence.</p>
           <div class="paper-cover-notice">
-            <p><strong>Unified product boundary (updated 21 December 2026).</strong> StatePort is one product targeting 0.1.0-alpha.28 (being finalized locally) with its cockpit interface built in. Earlier Alpha.26 and Layer 9 Preview 1/1.1 snapshots remain immutable historical records.</p>
-            <p>No hardware minimum is measured. Physical 16 GB Windows 11 verification, cold reboot survival, release verification of the HTTP 400 concurrency source fix, independent security audit, human acceptance, and production readiness remain open.</p>
+            <p><strong>Unified product boundary (updated 21 December 2026).</strong> StatePort is one product on published unsigned prerelease v0.1.0-alpha.28 (SHA-256 verified) with its cockpit interface built in. Earlier Alpha.26 and unsigned Layer 9 Preview 1/1.1 snapshots remain immutable historical records.</p>
+            <p>No hardware minimum is measured. Physical 16 GB Windows 11 verification, cold reboot survival, dedicated release-level verification of the HTTP 400 concurrency source fix, independent security audit, hands-on user review, and production readiness remain open.</p>
           </div>
         </div>
         <dl class="paper-cover-meta">
@@ -182,7 +182,7 @@
             </div>
           </nav>
 
-          <p class="notice"><strong>Companion note, Version 1.0 (updated 21 December 2026).</strong> StatePort is one product targeting <code>0.1.0-alpha.28</code> (being finalized locally) with its cockpit interface built in. Earlier <code>Alpha.26</code> and <code>Layer 9 Preview 1/1.1</code> snapshots remain immutable history. No production claim, measured hardware minimum, physical 16 GB Windows PC run, or human acceptance is claimed.</p>
+          <p class="notice"><strong>Companion note, Version 1.0 (updated 21 December 2026).</strong> StatePort is one product on published unsigned prerelease <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28" target="_blank" rel="noopener"><code>v0.1.0-alpha.28</code><span class="sr-only"> (opens in a new tab)</span></a> (SHA-256 verified) with its cockpit interface built in. Earlier <code>Alpha.26</code> and unsigned <code>Layer 9 Preview 1/1.1</code> snapshots remain immutable history. No production claim, measured hardware minimum, physical 16 GB Windows PC run, or hands-on user review is claimed.</p>
 
           <details class="paper-toc paper-toc--columns" open>
             <summary>Contents</summary>
@@ -201,7 +201,7 @@
 
           <h2 id="purpose-and-scope">1. Purpose and scope</h2>
           <p>Stateware is an architectural design described in <a href="stateware-whitepaper-public-v2.0.html">Version 2.0 of the Stateware paper</a>. That paper explains why durable files, explicit checks, and clear authority belong at the boundary of AI-assisted work. A design paper leaves a practical question open for readers who want to try software today. Which parts are available right now, on which operating system, and under what limits?</p>
-          <p>This short companion paper answers that question plainly. <strong>StatePort is one product</strong> targeting a single unified release line, <code>0.1.0-alpha.28</code> (currently being finalized locally), with the cockpit interface (historically tested under the name <em>Layer 9</em>) built in as its main interface. Standalone plain-file templates (<code>ProjectState_Template</code> and <code>StudyState_Template</code>) remain available separately for anyone who wants readable files without installing a StatePort runtime or WSL (Windows Subsystem for Linux).</p>
+          <p>This short companion paper answers that question plainly. <strong>StatePort is one product</strong> on a single unified prerelease line, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28" target="_blank" rel="noopener"><code>v0.1.0-alpha.28</code><span class="sr-only"> (opens in a new tab)</span></a> (unsigned, SHA-256 verified), with the cockpit interface (historically tested under the name <em>Layer 9</em>) built in as its main interface. Standalone plain-file templates (<code>ProjectState_Template</code> and <code>StudyState_Template</code>) remain available separately for anyone who wants readable files without installing a StatePort runtime or WSL (Windows Subsystem for Linux).</p>
           <p>On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) is the verified execution substrate today. Native Linux x86-64 is also targeted. A remote Linux host client for Windows is an unbuilt future option. This paper distinguishes the unified target release, its immutable historical test snapshots (<code>Alpha.26</code>, <code>Layer 9 Preview 1</code>, and <code>Layer 9 Preview 1.1</code>), and broader design goals. Section 7 preserves December 2026 virtual-machine and Linux measurements as <strong>historical observations</strong> from those earlier builds.</p>
 
           <h2 id="three-tracks">2. One product line and historical snapshots</h2>
@@ -228,7 +228,7 @@
                 <tr>
                   <td data-label="Line">StatePort (<code>0.1.0-alpha.28</code> target)</td>
                   <td data-label="Platforms">Native Linux x86-64, or Windows 11 x64 via WSL2 with Ubuntu 24.04 and systemd</td>
-                  <td data-label="Status and signing">Current unified target release (being finalized locally; not yet claimed signed or published)</td>
+                  <td data-label="Status and signing">Published unsigned prerelease (SHA-256 verified on GitHub Releases)</td>
                   <td data-label="What it provides">Built-in cockpit interface, browser UI on loopback ports, four local account-free starters, study sample, versioned goals, receipt search, review and recheck, recovery, state-only transfer, and optional host or rootless Podman jobs</td>
                 </tr>
                 <tr>
@@ -345,7 +345,7 @@
                   <td data-label="Stateware v2.0 concept">Hardware and qualification</td>
                   <td data-label="Layer 9 Preview 1.1">Unsigned preview with no measured hardware minimum</td>
                   <td data-label="Signed Alpha.26">Virtual machine test recorded, physical Windows and cold reboot not yet measured</td>
-                  <td data-label="Beyond or unmeasured">Physical hardware verification, human acceptance, and production readiness</td>
+                  <td data-label="Beyond or unmeasured">Physical hardware verification, hands-on user review, and production readiness</td>
                 </tr>
               </tbody>
             </table>
@@ -354,7 +354,7 @@
           <h2 id="artifacts-and-reporting">6. Artifacts, catalog, source history, and reporting</h2>
           <p>Published release files and source snapshots follow clear repository boundaries.</p>
           <ul class="paper-artifact-list">
-            <li><strong>Unified target (<code>0.1.0-alpha.28</code>).</strong> Being finalized locally; final archive hashes and signatures will appear on the <a href="../download/">StatePort download page</a> and <a href="../releases/">release status page</a> after release finalization. Do not rely on unverified hashes.</li>
+            <li><strong>Published prerelease (<code>v0.1.0-alpha.28</code>).</strong> Live on <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28" target="_blank" rel="noopener">GitHub Releases<span class="sr-only"> (opens in a new tab)</span></a> (unsigned; verify <code>SHA256SUMS</code> before unpacking). Archive hashes and direct links are listed on the <a href="../download/">StatePort download page</a> and <a href="../download/technical-release-files.html#alpha28-files">technical release files page</a>.</li>
             <li><strong>Historical Alpha.26 snapshot.</strong> Preserved immutably; the <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> repository was archived read-only at Alpha.26 on 13 December 2026.</li>
             <li><strong>Historical Layer 9 Preview 1.1 release bundle.</strong> Preserved release assets under tag <code>layer9-preview-1.1</code> on <code>StatePort-Site</code> are <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>, and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle</a>. Because that historical snapshot is unsigned, verify <code>SHA256SUMS</code> before unpacking either zip archive.</li>
             <li><strong>Open starter catalog.</strong> Starter packages live in the public <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> repository under release <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>, providing each starter <code>.zip</code> archive separately.</li>
@@ -363,7 +363,7 @@
           </ul>
 
           <h2 id="verification-boundary">7. Historical observations from December 2026 tests</h2>
-          <p>The observations below record <strong>historical tests</strong> run against the earlier <code>Layer 9 Preview 1</code> and <code>Preview 1.1</code> snapshots before unification into <code>0.1.0-alpha.28</code>. They do not substitute for verifying the finalized <code>0.1.0-alpha.28</code> release on physical hardware.</p>
+          <p>The observations below record <strong>historical tests</strong> run against the earlier <code>Layer 9 Preview 1</code> and <code>Preview 1.1</code> snapshots before unification into <code>0.1.0-alpha.28</code>. They do not substitute for verifying <code>v0.1.0-alpha.28</code> on physical hardware.</p>
           <p>A Windows 11 Pro 25H2 virtual machine ran the four starters in Microsoft Edge. It had four virtual processors and 6 GiB of memory. Ubuntu 24.04 under WSL2 reported 2.8 GiB. During the original Preview 1 test, all four saved changes survived a WSL shutdown. After a Windows restart, launching Start-StatePort.cmd reopened the saved work.</p>
           <p>A separate clean installation of Preview 1 created a second copy of each starter without changing the original files. All four saved records moved from Windows to Linux and matched after restarting both applications. The checks compared the data values, allowing for differences in JSON formatting.</p>
           <p>Preview 1.1 adds access to older receipts. In a separate Linux test, an application accumulated 106 receipts. A search for the first installation record found it after two requests for older records. The test passed in a desktop browser and at widths of 320 and 390 pixels.</p>
@@ -373,7 +373,7 @@
           <ul>
             <li>Both historical snapshots were previews. Keep a backup and test recovery before relying on any alpha release.</li>
             <li>No hardware minimum has been measured.</li>
-            <li>Physical 16 GB Windows 11 PC testing, unattended recovery after a cold boot, release verification of the HTTP 400 concurrency fix (present in source), and human acceptance remain open for <code>0.1.0-alpha.28</code>.</li>
+            <li>Physical 16 GB Windows 11 PC testing, unattended recovery after a cold boot, dedicated release-level stress verification of the HTTP 400 concurrency source fix, and hands-on user review remain open for <code>v0.1.0-alpha.28</code>.</li>
             <li>A receipt records what the host saw. It does not prove an answer is factually right or that a person approved the outcome.</li>
             <li>For the four bundled starters, a transfer moves up to 1 MiB (1,048,576 bytes) of saved data to a fresh copy at the same revision. The receiving installation keeps its own permissions. The transfer excludes credentials and code.</li>
             <li>Local loopback storage does not stop an external AI provider from receiving data if you deliberately connect one and send context to it.</li>
@@ -408,7 +408,7 @@
                 </tr>
                 <tr>
                   <td data-label="Claim type">Unmeasured or not claimed</td>
-                  <td data-label="Examples in this paper">Hardware minimums, physical 16 GB Windows 11 PC tests, unattended cold boot recovery, release verification of the HTTP 400 concurrency source fix, human acceptance, independent security audits, and production readiness</td>
+                  <td data-label="Examples in this paper">Hardware minimums, physical 16 GB Windows 11 PC tests, unattended cold boot recovery, dedicated release-level verification of the HTTP 400 concurrency source fix, hands-on user review, independent security audits, and production readiness</td>
                   <td data-label="Basis and status">Not measured and not claimed</td>
                 </tr>
               </tbody>

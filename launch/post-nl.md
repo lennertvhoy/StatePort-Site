@@ -1,6 +1,6 @@
 # LinkedIn-post, Nederlands (ontwerp voor 0.1.0-alpha.28)
 
-> Enkel een ontwerp. Wacht tot de definitieve bestanden, checksums en releasetag van `0.1.0-alpha.28` gepubliceerd zijn. Voeg `launch/demo/stateport-demo-19s.mp4` toe (19 s, eerdere ontwikkelversie, zonder installatie). Beste moment: di-do tussen 08:00 en 10:00.
+> Enkel een ontwerp (nog niet geplaatst). `v0.1.0-alpha.28` staat live als niet-ondertekende prerelease op GitHub (`https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28`). Voeg `launch/demo/stateport-demo-19s.mp4` toe (19 s, eerdere ontwikkelversie, zonder installatie). Beste moment: di-do tussen 08:00 en 10:00.
 
 ---
 

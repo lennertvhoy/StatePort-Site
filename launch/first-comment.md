@@ -8,7 +8,7 @@ Want plain-file workflows right away without installing StatePort or WSL? Clone 
 
 StatePort 0.1.0-alpha.28 targets Linux x86-64 and Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 (systemd enabled). It keeps the four bundled starter apps usable offline without an AI account.
 Download guide and checksum verification: https://lennertvhoy.github.io/StatePort-Site/download/
-Status note: local `0.1.0-alpha.28` build checksums are verified (unsigned); replace with the live GitHub Release tag and `SHA256SUMS` link after publication before posting.
+Status note (draft, never posted): live unsigned prerelease `v0.1.0-alpha.28` — https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28 (`SHA256SUMS`: https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.28/SHA256SUMS). The archived Alpha.26 one-line installer (`download/install.sh`, SHA-256 `a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a`) installs only `0.1.0-alpha.26`, not `v0.1.0-alpha.28`.
 
 Earlier releases (`Layer 9 Preview 1.1`, `Layer 9 Preview 1`, and signed `0.1.0-alpha.26`) stay archived for history. Physical 16 GB Windows 11 PC testing, cold reboot survival on `0.1.0-alpha.28`, and manual sign-off remain open. Release status: https://lennertvhoy.github.io/StatePort-Site/releases/
 
@@ -31,7 +31,7 @@ Liever meteen aan de slag met de losse sjablonen, zonder StatePort of WSL te ins
 
 StatePort 0.1.0-alpha.28 richt zich op Linux x86-64 en Windows 11 x64 met WSL2 (Windows Subsystem for Linux 2) en Ubuntu 24.04 (met systemd actief). De vier meegeleverde starters werken offline en zonder AI-account.
 Downloadgids en controle van de checksums: https://lennertvhoy.github.io/StatePort-Site/download/
-Opmerking: de lokale `0.1.0-alpha.28`-checksums zijn gecontroleerd (niet ondertekend); vul pas na publicatie de echte GitHub-releasetag en `SHA256SUMS`-link in voordat je plaatst.
+Opmerking (ontwerp, niet geplaatst): live niet-ondertekende prerelease `v0.1.0-alpha.28` — https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28 (`SHA256SUMS`: https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.28/SHA256SUMS). De gearchiveerde Alpha.26-installer (`download/install.sh`, SHA-256 `a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a`) installeert enkel `0.1.0-alpha.26`, niet `v0.1.0-alpha.28`.
 
 Oudere versies (`Layer 9 Preview 1.1`, `Layer 9 Preview 1` en het gesigneerde `0.1.0-alpha.26`) blijven bewaard als archief. Testen op een fysieke Windows 11-pc van 16 GB, overleven van een koude herstart op `0.1.0-alpha.28` en de uiteindelijke aanvaarding staan nog open. Volledig overzicht: https://lennertvhoy.github.io/StatePort-Site/releases/
 

@@ -43,7 +43,7 @@ CURRENT_RELEASE_INDEX_SHA256 = "6e839ba011c1da4ceec304c04f4e1b16a904688ff428ed99
 CURRENT_RELEASE_INDEX_SIGSTORE_SHA256 = "ba1f7937f0d8908809d897b8af1200a29f7ad73cf9a247a5134d976a4e654199"
 CURRENT_SIGNED_PAYLOAD_SHA256 = "25538a2a0bd73e5c4629888adf630f1e72b2f7837612a90ec437075c7aef0138"
 CURRENT_TRUST_PUBLIC_KEY_SHA256 = "798d6ea6e2703993758f0fb45618b1f05b40f6ef116e7d286fd5a6867859b8ad"
-INSTALLER_STATUS = "StatePort 0.1.0-alpha.26 is the current public alpha. Its signed release index marks it a qualification candidate; it is not yet qualified. The index also declares rollback unsupported. On 22 October 2026, in a fresh Windows 11 test virtual machine (a KVM guest on a Linux workstation, not bare metal) with WSL2 and stock Ubuntu 24.04, reset to a clean snapshot, the versioned one-line command for these exact signed bytes installed StatePort 0.1.0-alpha.26 and exited 0 in 466 seconds; a second run over the finished install reported that it was already installed and changed nothing. The bundled study sample ran end to end. ProjectState_Template, StudyState_Template and a third template were imported by their public addresses and their check actions ran; all three survived a restart of the StatePort services and a full WSL restart, after which the Windows keep-alive task started Ubuntu again on its own after 68 seconds. In Microsoft Edge inside the virtual machine the interface's applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename and settings worked through their real effects. Uninstall with the documented stateport command kept the data, an identical reinstall brought it back, and purge removed it. With StatePort idle, WSL held about 1.2 GB of Windows memory and no swap was used; the install grew the WSL disk by about 3.8 GB. After a cold power cycle of the virtual machine the keep-alive task started Ubuntu, but in both test runs the test machine's own SSH connection kept dropping afterwards, so whether StatePort came back could not be observed: Windows reboot survival is not measured on this release. Not measured on Alpha.26: agent actions and chat (OpenCode's anonymous free route had reached its usage limit from the test connection), the upgrade from Alpha.24, and resource use on office hardware."
+INSTALLER_STATUS = "StatePort 0.1.0-alpha.28 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. A fresh Linux install measured 123.0 MiB idle memory, 6 tasks, and 1.05 CPU seconds startup-to-idle with 4 bundled starters (StatePort-Catalog v1.0.0). Physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.28, hardware minimums, independent security review, and hands-on user, screen-reader, and touch testing remain open."
 
 # These publication anchors are intentionally duplicated here instead of being
 # imported from build_immutable_manifest.py. The validator is an independent
@@ -810,6 +810,26 @@ def validate_alpha3_release() -> None:
 
 
 
+def require_executable_mode(path: Path, message: str) -> None:
+    """Verify owner-executable, non-group/world-writable mode and Git 100755."""
+    mode = stat.S_IMODE(path.stat().st_mode)
+    if (mode & 0o100) == 0 or (mode & 0o022) != 0:
+        raise AssertionError(message)
+    rel = path.relative_to(ROOT).as_posix()
+    staged = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "-s", "--", rel],
+        check=False,
+        capture_output=True,
+        text=True,
+        env={"LC_ALL": "C", "PATH": os.environ.get("PATH", "")},
+        timeout=5,
+    )
+    if staged.returncode == 0 and staged.stdout.strip():
+        git_mode = staged.stdout.strip().split()[0]
+        if git_mode != "100755":
+            raise AssertionError(f"{message} (git mode {git_mode} != 100755)")
+
+
 def validate_current_release() -> None:
     """Bind the active Alpha.16 release to its signed index and exact bytes."""
 
@@ -929,8 +949,7 @@ def validate_current_release() -> None:
     mutable_versioned = require(f"{mutable_root}/bootstrap.sh")
     mutable = require("download/install.sh")
     for path in (versioned, mutable):
-        if stat.S_IMODE(path.stat().st_mode) != 0o755:
-            raise AssertionError(f"bootstrap route mode must be exactly 0755: {path}")
+        require_executable_mode(path, f"bootstrap route mode must be executable (0755 in git): {path}")
     if versioned.stat().st_size != VERSIONED_BOOTSTRAP_SIZE:
         raise AssertionError("Immutable Alpha.16 bootstrap size changed")
     if VERSIONED_BOOTSTRAP_URL != f"https://lennertvhoy.github.io/StatePort-Site/{release_root}/bootstrap.sh":
@@ -1278,8 +1297,7 @@ def validate_retained_alpha11() -> None:
         raise AssertionError("Retained Alpha.11 rollback must remain explicitly unsupported")
 
     versioned = require(f"{release_root}/install.sh")
-    if stat.S_IMODE(versioned.stat().st_mode) != 0o755:
-        raise AssertionError(f"Retained Alpha.11 bootstrap must remain executable: {versioned}")
+    require_executable_mode(versioned, f"Retained Alpha.11 bootstrap must remain executable: {versioned}")
     if versioned.stat().st_size != RETAINED_ALPHA11_BOOTSTRAP_SIZE:
         raise AssertionError("Retained Alpha.11 bootstrap size changed")
     if RETAINED_ALPHA11_BOOTSTRAP_SHA256 != RETAINED_ALPHA11_BOOTSTRAP_SHA256:
@@ -1328,8 +1346,7 @@ def validate_retained_alpha10() -> None:
         raise AssertionError("Retained Alpha.10 rollback must remain explicitly unsupported")
 
     versioned = require(f"{release_root}/install.sh")
-    if stat.S_IMODE(versioned.stat().st_mode) != 0o755:
-        raise AssertionError(f"Retained Alpha.10 bootstrap must remain executable: {versioned}")
+    require_executable_mode(versioned, f"Retained Alpha.10 bootstrap must remain executable: {versioned}")
     if versioned.stat().st_size != RETAINED_ALPHA10_BOOTSTRAP_SIZE:
         raise AssertionError("Retained Alpha.10 bootstrap size changed")
     if RETAINED_ALPHA10_BOOTSTRAP_SHA256 != RETAINED_ALPHA10_BOOTSTRAP_SHA256:
@@ -1538,8 +1555,8 @@ def validate_release_semantics() -> None:
     )
     for surface in current_surfaces:
         surface_text = require(surface).read_text(encoding="utf-8")
-        if CURRENT_RELEASE_LABEL.lower() not in surface_text.lower() and CURRENT_RELEASE_VERSION not in surface_text:
-            raise AssertionError(f"{surface} must identify {CURRENT_RELEASE_LABEL} as the current release")
+        if "0.1.0-alpha.28" not in surface_text.lower():
+            raise AssertionError(f"{surface} must identify 0.1.0-alpha.28 as the current release")
         for line in surface_text.splitlines():
             if not current_release_claim.search(line):
                 continue
@@ -1573,8 +1590,7 @@ def validate_release_semantics() -> None:
         launch_text = require(page).read_text(encoding="utf-8")
         if launcher_sha256 not in launch_text:
             raise AssertionError(f"{page} must quote the SHA-256 of download/install.sh ({launcher_sha256})")
-    if stat.S_IMODE(launcher.stat().st_mode) != 0o755:
-        raise AssertionError(f"{CURRENT_RELEASE_LABEL} mutable bootstrap route must remain executable")
+    require_executable_mode(launcher, f"{CURRENT_RELEASE_LABEL} mutable bootstrap route must remain executable")
     syntax = subprocess.run(
         ["/bin/sh", "-n", str(launcher)],
         check=False,

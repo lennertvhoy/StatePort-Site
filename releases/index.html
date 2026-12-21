@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Release status, test results, open gaps, and historical release records for StatePort 0.1.0-alpha.28 and earlier archives.">
+    <meta name="description" content="Release status, test results, open gaps, and historical records for StatePort v0.1.0-alpha.28 (unsigned prerelease; historical Alpha.26 installer available).">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="StatePort release status">
-    <meta property="og:description" content="One product, one release line: StatePort 0.1.0-alpha.28 (in preparation) plus immutable historical records for Layer 9 Preview 1.1, Preview 1, and Alpha.26.">
+    <meta property="og:description" content="One product, one release line: StatePort v0.1.0-alpha.28 (live unsigned prerelease) plus immutable historical records for unsigned Layer 9 Preview 1.1, Preview 1, and signed Alpha.26.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/releases/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -133,18 +133,18 @@
             <div class="release-summary">
               <div>
                 <div class="sp-badge-row">
-                  <span class="sp-badge sp-badge--preview">In preparation</span>
+                  <span class="sp-badge sp-badge--preview">Published prerelease · unsigned</span>
                   <span class="sp-badge sp-badge--neutral">Unified release line</span>
                 </div>
-                <h2 id="current-release-heading">StatePort 0.1.0-alpha.28 (current line)</h2>
-                <p><strong>One product, one version.</strong> The cockpit browser layout (prototyped earlier as &ldquo;Layer 9&rdquo;) is simply StatePort&rsquo;s main interface, not a separate edition or parallel release channel. Version <code>0.1.0-alpha.28</code> unifies Linux x86-64, Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 (systemd enabled), the source bundle, and the optional container/Quadlet (systemd integration for rootless Podman containers) route.</p>
-                <p><strong>Publication state:</strong> local build verified (unsigned SHA-256 digests listed on <a href="../download/technical-release-files.html#alpha28-files">technical release files</a>). GitHub Release tag publication and container image digests are pending.</p>
+                <h2 id="current-release-heading">StatePort v0.1.0-alpha.28 (current line)</h2>
+                <p>StatePort 0.1.0-alpha.28 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. A fresh Linux install measured 123.0 MiB idle memory, 6 tasks, and 1.05 CPU seconds startup-to-idle with 4 bundled starters (StatePort-Catalog v1.0.0). Physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.28, hardware minimums, independent security review, and hands-on user, screen-reader, and touch testing remain open.</p>
+                <p><strong>One product, one version.</strong> The cockpit browser layout (prototyped earlier as &ldquo;Layer 9&rdquo;) is simply StatePort&rsquo;s main interface, not a separate edition or parallel release channel. Download archives and <code>SHA256SUMS</code> are live on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28" target="_blank" rel="noopener">v0.1.0-alpha.28 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a> and listed on <a href="../download/technical-release-files.html#alpha28-files">technical release files</a>.</p>
                 <p><strong>Open verification gaps:</strong></p>
                 <ul>
                   <li>Physical 16 GB Windows 11 PC: <strong>untested</strong>.</li>
                   <li>Cold reboot survival on <code>0.1.0-alpha.28</code>: <strong>unverified</strong> (earlier Preview 1 and Preview 1.1 VM tests reopened saved work manually with <code>Start-StatePort.cmd</code>; Alpha.26 cold VM reboot observation was blocked by dropping SSH connections).</li>
                   <li>Hardware minimum: <strong>not measured</strong>.</li>
-                  <li>Manual sign-off and independent security review: <strong>open / pending</strong>.</li>
+                  <li>Independent security review and hands-on user, screen-reader, and touch testing: <strong>open</strong>.</li>
                   <li>Browser client connecting to a remote Linux host: <strong>unbuilt future option</strong>.</li>
                 </ul>
                 <div class="sp-inline-links">
@@ -173,10 +173,10 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row"><code>0.1.0-alpha.28</code></th>
-                    <td>2026-12-21 (target)</td>
-                    <td>In preparation</td>
-                    <td>Unified release for Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, source bundle, and container/Quadlet. Final checksums, signatures, and tag pending; physical 16 GB Windows PC untested; cold reboot unverified; manual sign-off open.</td>
+                    <th scope="row"><code>v0.1.0-alpha.28</code></th>
+                    <td>2026-12-21</td>
+                    <td>Published prerelease (unsigned)</td>
+                    <td>Unified release for Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, source bundle, and optional container/Quadlet route. SHA-256 verified downloads live on GitHub Releases; fresh Linux idle memory measured at 123.0 MiB (6 tasks, 1.05 CPU s). Physical 16 GB Windows PC untested; cold reboot unverified; hands-on user review open.</td>
                   </tr>
                   <tr>
                     <th scope="row">Layer 9 Preview 1.1</th>
@@ -200,7 +200,7 @@
                     <th scope="row">Alpha.2 to Alpha.25</th>
                     <td>2026</td>
                     <td>Historical archives</td>
-                    <td>Superseded early alphas kept for provenance only. Do not install them (Alpha.2 and Alpha.3 have known bugs; see <a href="../download/erratum-alpha3.html">Alpha.3 erratum</a>).</td>
+                    <td>Superseded early alphas kept for provenance only. Do not install Alpha 2 or Alpha 3 (known bugs; see <a href="../download/erratum-alpha3.html">Alpha.3 erratum</a>).</td>
                   </tr>
                 </tbody>
               </table>
