@@ -31,7 +31,7 @@ Liever meteen aan de slag met de losse sjablonen, zonder StatePort of WSL te ins
 
 StatePort 0.1.0-alpha.28 richt zich op Linux x86-64 en Windows 11 x64 met WSL2 (Windows Subsystem for Linux 2) en Ubuntu 24.04 (met systemd actief). De vier meegeleverde starters werken offline en zonder AI-account.
 Downloadgids en controle van de checksums: https://lennertvhoy.github.io/StatePort-Site/download/
-Opmerking: vervang `RELEASE_DIGEST_PENDING` pas door de echte `SHA256SUMS`-link en releasetag zodra de build gepubliceerd is.
+Opmerking: de lokale `0.1.0-alpha.28`-checksums zijn gecontroleerd (niet ondertekend); vul pas na publicatie de echte GitHub-releasetag en `SHA256SUMS`-link in voordat je plaatst.
 
 Oudere versies (`Layer 9 Preview 1.1`, `Layer 9 Preview 1` en het gesigneerde `0.1.0-alpha.26`) blijven bewaard als archief. Testen op een fysieke Windows 11-pc van 16 GB, overleven van een koude herstart op `0.1.0-alpha.28` en de uiteindelijke aanvaarding staan nog open. Volledig overzicht: https://lennertvhoy.github.io/StatePort-Site/releases/
 
