@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="StatePort architecture direction and 90-day roadmap (Version 1.0): what we are keeping, what we are cutting, late-2026 Windows/WASI/MCP/signing research, and measurable stop conditions.">
+    <meta name="theme-color" content="#0B132B">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="StatePort">
+    <meta property="og:title" content="StatePort Architecture Direction and 90-Day Roadmap (version 1.0) - StatePort">
+    <meta property="og:description" content="What StatePort keeps, cuts, and builds over the next 90 days, backed by internal measurements and late-2026 platform research.">
+    <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html">
+    <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="StatePort running a study sample. Keep your AI work in files you control. Run small apps locally on Linux or Windows 11 with Ubuntu.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-20-2">
+    <title>StatePort Architecture Direction and 90-Day Roadmap (version 1.0) - StatePort</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "StatePort Architecture Direction and 90-Day Roadmap",
+        "description": "What StatePort keeps, cuts, and builds over the next 90 days, backed by internal measurements and late-2026 platform research.",
+        "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html",
+        "author": {"@type": "Person", "name": "Lennert Van Hoyweghen"},
+        "version": "1.0",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+  <body class="article-page paper-has-cover" data-paper="direction-v1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- lvh-ecosystem-bar:start -->
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-inner">
+    <div class="lvh-eco-left">
+      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
+        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
+        <span class="lvh-eco-home-full">lennertvhoy</span>
+        <span class="lvh-eco-home-short">Home</span>
+      </a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a>
+    </div>
+    <ul class="lvh-eco-links">
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a></li>
+    </ul>
+    <details class="lvh-eco-menu">
+      <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
+      <div class="lvh-eco-panel">
+        <div class="lvh-eco-panel-head">
+          <span class="lvh-eco-panel-title">All of lennertvhoy.github.io</span>
+          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
+        </div>
+        <div class="lvh-eco-grid">
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
+        </div>
+        <div class="lvh-eco-shortcuts">
+          <span class="lvh-eco-shortcuts-label">Quick links:</span>
+          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</nav>
+<!-- lvh-ecosystem-bar:end -->
+
+    <header class="site-header site-header--light">
+      <a class="brand" href="../" aria-label="StatePort home">
+        <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="105" height="105">
+        <span>StatePort</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span class="sr-only">Open navigation</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
+      </button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="../catalog/">Catalog</a>
+        <a href="../docs/">Docs</a>
+        <a class="nav-download" href="../download/">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="paper-print-cover" aria-hidden="true">
+        <div class="paper-cover-top">
+          <div class="paper-cover-brand">
+            <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="44" height="44">
+            <span>StatePort Papers</span>
+          </div>
+          <span class="paper-cover-edition">Version 1.0 · Direction &amp; roadmap</span>
+        </div>
+        <div class="paper-cover-main">
+          <div class="paper-cover-badges">
+            <span class="paper-status-badge paper-status-badge--preview">Direction paper</span>
+            <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
+          </div>
+          <p class="paper-cover-kicker">StatePort direction and roadmap</p>
+          <h2 class="paper-cover-title">StatePort Architecture Direction and 90-Day Roadmap</h2>
+          <p class="paper-cover-subtitle">What we are keeping, what we are cutting, and how StatePort stays light, honest, and maintainable on ordinary laptops.</p>
+          <div class="paper-cover-notice">
+            <p><strong>Published baseline (21 December 2026).</strong> StatePort <code>v0.1.0-alpha.29</code> is an unsigned early-alpha prerelease verified by SHA-256 checksums only. Planned roadmap items do not guarantee future release dates.</p>
+            <p>No hardware minimum is measured. Physical 16 GB Windows 11 testing, cold reboot survival, independent security review, and hands-on user testing remain open.</p>
+          </div>
+        </div>
+        <dl class="paper-cover-meta">
+          <div>
+            <dt>Author</dt>
+            <dd>Lennert Van Hoyweghen</dd>
+          </div>
+          <div>
+            <dt>Published</dt>
+            <dd>21 December 2026</dd>
+          </div>
+          <div>
+            <dt>Format editions</dt>
+            <dd>HTML, Markdown (.md), and PDF (.pdf)</dd>
+          </div>
+          <div>
+            <dt>Scope</dt>
+            <dd>Architecture cuts, late-2026 research, 90-day plan</dd>
+          </div>
+          <div class="paper-cover-meta-wide">
+            <dt>Canonical URL</dt>
+            <dd>https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="article-hero" aria-labelledby="paper-title">
+        <div class="article-hero-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Papers</a></li><li><span aria-current="page">Direction and roadmap 1.0</span></li></ol></nav>
+          <p class="document-kicker">Direction paper · Version 1.0 · Published 21 December 2026</p>
+          <h1 id="paper-title">StatePort Architecture Direction and 90-Day Roadmap</h1>
+          <p>What we are keeping, what we are cutting, and how StatePort stays light, honest, and maintainable on ordinary laptops.</p>
+          <p class="paper-hero-meta">About 12 minutes · Late-2026 research · <a href="./">Papers index</a></p>
+        </div>
+      </section>
+
+      <div class="article-shell">
+        <aside class="doc-sidebar doc-sidebar--wide-only" aria-label="Paper navigation">
+          <h2>Direction paper</h2>
+          <nav>
+            <a href="./stateport-direction-and-roadmap-v1.0.html" aria-current="page">HTML edition</a>
+            <a href="./stateport-direction-and-roadmap-v1.0.md" download>Markdown (.md)</a>
+            <a href="./stateport-direction-and-roadmap-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
+            <a href="./stateport-local-implementation-v1.0.html">Local execution v1.0</a>
+            <a href="./stateware-whitepaper-public-v2.0.html">Stateware paper v2.0</a>
+            <a href="./">Papers index</a>
+            <a href="../docs/">Documentation</a>
+            <a href="../download/">Download</a>
+            <a href="../releases/">Release status</a>
+          </nav>
+        </aside>
+
+        <article class="prose paper-prose" data-no-toc>
+          <div class="paper-formats" role="group" aria-label="Paper formats">
+            <a class="paper-format-link" href="stateport-direction-and-roadmap-v1.0.html" aria-current="page">HTML</a>
+            <a class="paper-format-link" href="stateport-direction-and-roadmap-v1.0.md" download>Markdown (.md)</a>
+            <a class="paper-format-link" href="stateport-direction-and-roadmap-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
+          </div>
+
+          <details class="paper-toc paper-toc--columns" open>
+            <summary>In this paper</summary>
+            <ol>
+              <li><a href="#why-this-paper">Why this paper exists</a></li>
+              <li><a href="#wedge-and-cuts">One product wedge and what we are cutting</a></li>
+              <li><a href="#verification-first">Verification-first UX instead of extra AI advice</a></li>
+              <li><a href="#windows-tax">Windows laptops and the virtualization tax</a></li>
+              <li><a href="#wasi">Why WebAssembly (WASI 0.3) is not replacing Python today</a></li>
+              <li><a href="#installs-signing-code">Faster installs, keyless signing, and modular code</a></li>
+              <li><a href="#sandboxing-backups">Honest sandboxing, backups, and threat model</a></li>
+              <li><a href="#approvals-sqlite-mcp">Risk-tiered approvals, rebuildable SQLite, and stateless MCP</a></li>
+              <li><a href="#roadmap">Concrete 90-day roadmap and stop conditions</a></li>
+              <li><a href="#sources">Sources and verification notes</a></li>
+            </ol>
+          </details>
+
+          <p class="notice"><strong>Early-alpha boundary.</strong> This roadmap does not mark <code>v0.1.0-alpha.29</code> as finished or qualified. It is an unsigned early-alpha prerelease for testing with non-critical data. Windows 11 support currently requires WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and <code>systemd</code> (the Linux service manager). Standalone plain-file templates (<code>ProjectState_Template</code> and <code>StudyState_Template</code>) run with Git and a text editor alone, without WSL or any StatePort runtime.</p>
+
+          <h2 id="why-this-paper">1. Why this paper exists</h2>
+          <p>StatePort is an open-source, local-first browser application (<code>AGPL-3.0-or-later</code> code, <code>CC BY 4.0</code> documentation) that runs small, file-backed starter apps on your own computer. The goal is simple: keep AI-assisted work in plain files you can inspect, diff, back up, and move instead of burying it inside chat threads.</p>
+          <p>By December 2026, the codebase and idea backlog had grown wide enough to need a clear cut. Alongside a working unified prerelease (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.29" target="_blank" rel="noopener"><code>v0.1.0-alpha.29</code><span class="sr-only"> (opens in a new tab)</span></a>, unsigned, verified by SHA-256 checksums only), the project carried dozens of internal Python packages, overlapping design ideas (starter runner, coding workbench, container host, multi-instance personal control plane), and zero completed blind user tests or physical 16 GB Windows 11 laptop runs.</p>
+          <p>This paper locks down one coherent direction for the next 90 days. It separates verified facts from proposals, names what will be cut or frozen, summarizes late-2026 platform research, and sets measurable stop conditions so the project optimizes for real daily use instead of feature count.</p>
+
+          
+          <p class="notice notice--quiet"><strong>Update (21 December 2026, <code>v0.1.0-alpha.29</code>):</strong> Prebuilt <code>apps/web/dist</code> (zero Node.js/npm on install, verified in 2 seconds at 117.0 MiB idle), the keyless GitHub Actions workflow (<code>actions/attest@v4</code> + Cosign v3), atomic <code>stateport rollback</code>, the built-in cockpit interface&rsquo;s &ldquo;Show AI note&rdquo; disclosure and <code>SandboxBadge</code>, optional <code>age</code> / OS keyring helpers, the stateless MCP <code>2026-07-28</code> <code>stdio</code> adapter, <code>risk_tiers.py</code>, <code>.wslconfig</code> <code>memory=4GB</code> + <code>swap=2GB</code> guidance, and <code>docs/USER_TEST_PROTOCOL_ALPHA29.md</code> have now shipped in <code>v0.1.0-alpha.29</code> (unsigned prerelease). Note: <code>sensitive-data-gateway</code> was kept intact because <code>materialize_public_snapshot.py</code> uses it during release auditing.</p>
+          <h2 id="wedge-and-cuts">2. One product wedge and what we are cutting</h2>
+          <p>StatePort cannot out-build full integrated development environments, raw command-line coding agents, or cloud-hosted multi-agent platforms as a solo-maintained project. Its sharpest job-to-be-done is narrower: <strong>plain-file local starter apps with deterministic checks, diff-reviewed writes, rebuildable receipts, and reliable recovery, usable offline on ordinary laptops without a cloud account.</strong></p>
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Component decisions">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Component or idea</th>
+                  <th scope="col">Decision</th>
+                  <th scope="col">Plain reason</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Component">Built-in native runtime (<code>web</code>, <code>api</code>, <code>worker</code>) and cockpit interface</td>
+                  <td data-label="Decision"><strong>Keep (sole default)</strong></td>
+                  <td data-label="Reason">Measured at 120.8 to 117.0 MiB idle memory and 6 tasks on Linux x86-64.</td>
+                </tr>
+                <tr>
+                  <td data-label="Component">Standalone <code>ProjectState_Template</code> and <code>StudyState_Template</code></td>
+                  <td data-label="Decision"><strong>Keep (zero-WSL option)</strong></td>
+                  <td data-label="Reason">Serve readers who want plain files with Git alone on Windows, macOS, or Linux.</td>
+                </tr>
+                <tr>
+                  <td data-label="Component"><code>StatePort-Catalog</code> (<code>v1.0.0</code>, 4 account-free starters)</td>
+                  <td data-label="Decision"><strong>Keep (data-only)</strong></td>
+                  <td data-label="Reason">Validation never executes starter code; archives stay pinned by checksum.</td>
+                </tr>
+                <tr>
+                  <td data-label="Component">Full-stack 7-image rootless Podman/Quadlet edition</td>
+                  <td data-label="Decision"><strong>Retire for new releases</strong></td>
+                  <td data-label="Reason">Uses roughly 10x more idle memory in WSL2 (1.26 to 3.08 GiB working set, 1.9 GB pull) and splits testing, docs, and signing. Rootless Podman stays strictly as an optional per-job worker backend that exits when finished. Historical Alpha.26 stays archived.</td>
+                </tr>
+                <tr>
+                  <td data-label="Component">Multi-instance personal control plane (&ldquo;organism&rdquo; proposal)</td>
+                  <td data-label="Decision"><strong>Freeze / externalize</strong></td>
+                  <td data-label="Reason">External schedulers and messaging assistants already evolve outside StatePort. StatePort should be a clean local component called over a small interface, not an operating system.</td>
+                </tr>
+                <tr>
+                  <td data-label="Component">Disabled preview gateway, unwired mock secret store, unused intermediate representation modules</td>
+                  <td data-label="Decision"><strong>Retire or archive</strong></td>
+                  <td data-label="Reason">Dead or mock code increases audit surface and misleads readers. Real credential storage will use native operating system keyrings directly when built.</td>
+                </tr>
+                <tr>
+                  <td data-label="Component">Benchmark suites and separate messaging adapter</td>
+                  <td data-label="Decision"><strong>Decouple from core install</strong></td>
+                  <td data-label="Reason">Optional development or evaluation tools should not bloat end-user installs.</td>
+                </tr>
+                <tr>
+                  <td data-label="Component">Automatic swapping across multiple provider accounts</td>
+                  <td data-label="Decision"><strong>Reject</strong></td>
+                  <td data-label="Reason">Conflicts with the project&rsquo;s single-account policy and complicates quota honesty.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="verification-first">3. Verification-first UX instead of extra AI advice</h2>
+          <p>One of our most useful empirical findings came from internal testing on 20 December 2026:</p>
+          <ul>
+            <li>Across <strong>240 scored test-design assignments</strong> (1,440 generated files), valid test sets caught <strong>265 of 288 faults (92.0%) without generated advice</strong> versus <strong>245 of 288 faults (85.1%) with generated advice</strong> (a drop of 6.94 percentage points, two-sided Fisher&rsquo;s exact <code>p = 0.0125</code>).</li>
+            <li>Across <strong>72 scored coding assignments</strong>, StatePort tied a plain command-line coding tool (<strong>18/18</strong> versus <strong>18/18</strong>), while an earlier frozen preview scored <strong>15/18</strong> and text instructions alone scored <strong>14/18</strong>.</li>
+          </ul>
+          <p>External research from 2025 and 2026 points in the same direction:</p>
+          <ul>
+            <li><strong>Bu&ccedil;inca, Malaya, and Gajos (CSCW 2021, N=199)</strong> showed that standard AI explanations failed to stop overreliance, while <strong>cognitive forcing functions</strong> reduced acceptance of wrong AI suggestions. Crucially, participants gave the <em>lowest</em> satisfaction ratings to the interfaces that made them most accurate, so usability tests must measure <strong>planted-error catch rate</strong>, not subjective preference alone.</li>
+            <li><strong>de Jong et al. (CSCW 2025, N=264 and N=210)</strong> found that <strong>partial explanations</strong> reduced overreliance on incorrect AI suggestions compared to no explanation, offering a lighter middle ground.</li>
+            <li><strong>Bastani et al. (Wharton / PNAS)</strong> showed that unrestricted generative AI boosted immediate math practice performance by roughly 48 percent, yet <strong>reduced later unassisted exam scores by 17 percent</strong>; structured guardrails mitigated that drop.</li>
+            <li><strong>Lee et al. (Microsoft Research and Carnegie Mellon University, CHI 2025)</strong> surveyed 319 knowledge workers across nearly 1,000 AI use cases and found that higher confidence in AI output correlated with <strong>lower critical thinking and lower cognitive effort</strong>.</li>
+            <li><strong>METR (Model Evaluation and Threat Research)</strong> found in a mid-2025 randomized controlled trial that experienced open-source developers working on familiar repositories were <strong>19 percent slower</strong> with early-2025 AI tools while believing they were roughly 20 percent faster. In a <strong>February 2026 update</strong>, METR cautioned that the 2025 slowdown likely no longer reflects newer tools (selection bias and concurrent multi-agent use prevented a clean quantitative estimate, and a net speedup is now likely). The durable takeaway is not that AI slows everyone down, but that <strong>perceived speed and measured correctness diverge sharply</strong>.</li>
+          </ul>
+          <p><strong>Design decision:</strong> StatePort will treat extra AI-generated advice prose as <strong>off by default</strong>. Screens will lead with concrete diffs, deterministic check results, failing assertions, receipt records, and explicit constraints. Optional narrative advice stays opt-in and visually marked as unverified text.</p>
+
+          <h2 id="windows-tax">4. Windows laptops and the virtualization tax</h2>
+          <p>On Linux x86-64, StatePort&rsquo;s native runtime uses about 121 to 123 MiB of idle memory. Inside a Windows 11 virtual machine running WSL2 with Ubuntu 24.04, StatePort&rsquo;s own four service processes used 148 MiB proportional memory, yet the WSL2 hypervisor process (<code>vmmemWSL</code>) held roughly <strong>2,165 MiB</strong> inside that 6 GiB guest VM. That is roughly a 15x virtualization overhead just to run a small local web app.</p>
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Windows runtime options">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  <th scope="col">WSL2 needed?</th>
+                  <th scope="col">Late-2026 assessment</th>
+                  <th scope="col">Decision</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Option"><strong>WSL2 Ubuntu 24.04 + tuned <code>.wslconfig</code></strong></td>
+                  <td data-label="WSL2">Yes</td>
+                  <td data-label="Assessment">Works today with double-click launchers and no Windows admin rights for the native runtime. Put <code>memory=2GB</code> to <code>4GB</code> and <code>swap=2GB</code> (never <code>swap=0</code>, which risks OOM kills) under <code>[wsl2]</code>, and put <code>autoMemoryReclaim=gradual</code> (or <code>dropCache</code> for faster idle reclaim) plus <code>sparseVhd=true</code> under <code>[experimental]</code> (placing <code>autoMemoryReclaim</code> under <code>[wsl2]</code> emits an <code>Unknown key</code> warning, per <code>microsoft/WSL</code> <code>#10759</code>/<code>#10487</code>).</td>
+                  <td data-label="Decision"><strong>Keep now (primary Windows path)</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Option"><strong>Standalone plain-file templates</strong></td>
+                  <td data-label="WSL2">No</td>
+                  <td data-label="Assessment">Zero runtime, zero virtualization overhead. Uses Git and any editor.</td>
+                  <td data-label="Decision"><strong>Keep now (zero-WSL path)</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Option"><strong>Microsoft Execution Containers (MXC)</strong></td>
+                  <td data-label="WSL2">No (Win 11 24H2/25H2)</td>
+                  <td data-label="Assessment">Open-sourced (MIT) by Microsoft and generally available on <strong>7 October 2026</strong>. Provides AppContainer-style process isolation on Windows 11 Home and Pro without WSL2. However, official SDKs cover .NET, TypeScript, and Rust (no first-party Python SDK yet), and late-2026 public OpenAI Codex issue reports (<code>#64276</code>, <code>#56910</code>, <code>#55046</code>, <code>#58539</code>, <code>#52908</code>) document AppContainer ACE denials, <code>STATUS_DLL_INIT_FAILED</code>, orphaned named-object leaks, <code>bfs.sys</code> paged-pool RAM leaks, and stale network-drive failures.</td>
+                  <td data-label="Decision"><strong>2-day spike in Phase 3</strong> (read-only starter checks via <code>wxc-exec.exe</code> once upstream fixes land)</td>
+                </tr>
+                <tr>
+                  <td data-label="Option"><strong>Hand-rolled Win32 Job Objects / Restricted Tokens / NTFS ACLs</strong></td>
+                  <td data-label="WSL2">No</td>
+                  <td data-label="Assessment">High solo-maintainer complexity; even larger agent tools hit disk-storm ACL loops before moving toward MXC.</td>
+                  <td data-label="Decision"><strong>Reject</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Option"><strong>Remote Linux host browser client</strong></td>
+                  <td data-label="WSL2">No</td>
+                  <td data-label="Assessment">Browser on Windows/macOS connects over SSH or a private network (for example Tailscale) to an existing Linux box.</td>
+                  <td data-label="Decision"><strong>Keep as future option</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Option"><strong>Alpine Linux inside WSL2</strong></td>
+                  <td data-label="WSL2">Yes</td>
+                  <td data-label="Assessment">Smaller idle guest, but <code>musl</code> breaks some prebuilt Python and Node binary packages for modest savings once <code>autoMemoryReclaim</code> is enabled.</td>
+                  <td data-label="Decision"><strong>Reject</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="wasi">5. Why WebAssembly (WASI 0.3) is not replacing Python today</h2>
+          <p>WASI (WebAssembly System Interface) <code>0.3.0</code> shipped on <strong>11 June 2026</strong> with native asynchronous I/O (<code>stream&lt;T&gt;</code> and <code>future&lt;T&gt;</code>) and runtime support in Wasmtime <code>v46</code> and later. In theory, running starter checks inside WebAssembly gives capability-based sandboxing without Linux namespaces or WSL2.</p>
+          <p>In practice, Python components built with <code>componentize-py</code> bundle an interpreter inside each component (commonly <strong>30 MB or more</strong> per module), require strict build-time import resolution, need runtime memory limits raised above default pooling allocations, and demand tight version alignment between guest bindings and host runtimes.</p>
+          <p><strong>Decision:</strong> Keep native Python on Linux/WSL2 today. Revisit WebAssembly only for small, pure-logic starter validators written in languages that compile to compact components, not as a wholesale replacement for Python starter scripts.</p>
+
+          <h2 id="installs-signing-code">6. Faster installs, keyless signing, and modular code</h2>
+          <p>Three straightforward engineering changes remove more friction than any new feature:</p>
+          <ol>
+            <li><strong>Prebuilt web assets inside the release artifact (zero Node.js on install).</strong> Currently the installer runs <code>npm ci</code> and a Vite build on the user&rsquo;s machine. Shipping the compiled static frontend (<code>apps/web/dist</code>, about 2.65 MB uncompressed and under 1 MB compressed) directly inside the release zip and Python zipapp removes Node.js, npm, hundreds of transitive JavaScript packages, and client-side npm supply-chain exposure (highlighted by the March 2026 Axios npm compromise) from end-user installs. Datasette, Open WebUI, and Home Assistant (<code>home-assistant-frontend</code> wheels) follow this pattern. In CI, keep <code>npm ci</code> with a release-age cooldown (<code>min-release-age=7</code> on npm <code>v11.10+</code>).</li>
+            <li><strong>Keyless public signing and provenance.</strong> <code>v0.1.0-alpha.29</code> shipped unsigned with SHA-256 checksums only because earlier manual private-key signing did not scale reliably across releases. Sigstore <strong>Rekor v2</strong> (generally available October 2025, tile-backed transparency log) and <strong>Cosign v3</strong> unified signing into a single <code>.sigstore.json</code> bundle, and <strong>GitHub Artifact Attestations</strong> (<code>actions/attest@v4</code>, which supersedes <code>actions/attest-build-provenance</code>) are <strong>free for all public repositories</strong> (private repositories require GitHub Enterprise Cloud). Building releases in a public GitHub Actions workflow gives verifiable SLSA (Supply-chain Levels for Software Artifacts) provenance without managing long-lived private keys.</li>
+            <li><strong>Incremental modular-monolith consolidation.</strong> Maintaining 44 separate internal Python packages fragments a single-user local app. Over Phase 3, StatePort will consolidate toward 6 to 8 clear internal domains (core, runtime, approvals, catalog, providers, backup, API, CLI) enforced by import-boundary tests, following the modular-monolith approach proven by Datasette and Home Assistant. No big-bang rewrite is planned.</li>
+          </ol>
+
+          <h2 id="sandboxing-backups">7. Honest sandboxing, backups, and threat model</h2>
+          <ul>
+            <li><strong>External coding CLIs and sandbox limits.</strong> On Linux and WSL2, <code>bubblewrap</code> isolates mount and user namespaces while <strong>Landlock</strong> (filesystem rules since kernel 5.13, TCP port bind/connect rules since ABI v4 / kernel 6.7) adds defense in depth. Landlock is port-based only and cannot restrict traffic by hostname or IP address without a proxy. Crucially, default workspace-write modes in external coding tools (such as OpenAI Codex CLI or Claude Code) restrict writes more tightly than reads: files under a user&rsquo;s home directory may still be readable unless wrapped in an outer namespace or ephemeral container. StatePort will display <strong>honest per-provider capability labels</strong> instead of implying uniform isolation.</li>
+            <li><strong>Same-user threat boundary.</strong> Plaintext <code>0600</code> local backups and keyless receipts protect against crashes, accidental edits, and mistaken agent proposals. They do <strong>not</strong> defend against a malicious process running as the same operating-system user.</li>
+            <li><strong>Planned encryption and keyring support.</strong> Phase 3 adds optional <code>age</code> passphrase- or key-encrypted backup exports, documentation for <code>restic</code>/<code>borg</code> offsite encrypted backups, and native operating-system keyring integration (Secret Service on Linux, Windows Credential Manager on Windows) via Python&rsquo;s <code>keyring</code> package to replace the unwired mock secret store.</li>
+          </ul>
+
+          <h2 id="approvals-sqlite-mcp">8. Risk-tiered approvals, rebuildable SQLite, and stateless MCP</h2>
+          <ul>
+            <li><strong>Preventing approval fatigue.</strong> Forcing a person to approve dozens of harmless actions trains rubber-stamping, which weakens real safety. StatePort will move to three explicit risk tiers with <strong>no invented daily count caps</strong>: Tier 0 (autonomous read-only checks, linting, search, status), Tier 1 (bounded reversible workspace edits grouped into one reviewable diff bundle), and Tier 2 (explicit human approval for destructive deletes, cross-instance restore/overwrite, external network sends, permission/auth changes, and upgrades). A two-failure circuit breaker halts repeated identical retries, and interrupted external actions record an explicit reconciliation state in a durable outbox.</li>
+            <li><strong>Plain files canonical, SQLite strictly rebuildable.</strong> User work lives in plain files (<code>state/data.json</code>, Markdown, YAML). SQLite in WAL (Write-Ahead Logging) mode serves solely as a rebuildable derived index, receipt cache, and outbox. Deleting the SQLite file and restarting must never lose user state. Users should never sync live SQLite WAL files inside tools like Syncthing or cloud drives.</li>
+            <li><strong>Transfer, not custom CRDTs.</strong> StatePort will not build custom CRDTs (Conflict-Free Replicated Data Types) or multi-device sync engines. Use Git or Jujutsu (<code>jj</code>) for version history and Syncthing or encrypted archive exports for multi-device plain files. StatePort&rsquo;s bounded, version-pinned <code>state/data.json</code> transfer (up to 1 MiB) remains strictly for local moves into fresh same-version starter copies, hardened with temp-file writes, <code>fsync</code>, atomic rename, and idempotency keys.</li>
+            <li><strong>Stateless MCP boundary instead of becoming an OS.</strong> Rather than growing into a personal operating system, StatePort will expose a narrow local interface aligned with the <strong>28 July 2026 Model Context Protocol (MCP) specification</strong> (stateless core without legacy <code>Mcp-Session-Id</code> handshakes, per-request <code>_meta</code> metadata, <code>stdio</code> as Tier 1 for local tools, Streamable HTTP with OAuth 2.1, RFC 9728, and RFC 8707 for optional remote access, and Tasks as an optional extension).</li>
+          </ul>
+
+          <h2 id="roadmap">9. Concrete 90-day roadmap and stop conditions</h2>
+          <p>Total planned solo effort: roughly <strong>110 to 140 engineering hours</strong> across three phases.</p>
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="90-day roadmap table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Phase</th>
+                  <th scope="col">Window</th>
+                  <th scope="col">Hours</th>
+                  <th scope="col">Key deliverables</th>
+                  <th scope="col">Measurable outcome</th>
+                  <th scope="col">Stop or pivot condition</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Phase"><strong>Phase 1: De-friction and trust</strong></td>
+                  <td data-label="Window">Weeks 1 to 2</td>
+                  <td data-label="Hours">25 to 35 h</td>
+                  <td data-label="Deliverables">Prebuilt <code>apps/web/dist</code> in release archives (zero Node.js/npm on install, CI <code>min-release-age=7</code>); public GitHub Actions keyless provenance (<code>actions/attest@v4</code> + Cosign v3 <code>.sigstore.json</code> + <code>SHA256SUMS</code>); tuned <code>.wslconfig</code> guidance; retire zero-import stubs and freeze the multi-instance control plane proposal</td>
+                  <td data-label="Outcome">Clean install finishes in under 60 seconds on Linux and WSL2 without Node.js/npm, verified by keyless attestation</td>
+                  <td data-label="Stop condition">If prebuilt static packaging fails reproducible build checks twice, pause new features until resolved</td>
+                </tr>
+                <tr>
+                  <td data-label="Phase"><strong>Phase 2: Real hardware and real users</strong></td>
+                  <td data-label="Window">Weeks 3 to 6</td>
+                  <td data-label="Hours">40 to 50 h</td>
+                  <td data-label="Deliverables">Physical 16 GB Windows 11 PC test and unattended cold reboot; iterative rounds of 5 blind 1-hour human test sessions (install, checksum, read check, diff approval with <strong>1 planted subtle error</strong>, restore/transfer); screen-reader and touch checks; fix top 5 UX blockers (run pagination, missing reject route, remaining timestamp fallbacks); AI advice prose default-off; 3-tier approvals, rollback UI, atomic transfer hardening</td>
+                  <td data-label="Outcome">At least 5 blind or external users complete the 5-task protocol unassisted with at most 1 blocker and zero silent data loss on a physical 16 GB Windows 11 PC</td>
+                  <td data-label="Stop condition">If 3 or more of 5 blind users cannot explain StatePort&rsquo;s value over plain Git and templates, narrow strictly to plain-file starters plus a lightweight viewer</td>
+                </tr>
+                <tr>
+                  <td data-label="Phase"><strong>Phase 3: Durability, MCP, and MXC spike</strong></td>
+                  <td data-label="Window">Weeks 7 to 12</td>
+                  <td data-label="Hours">45 to 55 h</td>
+                  <td data-label="Deliverables">Optional <code>age</code> encrypted backup export and OS keyring integration; stateless MCP (2026-07-28 spec) <code>stdio</code> adapter; incremental consolidation of 44 internal packages toward 6 to 8 domains; honest provider sandbox badges; time-boxed 2-day <code>microsoft/mxc</code> (<code>wxc-exec.exe</code>) Windows 11 24H2/25H2 read-only starter spike</td>
+                  <td data-label="Outcome">At least 10 weekly ordinary-laptop users, zero unrecoverable data loss, and published peer or independent security review notes</td>
+                  <td data-label="Stop condition">If recurring active users remain below 5 after Phase 3, freeze runtime expansion and maintain standalone templates and documentation only</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Three concrete ways to help test or contribute</h3>
+          <ol>
+            <li><strong>Physical 16 GB Windows 11 test report:</strong> Run <code>v0.1.0-alpha.29</code> inside WSL2 Ubuntu 24.04 on real hardware, measure memory before and after <code>.wslconfig</code> tuning, test a full reboot, and post an issue on <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site Issues<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+            <li><strong>Prebuilt bundle verification:</strong> Once Phase 1 ships prebuilt web assets, verify that a fresh Linux or WSL2 install works without Node.js or npm installed and matches published provenance attestations.</li>
+            <li><strong>Accessibility and cold-reader pass:</strong> Walk through one starter app with keyboard only or a screen reader and file concrete friction points.</li>
+          </ol>
+
+          <h2 id="sources">10. Sources and verification notes</h2>
+          <ul>
+            <li><strong>Internal evidence (December 2026):</strong> StatePort <code>v0.1.0-alpha.29</code> release artifacts and fresh Linux install measurement (117.0 MiB idle, 6 tasks, 1.05 CPU s); historical December 2026 Windows 11 Pro 25H2 KVM guest measurements (148 MiB PSS inside Ubuntu, roughly 2,165 MiB <code>vmmemWSL</code>); 240-assignment test-design study (265/288 without advice vs 245/288 with advice); 72-assignment coding study (18/18 plain CLI vs 18/18 generated app vs 15/18 frozen preview vs 14/18 text alone). See the <a href="../releases/">release status page</a> and <a href="stateport-local-implementation-v1.0.html">practical companion paper</a>.</li>
+            <li><strong>Microsoft Execution Containers (MXC):</strong> <code>github.com/microsoft/mxc</code> (MIT, GA 7 October 2026, Windows 11 24H2/25H2) and public late-2026 OpenAI Codex issue reports (<code>#64276</code>, <code>#56910</code>, <code>#55046</code>, <code>#58539</code>, <code>#52908</code>, <code>#59163</code>, <code>#67097</code>).</li>
+            <li><strong>WASI 0.3.0:</strong> Released 11 June 2026 (<code>wasi.dev</code>), supported in Wasmtime v46+; <code>componentize-py</code> interpreter bundling and pooling-allocator constraints.</li>
+            <li><strong>Model Context Protocol (MCP):</strong> 28 July 2026 specification update (<code>modelcontextprotocol.io</code>), removing <code>Mcp-Session-Id</code> handshakes in favor of a stateless core, Streamable HTTP, OAuth 2.1 with RFC 9728 and RFC 8707, and Tasks as an official extension.</li>
+            <li><strong>Sigstore and GitHub Artifact Attestations:</strong> Rekor v2 GA (October 2025, <code>Tessera</code> tile-backed log), Cosign v3 unified <code>.sigstore.json</code> bundles, and GitHub Artifact Attestations documentation (free on public repositories; GitHub Enterprise Cloud required for private repositories).</li>
+            <li><strong>WSL2 configuration:</strong> Microsoft Learn <code>.wslconfig</code> reference (<code>autoMemoryReclaim</code>: <code>disabled</code>, <code>gradual</code>, <code>dropCache</code>; <code>sparseVhd=true</code>).</li>
+            <li><strong>Linux sandboxing:</strong> <code>bubblewrap</code> unprivileged namespaces and Linux Landlock LSM (filesystem rules since Linux 5.13; TCP port restrictions since ABI v4 / Linux 6.7).</li>
+            <li><strong>Empirical AI studies:</strong> Bu&ccedil;inca, Malaya, and Gajos (CSCW 2021, N=199, cognitive forcing functions); de Jong et al. (CSCW 2025, N=264 and N=210, partial explanations); Bastani et al., <em>Generative AI Can Harm Learning</em> (Wharton / PNAS); Lee et al., <em>The Impact of Generative AI on Critical Thinking</em> (Microsoft Research / CMU, CHI 2025); METR mid-2025 developer productivity RCT and February 2026 methodological update (<code>metr.org</code>).</li>
+            <li><strong>Supply-chain security:</strong> March 2026 Axios npm compromise (<code>1.14.1</code> and <code>0.30.4</code> injected <code>plain-crypto-js</code>) and npm <code>v11.10+</code> <code>min-release-age</code> cooldown setting; <code>actions/attest@v4</code> superseding <code>actions/attest-build-provenance</code>.</li>
+          </ul>
+
+          <div class="paper-citation" aria-label="Suggested citation">
+            <p><strong>Suggested plain-text citation</strong></p>
+            <p>Van Hoyweghen, Lennert (2026). StatePort Architecture Direction and 90-Day Roadmap (Version 1.0, 21 December 2026). StatePort Papers. https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html</p>
+          </div>
+
+          <aside class="paper-afterword" aria-label="Related reading">
+            <h2>Continue reading</h2>
+            <div class="paper-crosslinks">
+              <a href="stateport-local-implementation-v1.0.html"><strong>Local execution v1.0</strong><span>Practical mapping from Stateware design to unified StatePort v0.1.0-alpha.29 and historical test evidence.</span></a>
+              <a href="stateware-whitepaper-public-v2.0.html"><strong>Stateware paper v2.0</strong><span>The preserved historical edition with 9 diagrams and a 6-minute audio companion.</span></a>
+              <a href="../docs/security-and-privacy.html"><strong>Security and privacy</strong><span>Local boundaries, sandbox rules, and when data leaves your machine.</span></a>
+              <a href="../releases/"><strong>Release status</strong><span>Current status and measured verification limits for published builds.</span></a>
+            </div>
+          </aside>
+        </article>
+      </div>
+    </main>
+
+    <!-- lvh-ecosystem-footer:start -->
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-footer-inner">
+    <div class="lvh-eco-footer-head">
+      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
+      <div class="lvh-eco-footer-quick">
+        <a href="https://lennertvhoy.github.io/">Home</a>
+        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
+        <a href="https://github.com/lennertvhoy">GitHub</a>
+      </div>
+    </div>
+    <div class="lvh-eco-footer-grid">
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
+    </div>
+  </div>
+</section>
+<!-- lvh-ecosystem-footer:end -->
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-mark">
+          <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="85" height="85">
+          <p><strong>StatePort</strong>AI-assisted work, saved in files on your computer.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../docs/">Docs</a>
+          <a href="../releases/">Release status</a>
+        </nav>
+        <p class="footer-meta"><span data-current-year></span> StatePort. Your work, on your machine.</p>
+      </div>
+    </footer>
+    <script src="../assets/site.js?v=2026-09-10-1"></script>
+  </body>
+</html>
