@@ -4,42 +4,42 @@ profile: core
 project:
   outcome_ref: "PROJECT.md#outcome"
 current_slice:
-  id: unified-alpha38-site-001
-  objective: "Present StatePort as one unified open-source product on unsigned prerelease v0.1.0-alpha.38 across Linux x86-64, Windows 11 x64 + WSL2 Ubuntu 24.04, Git source bundle, and optional container/Quadlet route, adding Layer 8.5 check-diff regression comparison (stateport check-diff, clean-room 4/6 restore replay, /v1/layer85 endpoints, ProposalReview hidden-regression warnings), runtime claim_verify.py wiring (outside_observed_channel honesty), complete candidate manifests independent of 256 KiB diff preview truncation, file_change_writer.py StaleBaseError and --journal/reconcile recovery states, kernel_probe.py enforcementLayers, and cli_harness_sandbox.py ll_status_file, alongside 10 bundled offline starters from StatePort-Catalog (4bd149e), live Composer model/reasoning/Auto switcher across 6 coding CLIs, agy read-only chat fix, allowlisted egress, Landlock/seccomp sandbox controls, secret masking, edit-mode workspaceDiff proposals, and backed-up app removal, while preserving immutable historical Alpha.16, Alpha.26, and Layer 9 Preview 1/1.1 archives and stating open verification gaps honestly."
+  id: unified-alpha39-site-001
+  objective: "Present StatePort as one unified open-source product on unsigned prerelease v0.1.0-alpha.39 across Linux x86-64, Windows 11 x64 + WSL2 Ubuntu 24.04, Git source bundle, and optional container/Quadlet route, adding Layer 8.5 check-diff regression comparison (stateport check-diff, clean-room 4/6 restore replay, /v1/layer85 endpoints, ProposalReview hidden-regression warnings), runtime claim_verify.py wiring (outside_observed_channel honesty), complete candidate manifests independent of 256 KiB diff preview truncation, file_change_writer.py StaleBaseError and --journal/reconcile recovery states, kernel_probe.py enforcementLayers, and cli_harness_sandbox.py ll_status_file, alongside 10 bundled offline starters from StatePort-Catalog (4bd149e), live Composer model/reasoning/Auto switcher across 6 coding CLIs, agy read-only chat fix, allowlisted egress, Landlock/seccomp sandbox controls, secret masking, edit-mode workspaceDiff proposals, and backed-up app removal, while preserving immutable historical Alpha.16, Alpha.26, and Layer 9 Preview 1/1.1 archives and stating open verification gaps honestly."
   status: implemented
   # Human-owned. Agents may report results but may not weaken these criteria.
   acceptance:
-    - "Homepage, download, releases, catalog, docs, README, PROJECT, and STATE describe one StatePort product on unsigned prerelease v0.1.0-alpha.38 with direct GitHub Release links and checksum verification instructions."
-    - "No fabricated signatures, hashes, sizes, hardware minimums, or physical Windows test claims exist; v0.1.0-alpha.38 is clearly labeled unsigned (SHA-256 verifies integrity only, not publisher identity)."
+    - "Homepage, download, releases, catalog, docs, README, PROJECT, and STATE describe one StatePort product on unsigned prerelease v0.1.0-alpha.39 with direct GitHub Release links and checksum verification instructions."
+    - "No fabricated signatures, hashes, sizes, hardware minimums, or physical Windows test claims exist; v0.1.0-alpha.39 is clearly labeled unsigned (SHA-256 verifies integrity only, not publisher identity)."
     - "All immutable historical archives under download/0.1.0-alpha.* (including 0.1.0-alpha.16 and 0.1.0-alpha.26), download/*-manifests/, and download/install.sh remain untouched."
-    - "Public pages honestly state that compare --fail-on-regression exits 0 on UNKNOWN verdicts, uninstrumented CLIs emit no structured byte-range read spans (outside_observed_channel), same-UID compromise, kernel patch lag (CVE-2026-145930 fixed in 7.3.9/6.18.68), per-conversation turn snapshots, held-out A-E multi-repository benchmarks, 5-maintainer Day 14 pilot, physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.38, hardware minimums, blind 5-user test, independent security review, and remote Linux host browser client remain open or unbuilt."
+    - "Public pages honestly state that compare --fail-on-regression exits 0 on UNKNOWN verdicts, uninstrumented CLIs emit no structured byte-range read spans (outside_observed_channel), same-UID compromise, kernel patch lag (CVE-2026-145930 fixed in 7.3.9/6.18.68), per-conversation turn snapshots, held-out A-E multi-repository benchmarks, 5-maintainer Day 14 pilot, physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.39, hardware minimums, blind 5-user test, independent security review, and remote Linux host browser client remain open or unbuilt."
     - "Issues and private vulnerability reporting route to StatePort-Site, and archived read-only StatePort-Source (2026-12-13) is disclosed clearly."
     - "Site remains static, JavaScript-optional, tracking-free, and zero-cold-reader-failure compliant."
   primary_journey:
-    description: "From StatePort-Site, choose a target (Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, Git source bundle, optional container/Quadlet, or plain-file templates without WSL), download v0.1.0-alpha.38 and SHA256SUMS, verify SHA-256 checksums, run StatePort locally on 127.0.0.1:21780, run stateport check-diff restore-demo (or restore_replay.py), and inspect saved files and receipts."
+    description: "From StatePort-Site, choose a target (Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, Git source bundle, optional container/Quadlet, or plain-file templates without WSL), download v0.1.0-alpha.39 and SHA256SUMS, verify SHA-256 checksums, run StatePort locally on 127.0.0.1:21780, run stateport check-diff restore-demo (or restore_replay.py), and inspect saved files and receipts."
     command: "python3 -IB stateport-linux.pyz public-profile --port 21780"
     environment: "Linux x86-64, clean user installation on port 21780"
     status: passed
-    evidence: "evidence/unified-alpha38-site-001/summary.md"
+    evidence: "evidence/unified-alpha39-site-001/summary.md"
 validation:
   primary_journey: passed
   automated_tests: passed
   human_acceptance: pending
 delivery_boundary:
-  name: unified_stateport_0_1_0_alpha_38
+  name: unified_stateport_0_1_0_alpha_39
   failed_attempts:
-    - evidence: "evidence/unified-alpha38-site-001/predecessor-notes.md"
-      cause: "Earlier Alpha.16/17/20 rehearsal failures and Alpha.26 SSH-blocked cold VM reboot observation are retained honestly; physical 16 GB Windows 11 PC testing and cold reboot verification remain open on v0.1.0-alpha.38."
+    - evidence: "evidence/unified-alpha39-site-001/predecessor-notes.md"
+      cause: "Earlier Alpha.16/17/20 rehearsal failures and Alpha.26 SSH-blocked cold VM reboot observation are retained honestly; physical 16 GB Windows 11 PC testing and cold reboot verification remain open on v0.1.0-alpha.39."
   simplification_review: null
 blockers:
-  - "Same-UID compromise, kernel patch lag (CVE-2026-145930), uninstrumented CLI byte-range claim spans (outside_observed_channel until tool/MCP wrappers emit spans), compare --fail-on-regression exiting 0 on UNKNOWN verdicts, per-conversation turn snapshots, held-out A-E multi-repository benchmark, 5-maintainer Day 14 pilot, physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.38, hardware minimum measurement, independent security review, and blind 5-user usability testing remain open."
-  - "v0.1.0-alpha.38 is an unsigned prerelease (SHA-256 integrity verification only, no publisher signature)."
+  - "Same-UID compromise, kernel patch lag (CVE-2026-145930), uninstrumented CLI byte-range claim spans (outside_observed_channel until tool/MCP wrappers emit spans), compare --fail-on-regression exiting 0 on UNKNOWN verdicts, per-conversation turn snapshots, held-out A-E multi-repository benchmark, 5-maintainer Day 14 pilot, physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.39, hardware minimum measurement, independent security review, and blind 5-user usability testing remain open."
+  - "v0.1.0-alpha.39 is an unsigned prerelease (SHA-256 integrity verification only, no publisher signature)."
 risks:
   - id: alpha29-unsigned-prerelease
     category: delivery
     severity: medium
     exposure: unknown
-    affected_environment: "v0.1.0-alpha.38 GitHub Release downloads"
+    affected_environment: "v0.1.0-alpha.39 GitHub Release downloads"
     consequence: "Visitors must verify SHA-256 digests against SHA256SUMS and understand that unsigned prereleases verify file integrity only, not publisher identity."
     owner: human
     decision: mitigate
@@ -49,7 +49,7 @@ risks:
     severity: high
     exposure: unknown
     affected_environment: "Physical 16 GB Windows 11 WSL2 Ubuntu 24.04 PC"
-    consequence: "VM and fresh Linux measurements do not establish physical Windows hardware behavior, hardware minimums, or unattended cold reboot survival on 0.1.0-alpha.38."
+    consequence: "VM and fresh Linux measurements do not establish physical Windows hardware behavior, hardware minimums, or unattended cold reboot survival on 0.1.0-alpha.39."
     owner: human
     decision: mitigate
     expires: null

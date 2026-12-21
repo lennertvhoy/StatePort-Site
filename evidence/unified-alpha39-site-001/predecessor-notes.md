@@ -1,0 +1,1 @@
+Earlier Alpha.16/17/20 rehearsal failures, Alpha.26 SSH-blocked cold VM reboot observations, and Alpha.38 open verification gaps are preserved in their prior evidence directories. Physical 16 GB Windows 11 PC testing and cold reboot survival remain open on v0.1.0-alpha.39.
