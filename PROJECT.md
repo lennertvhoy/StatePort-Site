@@ -11,7 +11,7 @@ historical preview labels.
 ## Outcome
 
 A visitor lands on the public StatePort site, immediately understands that StatePort is
-one open-source product (published prerelease `0.1.0-alpha.37`, early alpha) with one cockpit
+one open-source product (published prerelease `0.1.0-alpha.38`, early alpha) with one cockpit
 browser interface, finds clear prerequisites, platform install steps, checksum
 verification, `check-diff` restore-replay instructions, and plain-file alternatives, and
 sees an honest release-status record separating current preparation from immutable
@@ -19,13 +19,13 @@ historical archives.
 
 ## Scope
 
-- One unified StatePort identity and version (`v0.1.0-alpha.37`, unsigned prerelease on
+- One unified StatePort identity and version (`v0.1.0-alpha.38`, unsigned prerelease on
   GitHub Releases) across homepage, downloads, release status, docs, catalog, README,
   PROJECT, and STATE (launch drafts and papers managed in their own scope).
-- Honest status for `v0.1.0-alpha.37`: unsigned prerelease (artifact
-  hashes/sizes: `4a895c08245a8638f37ad2aaf8bb18df7f6cffc4071783532042a3bddf832ad6`, `120659054797076372ae2d5eb1b5b75f31c861bfc67028483ae61c55a4a3177c`, `16e3ab5165e2d9606da183feae557f44d2edc2edc0825231f92a1db459e42e6c`, `9,806,766`,
-  `9,838,571`, `8,757,061`; source commit `cf11f12e7f43eec4514a2064dfcbd28ec202dc8b`; public snapshot
-  `a76db2c2b178de97c609e435fcad51664aa21fbb`); SHA-256 verifies integrity only, not publisher signature. Adds
+- Honest status for `v0.1.0-alpha.38`: unsigned prerelease (artifact
+  hashes/sizes: `3b257decfd293947abfa90a6df041f82f53b48dc4dc882b73037b9f96757fb46`, `5abf3626d8611f558189c9c630fcbe0f1dbd9551099afeaf9dbe847bbf98af6f`, `3c04915326abb99c8657906ec5c42fa02f6de892ea4575edfbd7057d69c9a06e`, `9,870,493`,
+  `9,902,300`, `8,810,006`; source commit `b734576d7d45a2abbaa6de31032ac4fa91b177ee`; public snapshot
+  `b89b30cabe2a30010baa5621d20b6b26ea99a98f`); SHA-256 verifies integrity only, not publisher signature. Adds
   Layer 8.5 `check-diff` regression comparison (`packages/persistent-app/.../check_diff.py`,
   `stateport check-diff {restore-demo,compare,select}`, `GET /v1/layer85/restore-demo`,
   `POST /v1/layer85/check-diff`, `ProposalReview.tsx` hidden-regression warnings), the
@@ -53,7 +53,7 @@ historical archives.
   (Custom ID for others), same-UID compromise, kernel patch lag (`CVE-2026-145930` fixed in
   `7.3.9`/`6.18.68`), per-conversation turn snapshots, held-out A-E multi-repository
   benchmark, 5-maintainer Day 14 pilot, physical 16 GB Windows 11 PC untested, cold reboot
-  survival unverified on `0.1.0-alpha.37`, hardware minimums unmeasured, blind 5-user
+  survival unverified on `0.1.0-alpha.38`, hardware minimums unmeasured, blind 5-user
   test, and independent security review.
 - Clear explanation that Windows 11 uses WSL2 Ubuntu 24.04 because of Linux namespaces
   and POSIX permissions, while plain-file templates work without WSL and a remote Linux
