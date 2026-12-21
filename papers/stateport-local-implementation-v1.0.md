@@ -1,12 +1,12 @@
 ---
 title: "From Stateware Design to Local Execution"
-subtitle: "Mapping Stateware onto unified StatePort (published prerelease 0.1.0-alpha.29) and standalone templates, while preserving historical Alpha.26 and Layer 9 Preview 1/1.1 evidence."
+subtitle: "Mapping Stateware onto unified StatePort (unsigned prerelease 0.1.0-alpha.34) and standalone templates, while preserving historical Alpha.26 and Layer 9 Preview 1/1.1 evidence."
 kicker: "STATEPORT IMPLEMENTATION NOTE"
 version: "1.0"
 date: "2026-12-20"
 updated: "2026-12-21"
 author: "Lennert Van Hoyweghen"
-status: "Companion practical paper (Version 1.0), published 20 December 2026; updated 21 December 2026 to reflect unified StatePort 0.1.0-alpha.29"
+status: "Companion practical paper (Version 1.0), published 20 December 2026; updated 21 December 2026 to reflect unified StatePort 0.1.0-alpha.34"
 lang: en
 ---
 
@@ -16,7 +16,7 @@ Read or download this paper as [HTML](stateport-local-implementation-v1.0.html),
 
 Stateware is an architectural design described in [Version 2.0 of the Stateware paper](stateware-whitepaper-public-v2.0.html). That paper explains why durable files, explicit checks, and clear authority belong at the boundary of AI-assisted work. A design paper leaves a practical question open for readers who want to try software today. Which parts are available right now, on which operating system, and under what limits?
 
-This short companion paper answers that question plainly. **StatePort is one product** on a single unified prerelease line, **[`v0.1.0-alpha.29`](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.29)** (unsigned, SHA-256 verified), with the cockpit interface (historically tested under the name *Layer 9*) built in as its main interface. Standalone plain-file templates (`ProjectState_Template` and `StudyState_Template`) remain available separately for anyone who wants readable files without installing a StatePort runtime or WSL (Windows Subsystem for Linux).
+This short companion paper answers that question plainly. **StatePort is one product** on a single unified prerelease line, **[`v0.1.0-alpha.34`](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.34)** (unsigned, SHA-256 verified; source `49911dac`, audited public snapshot `6126fb5d63b3b80edb7428f6452c93806cb73c7a`, tree `43a1ff0fb9ef665e4870b2186cd19a4ff4dda32e`), with the cockpit interface (historically tested under the name *Layer 9*) built in as its main interface and **10 offline stdlib-only starters** bundled. Standalone plain-file templates (`ProjectState_Template` and `StudyState_Template`) remain available separately for anyone who wants readable files without installing a StatePort runtime or WSL (Windows Subsystem for Linux).
 
 On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) is the verified execution substrate today. Native Linux x86-64 is also targeted. A remote Linux host client for Windows is an unbuilt future option.
 
@@ -24,14 +24,14 @@ This paper distinguishes the unified published prerelease, its immutable histori
 
 # 2. One product line and historical snapshots
 
-When Version 1.0 of this paper was first published on 20 December 2026, StatePort briefly shipped three separate paths: standalone plain-file templates, signed Windows `Alpha.26`, and unsigned `Layer 9 Preview 1.1`. That split is now **historical**. StatePort unified onto one product (`v0.1.0-alpha.29` published unsigned prerelease) with the cockpit interface built in.
+When Version 1.0 of this paper was first published on 20 December 2026, StatePort briefly shipped three separate paths: standalone plain-file templates, signed Windows `Alpha.26`, and unsigned `Layer 9 Preview 1.1`. That split is now **historical**. StatePort unified onto one product (`v0.1.0-alpha.34` unsigned prerelease) with the cockpit interface built in.
 
-> **Historical diagram note.** Figure 1 below (`assets/stateport-local-impl-01.svg`) preserves the 20 December 2026 snapshot showing the earlier three-track split before unification onto `0.1.0-alpha.29`.
+> **Historical diagram note.** Figure 1 below (`assets/stateport-local-impl-01.svg`) preserves the 20 December 2026 snapshot showing the earlier three-track split before unification onto `0.1.0-alpha.34`.
 
 ```mermaid
 flowchart LR
-    accTitle: Historical December 2026 StatePort tracks (prior to 0.1.0-alpha.29 unification)
-    accDescr: Historical diagram showing plain-file templates without StatePort, immutable signed Alpha.26, and the earlier Layer 9 Preview 1.1 build whose cockpit interface is now built into StatePort 0.1.0-alpha.29.
+    accTitle: Historical December 2026 StatePort tracks (prior to unification)
+    accDescr: Historical diagram showing plain-file templates without StatePort, immutable signed Alpha.26, and the earlier Layer 9 Preview 1.1 build whose cockpit interface is now built into StatePort 0.1.0-alpha.34.
     subgraph T3["Historical · Layer 9 Preview 1.1"]
         direction LR
         layer9["Layer 9 Preview 1.1"] -->|"Linux zip"| l9Linux["Linux x86-64 native"]
@@ -49,7 +49,7 @@ flowchart LR
 
 | Line | Platforms | Status and signing | What it provides |
 | --- | --- | --- | --- |
-| StatePort (`v0.1.0-alpha.29`) | Native Linux x86-64, or Windows 11 x64 via WSL2 with Ubuntu 24.04 and systemd | Published unsigned prerelease (SHA-256 verified on GitHub Releases) | Built-in cockpit interface, browser UI on loopback ports, four local account-free starters, study sample, versioned goals, receipt search, review and recheck, recovery, state-only transfer, and optional host or rootless Podman jobs |
+| StatePort (`v0.1.0-alpha.34`) | Native Linux x86-64, or Windows 11 x64 via WSL2 with Ubuntu 24.04 and systemd | Unsigned prerelease (SHA-256 verified on GitHub Releases) | Prebuilt zero-Node browser UI embedded in `stateport-linux.pyz` on loopback ports, **10 bundled offline stdlib-only starters**, workspace mounting (`none` / `read` default / staged `edit` with SHA-256 `workspaceDiff`), inline conversation switcher across 6 harnesses, backed-up app removal, OpenCode v2 model discovery (14 models), versioned goals, receipt search, review and recheck, recovery, state-only transfer, and optional host, `bwrap`, or rootless Podman jobs |
 | Standalone templates | Any system with Git and a text editor (no WSL needed) | Active independent Git repositories, no host installer | Plain-file workflows (`ProjectState_Template` and `StudyState_Template`) with no StatePort runtime required |
 | Historical snapshots (`Alpha.26`, `Layer 9 Preview 1/1.1`) | Windows 11 WSL2 (and Linux x86-64 for Preview 1/1.1) | Immutable historical releases (October–December 2026) | Reference baselines for the recorded VM observations preserved in Section 7; do not mix folders across installers |
 
@@ -61,13 +61,13 @@ StatePort's built-in cockpit runtime (historically tested in `Layer 9 Preview 1.
 
 ```mermaid
 flowchart TB
-    accTitle: Loopback runtime layout for Layer 9 Preview 1.1
-    accDescr: Your browser opens the interface at 127.0.0.1 on port 21780. Two additional loopback service ports 21790 and 21791 support local operation. Work uses four local account-free starters plus a study sample, and optional host or rootless Podman worker containers exit when done.
-    browser["Browser UI on 127.0.0.1:21780"]
+    accTitle: Loopback runtime layout for StatePort 0.1.0-alpha.34
+    accDescr: Your browser opens the prebuilt interface at 127.0.0.1 on port 21780. Two additional loopback service ports 21790 and 21791 support local operation. Work uses ten bundled offline stdlib-only starters plus a study sample, mounted workspace tool modes (none, read-only default, or staged edit), and an inline conversation switcher across six harnesses with optional host, bubblewrap, or rootless Podman execution.
+    browser["Prebuilt browser UI on 127.0.0.1:21780"]
     browser -->|"loopback"| svc["Additional loopback service ports 21790 and 21791"]
-    svc --> workspaces["Four local account-free starters + study sample"]
-    svc --> jobs["Optional host or rootless Podman job"]
-    jobs -->|"exit when done"| results["Recorded output and receipts"]
+    svc --> workspaces["10 offline stdlib-only starters + study sample"]
+    svc --> jobs["Workspace modes (none / read / staged edit) + 6 harnesses"]
+    jobs -->|"bwrap / container / host"| results["Recorded output, workspaceDiff, and receipts"]
     workspaces --> results
 ```
 
@@ -80,7 +80,7 @@ flowchart TB
 
 # 4. The local workflow
 
-In the Stateware model, durable state lives in files you can inspect, while checks and approvals guard every change. StatePort's built-in cockpit interface (historically tested in Layer 9 Preview 1.1) turns that pattern into a concrete local workflow built around four account-free starters plus a study sample.
+In the Stateware model, durable state lives in files you can inspect, while checks and approvals guard every change. StatePort's built-in cockpit interface turns that pattern into a concrete local workflow built around **10 bundled offline stdlib-only starters** (`audience-lab`, `decision-log`, `expense-ledger`, `handoff-book`, `incident-postmortem`, `lesson-prep`, `meeting-notes`, `reading-queue`, `recall-practice`, `renewal-calendar`) plus a study sample.
 
 ```mermaid
 flowchart TB
@@ -98,7 +98,10 @@ flowchart TB
 
 Each part of the loop serves a specific job.
 
-- **Four local account-free starters.** Start working immediately without creating an external account or adding API keys.
+- **10 bundled offline stdlib-only starters.** Start working immediately without creating an external account or adding API keys (`StatePort-Catalog` `main` @ `4bd149e`).
+- **Workspace mounting and tool modes.** Choose `none`, `read` (the default, using kernel `--ro-bind` or `:ro`), or `edit` (an isolated staging copy producing a SHA-256 `workspaceDiff`; live apply back to your folder is not wired yet).
+- **Inline conversation switcher (6 harnesses).** Switch between `opencode`, `codex`, `claude`, `agy`, `pi`, and `gemini`, along with model (OpenCode v2 `--standalone --log-level error` discovers 14 models), isolation (`auto`, `bwrap`, `container`, or `host`), tool mode, and turn budgets.
+- **Backed-up app removal.** Removing or archiving an instance (`DELETE /v1/instances/<id>?mode=archive|remove`) writes `metadata.json` and `snapshot.tar.gz` first.
 - **Study sample.** Explore a concrete learning example before building or importing your own workspace.
 - **Read checks.** Inspect workspace state without modifying files.
 - **Reviewed writes.** Inspect proposed edits before they change the workspace.
@@ -110,32 +113,32 @@ Each part of the loop serves a specific job.
 
 # 5. Mapping Stateware v2.0 design to historical and unified StatePort
 
-The table below separates long-term design concepts from what was historically exercised in `Alpha.26` and `Layer 9 Preview 1.1` (now unified into the `0.1.0-alpha.29` published prerelease). Keep in mind that design claims in [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) describe target architecture rather than current guarantees.
+The table below separates long-term design concepts from what runs in `v0.1.0-alpha.34` and what was historically exercised in `Alpha.26` and `Layer 9 Preview 1.1`. Keep in mind that design claims in [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) describe target architecture rather than current guarantees.
 
-| Stateware v2.0 concept | Unified target (`0.1.0-alpha.29` / historical Preview 1.1) | Historical Alpha.26 snapshot (immutable) | Beyond current releases or unmeasured |
+| Stateware v2.0 concept | Unified prerelease (`0.1.0-alpha.34`) | Historical Alpha.26 snapshot (immutable) | Beyond current releases or unmeasured |
 | --- | --- | --- | --- |
-| Durable instance state | Four local account-free starters, study sample, and versioned goals | Bundled study sample and imported Git template copies | Cross-machine automatic sync and multi-writer conflict merging |
-| Deterministic checks and reviewed writes | Read checks, reviewed writes, and exact work review and recheck | Template check actions and diff-based approvals | Automated judgment for outcomes that resist mechanical checks |
+| Durable instance state | 10 bundled offline stdlib-only starters, study sample, backed-up removal (`metadata.json` + `snapshot.tar.gz`), and versioned goals | Bundled study sample and imported Git template copies | Cross-machine automatic sync, multi-writer conflict merging, and per-conversation turn snapshots |
+| Deterministic checks and reviewed writes | Read checks, reviewed writes, workspace mounting (`none` / `read` default / staged `edit` with SHA-256 `workspaceDiff`), and exact work review and recheck | Template check actions and diff-based approvals | Live apply wiring from `workspaceDiff` into Proposal/Approval/Apply |
 | Receipts and inspection | Searchable receipt records | Operation receipts inside the early-alpha interface | Independent third-party audit of recorder guarantees |
 | Recovery and portability | Recovery path and state-only transfer to an independently approved fresh matching starter | Backup and restore as a new application in the virtual machine test | Universal execution portability across arbitrary hosts |
-| Optional execution boundary | Optional host or rootless Podman jobs with worker containers exiting when done | Containerized early-alpha runtime on WSL2 Ubuntu 24.04 | Full isolation proof against hostile code |
+| Optional execution boundary | Inline switcher across 6 harnesses with `auto`/`bwrap`/`container`/`host` isolation; OpenCode TLS egress allowlist proxy | Containerized early-alpha runtime on WSL2 Ubuntu 24.04 | BYO CLI `bwrap --share-net` / Podman `--network host` restriction, secret masking in mounted `/work`, and repo-local CLI config isolation |
 | Long-running agent work and resource leases | Outside the account-free core loop | Not measured on Alpha.26 | Unattended switching across models under enforced leases |
-| Hardware and qualification | Unsigned preview with no measured hardware minimum | Virtual machine test recorded, physical Windows and cold reboot not yet measured | Physical hardware verification, hands-on user review, and production readiness |
+| Hardware and qualification | Unsigned prerelease with no measured hardware minimum; `#/updater` 409 open | Virtual machine test recorded, physical Windows and cold reboot not yet measured | Physical 16 GB Windows 11 test, cold reboot survival on `0.1.0-alpha.34`, blind 5-user usability test, independent security review |
 
 # 6. Artifacts, catalog, source history, and reporting
 
 Published release files and source snapshots follow clear repository boundaries.
 
-- **Published prerelease (`v0.1.0-alpha.29`).** Live on [GitHub Releases](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.29) (unsigned; verify `SHA256SUMS` before unpacking). Archive hashes and direct links are listed on the [StatePort download page](../download/) and [technical release files page](../download/technical-release-files.html#alpha29-files).
+- **Current unsigned prerelease (`v0.1.0-alpha.34`).** Source `49911dac`, audited public snapshot `6126fb5d63b3b80edb7428f6452c93806cb73c7a`, tree `43a1ff0fb9ef665e4870b2186cd19a4ff4dda32e`. Release tag: [GitHub Releases](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.34) (unsigned; verify `SHA256SUMS` before unpacking). Archive details are listed on the [StatePort download page](../download/) and [release status page](../releases/).
 - **Historical Alpha.26 snapshot.** Preserved immutably; the [StatePort-Source](https://github.com/lennertvhoy/StatePort-Source) repository was archived read-only at Alpha.26 on 13 December 2026.
 - **Historical Layer 9 Preview 1.1 release bundle.** Preserved release assets under tag `layer9-preview-1.1` on `StatePort-Site` are [StatePort-Layer9-Linux.zip](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip), [StatePort-Layer9-Windows.zip](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip), [SHA256SUMS](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS), and [StatePort-Layer9-Source.bundle](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle). Because that historical snapshot is unsigned, verify `SHA256SUMS` before unpacking either zip archive.
-- **Open starter catalog.** Starter packages live in the public [StatePort-Catalog](https://github.com/lennertvhoy/StatePort-Catalog) repository under release [v1.0.0](https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0), providing each starter `.zip` archive separately.
+- **Open starter catalog (`StatePort-Catalog` `main` @ `4bd149e`).** All **10 offline, stdlib-only starters** (`audience-lab`, `decision-log`, `expense-ledger`, `handoff-book`, `incident-postmortem`, `lesson-prep`, `meeting-notes`, `reading-queue`, `recall-practice`, `renewal-calendar`) are bundled inside `0.1.0-alpha.34` and maintained in the public [StatePort-Catalog](https://github.com/lennertvhoy/StatePort-Catalog) repository (historical release [v1.0.0](https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0) stays available for the original four starters).
 - **Standalone templates.** Clone [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) or [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) directly from GitHub when you want plain files without installing any host runtime.
 - **Issues and security reports.** File bug reports on [StatePort-Site Issues](https://github.com/lennertvhoy/StatePort-Site/issues) and private vulnerability reports on [GitHub Security Advisories](https://github.com/lennertvhoy/StatePort-Site/security/advisories/new) rather than on the archived `StatePort-Source` repository.
 
 # 7. Historical observations from December 2026 tests
 
-The observations below record **historical tests** run against the earlier `Layer 9 Preview 1` and `Preview 1.1` snapshots before unification into `0.1.0-alpha.29`. They do not substitute for verifying `v0.1.0-alpha.29` on physical hardware.
+The observations below record **historical tests** run against the earlier `Layer 9 Preview 1` and `Preview 1.1` snapshots (when four starters were bundled) before unification into `0.1.0-alpha.34`. They do not substitute for verifying `v0.1.0-alpha.34` on physical hardware.
 
 A Windows 11 Pro 25H2 virtual machine ran the four starters in Microsoft Edge. It had four virtual processors and 6 GiB of memory. Ubuntu 24.04 under WSL2 reported 2.8 GiB. During the original Preview 1 test, all four saved changes survived a WSL shutdown. After a Windows restart, launching Start-StatePort.cmd reopened the saved work.
 
@@ -151,7 +154,7 @@ With eight apps listed in Edge, the four Preview 1.1 service processes in Ubuntu
 
 - Both historical snapshots were previews. Keep a backup and test recovery before relying on any alpha release.
 - No hardware minimum has been measured.
-- Physical 16 GB Windows 11 PC testing, unattended recovery after a cold boot, dedicated release-level stress verification of the HTTP 400 concurrency source fix, and hands-on user review remain open for `v0.1.0-alpha.29`.
+- Physical 16 GB Windows 11 PC testing, cold reboot survival on `0.1.0-alpha.34`, blind 5-user usability testing, independent security review, and several sandbox items (BYO CLI `bwrap --share-net` / Podman `--network host`, secret masking in mounted `/work`, repo-local CLI config isolation, per-conversation turn snapshots, `workspaceDiff` live apply wiring, and `#/updater` 409) remain open for `v0.1.0-alpha.34`.
 - A receipt records what the host saw. It does not prove an answer is factually right or that a person approved the outcome.
 - For the four bundled starters, a transfer moves up to 1 MiB (1,048,576 bytes) of saved data to a fresh copy at the same revision. The receiving installation keeps its own permissions. The transfer excludes credentials and code.
 - Local loopback storage does not stop an external AI provider from receiving data if you deliberately connect one and send context to it.
@@ -163,13 +166,13 @@ The release status page records the tested setup. The source bundle and pinned c
 | Claim type | Examples in this paper | Basis and status |
 | --- | --- | --- |
 | Conceptual architecture | Durable state as the application boundary, evaluators, leases, and improvement loops | Design arguments in the preserved [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) paper (22 October 2026). Conceptual only |
-| Release and repository specification | Unified `0.1.0-alpha.29` target (with cockpit interface built in), historical December 2026 snapshots, loopback ports `21780`, `21790`, and `21791`, four starters, optional Podman worker exit behavior, and catalog URLs | Documented product scope in `StatePort-Site`, the historical `layer9-preview-1.1` release bundle, and `StatePort-Catalog` release `v1.0.0` |
+| Release and repository specification | Unified `0.1.0-alpha.34` prerelease (source `49911dac`, audited public snapshot `6126fb5d63b3b80edb7428f6452c93806cb73c7a`, tree `43a1ff0fb9ef665e4870b2186cd19a4ff4dda32e`), loopback ports `21780`, `21790`, and `21791`, **10 offline stdlib-only starters** (`StatePort-Catalog` `main` @ `4bd149e`), workspace mounting, 6-harness switcher, backed-up removal, and OpenCode v2 model discovery | Documented product scope in `StatePort-Site`, the historical `layer9-preview-1.1` release bundle, and `StatePort-Catalog` `main` @ `4bd149e` |
 | Observed virtual machine evidence | Historical Preview 1 starter persistence after reopening Windows, the historical Preview 1.1 custom port check, and the separate historical Alpha.26 backup and restore rehearsal | Recorded on the [release status page](../releases/) for each tested historical snapshot. These virtual machine results do not establish physical hardware compatibility |
 | Unmeasured or not claimed | Hardware minimums, physical 16 GB Windows 11 PC tests, unattended cold boot recovery, dedicated release-level verification of the HTTP 400 concurrency source fix, hands-on user review, independent security audits, and production readiness | Not measured and not claimed |
 
 # 9. Provenance and citation
 
-This practical paper was written on 20 December 2026 as Version 1.0 and updated on 21 December 2026 to bridge the historical architectural edition of [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) (22 October 2026) and unified StatePort (`0.1.0-alpha.29` published prerelease with the cockpit interface built in), while preserving historical observations from `Alpha.26` and `Layer 9 Preview 1/1.1`. Lennert Van Hoyweghen owns the product direction, scope, and acceptance boundaries.
+This practical paper was written on 20 December 2026 as Version 1.0 and updated on 21 December 2026 to bridge the historical architectural edition of [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) (22 October 2026) and unified StatePort (`0.1.0-alpha.34` unsigned prerelease with 10 bundled offline starters, workspace mounting, and 6-harness switching), while preserving historical observations from `Alpha.26` and `Layer 9 Preview 1/1.1`. Lennert Van Hoyweghen owns the product direction, scope, and acceptance boundaries.
 
 Suggested plain-text citation.
 

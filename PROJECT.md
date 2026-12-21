@@ -11,21 +11,24 @@ historical preview labels.
 ## Outcome
 
 A visitor lands on the public StatePort site, immediately understands that StatePort is
-one open-source product (published prerelease `0.1.0-alpha.33`, early alpha) with one cockpit
+one open-source product (published prerelease `0.1.0-alpha.34`, early alpha) with one cockpit
 browser interface, finds clear prerequisites, platform install steps, checksum
 verification, and plain-file alternatives, and sees an honest release-status record
 separating current preparation from immutable historical archives.
 
 ## Scope
 
-- One unified StatePort identity and version (`v0.1.0-alpha.33`, published unsigned
+- One unified StatePort identity and version (`v0.1.0-alpha.34`, published unsigned
   prerelease on GitHub Releases) across homepage, downloads, release status, metadata,
   sitemap, and launch drafts.
-- Honest status for `v0.1.0-alpha.33`: unsigned prerelease with verified SHA-256
-  checksums (integrity only, not publisher signature); fresh Linux install measured at
-  `117.0 MiB` idle memory, 6 tasks, and `1.01` CPU s startup-to-idle; physical 16 GB
-  Windows 11 PC untested; cold reboot unverified; hands-on user, screen-reader, and
-  touch testing and independent security review open.
+- Honest status for `v0.1.0-alpha.34`: unsigned prerelease with verified SHA-256
+  checksums (integrity only, not publisher signature); bundles 10 offline, stdlib-only
+  starters from `StatePort-Catalog` (`4bd149e`), real workspace mounting in chat
+  (`none`/`read`/`edit`), inline harness and model switching across 6 coding CLIs, and
+  backed-up app removal; physical 16 GB Windows 11 PC untested; cold reboot unverified;
+  network/secret hardening for `read`/`edit`, per-conversation turn snapshots,
+  `workspaceDiff` apply flow, `#/updater` 409, hands-on user, screen-reader, and touch
+  testing, and independent security review remain open.
 - Clear explanation that Windows 11 uses WSL2 Ubuntu 24.04 because of Linux namespaces
   and POSIX permissions, while plain-file templates work without WSL and a remote Linux
   host browser client is an unbuilt future option.

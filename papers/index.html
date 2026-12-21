@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="StatePort papers on durable AI work, comparing the historical Stateware v2.0 design paper with the practical implementation guide for unified StatePort (target 0.1.0-alpha.29) and historical Alpha.26 and Layer 9 Preview 1.1 builds.">
+    <meta name="description" content="StatePort papers on durable AI work, comparing the historical Stateware v2.0 design paper with the practical implementation guide for unified StatePort (v0.1.0-alpha.34) and historical Alpha.26 and Layer 9 Preview 1.1 builds.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="Papers - StatePort">
-    <meta property="og:description" content="Read and download the Stateware v2.0 design paper and the practical guide covering unified StatePort (target 0.1.0-alpha.29) and historical test snapshots in HTML, Markdown, or PDF.">
+    <meta property="og:description" content="Read and download the Stateware v2.0 design paper and the practical guide covering unified StatePort (v0.1.0-alpha.34) and historical test snapshots in HTML, Markdown, or PDF.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/papers/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "StatePort Papers",
-        "description": "StatePort papers covering the preserved Stateware v2.0 architectural design and the practical implementation guide for unified StatePort (target 0.1.0-alpha.29) and historical test snapshots.",
+        "description": "StatePort papers covering the preserved Stateware v2.0 architectural design and the practical implementation guide for unified StatePort (v0.1.0-alpha.34) and historical test snapshots.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/papers/",
         "dateModified": "2026-12-21",
         "inLanguage": "en"
@@ -151,7 +151,7 @@
                 <a class="button button--outlined" href="stateport-direction-and-roadmap-v1.0.md" download>Markdown (.md)</a>
                 <a class="button button--outlined" href="stateport-direction-and-roadmap-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
               </p>
-              <p class="edition-note">Works without JavaScript. Pairs with published unsigned prerelease <code>v0.1.0-alpha.29</code>.</p>
+              <p class="edition-note">Works without JavaScript. Pairs with unsigned prerelease <code>v0.1.0-alpha.34</code>.</p>
             </section>
 
             <section class="paper-edition paper-edition--secondary" aria-labelledby="paper-title-practical">
@@ -160,7 +160,7 @@
                 <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
               </div>
               <h3 id="paper-title-practical">From Stateware Design to Local Execution</h3>
-              <p class="paper-summary">A concise guide mapping Stateware design onto unified StatePort (published prerelease <code>0.1.0-alpha.29</code> with its cockpit interface built in) and standalone plain-file templates, while preserving December 2026 observations from the historical Alpha.26 and Layer 9 Preview 1/1.1 builds.</p>
+              <p class="paper-summary">A concise guide mapping Stateware design onto unified StatePort (unsigned prerelease <code>0.1.0-alpha.34</code> with 10 bundled offline starters, workspace mounting, and 6-harness switching) and standalone plain-file templates, while preserving December 2026 observations from the historical Alpha.26 and Layer 9 Preview 1/1.1 builds.</p>
               <ul class="paper-facts" aria-label="About the practical paper">
                 <li>About 10 minutes</li>
                 <li>3 diagrams</li>
@@ -221,7 +221,7 @@
                   <td data-label="Edition"><a href="stateport-local-implementation-v1.0.html">Local execution v1.0</a></td>
                   <td data-label="Date">20 December 2026 (updated 21 December 2026)</td>
                   <td data-label="Status">Current companion paper</td>
-                  <td data-label="Role">Maps Stateware ideas to unified StatePort (<code>0.1.0-alpha.29</code>), standalone templates, and historical Alpha.26 / Preview 1.1 evidence</td>
+                  <td data-label="Role">Maps Stateware ideas to unified StatePort (<code>0.1.0-alpha.34</code>), standalone templates, and historical Alpha.26 / Preview 1.1 evidence</td>
                 </tr>
                 <tr>
                   <td data-label="Edition"><a href="stateware-whitepaper-public-v2.0.html">Stateware v2.0</a></td>
@@ -248,9 +248,9 @@
           </div>
 
           <h2 id="what-runs-today">What runs today</h2>
-          <p>StatePort is <strong>one product</strong> with one published prerelease line (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.29" target="_blank" rel="noopener"><code>v0.1.0-alpha.29</code><span class="sr-only"> (opens in a new tab)</span></a>, unsigned) and its cockpit interface built in. Standalone plain-file templates remain available with no installer or WSL required.</p>
+          <p>StatePort is <strong>one product</strong> with one unsigned prerelease line (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.34" target="_blank" rel="noopener"><code>v0.1.0-alpha.34</code><span class="sr-only"> (opens in a new tab)</span></a>) and its cockpit interface built in. Standalone plain-file templates remain available with no installer or WSL required.</p>
           <ul class="paper-artifact-list">
-            <li><strong>Unified StatePort (published prerelease <code>v0.1.0-alpha.29</code>).</strong> Combines the cockpit interface (historically tested as Layer 9), four account-free local starters, study sample, versioned goals, receipt search, review and recheck, recovery, and state-only transfer into one product. On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) is the verified execution substrate today; native Linux x86-64 is also included. A remote Linux host client is an unbuilt future option. Download archives and <code>SHA256SUMS</code> are live on the <a href="../download/">download page</a> and <a href="../releases/">release status page</a>; physical 16 GB Windows PC testing, cold reboot survival, and hands-on user review remain open.</li>
+            <li><strong>Unified StatePort (unsigned prerelease <code>v0.1.0-alpha.34</code>).</strong> Combines the prebuilt zero-Node web UI, 10 bundled offline standard-library starters (<code>StatePort-Catalog</code> <code>main</code> @ <code>4bd149e</code>), workspace mounting (<code>none</code> / <code>read</code> default / staged <code>edit</code>), an inline conversation switcher across 6 harnesses, backed-up app removal, OpenCode v2 model discovery (14 models), versioned goals, receipt search, review and recheck, recovery, and state-only transfer into one product. On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) is the verified execution substrate today; native Linux x86-64 is also included. A remote Linux host client is an unbuilt future option. Download archives and <code>SHA256SUMS</code> are on the <a href="../download/">download page</a> and <a href="../releases/">release status page</a>; physical 16 GB Windows PC testing, cold reboot survival on <code>0.1.0-alpha.34</code>, blind 5-user usability testing, independent security review, and several sandbox hardening items remain open.</li>
             <li><strong>Standalone plain-file templates (no WSL or host needed).</strong> Clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template</a> directly from GitHub for readable files using Git and any text editor on Windows, macOS, or Linux.</li>
             <li><strong>Immutable historical snapshots (Alpha.26 and Layer 9 Preview 1.1).</strong> Earlier releases remain preserved as read-only history: signed Windows <code>Alpha.26</code> (source archived in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> on 13 December 2026) and unsigned <code>Layer 9 Preview 1.1</code> (assets under tag <code>layer9-preview-1.1</code> on GitHub Releases, starters in <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> <code>v1.0.0</code>). Do not treat those historical snapshots as competing current editions.</li>
           </ul>
@@ -265,7 +265,7 @@
           <p>Both papers separate conceptual architecture from observed software facts. Neither paper invents external literature citations or draws on private research material.</p>
           <ul>
             <li><strong>Conceptual claims.</strong> Stateware v2.0 defines intended boundaries for durable state, outcomes, evaluators, leases, and improvement loops. Those requirements do not certify any released code path.</li>
-            <li><strong>Release specifications.</strong> Platform targets, loopback ports, starter counts, release zip filenames, and catalog tags describe unified StatePort (published prerelease <code>v0.1.0-alpha.29</code>) and preserved historical releases documented in this repository.</li>
+            <li><strong>Release specifications.</strong> Platform targets, loopback ports, starter counts, release zip filenames, and catalog commits describe unified StatePort (unsigned prerelease <code>v0.1.0-alpha.34</code>) and preserved historical releases documented in this repository.</li>
             <li><strong>Measured status and gaps.</strong> Only the <a href="../releases/">release status page</a> records what has been tested. No hardware minimum, physical 16 GB Windows 11 PC run, cold reboot check, independent security audit, hands-on user review, or universal production readiness is claimed here.</li>
           </ul>
 
