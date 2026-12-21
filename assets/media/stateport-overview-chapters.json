@@ -1,23 +1,23 @@
 {
   "title": "StatePort Overview \u2014 Audio Companion",
   "file": "stateport-overview-audio.mp3",
-  "duration_seconds": 191.3,
-  "size_bytes": 2296939,
+  "duration_seconds": 181.7,
+  "size_bytes": 2181583,
   "chapters": [
     {
       "title": "What problem plain-file AI apps solve",
       "start": 0.0,
-      "end": 63.51
+      "end": 58.44
     },
     {
       "title": "How diff review and explicit approvals work",
-      "start": 63.51,
-      "end": 125.84
+      "start": 58.44,
+      "end": 119.05
     },
     {
       "title": "When to use plain templates vs StatePort",
-      "start": 125.84,
-      "end": 191.3
+      "start": 119.05,
+      "end": 181.7
     }
   ]
 }

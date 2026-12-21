@@ -3,9 +3,9 @@
     "scripts/audio/stateport-overview-script.txt": {
       "chapters_json": "assets/media/stateport-overview-chapters.json",
       "mp3": "assets/media/stateport-overview-audio.mp3",
-      "mp3_sha256": "ad788fdcf123ce9671b6b7db7d69160cad99d0bb4a08dc756a9d18970844362b",
-      "script_sha256": "9f5a0fe80f082cc2ce172abd3a1fb5f5c221a599419423831d79eb465e850615",
-      "voice": "en-US-AndrewMultilingualNeural"
+      "mp3_sha256": "ae97cf48d70df56f7860cb31773babdbd8eb0b66954c8d96e076e57349e23d28",
+      "script_sha256": "6928b99eb426db1f84bb6c94d5e41027429910dfe8e8e6033d4cf6bf0ff888fa",
+      "voice": "en-US-BrianMultilingualNeural"
     },
     "scripts/audio/stateware-v2-script.txt": {
       "chapters_json": "assets/media/stateware-v2-chapters.json",
@@ -23,6 +23,6 @@
     "fr"
   ],
   "repo_kind": "stateport_site",
-  "updated_at": "2026-12-14T13:01:09Z",
+  "updated_at": "2026-12-21T06:58:07Z",
   "version": 1
 }
