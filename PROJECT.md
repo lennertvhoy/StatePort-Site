@@ -11,24 +11,33 @@ historical preview labels.
 ## Outcome
 
 A visitor lands on the public StatePort site, immediately understands that StatePort is
-one open-source product (published prerelease `0.1.0-alpha.34`, early alpha) with one cockpit
+one open-source product (published prerelease `0.1.0-alpha.35`, early alpha) with one cockpit
 browser interface, finds clear prerequisites, platform install steps, checksum
 verification, and plain-file alternatives, and sees an honest release-status record
 separating current preparation from immutable historical archives.
 
 ## Scope
 
-- One unified StatePort identity and version (`v0.1.0-alpha.34`, published unsigned
+- One unified StatePort identity and version (`v0.1.0-alpha.35`, published unsigned
   prerelease on GitHub Releases) across homepage, downloads, release status, metadata,
   sitemap, and launch drafts.
-- Honest status for `v0.1.0-alpha.34`: unsigned prerelease with verified SHA-256
+- Honest status for `v0.1.0-alpha.35`: unsigned prerelease with verified SHA-256
   checksums (integrity only, not publisher signature); bundles 10 offline, stdlib-only
-  starters from `StatePort-Catalog` (`4bd149e`), real workspace mounting in chat
-  (`none`/`read`/`edit`), inline harness and model switching across 6 coding CLIs, and
-  backed-up app removal; physical 16 GB Windows 11 PC untested; cold reboot unverified;
-  network/secret hardening for `read`/`edit`, per-conversation turn snapshots,
-  `workspaceDiff` apply flow, `#/updater` 409, hands-on user, screen-reader, and touch
-  testing, and independent security review remain open.
+  starters from `StatePort-Catalog` (`4bd149e`), allowlisted egress across all 6 coding
+  CLIs (`opencode`, `codex`, `claude`, `agy`, `pi`, `gemini`), `ll_exec.py` Landlock
+  (clamped to probed ABI; ABI 11 adds `LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS`) and seccomp
+  `io_uring` `EPERM` block, `kernel_probe.py` `KERNEL`/`PARITY` Proof Card header,
+  secret masking inside mounted `/work` (hardlink rejection, `lstat` diff safety,
+  orphan staging sweep), `edit`-mode `workspaceDiff` bridged to
+  `stateport.file-change-proposal/v1` with `risk_tiers` badges, `backup_crypt` and
+  `keyring_store` surfaced in status, hardened `cli-paths.json` permissions,
+  `mcp_server.py` `stateport_host_capabilities` and `layer85.*` `_meta` validation,
+  `#/updater` HTTP `200 OK` (`no_state`), and backed-up app removal. Open limits:
+  same-UID compromise, kernel patch lag (`CVE-2026-145930` fixed in `7.3.9`/`6.18.68`),
+  `claim_verify.py` byte-range spans requiring tool/MCP wrappers (not Landlock alone),
+  per-conversation turn snapshots, physical 16 GB Windows 11 PC untested, cold reboot
+  survival unverified on `0.1.0-alpha.35`, hardware minimums unmeasured, blind 5-user
+  test, and independent security review.
 - Clear explanation that Windows 11 uses WSL2 Ubuntu 24.04 because of Linux namespaces
   and POSIX permissions, while plain-file templates work without WSL and a remote Linux
   host browser client is an unbuilt future option.

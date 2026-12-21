@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Release status, test results, open gaps, and historical records for StatePort v0.1.0-alpha.34 (unsigned prerelease; historical Alpha.26 installer available).">
+    <meta name="description" content="Release status, test results, open gaps, and historical records for StatePort v0.1.0-alpha.35 (unsigned prerelease; historical Alpha.26 installer available).">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="StatePort release status">
-    <meta property="og:description" content="One product, one release line: StatePort v0.1.0-alpha.34 (live unsigned prerelease) plus immutable historical records for unsigned Layer 9 Preview 1.1, Preview 1, and signed Alpha.26.">
+    <meta property="og:description" content="One product, one release line: StatePort v0.1.0-alpha.35 (live unsigned prerelease) plus immutable historical records for unsigned Layer 9 Preview 1.1, Preview 1, and signed Alpha.26.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/releases/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "WebPage",
         "name": "StatePort release status",
-        "description": "Current release status for StatePort 0.1.0-alpha.34 and immutable historical records for Layer 9 Preview 1.1, Layer 9 Preview 1, and Alpha.26.",
+        "description": "Current release status for StatePort 0.1.0-alpha.35 and immutable historical records for Layer 9 Preview 1.1, Layer 9 Preview 1, and Alpha.26.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/releases/",
         "dateModified": "2026-12-21",
         "inLanguage": "en"
@@ -109,7 +109,7 @@
         <aside class="doc-sidebar" aria-label="Release sections">
           <h2>Status</h2>
           <nav>
-            <a href="#current-release" aria-current="page">0.1.0-alpha.34 (current)</a>
+            <a href="#current-release" aria-current="page">0.1.0-alpha.35 (current)</a>
             <a href="#history">Release history</a>
             <a href="#layer9-preview">Layer 9 Preview 1.1</a>
             <a href="#layer9-test">Preview VM test results</a>
@@ -136,19 +136,20 @@
                   <span class="sp-badge sp-badge--preview">Published prerelease · unsigned</span>
                   <span class="sp-badge sp-badge--neutral">Unified release line</span>
                 </div>
-                <h2 id="current-release-heading">StatePort v0.1.0-alpha.34 (current line)</h2>
-                <p>StatePort 0.1.0-alpha.34 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. It bundles 10 offline, stdlib-only starters from StatePort-Catalog (4bd149e), real workspace mounting in chat (none/read/edit), inline harness and model switching across 6 coding CLIs, and backed-up app removal. Physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.34, hardware minimums, network and secret hardening for read/edit modes, independent security review, and hands-on user, screen-reader, and touch testing remain open.</p>
-                <p><strong>What changed in 0.1.0-alpha.34.</strong> Fixes the empty <code>/work</code> chat directory from <code>0.1.0-alpha.33</code> by mounting the validated app folder read-only in <code>read</code> mode (or copying regular files into a temporary staging folder in <code>edit</code> mode with a SHA-256 diff summary). Adds an inline conversation switcher (harness, model, isolation mode, tool mode, time limit, step budget) across 6 coding CLIs (<code>opencode</code>, <code>codex</code>, <code>claude</code>, <code>agy</code>, <code>pi</code>, <code>gemini</code>) in both bubblewrap and rootless Podman, expands the bundled offline starter catalog from 4 to 10 apps, adds backed-up <strong>Remove application</strong> (<code>DELETE /v1/instances/&lt;id&gt;?mode=archive|remove</code>), fixes OpenCode v2 model listing (<code>14</code> models), adds <strong>Coding provider</strong> to Settings, explains <code>workspace_authority_missing</code> in plain language, and fixes narrow-screen horizontal overflow. Download archives and <code>SHA256SUMS</code> are live on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.34" target="_blank" rel="noopener">v0.1.0-alpha.34 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a> and listed on <a href="../download/technical-release-files.html#alpha29-files">technical release files</a>.</p>
-                <p><strong>Open verification gaps and hardening items:</strong></p>
+                <h2 id="current-release-heading">StatePort v0.1.0-alpha.35 (current line)</h2>
+                <p>StatePort 0.1.0-alpha.35 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. It bundles 10 offline, stdlib-only starters from StatePort-Catalog (4bd149e), allowlisted egress across all 6 coding CLIs, Landlock and seccomp sandbox controls with kernel parity probing, secret masking inside mounted workspaces, edit-mode diff proposals with risk tiers, and backed-up app removal. Same-UID compromise, kernel patch lag (CVE-2026-145930), per-conversation turn snapshots, physical 16 GB Windows 11 PC testing, unattended cold reboot survival on 0.1.0-alpha.35, hardware minimums, independent security review, and blind 5-user usability testing remain open.</p>
+                <p><strong>What changed in 0.1.0-alpha.35.</strong> Enforces allowlisted outbound egress (<code>--unshare-net</code> / <code>--network none</code> plus multi-relay <code>sandbox_forwarder.py</code>) across all 6 coding CLIs (<code>opencode</code>, <code>codex</code>, <code>claude</code>, <code>agy</code>, <code>pi</code>, <code>gemini</code>), including <code>codex</code> sandbox wiring and a <code>pi</code> local loopback relay (<code>127.0.0.1:8414</code>). Adds zero-dependency Python <code>ctypes</code> <code>ll_exec.py</code> (Landlock filesystem restriction clamped to probed ABI, ABI 11 adds <code>LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS</code>, plus seccomp blocking <code>io_uring</code> with <code>EPERM</code>) and <code>kernel_probe.py</code> emitting an honest <code>KERNEL</code>/<code>PARITY</code> Proof Card header (checking <code>bwrap &gt;= 0.12.0</code>, the <code>CVE-2026-145930</code> &ldquo;Dirty Wrap&rdquo; kernel floor and <code>tls</code> module load state, and WSL interop). Masks secret files inside mounted <code>/work</code> via <code>--dev-bind /dev/null</code> (bubblewrap) and <code>:ro</code> <code>/dev/null</code> (Podman) with hardlink rejection (<code>st_nlink &gt; 1</code>), <code>lstat</code> diff safety, and startup orphan staging sweep. Bridges <code>edit</code>-mode <code>workspaceDiff</code> to <code>stateport.file-change-proposal/v1</code> with <code>risk_tiers</code> badges (<strong>Review diff</strong> / <strong>Approval required</strong>), surfaces <code>backup_crypt</code> and <code>keyring_store</code> in status, hardens <code>cli-paths.json</code> owner/permissions, adds <code>stateport_host_capabilities</code> and <code>layer85.*</code> <code>_meta</code> validation to <code>mcp_server.py</code>, and fixes <code>#/updater</code> to return HTTP <code>200 OK</code> (<code>no_state</code>, zero console error). Download archives and <code>SHA256SUMS</code> are live on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.35" target="_blank" rel="noopener">v0.1.0-alpha.35 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a> and listed on <a href="../download/technical-release-files.html#alpha29-files">technical release files</a>.</p>
+                <p><strong>Open verification gaps and honest limits:</strong></p>
                 <ul>
-                  <li>Network and secret hardening in <code>read</code>/<code>edit</code>: bring-your-own CLIs currently share the host network (<code>bwrap --share-net</code>, Podman <code>--network host</code>), secret file masking (<code>.env*</code>, <code>*.key</code>, <code>.npmrc</code>, <code>.git/config</code>) and repo-local CLI config isolation remain open.</li>
-                  <li>Workflow wiring: per-conversation turn snapshots (replacing global <code>provider-router.json</code> edits) and wiring <code>workspaceDiff</code> into the reviewed Proposal &rarr; Approval &rarr; Apply flow remain open.</li>
-                  <li><code>#/updater</code> returns HTTP <code>409</code> (<code>updater_state_unavailable</code>) when no updater state file exists; per-instance container workspace authority is not auto-provisioned yet.</li>
-                  <li>Physical 16 GB Windows 11 PC: <strong>untested</strong>.</li>
-                  <li>Cold reboot survival on <code>0.1.0-alpha.34</code>: <strong>unverified</strong> (earlier Preview 1 and Preview 1.1 VM tests reopened saved work manually with <code>Start-StatePort.cmd</code>; Alpha.26 cold VM reboot observation was blocked by dropping SSH connections).</li>
-                  <li>Hardware minimum: <strong>not measured</strong>.</li>
-                  <li>Independent security review, blind 5-user usability test, and hands-on screen-reader and touch testing: <strong>open</strong>.</li>
-                  <li>Browser client connecting to a remote Linux host: <strong>unbuilt future option</strong>.</li>
+                  <li><strong>Same-UID compromise:</strong> a malicious process running as the same OS user can bypass local application-level controls and read files accessible to that user.</li>
+                  <li><strong>Kernel patch lag:</strong> <code>CVE-2026-145930</code> (&ldquo;Dirty Wrap&rdquo;) is fixed in Linux kernels <code>7.3.9</code> / <code>6.18.68</code>; <code>kernel_probe.py</code> reports the host kernel floor and <code>tls</code> module load state honestly rather than patching the host kernel.</li>
+                  <li><strong>Byte-range claim verification:</strong> <code>claim_verify.py</code> byte-range spans require tool or MCP (Model Context Protocol) wrappers; Landlock alone operates at path granularity and cannot enforce byte ranges.</li>
+                  <li><strong>Per-conversation turn snapshots:</strong> isolating switcher settings per conversation turn (rather than updating shared routing config) remains open.</li>
+                  <li><strong>Physical 16 GB Windows 11 PC:</strong> <strong>untested</strong>.</li>
+                  <li><strong>Cold reboot survival on <code>0.1.0-alpha.35</code>:</strong> <strong>unverified</strong> (earlier Preview 1 and Preview 1.1 VM tests reopened saved work manually with <code>Start-StatePort.cmd</code>; Alpha.26 cold VM reboot observation was blocked by dropping SSH connections).</li>
+                  <li><strong>Hardware minimum:</strong> <strong>not measured</strong>.</li>
+                  <li><strong>Independent security review, blind 5-user usability test, and hands-on screen-reader and touch testing:</strong> <strong>open</strong>.</li>
+                  <li><strong>Browser client connecting to a remote Linux host:</strong> <strong>unbuilt future option</strong>.</li>
                 </ul>
                 <div class="sp-inline-links">
                   <a class="button button--primary" href="../download/">View download guide</a>
@@ -176,10 +177,16 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row"><code>v0.1.0-alpha.34</code></th>
+                    <th scope="row"><code>v0.1.0-alpha.35</code></th>
                     <td>2026-12-21</td>
                     <td>Published prerelease (unsigned)</td>
-                    <td>Adds real workspace mounting in chat (<code>none</code>/<code>read</code>/<code>edit</code>), inline switcher across 6 coding CLIs (bubblewrap and rootless Podman), 10 bundled offline starters from <code>StatePort-Catalog</code> (<code>4bd149e</code>), backed-up app removal, OpenCode v2 model listing (<code>14</code> models), Coding provider in Settings, plain-language <code>workspace_authority_missing</code> copy, and mobile layout fix. Python suite 236 passed / 1 skipped; provider tests 64/64; catalog 10/10; frontend 143 test files. Network/secret hardening, turn snapshots, <code>workspaceDiff</code> apply flow, <code>#/updater</code> 409, physical 16 GB Windows PC, cold reboot, blind 5-user test, and independent security review remain open.</td>
+                    <td>Allowlisted egress across all 6 coding CLIs (<code>--unshare-net</code> / <code>--network none</code> plus <code>sandbox_forwarder.py</code> multi-relay, including <code>codex</code> and <code>pi</code> loopback relay on <code>127.0.0.1:8414</code>); zero-dependency <code>ctypes</code> <code>ll_exec.py</code> (Landlock clamped to probed ABI, ABI 11 adds <code>LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS</code>, plus seccomp <code>io_uring</code> <code>EPERM</code>); honest <code>kernel_probe.py</code> <code>KERNEL</code>/<code>PARITY</code> Proof Card header; secret masking in mounted <code>/work</code> with hardlink rejection, <code>lstat</code> diff safety, and orphan staging sweep; <code>edit</code>-mode <code>workspaceDiff</code> bridged to <code>stateport.file-change-proposal/v1</code> with <code>risk_tiers</code> badges; <code>backup_crypt</code> and <code>keyring_store</code> status visibility; hardened <code>cli-paths.json</code> permissions; <code>mcp_server.py</code> <code>stateport_host_capabilities</code> and <code>layer85.*</code> <code>_meta</code> validation; and <code>#/updater</code> HTTP <code>200 OK</code> (<code>no_state</code>). Open: same-UID compromise, kernel patch lag (<code>CVE-2026-145930</code>), <code>claim_verify.py</code> byte-range spans via tool/MCP wrappers, per-conversation turn snapshots, physical 16 GB Windows 11 PC, cold reboot survival on <code>0.1.0-alpha.35</code>, blind 5-user test, and independent security review.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>v0.1.0-alpha.34</code></th>
+                    <td>2026-12-21</td>
+                    <td>Superseded prerelease (unsigned)</td>
+                    <td>Added real workspace mounting in chat (<code>none</code>/<code>read</code>/<code>edit</code>), inline switcher across 6 coding CLIs (bubblewrap and rootless Podman), 10 bundled offline starters from <code>StatePort-Catalog</code> (<code>4bd149e</code>), backed-up app removal, OpenCode v2 model listing (<code>14</code> models), Coding provider in Settings, plain-language <code>workspace_authority_missing</code> copy, and mobile layout fix. Python suite 236 passed / 1 skipped; provider tests 64/64; catalog 10/10; frontend 143 test files. Network/secret hardening, <code>workspaceDiff</code> proposal wiring, and <code>#/updater</code> 409 were addressed in <code>0.1.0-alpha.35</code>.</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>v0.1.0-alpha.33</code></th>
@@ -220,7 +227,7 @@
 
           <section aria-labelledby="layer9-status-heading">
             <h2 id="layer9-status-heading">Historical archive: Layer 9 Preview 1.1 (2026-12-20, unsigned)</h2>
-            <p>Released prior to unifying under <code>0.1.0-alpha.34</code>. Files remain available on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/layer9-preview-1.1" target="_blank" rel="noopener">layer9-preview-1.1 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a> with SHA-256 checksums.</p>
+            <p>Released prior to unifying under <code>0.1.0-alpha.35</code>. Files remain available on the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/layer9-preview-1.1" target="_blank" rel="noopener">layer9-preview-1.1 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a> with SHA-256 checksums.</p>
             <h3 id="layer9-test">Preview 1 and 1.1 virtual machine test results</h3>
             <p>These historical tests used a Windows 11 Pro 25H2 virtual machine (4 virtual CPUs, 6 GiB memory, Ubuntu 24.04 under WSL2 reporting 2.8 GiB) and x86-64 Linux. They do not verify physical 16 GB Windows hardware, automatic restart after power loss, a hardware minimum, or manual sign-off.</p>
             <ul>
@@ -241,7 +248,7 @@
 
           <section id="current-status" aria-labelledby="alpha26-heading">
             <h2 id="alpha26-heading">Historical archive: Alpha.26 (0.1.0-alpha.26, 2026-10-22, signed)</h2>
-            <p><strong>Immutable historical release for Windows 11 WSL2 Ubuntu 24.04 only.</strong> Its signed index marks it a qualification candidate (not qualified) and declares rollback unsupported. Its source snapshot is archived read-only in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> (archived 13 December 2026). It does not include the unified cockpit interface or newer starter features from <code>0.1.0-alpha.34</code>.</p>
+            <p><strong>Immutable historical release for Windows 11 WSL2 Ubuntu 24.04 only.</strong> Its signed index marks it a qualification candidate (not qualified) and declares rollback unsupported. Its source snapshot is archived read-only in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> (archived 13 December 2026). It does not include the unified cockpit interface or newer starter features from <code>0.1.0-alpha.35</code>.</p>
             <p id="available-now"><strong>What was measured (22 October 2026, KVM Windows 11 25H2 VM, 6 GiB RAM, 4 cores):</strong></p>
             <ul>
               <li>One-line install exited 0 in 466 seconds (about 8 minutes); a second run changed nothing.</li>
@@ -265,10 +272,10 @@
 
           <section id="roadmap" aria-labelledby="roadmap-heading">
             <h2 id="roadmap-heading">Roadmap</h2>
-            <p>Planned next steps after <code>0.1.0-alpha.34</code>:</p>
+            <p>Planned next steps after <code>0.1.0-alpha.35</code>:</p>
             <ul>
-              <li><strong>Network and workspace hardening:</strong> restrict outbound network access for bring-your-own CLIs in <code>read</code>/<code>edit</code> modes, mask secret files (<code>.env*</code>, <code>*.key</code>, <code>.npmrc</code>, <code>.git/config</code>), isolate repo-local CLI config, add per-conversation turn snapshots, and wire <code>workspaceDiff</code> into the reviewed Proposal &rarr; Approval &rarr; Apply flow.</li>
-              <li><strong>Close real-hardware and reboot gaps:</strong> test on a physical 16 GB Windows 11 PC, verify cold reboot recovery on <code>0.1.0-alpha.34</code>, resolve <code>#/updater</code> 409 when no updater state file exists, and complete manual sign-off testing.</li>
+              <li><strong>Turn snapshots and wrapper enforcement:</strong> add per-conversation turn snapshots (replacing shared routing config edits) and wrap <code>claim_verify.py</code> byte-range spans in tool/MCP wrappers rather than relying on path-level Landlock alone.</li>
+              <li><strong>Close real-hardware and reboot gaps:</strong> test on a physical 16 GB Windows 11 PC, verify cold reboot recovery on <code>0.1.0-alpha.35</code>, track host kernel updates past <code>CVE-2026-145930</code> (<code>7.3.9</code> / <code>6.18.68</code>), and complete manual sign-off testing.</li>
               <li><strong>Independent review:</strong> run a blind 5-user usability test, screen-reader and touch testing, and an independent security review before recommending StatePort for important data.</li>
               <li><strong>Broader backup and remote options:</strong> include full Git history in backups and explore an optional browser client connecting to a remote Linux host (currently unbuilt).</li>
             </ul>
