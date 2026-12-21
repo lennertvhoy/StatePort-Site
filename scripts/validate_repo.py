@@ -43,7 +43,7 @@ CURRENT_RELEASE_INDEX_SHA256 = "6e839ba011c1da4ceec304c04f4e1b16a904688ff428ed99
 CURRENT_RELEASE_INDEX_SIGSTORE_SHA256 = "ba1f7937f0d8908809d897b8af1200a29f7ad73cf9a247a5134d976a4e654199"
 CURRENT_SIGNED_PAYLOAD_SHA256 = "25538a2a0bd73e5c4629888adf630f1e72b2f7837612a90ec437075c7aef0138"
 CURRENT_TRUST_PUBLIC_KEY_SHA256 = "798d6ea6e2703993758f0fb45618b1f05b40f6ef116e7d286fd5a6867859b8ad"
-INSTALLER_STATUS = "StatePort 0.1.0-alpha.40 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) for Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet route. It includes 10 offline starters. Open Work review and choose Compare checks to see which faults a replacement checker misses. Try the built-in restore example or compare your own results. The example uses invented records. Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open."
+INSTALLER_STATUS = "StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (unsigned; SHA-256 checksums verify file integrity, not publisher identity) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open."
 
 # These publication anchors are intentionally duplicated here instead of being
 # imported from build_immutable_manifest.py. The validator is an independent
@@ -1555,8 +1555,8 @@ def validate_release_semantics() -> None:
     )
     for surface in current_surfaces:
         surface_text = require(surface).read_text(encoding="utf-8")
-        if "0.1.0-alpha.40" not in surface_text.lower():
-            raise AssertionError(f"{surface} must identify 0.1.0-alpha.40 as the current release")
+        if "0.1.0-alpha.41" not in surface_text.lower():
+            raise AssertionError(f"{surface} must identify 0.1.0-alpha.41 as the current release")
         for line in surface_text.splitlines():
             if not current_release_claim.search(line):
                 continue
