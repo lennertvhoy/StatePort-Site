@@ -590,6 +590,41 @@
   @bottom-right { content: none; }
 }
 
+@page empirical-benchmark-v1 {
+  @top-left {
+    content: "StatePort Empirical Benchmark: Scaffolding, State Compilation, and Layer 8.5";
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 7.2pt;
+    font-weight: 600;
+    color: #4a5368;
+    border-bottom: 0.5pt solid #cbd2df;
+    padding-bottom: 3pt;
+    margin-bottom: 5pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  @top-right {
+    content: "VERSION 1.0  ·  25 DEC 2026";
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 6.8pt;
+    letter-spacing: 0.04em;
+    color: #4a5368;
+    border-bottom: 0.5pt solid #cbd2df;
+    padding-bottom: 3pt;
+    margin-bottom: 5pt;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+}
+
+@page empirical-benchmark-v1:first {
+  margin: 15mm 16mm 15mm 16mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @bottom-left { content: none; border: none; }
+  @bottom-right { content: none; border: none; }
+}
+
 @page whitepaper-v2 {
   @top-left {
     content: "Stateware: State as the Application Boundary";
@@ -680,6 +715,10 @@
 
   body[data-paper="local-impl-v1"] {
     page: local-impl;
+  }
+
+  body[data-paper="empirical-benchmark-v1"] {
+    page: empirical-benchmark-v1;
   }
 
   body[data-paper="whitepaper-v2"] {
@@ -1190,6 +1229,10 @@
   .paper-prose .paper-diagram-scroll {
     overflow: visible !important;
     padding: 0 !important;
+  }
+
+  .paper-prose .paper-diagram-scroll picture {
+    display: block;
   }
 
   .paper-prose .paper-diagram-scroll img {

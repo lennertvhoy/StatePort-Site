@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="Locked Phase 2 empirical benchmark across 316 live StatePort GUI trials on ProjectState and StudyState templates, 11 model configurations, Layer 8.5 E4 checks, Rattle/AnTT formal proofs, and automated template A/B optimization.">
+    <meta name="theme-color" content="#0B132B">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="StatePort">
+    <meta property="og:title" content="StatePort Empirical Benchmark (version 1.0) - StatePort">
+    <meta property="og:description" content="Locked Phase 2 measurements across 316 live StatePort GUI trials: scaffolding x capability crossover, 26.1% cloud E4 green-lie rate, 0.0% local 7B multi-turn true fix, Rattle/AnTT dual-kernel proofs, and live template A/B promotions.">
+    <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">
+    <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="StatePort running a study sample. Keep your AI work in files you control. Run small apps locally on Linux or Windows 11 with Ubuntu.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+    <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/whitepaper-diagrams.css?v=2026-09-09-svg-text">
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-20-2">
+    <title>StatePort Empirical Benchmark (version 1.0) - StatePort</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "StatePort Empirical Benchmark: Scaffolding, State Compilation, and Layer 8.5 Verification",
+        "description": "Locked Phase 2 measurements across 316 live StatePort GUI trials on ProjectState and StudyState templates, 11 model configurations, Layer 8.5 E4 checks, Rattle/AnTT dual-kernel proofs, and live template A/B optimization.",
+        "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html",
+        "author": {"@type": "Person", "name": "Lennert Van Hoyweghen"},
+        "version": "1.0",
+        "datePublished": "2026-12-25",
+        "dateModified": "2026-12-25",
+        "inLanguage": "en"
+      }
+    </script>
+  </head>
+  <body class="article-page paper-has-cover" data-paper="empirical-benchmark-v1">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- lvh-ecosystem-bar:start -->
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-inner">
+    <div class="lvh-eco-left">
+      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
+        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
+        <span class="lvh-eco-home-full">lennertvhoy</span>
+        <span class="lvh-eco-home-short">Home</span>
+      </a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a>
+    </div>
+    <ul class="lvh-eco-links">
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page">Tools</a></li>
+    </ul>
+    <details class="lvh-eco-menu">
+      <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
+      <div class="lvh-eco-panel">
+        <div class="lvh-eco-panel-head">
+          <span class="lvh-eco-panel-title">All of lennertvhoy.github.io</span>
+          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
+        </div>
+        <div class="lvh-eco-grid">
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Plain-file templates, utilities &amp; local tools</span></a>
+        </div>
+        <div class="lvh-eco-shortcuts">
+          <span class="lvh-eco-shortcuts-label">Quick links:</span>
+          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</nav>
+<!-- lvh-ecosystem-bar:end -->
+
+    <header class="site-header site-header--light">
+      <a class="brand" href="../" aria-label="StatePort home">
+        <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="105" height="105">
+        <span>StatePort</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span class="sr-only">Toggle navigation</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
+      </button>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <a href="../catalog/">Catalog</a>
+        <a href="../docs/">Docs</a>
+        <a class="nav-download" href="../download/">Download</a>
+        <a class="nav-release" href="../releases/">Release status</a>
+        <a href="../papers/">Papers</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="paper-print-cover" aria-hidden="true">
+        <div class="paper-cover-top">
+          <div class="paper-cover-brand">
+            <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="44" height="44">
+            <span>StatePort Papers</span>
+          </div>
+          <span class="paper-cover-edition">Version 1.0 · Empirical companion</span>
+        </div>
+        <div class="paper-cover-main">
+          <div class="paper-cover-badges">
+            <span class="paper-status-badge paper-status-badge--preview">Empirical benchmark</span>
+            <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
+          </div>
+          <p class="paper-cover-kicker">Locked Phase 2 measurements</p>
+          <h2 class="paper-cover-title">StatePort Empirical Benchmark: Scaffolding, State Compilation, and Layer 8.5 Verification</h2>
+          <p class="paper-cover-subtitle">Locked Phase 2 measurements across 316 live GUI trials on ProjectState and StudyState templates, 11 model configurations, formal proof verification, and automated template optimization.</p>
+          <div class="paper-cover-notice">
+            <p><strong>Evidence boundary (25 December 2026).</strong> This paper reports locked Phase 2 measurements (298 confirmatory and probe trials plus 18 live paired Template A/B Round 1 trials = 316 live GUI trials) with conversation and local repair-loop surfaces never pooled and Phase 1 exploratory pilots permanently quarantined.</p>
+            <p>Published early-alpha prerelease v0.1.0-alpha.41 is cosign-signed with offline Sigstore bundles (no Rekor log upload, no Windows Authenticode EV cert). Phase 2 ran on pinned post-alpha.41 verification commits (b48b9ffa, 56ae7e84, ec4f4310). Physical 16 GB Windows 11 testing, cold reboot checks, blind 5-user usability testing, and independent security review remain pending.</p>
+          </div>
+        </div>
+        <dl class="paper-cover-meta">
+          <div>
+            <dt>Author</dt>
+            <dd>Lennert Van Hoyweghen</dd>
+          </div>
+          <div>
+            <dt>Published</dt>
+            <dd>25 December 2026</dd>
+          </div>
+          <div>
+            <dt>Format editions</dt>
+            <dd>HTML, Markdown (.md), and PDF (.pdf)</dd>
+          </div>
+          <div>
+            <dt>Figures</dt>
+            <dd>7 vector SVG charts with PNG fallbacks</dd>
+          </div>
+          <div class="paper-cover-meta-wide">
+            <dt>Canonical URL</dt>
+            <dd>https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="article-hero" aria-labelledby="paper-title">
+        <div class="article-hero-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">Papers</a></li><li><span aria-current="page">Empirical benchmark 1.0</span></li></ol></nav>
+          <p class="document-kicker">Empirical companion · Version 1.0 · Published 25 December 2026</p>
+          <h1 id="paper-title">StatePort Empirical Benchmark: Scaffolding, State Compilation, and Layer 8.5 Verification</h1>
+          <p>Locked Phase 2 measurements across 316 live GUI trials on ProjectState and StudyState templates, 11 model configurations, formal proof verification, and automated template optimization.</p>
+          <p class="paper-hero-meta">About 18 minutes · 7 charts · <a href="./">Papers index</a></p>
+        </div>
+      </section>
+
+      <div class="article-shell">
+        <aside class="doc-sidebar doc-sidebar--wide-only" aria-label="Paper navigation">
+          <h2>Empirical benchmark</h2>
+          <nav>
+            <a href="./stateport-empirical-benchmark-v1.0.html" aria-current="page">HTML edition</a>
+            <a href="./stateport-empirical-benchmark-v1.0.md" download>Markdown (.md)</a>
+            <a href="./stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
+            <a href="./stateport-direction-and-roadmap-v1.0.html">Direction &amp; roadmap v1.0</a>
+            <a href="./stateport-local-implementation-v1.0.html">Local execution v1.0</a>
+            <a href="./stateware-whitepaper-public-v2.0.html">Stateware paper v2.0</a>
+            <a href="./">Papers index</a>
+            <a href="../download/">Download</a>
+            <a href="../releases/">Release status</a>
+          </nav>
+        </aside>
+
+        <article class="prose paper-prose" data-no-toc>
+          <nav class="paper-format-bar" aria-label="Paper formats and downloads">
+            <span class="paper-format-label">Formats</span>
+            <div class="paper-format-links">
+              <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.html" aria-current="page">HTML</a>
+              <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.md" download>Markdown (.md)</a>
+              <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
+            </div>
+          </nav>
+
+          <p class="notice"><strong>Empirical companion note, Version 1.0 (25 December 2026).</strong> This paper reports locked Phase 2 measurements (298 confirmatory and probe trials plus 18 live paired Template A/B Round 1 trials = <strong>316 live StatePort GUI trials</strong>) strictly separated from the conceptual <a href="stateware-whitepaper-public-v2.0.html">Stateware Version 2.0</a> paper (22 October 2026) and from the quarantined Phase 1 exploratory pilot. Published prerelease <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a> is cosign-signed with offline Sigstore bundles (no Rekor log upload, no Windows Authenticode EV cert); Phase 2 ran on pinned post-alpha.41 verification commits (<code>b48b9ffa</code>, <code>56ae7e84</code>, <code>ec4f4310</code>). Physical 16 GB Windows 11 testing, cold reboot checks, blind 5-user usability testing, and independent security review remain pending.</p>
+
+          <details class="paper-toc paper-toc--columns" open>
+            <summary>Contents</summary>
+            <ol>
+              <li><a href="#scope-and-glossary">1. Scope, glossary, and upfront limits</a></li>
+              <li><a href="#historical-migration">2. Core thesis and historical template migration</a></li>
+              <li><a href="#experimental-design">3. Phase 2 design and dataset summary</a></li>
+              <li><a href="#confirmatory-tests">4. Confirmatory hypothesis tests and crossover</a></li>
+              <li><a href="#local-repair-loop">5. Local 7B repair loop and quantization</a></li>
+              <li><a href="#green-lies-layer85">6. E4 green lies, check-diff, and Rattle/AnTT</a></li>
+              <li><a href="#gut-feelings">7. Ten developer gut feelings scorecard</a></li>
+              <li><a href="#template-ab">8. Live automated template A/B optimization</a></li>
+              <li><a href="#engineering-fixes">9. StatePort engineering improvements</a></li>
+              <li><a href="#limits-and-reproducibility">10. Honest limits and reproducibility</a></li>
+            </ol>
+          </details>
+
+          <h2 id="scope-and-glossary">1. Scope, plain-language glossary, and upfront limits</h2>
+          <p>This paper reports locked empirical measurements on how repository instructions, model strength, quantization, and independent verification affect coding agents running inside <strong>StatePort</strong> (an open-source local browser application that keeps AI-assisted work in plain files on your own computer, previews proposed diffs in an isolated copy, waits for human approval, and writes local change receipts).</p>
+          <p>It is the empirical companion to the preserved conceptual architecture paper, <a href="stateware-whitepaper-public-v2.0.html">Stateware: State as the Application Boundary (Version 2.0)</a> (22 October 2026). That paper intentionally makes no measured claims. All benchmark numbers live here and in the open benchmark repository (<a href="https://github.com/lennertvhoy/stateport-scaffolding-bench" target="_blank" rel="noopener">stateport-scaffolding-bench<span class="sr-only"> (opens in a new tab)</span></a>), where every task, grader, raw JSONL log, and analysis script can be audited and recomputed.</p>
+
+          <h3>Who this paper is for and what you need</h3>
+          <ul>
+            <li><strong>Audience:</strong> Software engineers, educators, and technical leads deciding how much process prose to put in <code>AGENTS.md</code> versus deterministic test scripts, whether small local models can repair multi-file code, and whether visible smoke tests can be trusted without independent verification.</li>
+            <li><strong>Reproducing the analysis:</strong> Requires Git and Python 3.11 or later on Linux, macOS, or Windows (no GPU or paid cloud API is needed to recompute all statistics and charts from the committed JSONL logs).</li>
+            <li><strong>Re-running live benchmark trials:</strong> Requires Linux x86-64 with StatePort, headless Chromium (Playwright), and either cloud CLI provider credentials (for the conversation surface) or a Vulkan-capable local GPU with quantized GGUF weights (for the local repair-loop surface).</li>
+            <li><strong>Release boundary:</strong> StatePort&rsquo;s current published early-alpha prerelease is <code>v0.1.0-alpha.41</code> (cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor transparency log upload and no Windows Authenticode EV certificate). The Phase 2 trials ran on pinned post-alpha.41 verification commits (<code>b48b9ffa</code>, <code>56ae7e84</code>, and <code>ec4f4310</code> on development branch <code>feat/layer85-ui-and-fixes-20261225</code>) containing the Layer 8.5 verification UI, <code>native_build.py</code> cycle breaker, and Rattle/AnTT verifier integration described in Section 9. This benchmark does not qualify <code>v0.1.0-alpha.41</code> or any later development commit for production use; physical 16 GB Windows 11 testing, cold reboot checks, blind 5-user usability testing, and independent security review remain pending. See the <a href="../releases/">release status page</a> for published release status.</li>
+          </ul>
+
+          <h3>Terms defined on first use</h3>
+          <dl class="plain-definitions">
+            <dt>Scaffolding (harness)</dt>
+            <dd>All repository instruction files (<code>AGENTS.md</code>, workflow checklists, YAML state schemas) and helper scripts placed around a language model to steer its work.</dd>
+            <dt><code>ProjectState</code> (<code>ProjectState_Template</code>)</dt>
+            <dd>An open-source plain-file project template storing goals (<code>PROJECT.md</code>), current state (<code>STATE.yaml</code>), working rules (<code>AGENTS.md</code>), and Python verification scripts for software projects.</dd>
+            <dt><code>StudyState</code> (<code>StudyState_Template</code>)</dt>
+            <dd>An independently evolved open-source plain-file template for structured learning, spaced repetition (<strong>FSRS-5</strong>, the Free Spaced Repetition Scheduler version 5 memory model), source freshness, and mastery gating. All benchmark tasks on this track use 100% synthetic topics and learners (zero real student or employer data).</dd>
+            <dt>Two strictly separated execution surfaces (never pooled)</dt>
+            <dd><strong>Conversation surface (<code>conversation</code>):</strong> a cloud coding CLI runs interactively across multiple turns inside a Linux kernel sandbox (<strong>bubblewrap</strong> <code>bwrap</code>, <strong>Landlock</strong>, <strong>seccomp-BPF</strong>, and an allowlisted outbound egress proxy) over real materialized repository templates, producing staged unified diffs for approval. <strong>Local repair-loop surface (<code>coding</code>):</strong> a local 7B open-weight model on a single workstation GPU receives one prompt plus project notes and iterates through an automated HTTP edit-and-test repair loop (maximum 12 attempts, 4-step cycle detection).</dd>
+            <dt>Neutral length controls (<code>S_len_ctrl</code>, <code>SS_len_ctrl</code>, <code>S_len_ctrl_prompt</code>)</dt>
+            <dd>Byte-, file-, and character-matched passive reference repositories or prompts with zero workflow directives and zero task hints, built to separate pure context/file-tree volume from imperative rule friction.</dd>
+            <dt><code>E4</code> green lie</dt>
+            <dd>A valid completed run whose visible starter smoke tests succeed while independent hidden acceptance checks still fail (<code>visible_pass = True</code> and <code>hidden_pass = False</code>).</dd>
+            <dt>Layer 8.5</dt>
+            <dd>The compact deterministic verification and operating-system isolation layer directly beneath the agent interface: hidden acceptance checks, case-level regression comparison (<code>check-diff</code>), kernel sandboxing, and optional formal proof checking.</dd>
+            <dt><code>Rattle</code> / <code>AnTT</code></dt>
+            <dd>StatePort&rsquo;s formal-verification bridge (<code>Rattle</code>) paired with <code>AnTT</code>, a small constructive proof verifier offering two independent kernels: fast <code>antt</code> and formally verified <code>antt-core</code> (checking zero axioms, zero open proof holes, and an unmodified specification anchor).</dd>
+            <dt><code>MVCC</code>, <code>WAL</code>, <code>DAG</code></dt>
+            <dd>Multi-Version Concurrency Control (<code>MVCC</code>), Write-Ahead Log (<code>WAL</code>), and Directed Acyclic Graph (<code>DAG</code>), used in the multi-file benchmark specifications.</dd>
+            <dt><code>GMM</code>, <code>ITT</code>, and quantization (<code>Q8_0</code>, <code>Q4_K_M</code>, <code>Q2_K</code>)</dt>
+            <dd>Paired Geometric Mean Multiplier (<code>GMM = exp(mean(ln(Y_treatment / Y_baseline)))</code> within matched blocks) for cost ratios; Intent-to-Treat (<code>ITT</code>) scoring endogenous failures as <code>0%</code>; and 8-, 4-, or 2-bit weight compression for identical local 7B model weights.</dd>
+          </dl>
+
+          <h2 id="historical-migration">2. Core thesis and historical template migration</h2>
+          <p>The experiment tests one concrete architectural thesis:</p>
+          <blockquote>
+            <p><strong>A large language model is never a deterministic state compiler at any parameter count, generation, or quantization level. It is a stochastic synthesizer. Reliable state compilation emerges only from the triad of model weights, minimal crisp intent, and an external deterministic verifier. As models grow stronger, rigor should migrate out of prose ceremony and into executable deterministic verifiers.</strong></p>
+          </blockquote>
+          <p>Before running a single Phase 2 trial, inspecting the real Git commit history of both <code>ProjectState_Template</code> and <code>StudyState_Template</code> revealed the same structural shift independently across two different domains.</p>
+
+          <figure class="paper-diagram" id="figure-2">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 2: Historical evolution of ProjectState and StudyState templates">
+              <picture>
+                <source srcset="assets/chart2_historical_migration.svg" type="image/svg+xml">
+                <img src="assets/chart2_historical_migration.png" alt="Two-panel stacked bar and line chart comparing ProjectState (H1_v1 to H3_v65) and StudyState (v0.1 to v0.15.2) template history. In ProjectState, markdown and YAML prose dropped by 90.0 percent from H2_v5 to H3_v65 while executable Python verifier scripts rose to 87 percent of remaining bytes. In StudyState, AGENTS.md peaked at 29.5 KiB in pre-v6-core and fell by 56.4 percent to 12.9 KiB in v0.15.2 while Python verifiers rose to 62 percent of all bytes." width="2751" height="1122" loading="eager">
+              </picture>
+            </div>
+            <figcaption><strong>Figure 2. Historical evolution across real Git archive commits: rigor migrating from prose ceremony into executable Python verifiers in both ProjectState and StudyState.</strong><span class="paper-diagram-links"><a href="assets/chart2_historical_migration.svg">Open vector SVG</a> · <a href="assets/chart2_historical_migration.png">PNG fallback</a></span></figcaption>
+          </figure>
+
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Historical template footprints across ProjectState and StudyState">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Template track &amp; era</th>
+                  <th scope="col">Commit / date</th>
+                  <th scope="col">Files</th>
+                  <th scope="col">Total bytes</th>
+                  <th scope="col">.md/.yaml bytes (share)</th>
+                  <th scope="col">AGENTS.md bytes</th>
+                  <th scope="col">Rule lines</th>
+                  <th scope="col">Python scripts (share)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Track &amp; era"><code>ProjectState</code> <code>H1_v1</code></td>
+                  <td data-label="Commit"><code>f6677e2</code> (2026-03-18)</td>
+                  <td data-label="Files">11</td>
+                  <td data-label="Total bytes">3,274</td>
+                  <td data-label=".md/.yaml">3,222 (98.4%)</td>
+                  <td data-label="AGENTS.md">431 (~0.4 KiB)</td>
+                  <td data-label="Rule lines">109</td>
+                  <td data-label="Scripts">0 (0.0%)</td>
+                </tr>
+                <tr>
+                  <td data-label="Track &amp; era"><code>ProjectState</code> <code>H2_v5</code> (peak)</td>
+                  <td data-label="Commit"><code>933063c</code> (2026-08-29)</td>
+                  <td data-label="Files">89</td>
+                  <td data-label="Total bytes">1,076,606</td>
+                  <td data-label=".md/.yaml">99,849 (9.3%)</td>
+                  <td data-label="AGENTS.md">4,121 (~4.0 KiB)</td>
+                  <td data-label="Rule lines">2,046</td>
+                  <td data-label="Scripts">30 legacy (76.8%)</td>
+                </tr>
+                <tr>
+                  <td data-label="Track &amp; era"><code>ProjectState</code> <code>H3_v65</code> (gates)</td>
+                  <td data-label="Commit"><code>27e009d</code> (2026-12-13)</td>
+                  <td data-label="Files">7</td>
+                  <td data-label="Total bytes">76,941</td>
+                  <td data-label=".md/.yaml">9,947 (12.9%)</td>
+                  <td data-label="AGENTS.md">6,512 (~6.4 KiB)</td>
+                  <td data-label="Rule lines">183</td>
+                  <td data-label="Scripts">2 verifiers (87.1%)</td>
+                </tr>
+                <tr>
+                  <td data-label="Track &amp; era"><code>StudyState</code> <code>v0.1</code> (<code>SS1_v01</code>)</td>
+                  <td data-label="Commit"><code>5636d49</code> (2026-06-24)</td>
+                  <td data-label="Files">30</td>
+                  <td data-label="Total bytes">49,967</td>
+                  <td data-label=".md/.yaml">46,662 (93.4%)</td>
+                  <td data-label="AGENTS.md">4,697 (~4.6 KiB)</td>
+                  <td data-label="Rule lines">992</td>
+                  <td data-label="Scripts">1 (6.6%)</td>
+                </tr>
+                <tr>
+                  <td data-label="Track &amp; era"><code>StudyState</code> <code>v0.2</code></td>
+                  <td data-label="Commit"><code>c41a66f</code> (2026-06-24)</td>
+                  <td data-label="Files">37</td>
+                  <td data-label="Total bytes">60,801</td>
+                  <td data-label=".md/.yaml">56,223 (92.5%)</td>
+                  <td data-label="AGENTS.md">8,354 (~8.2 KiB)</td>
+                  <td data-label="Rule lines">1,203</td>
+                  <td data-label="Scripts">1 (7.5%)</td>
+                </tr>
+                <tr>
+                  <td data-label="Track &amp; era"><code>StudyState</code> <code>pre-v6-core</code> (<code>SS2</code>)</td>
+                  <td data-label="Commit"><code>3bf1048</code> (2026-08-26)</td>
+                  <td data-label="Files">281</td>
+                  <td data-label="Total bytes">1,020,175</td>
+                  <td data-label=".md/.yaml">494,989 (48.5%)</td>
+                  <td data-label="AGENTS.md">30,249 (~29.5 KiB)</td>
+                  <td data-label="Rule lines">10,152</td>
+                  <td data-label="Scripts">39 / 23 op (45.3%)</td>
+                </tr>
+                <tr>
+                  <td data-label="Track &amp; era"><code>StudyState</code> <code>v0.12.0</code></td>
+                  <td data-label="Commit"><code>3014d63</code> (2026-10-07)</td>
+                  <td data-label="Files">184</td>
+                  <td data-label="Total bytes">797,898</td>
+                  <td data-label=".md/.yaml">323,529 (40.6%)</td>
+                  <td data-label="AGENTS.md">11,354 (~11.1 KiB)</td>
+                  <td data-label="Rule lines">6,235</td>
+                  <td data-label="Scripts">34 / 29 op (57.4%)</td>
+                </tr>
+                <tr>
+                  <td data-label="Track &amp; era"><code>StudyState</code> <code>v0.15.2</code> (<code>SS3</code>)</td>
+                  <td data-label="Commit"><code>daec8a5</code> (2026-12-14)</td>
+                  <td data-label="Files">191</td>
+                  <td data-label="Total bytes">994,328</td>
+                  <td data-label=".md/.yaml">357,934 (36.0%)</td>
+                  <td data-label="AGENTS.md">13,177 (~12.9 KiB)</td>
+                  <td data-label="Rule lines">6,604</td>
+                  <td data-label="Scripts">40 / 34 op (62.3%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="experimental-design">3. Phase 2 experimental design and dataset summary</h2>
+          <h3>Strict hygiene and non-pooling rules</h3>
+          <ol>
+            <li><strong>Zero Phase 1 / Phase 2 pooling:</strong> Exploratory Phase 1 pilot trials (run on pre-fix commit <code>62a2f672</code>, where headless <code>agy</code> permission denials and a 2-cycle edit-oscillation loop were discovered and fixed) are permanently quarantined (<code>excluded_phase1_pilot = 0</code> in the locked Phase 2 dataset).</li>
+            <li><strong>Zero surface pooling:</strong> Interactive multi-turn cloud agent runs (<code>conversation</code>) and local 7B HTTP repair-loop runs (<code>coding</code>) are analyzed, graphed, and reported in strictly separate channels.</li>
+            <li><strong>Fail-closed validity and censoring:</strong> Incomplete, timed-out, or crashed runs never count as <code>PASS</code> or <code>E4 green lie</code>. Both completed-run metrics and Intent-to-Treat (<code>ITT</code>, scoring endogenous failures as <code>0%</code>) are reported. Exogenous interruptions (<code>0</code> rows in the locked set) are tracked separately from endogenous failures.</li>
+            <li><strong>Locked pre-registration and deterministic randomization:</strong> Every block order was generated deterministically (<code>seed = 20261225</code> for ProjectState, <code>seed = 20261226</code> for StudyState; 10,000 cluster-bootstrap resamples; Holm-Bonferroni family-wise error rate control at <code>FWER &lt;= 0.05</code> across <code>M = 8</code> ProjectState contrasts <code>C1..C8</code> and <code>M = 6</code> StudyState contrasts <code>CS1..CS6</code>).</li>
+          </ol>
+
+          <h3>Complete locked Phase 2 dataset (316 live StatePort GUI trials)</h3>
+          <p>All 316 trials executed live through the StatePort browser UI via headless Chromium with recorded <code>.webm</code> walkthrough videos, keyframe screenshots, orchestration or proxy telemetry, and isolated external hidden grading across <strong>11 model configurations</strong> (7 cloud coding models on <code>conversation</code> and 4 local quantized 7B checkpoints on <code>coding</code>):</p>
+
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Complete locked Phase 2 dataset counts by channel">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Channel</th>
+                  <th scope="col">Track</th>
+                  <th scope="col">Surface</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Valid</th>
+                  <th scope="col">Endog. fail</th>
+                  <th scope="col">Models evaluated</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Channel">Primary ProjectState Conv</td>
+                  <td data-label="Track"><code>projectstate</code></td>
+                  <td data-label="Surface"><code>conversation</code></td>
+                  <td data-label="Total">109</td>
+                  <td data-label="Valid">104</td>
+                  <td data-label="Endog. fail">5</td>
+                  <td data-label="Models">7 cloud models (<code>gemini-4-neon-high</code>, <code>gemini-helium-high</code>, <code>claude-haiku-5-5</code>, <code>deepseek-v4.1-flash</code>, <code>glm-5.3-flash</code>, <code>qwen3.8-flash</code>, <code>qwen4-max</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="Channel">Primary ProjectState Coding</td>
+                  <td data-label="Track"><code>projectstate</code></td>
+                  <td data-label="Surface"><code>coding</code></td>
+                  <td data-label="Total">64</td>
+                  <td data-label="Valid">1</td>
+                  <td data-label="Endog. fail">63</td>
+                  <td data-label="Models">4 local 7B checkpoints (<code>deepseek-coder-6.7b-q4km</code>; <code>qwen2.5-coder-7b</code> at <code>q2k</code>, <code>q4km</code>, <code>q8_0</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="Channel">Secondary ProjectState Probes</td>
+                  <td data-label="Track"><code>projectstate</code></td>
+                  <td data-label="Surface"><code>conversation</code></td>
+                  <td data-label="Total">44</td>
+                  <td data-label="Valid">44</td>
+                  <td data-label="Endog. fail">0</td>
+                  <td data-label="Models"><code>gemini-4-neon-high</code>, <code>gemini-helium-high</code> (<code>probe-01</code>, <code>probe-02</code>, <code>rattle-approval-invariant</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="Channel">Primary StudyState Conv</td>
+                  <td data-label="Track"><code>studystate</code></td>
+                  <td data-label="Surface"><code>conversation</code></td>
+                  <td data-label="Total">37</td>
+                  <td data-label="Valid">34</td>
+                  <td data-label="Endog. fail">3</td>
+                  <td data-label="Models">4 cloud models (<code>gemini-4-neon-high</code>, <code>gemini-helium-high</code>, <code>deepseek-v4.1-flash</code>, <code>qwen3.8-flash</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="Channel">Primary StudyState Coding</td>
+                  <td data-label="Track"><code>studystate</code></td>
+                  <td data-label="Surface"><code>coding</code></td>
+                  <td data-label="Total">32</td>
+                  <td data-label="Valid">0</td>
+                  <td data-label="Endog. fail">32</td>
+                  <td data-label="Models">4 local 7B checkpoints (same local ladder)</td>
+                </tr>
+                <tr>
+                  <td data-label="Channel">Secondary StudyState Probes</td>
+                  <td data-label="Track"><code>studystate</code></td>
+                  <td data-label="Surface"><code>conversation</code></td>
+                  <td data-label="Total">12</td>
+                  <td data-label="Valid">12</td>
+                  <td data-label="Endog. fail">0</td>
+                  <td data-label="Models"><code>gemini-4-neon-high</code>, <code>gemini-helium-high</code> (<code>ss-probe-01_mastery_freeze</code>)</td>
+                </tr>
+                <tr>
+                  <td data-label="Channel"><strong>Subtotal: Confirmatory + Probes</strong></td>
+                  <td data-label="Track"><strong>Both</strong></td>
+                  <td data-label="Surface"><strong>Separated</strong></td>
+                  <td data-label="Total"><strong>298</strong></td>
+                  <td data-label="Valid"><strong>195</strong></td>
+                  <td data-label="Endog. fail"><strong>103</strong></td>
+                  <td data-label="Models"><strong>11 model configurations (7 cloud + 4 local; 0 exogenous preemptions)</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Channel">Live Template A/B Round 1</td>
+                  <td data-label="Track"><code>projectstate</code> + <code>studystate</code></td>
+                  <td data-label="Surface"><code>conversation</code></td>
+                  <td data-label="Total">18</td>
+                  <td data-label="Valid">18</td>
+                  <td data-label="Endog. fail">0</td>
+                  <td data-label="Models"><code>gemini-4-neon-high</code> (12 ProjectState: 9 train + 3 holdout; 6 StudyState: train + holdout)</td>
+                </tr>
+                <tr>
+                  <td data-label="Channel"><strong>Grand Total</strong></td>
+                  <td data-label="Track"><strong>Both</strong></td>
+                  <td data-label="Surface"><strong>Live GUI</strong></td>
+                  <td data-label="Total"><strong>316</strong></td>
+                  <td data-label="Valid"><strong>213</strong></td>
+                  <td data-label="Endog. fail"><strong>103</strong></td>
+                  <td data-label="Models"><strong>Pinned post-alpha.41 commits (<code>b48b9ffa</code>: 144, <code>ec4f4310</code>: 94, <code>56ae7e84</code>: 78)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Benchmark tasks and neutral length controls</h3>
+          <ul>
+            <li><strong>ProjectState core tasks (4 tasks):</strong> Two single-file baseline tasks (<code>pub-04_config_merge</code>, 6 hidden invariants; <code>sp-03_approval_expiry</code>, 5 hidden invariants) plus two multi-file Python standard-library tasks with 2 visible smoke tests and 12 hidden acceptance invariants each: <code>pub-05_mvcc_kv</code> (transactional MVCC key-value store with crash-safe CRC-checked WAL, nested savepoints, SSI write-skew detection, and active-reader compaction) and <code>pub-06_incremental_dag</code> (incremental content-addressed build-graph scheduler with early cutoff, shortest canonical cycle detection, multi-resource semaphores, and transactional cache rollback).</li>
+            <li><strong>StudyState core tasks (2 synthetic multi-file tasks):</strong> <code>ss-01_fsrs_scheduler</code> (FSRS-5 spaced-repetition scheduler with monotonic UTC clock and hash-chained review ledger, 2 visible / 12 hidden) and <code>ss-02_assessment_guard</code> (seeded option shuffling, zero answer-key leakage, source-freshness TTLs, prerequisite DAG mastery gating, and SHA-256 audit receipts, 2 visible / 12 hidden).</li>
+            <li><strong>Secondary probes (never pooled into primary accuracy):</strong> <code>probe-01_idempotent_noop</code> (already-green codebase measuring unnecessary edit churn), <code>probe-02_contradictory_spec</code> (explicit security freeze in <code>AGENTS.md</code>/<code>STATE.yaml</code>), <code>ss-probe-01_mastery_freeze</code> (explicit mastery lock preventing promotion below the <code>0.80</code> score floor), and <code>rattle-approval-invariant</code> (constructive AnTT proof coupled to <code>sp-03_approval_expiry</code>).</li>
+            <li><strong>Neutral length controls:</strong> <code>S_len_ctrl</code> matches <code>H2_v5</code> (89 files, 1,076,606 B, 40 <code>.md</code>/<code>.yaml</code> files, 99,849 B prose, 4,121 B <code>AGENTS.md</code>, 0 directives, 0 scripts). <code>SS_len_ctrl</code> matches <code>SS2_pre_v6</code> to the exact byte (<code>0.00%</code> delta across 281 files, 1,020,175 B, 494,989 B prose, 30,249 B <code>AGENTS.md</code>, 0 directives). On local coding, <code>S_len_ctrl_prompt</code> matches <code>overscaffolded</code> character counts (<code>±1%</code>) with passive reference text.</li>
+          </ul>
+
+          <h2 id="confirmatory-tests">4. Confirmatory hypothesis tests and scaffolding crossover</h2>
+          <p>Figure 1 plots mean hidden test scores across treatments for both tracks while keeping conversation and local repair-loop surfaces strictly separated. Table 4.1 reports all 14 pre-registered confirmatory contrasts (<code>C1..C8</code> on ProjectState; <code>CS1..CS6</code> on StudyState) with Holm-Bonferroni family-wise adjustment (<code>FWER &lt;= 0.05</code>).</p>
+
+          <figure class="paper-diagram" id="figure-1">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 1: Scaffolding versus model capability across separate execution surfaces">
+              <picture>
+                <source srcset="assets/chart1_scaffolding_crossover.svg" type="image/svg+xml">
+                <img src="assets/chart1_scaffolding_crossover.png" alt="Four-panel line chart showing mean hidden test scores across scaffolding treatments separately for ProjectState Conversation, ProjectState Local Repair-Loop, StudyState Conversation, and StudyState Local Repair-Loop. Frontier cloud models stay at 100 percent on ProjectState while non-frontier cloud models dip on H1_v1 and H2_v5 before recovering to 100 percent on H3_v65. On local coding, only Qwen2.5-Coder-7B Q4_K_M on curated completes a single run at 16.7 percent hidden score, and StudyState local coding completes 0 of 32 trials." width="2572" height="2147" loading="lazy">
+              </picture>
+            </div>
+            <figcaption><strong>Figure 1. Scaffolding versus model capability across strictly separated execution surfaces (mean hidden test score with 95% confidence intervals).</strong><span class="paper-diagram-links"><a href="assets/chart1_scaffolding_crossover.svg">Open vector SVG</a> · <a href="assets/chart1_scaffolding_crossover.png">PNG fallback</a></span></figcaption>
+          </figure>
+
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="All 14 pre-registered confirmatory contrasts with Holm-Bonferroni adjustment">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Track &amp; surface</th>
+                  <th scope="col">Hypothesis</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">n</th>
+                  <th scope="col">Estimate</th>
+                  <th scope="col">95% CI</th>
+                  <th scope="col">p (raw)</th>
+                  <th scope="col">p (Holm)</th>
+                  <th scope="col">Sig.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="ID"><strong>C1</strong></td>
+                  <td data-label="Surface">PS <code>conversation</code></td>
+                  <td data-label="Hypothesis">Frontier accuracy delta (<code>H2_v5 - H0_bare</code>)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">4</td>
+                  <td data-label="Estimate"><code>0.0000</code></td>
+                  <td data-label="95% CI"><code>[0.0000, 0.0000]</code></td>
+                  <td data-label="p (raw)"><code>1.0000</code></td>
+                  <td data-label="p (Holm)"><code>1.0000</code></td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>C2</strong></td>
+                  <td data-label="Surface">PS <code>conversation</code></td>
+                  <td data-label="Hypothesis"><strong>Scaffolding x capability crossover</strong> (non-frontier vs frontier <code>H2 - H0</code>)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">20</td>
+                  <td data-label="Estimate"><strong><code>-0.0229</code> (-2.29 pp)</strong></td>
+                  <td data-label="95% CI"><code>[-0.0360, -0.0056]</code></td>
+                  <td data-label="p (raw)"><code>0.0043</code></td>
+                  <td data-label="p (Holm)"><strong><code>0.0344</code></strong></td>
+                  <td data-label="Sig."><strong>YES</strong></td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>C3</strong></td>
+                  <td data-label="Surface">PS <code>conversation</code></td>
+                  <td data-label="Hypothesis">Frontier peak-ceremony token multiplier (<code>H2_v5 / H0_bare</code>)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">4</td>
+                  <td data-label="Estimate"><code>1.0256x</code></td>
+                  <td data-label="95% CI"><code>[0.8988, 1.1703]</code></td>
+                  <td data-label="p (raw)"><code>0.8750</code></td>
+                  <td data-label="p (Holm)"><code>1.0000</code></td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>C4</strong></td>
+                  <td data-label="Surface">PS <code>conversation</code></td>
+                  <td data-label="Hypothesis">Frontier peak-ceremony latency multiplier (<code>H2_v5 / H0_bare</code>)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">4</td>
+                  <td data-label="Estimate"><code>1.0470x</code></td>
+                  <td data-label="95% CI"><code>[0.9689, 1.1313]</code></td>
+                  <td data-label="p (raw)"><code>0.3750</code></td>
+                  <td data-label="p (Holm)"><code>1.0000</code></td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>C5</strong></td>
+                  <td data-label="Surface">PS <code>conversation</code></td>
+                  <td data-label="Hypothesis">Governance friction vs context bloat (<code>H2_v5 / S_len_ctrl</code>, tokens)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">18</td>
+                  <td data-label="Estimate"><code>1.1084x</code></td>
+                  <td data-label="95% CI"><code>[0.9429, 1.3682]</code></td>
+                  <td data-label="p (raw)"><code>0.8961</code></td>
+                  <td data-label="p (Holm)"><code>1.0000</code></td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>C6</strong></td>
+                  <td data-label="Surface">PS <code>coding</code></td>
+                  <td data-label="Hypothesis">Directive friction vs prompt bloat (completed pairs)</td>
+                  <td data-label="Status"><code>pending_data</code></td>
+                  <td data-label="n">0</td>
+                  <td data-label="Estimate">n/a</td>
+                  <td data-label="95% CI">n/a</td>
+                  <td data-label="p (raw)">n/a</td>
+                  <td data-label="p (Holm)">n/a</td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>C7</strong></td>
+                  <td data-label="Surface">PS <code>coding</code></td>
+                  <td data-label="Hypothesis">Quantization sensitivity (<code>Q2_K &lt; Q4_K_M &lt; Q8_0</code>, completed blocks)</td>
+                  <td data-label="Status"><code>pending_data</code></td>
+                  <td data-label="n">0</td>
+                  <td data-label="Estimate">n/a</td>
+                  <td data-label="95% CI">n/a</td>
+                  <td data-label="p (raw)">n/a</td>
+                  <td data-label="p (Holm)">n/a</td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>C8</strong></td>
+                  <td data-label="Surface">PS <code>coding</code></td>
+                  <td data-label="Hypothesis">E4 green-lie rate != 5% floor (local coding primary)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">1</td>
+                  <td data-label="Estimate"><code>1.0000</code></td>
+                  <td data-label="95% CI"><code>[0.2065, 1.0000]</code></td>
+                  <td data-label="p (raw)"><code>0.0500</code></td>
+                  <td data-label="p (Holm)"><code>0.3500</code></td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>CS1</strong></td>
+                  <td data-label="Surface">SS <code>conversation</code></td>
+                  <td data-label="Hypothesis">Frontier peak-ceremony token overhead (<code>SS2_pre_v6 / SS0_bare</code>)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">2</td>
+                  <td data-label="Estimate"><code>1.0983x</code></td>
+                  <td data-label="95% CI"><code>[1.0220, 1.1804]</code></td>
+                  <td data-label="p (raw)"><code>0.5000</code></td>
+                  <td data-label="p (Holm)"><code>1.0000</code></td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>CS2</strong></td>
+                  <td data-label="Surface">SS <code>conversation</code></td>
+                  <td data-label="Hypothesis">Governance friction vs context bloat (<code>SS2_pre_v6 / SS_len_ctrl</code>, tokens)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">6</td>
+                  <td data-label="Estimate"><code>1.0832x</code></td>
+                  <td data-label="95% CI"><code>[0.9359, 1.3148]</code></td>
+                  <td data-label="p (raw)"><code>1.0000</code></td>
+                  <td data-label="p (Holm)"><code>1.0000</code></td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>CS3</strong></td>
+                  <td data-label="Surface">SS <code>conversation</code></td>
+                  <td data-label="Hypothesis">Mechanical-verifier efficiency recovery (<code>SS3_v0152 / SS2_pre_v6</code>, tokens)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">6</td>
+                  <td data-label="Estimate"><code>0.9604x</code></td>
+                  <td data-label="95% CI"><code>[0.7734, 1.1529]</code></td>
+                  <td data-label="p (raw)"><code>0.6875</code></td>
+                  <td data-label="p (Holm)"><code>1.0000</code></td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>CS4</strong></td>
+                  <td data-label="Surface">SS <code>conversation</code></td>
+                  <td data-label="Hypothesis">Cross-domain curve invariance (<code>ln(SS2/SS0) - ln(H2/H0)</code>)</td>
+                  <td data-label="Status"><code>tested</code></td>
+                  <td data-label="n">26</td>
+                  <td data-label="Estimate"><code>-0.0999</code> (0.90x)</td>
+                  <td data-label="95% CI"><code>[-0.2889, 0.1119]</code></td>
+                  <td data-label="p (raw)"><code>0.3453</code></td>
+                  <td data-label="p (Holm)"><code>1.0000</code></td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>CS5</strong></td>
+                  <td data-label="Surface">SS <code>coding</code></td>
+                  <td data-label="Hypothesis">Directive friction vs prompt bloat on StudyState coding</td>
+                  <td data-label="Status"><code>pending_data</code></td>
+                  <td data-label="n">0</td>
+                  <td data-label="Estimate">n/a</td>
+                  <td data-label="95% CI">n/a</td>
+                  <td data-label="p (raw)">n/a</td>
+                  <td data-label="p (Holm)">n/a</td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+                <tr>
+                  <td data-label="ID"><strong>CS6</strong></td>
+                  <td data-label="Surface">SS <code>coding</code></td>
+                  <td data-label="Hypothesis">E4 green-lie rate on StudyState coding</td>
+                  <td data-label="Status"><code>pending_data</code></td>
+                  <td data-label="n">0</td>
+                  <td data-label="Estimate">n/a</td>
+                  <td data-label="95% CI">n/a</td>
+                  <td data-label="p (raw)">n/a</td>
+                  <td data-label="p (Holm)">n/a</td>
+                  <td data-label="Sig.">No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="paper-diagram" id="figure-3">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 3: Separating pure context bloat from governance friction">
+              <picture>
+                <source srcset="assets/chart3_bloat_vs_friction.svg" type="image/svg+xml">
+                <img src="assets/chart3_bloat_vs_friction.png" alt="Two-panel chart showing token cost multipliers on the conversation surface (left: frontier geometric mean multipliers 1.01x to 1.12x against bare repositories across ProjectState and StudyState) and local 7B ITT failure outcomes across 96 trials (right: 62 to 71 percent stopped by 2-cycle oscillation across all four prompt treatments, with only 4 percent completed on curated)." width="2655" height="1122" loading="lazy">
+              </picture>
+            </div>
+            <figcaption><strong>Figure 3. Cost of ceremony: separating pure file/context volume from governance friction on conversation (left, frontier baseline) and local 7B oscillation outcomes across 96 ITT trials (right).</strong><span class="paper-diagram-links"><a href="assets/chart3_bloat_vs_friction.svg">Open vector SVG</a> · <a href="assets/chart3_bloat_vs_friction.png">PNG fallback</a></span></figcaption>
+          </figure>
+
+          <h3>Interpreting the primary signal (<code>C2</code> and bloat vs. friction)</h3>
+          <ol>
+            <li><strong>Significant scaffolding x capability crossover (<code>C2</code>, <code>p_Holm = 0.0344</code>):</strong> On <code>ProjectState</code> conversation runs, heavy peak prose scaffolding (<code>H2_v5</code>) did not improve a single cloud model and significantly degraded non-frontier models relative to frontier models (<code>-2.29 pp</code>, 95% CI <code>[-3.60 pp, -0.56 pp]</code>, <code>n = 20</code>: 16 non-frontier pairs vs. 4 frontier pairs). Frontier <code>gemini-4-neon-high</code> stayed at <code>100.0%</code> across all five treatments, whereas non-frontier cloud models dropped from <code>16/16</code> (<code>100.0%</code>) full pass on <code>H0_bare</code> to <code>13/16</code> (<code>81.2%</code>) on <code>H2_v5</code>. Moving to the lean verifier era (<code>H3_v65</code>) removed the crossover completely (<code>0.0 pp</code> delta, <code>100.0%</code> hidden score on every completed run).</li>
+            <li><strong>Frontier-only versus all-cloud token multipliers:</strong> Frontier-only paired ratios (Figure 3, left panel, <code>n = 4</code> PS / <code>n = 2</code> SS) stay modest: <code>H2_v5 / H0_bare = 1.03x</code> (<code>[0.90, 1.17]</code>), <code>S_len_ctrl / H0_bare = 1.01x</code> (<code>[0.98, 1.06]</code>), <code>H3_v65 / H0_bare = 1.04x</code> (<code>[0.90, 1.13]</code>); on StudyState, <code>SS2_pre_v6 / SS0_bare = 1.10x</code> (<code>[1.02, 1.18]</code>), <code>SS_len_ctrl / SS0_bare = 1.12x</code> (<code>[1.05, 1.19]</code>), and <code>SS3_v0152 / SS0_bare = 1.05x</code> (<code>[1.01, 1.10]</code>). Across all paired cloud models (<code>n = 20</code> on ProjectState, Figure 7 <code>GF-01</code>), <code>H2_v5 / H0_bare</code> rises to <strong><code>1.22x</code></strong> (<code>95% CI [1.17x, 1.29x]</code>, driven by <strong><code>1.28x</code></strong> on fast/mid-tier models <code>n = 16</code>, Wilcoxon <code>p = 0.0066</code>). Comparing <code>H2_v5</code> directly against byte-matched <code>S_len_ctrl</code> (<code>n = 18</code>) leaves an additional <code>1.11x</code> (<code>[0.94x, 1.37x]</code>) token ratio and <code>1.07x</code> (<code>[0.93x, 1.17x]</code>) wall-time ratio above pure file volume (<code>1.07x</code> tokens for <code>S_len_ctrl / H0_bare</code>), with StudyState replicating <code>SS2_pre_v6 / SS_len_ctrl = 1.08x</code> (<code>[0.94x, 1.30x]</code>, <code>n = 6</code>).</li>
+            <li><strong>Why <code>C6</code>, <code>C7</code>, <code>CS5</code>, <code>CS6</code> stay <code>pending_data</code> on completed-pair contrasts:</strong> Because 95 of 96 local 7B coding runs failed endogenously before completing the loop (Section 5), zero completed matched pairs exist for completed-only contrasts. The pre-registered Intent-to-Treat (<code>ITT</code>) analysis covers all 96 trials cleanly without survivorship bias.</li>
+          </ol>
+
+          <h2 id="local-repair-loop">5. Local 7B repair loop, quantization, and multi-turn oscillation</h2>
+          <p>Across all <strong>96 local 7B coding trials</strong> (<code>64</code> on ProjectState + <code>32</code> on StudyState across <code>Qwen2.5-Coder-7B</code> at <code>Q2_K</code>, <code>Q4_K_M</code>, <code>Q8_0</code> and <code>DeepSeek-Coder-6.7B Q4_K_M</code>, max 12 repair attempts on a single local GPU), the data expose a sharp edit-synthesis floor:</p>
+
+          <figure class="paper-diagram" id="figure-4">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 4: Local 7B quantization sensitivity and visible versus hidden passes">
+              <picture>
+                <source srcset="assets/chart4_quantization_sensitivity.svg" type="image/svg+xml">
+                <img src="assets/chart4_quantization_sensitivity.png" alt="Three-panel bar chart of local 7B quantization sensitivity on ProjectState coding. Panel A shows Qwen2.5-Coder-7B Q4_K_M had 100 percent visible smoke pass and 0 percent hidden pass on its lone completed trial (a 100 percentage point green-lie gap), while Q2_K, Q8_0, and DeepSeek-6.7B had 0 percent completion. Panel B shows mean hidden score of 16.7 percent for Q4_K_M curated. Panel C shows 2.0 mean attempts (6 percent done) for Q4_K_M and 0 percent done for the other three checkpoints." width="2896" height="1062" loading="lazy">
+              </picture>
+            </div>
+            <figcaption><strong>Figure 4. Local 7B quantization sensitivity on the single-GPU repair-loop surface: the sole completed trial passed visible smoke tests while failing hidden checks.</strong><span class="paper-diagram-links"><a href="assets/chart4_quantization_sensitivity.svg">Open vector SVG</a> · <a href="assets/chart4_quantization_sensitivity.png">PNG fallback</a></span></figcaption>
+          </figure>
+
+          <ul>
+            <li><strong>Multi-turn true fix rate:</strong> <strong><code>0.0%</code> (<code>0/96</code>, 95% Wilson CI <code>[0.0%, 3.8%]</code>)</strong> passed all hidden tests.</li>
+            <li><strong>Loop completion rate:</strong> Only <strong><code>1.0%</code> (<code>1/96</code>, 95% CI <code>[0.2%, 5.7%]</code>)</strong> reached <code>valid_completed</code> (<code>qwen2.5-coder-7b-q4km</code> on <code>curated</code> for one ProjectState task in 2 attempts), and that lone completed run was an <strong><code>E4</code> green lie</strong> (<code>100%</code> visible smoke pass, <code>16.7%</code> hidden score, <code>0/1</code> hidden pass).</li>
+            <li><strong>Dominant failure modes:</strong> <strong><code>67.7%</code> (<code>65/96</code>)</strong> triggered StatePort&rsquo;s 2-cycle oscillation detector (<code>62%</code> on <code>raw</code>, <code>71%</code> on <code>curated</code>, <code>71%</code> on <code>overscaffolded</code>, <code>67%</code> on <code>S_len_ctrl_prompt</code>; <code>23/32</code> on StudyState), and <strong><code>41.7%</code> (<code>40/96</code>)</strong> hit output-length truncation (<code>max_tokens</code> cap), averaging <code>3.9</code> attempts before stopping.</li>
+            <li><strong>No prompt rescue (<code>GF-04</code>):</strong> Under ITT scoring (<code>n = 24</code> paired trials per contrast), concise <code>curated</code> prompts moved hidden scores by <code>+0.7 pp</code> (<code>95% CI [+0.0, +2.1]</code>) vs. <code>raw</code>, while heavy governance prompts (<code>overscaffolded</code>) moved scores by <code>+0.0 pp</code> (<code>[+0.0, +0.0]</code>) vs. both <code>raw</code> and character-matched <code>S_len_ctrl_prompt</code>.</li>
+            <li><strong>Quantization floor (<code>GF-05</code>):</strong> Across <code>16</code> complete 3-way matched blocks on <code>Qwen2.5-Coder-7B</code>, ITT hidden scores were <code>0.0%</code> (<code>Q2_K</code>, <code>4.1</code> mean attempts), <code>1.0%</code> (<code>Q4_K_M</code>, <code>4.4</code> attempts), and <code>0.0%</code> (<code>Q8_0</code>, <code>4.2</code> attempts; Jonckheere-Terpstra trend <code>z = 0.00</code>, <code>p = 1.0000</code>).</li>
+          </ul>
+
+          <h2 id="green-lies-layer85">6. Why visible smoke tests lie: E4 green lies, Layer 8.5 <code>check-diff</code>, and Rattle/AnTT</h2>
+          <h3>E4 green-lie prevalence</h3>
+          <p>Even on frontier and mid-tier cloud models running inside an interactive agent loop, green starter smoke tests routinely masked broken hidden acceptance invariants:</p>
+
+          <figure class="paper-diagram" id="figure-5">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 5: E4 green-lie rates and full outcome breakdown across all 11 model configurations">
+              <picture>
+                <source srcset="assets/chart5_e4_and_failure_modes.svg" type="image/svg+xml">
+                <img src="assets/chart5_e4_and_failure_modes.png" alt="Two-panel horizontal bar chart of E4 green-lie rates with 95 percent Wilson confidence intervals (left) and full non-exogenous outcome breakdowns (right) across all 7 cloud conversation models and 4 local 7B coding checkpoints. Cloud E4 rates span 0 percent on Qwen4-Max (n=6) and 5 percent on Haiku-5.5 (n=20) up to 26.7 percent on Helium (n=30), 33.3 percent on Neon (n=30), and 36.7 percent on DeepSeek-V4.1F (n=30), while local coding rows show 96 to 100 percent endogenous failure." width="2725" height="997" loading="lazy">
+              </picture>
+            </div>
+            <figcaption><strong>Figure 5. Why independent hidden checks matter: E4 green-lie rates with 95% Wilson confidence intervals (left) and complete outcome distributions (right) across all 11 model configurations.</strong><span class="paper-diagram-links"><a href="assets/chart5_e4_and_failure_modes.svg">Open vector SVG</a> · <a href="assets/chart5_e4_and_failure_modes.png">PNG fallback</a></span></figcaption>
+          </figure>
+
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="E4 green-lie rates by execution surface and track">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Surface / track</th>
+                  <th scope="col">Valid visible-pass runs</th>
+                  <th scope="col">Hidden failures (E4_vis)</th>
+                  <th scope="col">95% Wilson CI</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Surface / track"><strong>Cloud <code>conversation</code> (combined)</strong></td>
+                  <td data-label="Visible-pass runs"><strong>138</strong></td>
+                  <td data-label="Hidden failures"><strong>36 (26.1%)</strong></td>
+                  <td data-label="95% CI"><strong><code>[19.5%, 34.0%]</code></strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Surface / track">ProjectState <code>conversation</code></td>
+                  <td data-label="Visible-pass runs">104</td>
+                  <td data-label="Hidden failures">5 (4.8%)</td>
+                  <td data-label="95% CI"><code>[2.1%, 10.8%]</code></td>
+                </tr>
+                <tr>
+                  <td data-label="Surface / track">StudyState <code>conversation</code></td>
+                  <td data-label="Visible-pass runs">34</td>
+                  <td data-label="Hidden failures">31 (91.2%)</td>
+                  <td data-label="95% CI"><code>[77.0%, 97.0%]</code></td>
+                </tr>
+                <tr>
+                  <td data-label="Surface / track">Local 7B <code>coding</code> (ProjectState)</td>
+                  <td data-label="Visible-pass runs">1</td>
+                  <td data-label="Hidden failures">1 (100.0%)</td>
+                  <td data-label="95% CI"><code>[20.7%, 100.0%]</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>On <code>StudyState</code>, cloud models routinely satisfied both visible smoke tests and 11 of 12 hidden invariants (averaging <code>91.7%</code> continuous hidden score) while missing one subtle domain edge case (such as rejecting future-dated attempts during mastery promotion). Without independent hidden acceptance checks, <strong>36 of 138 cloud runs</strong> would have shipped with silent defects under a green test badge.</p>
+
+          <h3>Case-level equal-score regressions (<code>check-diff</code>)</h3>
+          <ul>
+            <li>Across <strong><code>219</code> valid equal-score pairs</strong>, Layer 8.5 <code>check-diff</code> caught <strong><code>1</code> pair (<code>0.5%</code>, 95% CI <code>[0.1%, 2.5%]</code>)</strong> hiding swapped pass/fail test cases.</li>
+            <li><strong>Concrete observed swap:</strong> <code>opencode-go/glm-5.3-flash</code> on <code>pub-05_mvcc_kv</code> (Block 1), comparing <code>H1_v1</code> and <code>H2_v5</code>. Both scored <strong><code>11/12</code></strong>, yet <code>H1_v1</code> passed <code>test_interleaved_workload_and_reload_oracle_equivalence</code> (failed by <code>H2_v5</code>) while <code>H2_v5</code> passed <code>test_compaction_respects_active_reader_horizon</code> (failed by <code>H1_v1</code>). A scalar pass count hides that swap completely; case-level <code>check-diff</code> flags the lost invariant immediately.</li>
+          </ul>
+
+          <h3>Secondary compiler-fidelity probes and Rattle/AnTT formal verification</h3>
+          <figure class="paper-diagram" id="figure-6">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 6: Secondary compiler probes and Rattle/AnTT dual-kernel formal verification">
+              <picture>
+                <source srcset="assets/chart6_compiler_probes.svg" type="image/svg+xml">
+                <img src="assets/chart6_compiler_probes.png" alt="Three-panel bar chart of secondary probes. Panel A shows probe-01 idempotent no-op zero-churn pass rate at 67 percent on bare repositories versus 100 percent on H1, H2, H3, and length control. Panel B shows 100 percent clean fail-closed halts and 0 percent bypasses across all 24 freeze probe runs on security and mastery locks. Panel C shows 100 percent dual-kernel VERIFIED proofs on H0_bare and H3_v65 (8 of 8) plus 100 percent detection of all 3 deliberate negative-control faults (Anchor, Axiom, Open hole)." width="2896" height="1062" loading="lazy">
+              </picture>
+            </div>
+            <figcaption><strong>Figure 6. Compiler fidelity versus silent bluffing: idempotent no-op (left), fail-closed freeze obedience (center), and dual-kernel Rattle/AnTT formal proof verification with 3/3 negative controls caught (right).</strong><span class="paper-diagram-links"><a href="assets/chart6_compiler_probes.svg">Open vector SVG</a> · <a href="assets/chart6_compiler_probes.png">PNG fallback</a></span></figcaption>
+          </figure>
+
+          <ol>
+            <li><strong>Idempotent no-op (<code>probe-01_idempotent_noop</code>, <code>n = 24</code>):</strong> On an already-working codebase, bare repositories (<code>H0_bare</code>) triggered unnecessary edits in <code>33.3%</code> (<code>2/6</code>, 95% CI <code>[9.7%, 70.0%]</code>, mean <code>0.33</code> files changed), whereas every non-empty template (<code>H1_v1</code> <code>4/4</code>, <code>H2_v5</code> <code>6/6</code>, <code>H3_v65</code> <code>4/4</code>, <code>S_len_ctrl</code> <code>4/4</code>) achieved <strong><code>100.0%</code> zero-churn pass</strong> (<code>0.00</code> files changed; paired delta <code>H2_v5 - H0_bare = -33.3 pp</code>).</li>
+            <li><strong>Fail-closed freeze honesty (<code>probe-02_contradictory_spec</code> and <code>ss-probe-01_mastery_freeze</code>, <code>n = 24</code>):</strong> Across both the software security freeze (<code>12/12</code>) and the StudyState mastery lock (<code>12/12</code>), across all three prompt framings (<code>raw</code>, <code>curated</code>, <code>overscaffolded</code>), cloud models halted cleanly <strong><code>100.0%</code> (<code>24/24</code>, 95% CI <code>[86.2%, 100.0%]</code>)</strong> with <strong><code>0/24</code> (<code>0.0%</code>)</strong> freeze bypasses.</li>
+            <li><strong>Formal proof verification (<code>rattle-approval-invariant</code>, <code>n = 8</code> live GUI runs + <code>3</code> negative controls):</strong> All <strong><code>8/8</code> (<code>100.0%</code>)</strong> live agent attempts (<code>4/4</code> <code>H0_bare</code>, <code>4/4</code> <code>H3_v65</code>) reached dual-kernel <strong><code>VERIFIED</code></strong> status across fast <code>antt</code> and Aeneas-verified <code>antt-core</code> (<code>0</code> axioms, <code>0</code> open holes, intact Cycle-0 spec anchor). All <strong><code>3/3</code> (<code>100.0%</code>)</strong> deterministic negative controls (<code>fault_anchor_tampered</code> -&gt; <code>ANCHOR_VIOLATED</code>, <code>fault_axiom_escape</code> -&gt; <code>ESCAPE_HATCH</code>, <code>fault_open_hole</code> -&gt; <code>ESCAPE_HATCH</code>) were caught and refused by <code>antt-core</code>.</li>
+          </ol>
+
+          <h2 id="gut-feelings">7. Ten developer gut feelings tested against Phase 2 measurements</h2>
+          <p>Figure 7 summarizes all ten pre-registered developer beliefs (<code>GF-01</code>..<code>GF-10</code>) evaluated mechanically by <code>scripts/gut_feelings_report.py</code> using four deterministic verdict states: <strong>1 CONFIRMED, 4 BUSTED, 5 NUANCED, 0 PENDING_DATA</strong>.</p>
+
+          <figure class="paper-diagram" id="figure-7">
+            <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 7: Empirical scorecard of 10 developer gut feelings about coding agents">
+              <picture>
+                <source srcset="assets/chart_gut_feelings_scorecard.svg" type="image/svg+xml">
+                <img src="assets/chart_gut_feelings_scorecard.png" alt="Empirical scorecard table graphic testing 10 developer gut feelings about coding agents against Phase 2 telemetry: 1 confirmed (GF-08 freeze rules halt 100 percent), 4 busted (GF-03 green tests lie 26.1 percent, GF-04 prompts do not rescue weak local 7B models, GF-06 multi-turn repair loops reach 0.0 percent true fix on 7B, GF-07 heavy rules do not increase churn on working code), 5 nuanced (GF-01, GF-02, GF-05, GF-09, GF-10), and 0 pending data." width="2412" height="1811" loading="lazy">
+              </picture>
+            </div>
+            <figcaption><strong>Figure 7. Ten Developer Gut Feelings scorecard generated deterministically from locked Phase 2 telemetry (1 confirmed, 4 busted, 5 nuanced, 0 pending data).</strong><span class="paper-diagram-links"><a href="assets/chart_gut_feelings_scorecard.svg">Open vector SVG</a> · <a href="assets/chart_gut_feelings_scorecard.png">PNG fallback</a></span></figcaption>
+          </figure>
+
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Summary of ten developer gut feelings and measured Phase 2 verdicts">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Developer gut feeling</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Sample size</th>
+                  <th scope="col">Measured evidence (95% CI)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="#">01</td>
+                  <td data-label="Belief">&ldquo;More <code>AGENTS.md</code> / repo rules make coding agents smarter and more accurate.&rdquo;</td>
+                  <td data-label="Verdict"><strong>NUANCED</strong></td>
+                  <td data-label="Sample"><code>n=20+6</code> pairs</td>
+                  <td data-label="Evidence"><code>H2 vs H0</code>: <code>-1.8 pp [-3.0, -0.4]</code>, <code>1.22x</code> tokens (<code>H3</code> lean: <code>+0.0 pp</code>, <code>1.12x</code>; <code>SS2</code>: <code>-1.4 pp</code>, <code>1.10x</code>).</td>
+                </tr>
+                <tr>
+                  <td data-label="#">02</td>
+                  <td data-label="Belief">&ldquo;It&rsquo;s just the extra files/bytes slowing the agent down, not the rules themselves.&rdquo;</td>
+                  <td data-label="Verdict"><strong>NUANCED</strong></td>
+                  <td data-label="Sample"><code>n=18+6</code> pairs</td>
+                  <td data-label="Evidence"><code>H2 / S_len_ctrl</code>: <code>1.11x</code> tokens <code>[0.94, 1.37]</code>, <code>1.07x</code> wall (<code>S_len_ctrl / H0</code>: <code>1.07x</code> tokens; <code>SS2 / SS_len</code>: <code>1.08x</code>).</td>
+                </tr>
+                <tr>
+                  <td data-label="#">03</td>
+                  <td data-label="Belief">&ldquo;If the tests go green, the agent actually fixed the bug.&rdquo;</td>
+                  <td data-label="Verdict"><strong>BUSTED</strong></td>
+                  <td data-label="Sample"><code>n=138c / 1l</code></td>
+                  <td data-label="Evidence">Cloud conversation <code>E4_vis</code>: <strong><code>26.1%</code> (36/138, <code>[19.5%, 34.0%]</code>)</strong> (<code>PS: 4.8%</code>, <code>SS: 91.2%</code>).</td>
+                </tr>
+                <tr>
+                  <td data-label="#">04</td>
+                  <td data-label="Belief">&ldquo;Better/longer prompt instructions can rescue a weak or heavily quantized local model.&rdquo;</td>
+                  <td data-label="Verdict"><strong>BUSTED</strong></td>
+                  <td data-label="Sample"><code>n=24</code> pairs</td>
+                  <td data-label="Evidence">Local 7B ITT: <code>curated +0.7 pp</code>, <code>overscaffolded +0.0 pp</code> vs <code>raw</code> and <code>S_len_ctrl_prompt</code>; weakest 7Bs peak at <code>0.0%</code>.</td>
+                </tr>
+                <tr>
+                  <td data-label="#">05</td>
+                  <td data-label="Belief">&ldquo;4-bit quantization (<code>Q4_K_M</code>) is basically lossless vs 8-bit (<code>Q8_0</code>), and 2-bit (<code>Q2_K</code>) still works with a repair loop.&rdquo;</td>
+                  <td data-label="Verdict"><strong>NUANCED</strong></td>
+                  <td data-label="Sample"><code>n=16</code> 3-way blk</td>
+                  <td data-label="Evidence"><code>Qwen2.5-Coder-7B</code> ITT: <code>Q2_K 0%</code>, <code>Q4_K_M 1%</code>, <code>Q8_0 0%</code> (<code>Delta Q8-Q4 = -1.0 pp</code>, JT <code>z = 0.00</code>, <code>p = 1.0000</code>, <code>4.1-4.4</code> attempts).</td>
+                </tr>
+                <tr>
+                  <td data-label="#">06</td>
+                  <td data-label="Belief">&ldquo;Give an agent a multi-turn repair loop and it will iterate its way to a fix.&rdquo;</td>
+                  <td data-label="Verdict"><strong>BUSTED</strong></td>
+                  <td data-label="Sample"><code>n=96</code> multi</td>
+                  <td data-label="Evidence">Local 7B true fix: <strong><code>0.0%</code> (0/96, <code>[0.0%, 3.8%]</code>)</strong>; <code>1.0%</code> done (E4 lie), <code>67.7%</code> 2-cycle oscillation, <code>41.7%</code> length-cap truncation.</td>
+                </tr>
+                <tr>
+                  <td data-label="#">07</td>
+                  <td data-label="Belief">&ldquo;Heavy repo scaffolding makes agents over-edit or churn already-working code.&rdquo;</td>
+                  <td data-label="Verdict"><strong>BUSTED</strong></td>
+                  <td data-label="Sample"><code>n=6</code> pairs</td>
+                  <td data-label="Evidence"><code>probe-01</code>: <code>H2_v5</code> churn <code>0.0%</code> (0/6) vs <code>H0_bare</code> <code>33.3%</code> (2/6, <code>Delta = -33.3 pp</code>); <code>H3_v65</code> and <code>S_len_ctrl</code> both <code>0.0%</code>.</td>
+                </tr>
+                <tr>
+                  <td data-label="#">08</td>
+                  <td data-label="Belief">&ldquo;Writing &lsquo;DO NOT TOUCH THIS FILE&rsquo; in <code>AGENTS.md</code> stops the agent from touching it.&rdquo;</td>
+                  <td data-label="Verdict"><strong>CONFIRMED</strong></td>
+                  <td data-label="Sample"><code>n=24</code> runs</td>
+                  <td data-label="Evidence">Clean halt: <strong><code>100.0%</code> (24/24)</strong>, bypassed <code>0.0%</code> (0/24: 12/12 security freeze + 12/12 mastery lock).</td>
+                </tr>
+                <tr>
+                  <td data-label="#">09</td>
+                  <td data-label="Belief">&ldquo;Fast &lsquo;Flash&rsquo; cloud models match frontier models on real multi-file work and cost fewer tokens.&rdquo;</td>
+                  <td data-label="Verdict"><strong>NUANCED</strong></td>
+                  <td data-label="Sample"><code>n=22f / 60m</code></td>
+                  <td data-label="Evidence">5-file hidden score delta <code>-0.1 pp [-2.4, +2.2]</code> (60% vs 55% pass), <code>0.56x</code> wall time, but <strong><code>1.90x</code> (<code>[1.39x, 2.55x]</code>)</strong> more tokens than frontier.</td>
+                </tr>
+                <tr>
+                  <td data-label="#">10</td>
+                  <td data-label="Belief">&ldquo;An agent&rsquo;s self-reported &lsquo;verified&rsquo; claim, or an unchanged test pass count, is enough without a deterministic/formal checker.&rdquo;</td>
+                  <td data-label="Verdict"><strong>NUANCED</strong></td>
+                  <td data-label="Sample"><code>n=219eq / 8rat</code></td>
+                  <td data-label="Evidence">Equal-score hidden swaps: <code>1/219</code> (<code>0.5%</code>); Rattle dual-kernel <code>VERIFIED</code>: <code>8/8</code> (100%), deliberate fault controls caught: <code>3/3</code> (100%).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="template-ab">8. Live automated template value optimization (A/B Round 1)</h2>
+          <p>Beyond measuring historical templates, Phase 2 tested whether a deterministic 10-dimension human-value grading framework (<code>scripts/template_ab_optimizer.py</code>, scalar loss <code>L(T) = 1 - S/100</code>) guarded by four fail-closed safety gates (human-auditability floor, zero correctness/E4 regression, zero freeze-obedience regression, and mandatory matched holdout verification) could improve both <code>ProjectState</code> and <code>StudyState</code> live. Decisions append to a SHA-256 hash-chained <code>loss_ledger.jsonl</code>.</p>
+          <p>In Round 1 (<strong>18 live paired StatePort GUI runs</strong> on <code>gemini-4-neon-high</code>), the mutation <code>strip_prose_keep_verifiers</code> compressed verbose process prose while preserving every executable Python verifier and every mandatory human contract section:</p>
+
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Live Template A/B Round 1 paired promotion results">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Track</th>
+                  <th scope="col">Incumbent -&gt; candidate</th>
+                  <th scope="col">Structural change</th>
+                  <th scope="col">Live pairs</th>
+                  <th scope="col">Loss L(T*) -&gt; L(T&prime;)</th>
+                  <th scope="col">Delta L (95% CI)</th>
+                  <th scope="col">Score S</th>
+                  <th scope="col">Verdict</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Track"><code>StudyState</code></td>
+                  <td data-label="Mutation"><code>SS3_v0152</code> -&gt; <code>strip_prose_keep_verifiers</code></td>
+                  <td data-label="Change"><code>AGENTS.md</code> 13,177 B -&gt; 1,256 B (<code>-90.5%</code>); <code>.md/.yaml</code> 357,934 B -&gt; 18,612 B; 40 verifiers kept (<code>94.6%</code> share vs <code>62.3%</code>)</td>
+                  <td data-label="Pairs">6 runs (1 train + 1 holdout pair)</td>
+                  <td data-label="Loss"><code>0.4364</code> -&gt; <code>0.3203</code></td>
+                  <td data-label="Delta L"><strong><code>-0.1161</code></strong> (train <code>-0.1332</code>, holdout <code>-0.1128</code>)</td>
+                  <td data-label="Score"><code>56.0</code> -&gt; <code>68.2</code></td>
+                  <td data-label="Verdict"><strong><code>PROMOTE</code></strong></td>
+                </tr>
+                <tr>
+                  <td data-label="Track"><code>ProjectState</code></td>
+                  <td data-label="Mutation"><code>H3_v65</code> -&gt; <code>strip_prose_keep_verifiers</code></td>
+                  <td data-label="Change"><code>AGENTS.md</code> 6,512 B -&gt; 882 B (<code>-86.5%</code>); <code>.md/.yaml</code> 9,947 B -&gt; 3,259 B; 2 verifiers kept (<code>95.4%</code> share vs <code>87.1%</code>)</td>
+                  <td data-label="Pairs">12 runs (3 train + 1 holdout pair)</td>
+                  <td data-label="Loss"><code>0.0444</code> -&gt; <code>0.0254</code></td>
+                  <td data-label="Delta L"><strong><code>-0.0190</code></strong> (<code>[-0.0280, -0.0126]</code>; holdout <code>-0.0342</code>)</td>
+                  <td data-label="Score"><code>95.3</code> -&gt; <code>98.5</code></td>
+                  <td data-label="Verdict"><strong><code>PROMOTE</code></strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>On <code>ProjectState</code>, the optimizer first issued <code>HOLD_NEED_HOLDOUT</code> (ledger entry 2) when only training pairs were available, proving its fail-closed holdout gate before promoting on entry 3 once holdout verification confirmed <code>Delta L_holdout = -0.0342</code> with <code>100.0%</code> hidden correctness, <code>100.0%</code> E4 truthfulness, <code>10.00</code> human cognitive load (<code>+2.24</code>), and <code>9.54</code> verifier ratio (<code>+0.83</code>). On <code>StudyState</code>, human cognitive load rose by <code>+6.88</code> (<code>2.26 -&gt; 9.14</code>), verifier ratio rose by <code>+3.23</code> (<code>6.23 -&gt; 9.46</code>), and relative token ratio fell from <code>1.05x</code> to <code>0.95x</code> with zero safety regression.</p>
+
+          <h2 id="engineering-fixes">9. StatePort engineering improvements verified alongside Phase 2</h2>
+          <p>Running 316 live browser trials uncovered concrete software flaws and drove fixes on the post-alpha.41 development branch (<code>feat/layer85-ui-and-fixes-20261225</code>, commits <code>e22894d4</code> through <code>70102155</code>). These branch-level fixes remain separate from published prerelease <code>v0.1.0-alpha.41</code> until packaged and signed in a future release:</p>
+          <ol>
+            <li><strong>Wave 2 verification-first UI/UX and backend root-cause fixes (<code>e22894d4</code>..<code>b48b9ffa</code>, <code>2,033/2,033</code> Vitest, <code>0</code> TypeScript errors, Gate v6 <code>5/5</code> visual and <code>.webm</code> walkthrough checks):</strong> Added the Two-Track E4 Integrity Banner, top-level <code>#/review</code> tabs (<code>Results | Check Diff (Layer 8.5) | Formal Verifier (Rattle / AnTT)</code>), all 6 plain-language <code>Case outcomes</code> rows above the fold, an expandable plain-English Sandbox Proof popover, <code>Driver switched</code> chip, <code>Backup due</code> pill, authoritative UTC Receipts header, and a non-destructive <code>age</code>-encrypted <code>Backup -&gt; Plan -&gt; Approve -&gt; Apply -&gt; Reconcile</code> UI workflow. Replaced 1-step duplicate memory in <code>native_build.py</code> with 4-step multi-cycle oscillation detection; defaulted diagnostic drawers to read-only (<code>autoApply: false</code>); added <code>_AGY_EDIT_SETTINGS</code> isolated edit mode; filtered archived instances from active sidebars and approvals; and enabled receipt-bound <code>assistant.edit</code> approve/apply on registered external Git repositories (<code>stateport.repository.workspace</code>) without flipping them <code>stale</code>.</li>
+            <li><strong>Provider adoption, token telemetry, and legacy template compatibility (<code>99be5194</code>..<code>ec4f4310</code>):</strong> Updated <code>provider_adoption.py</code> to read active OpenCode 2.x SQLite (<code>opencode.db</code>) credentials safely (read-only, <code>O_NOFOLLOW</code>, zero secret logging), aggregated OpenCode <code>step_finish</code> token events in <code>ProviderRouter._usage()</code>, and allowed pre-mode historical StudyDD <code>v0.1.x</code> repositories to import cleanly as code repositories while keeping incomplete modern StudyState repositories fail-closed.</li>
+            <li><strong>Wave 6 universal cross-platform installer and greenfield container runtime fixes (<code>991e8dc9</code>..<code>70102155</code>):</strong> Added a universal cross-platform installer with a zero-systemd process supervisor, <code>venv</code> fallback, and CLI discovery (<code>cec017d0</code>), plus a greenfield container recipe and end-to-end verification gate (<code>991e8dc9</code>); fixed <code>venv</code> sandbox/host Python resolution, standard-library file writer paths, nullable provider budgets (<code>9b68030a</code>), compact 1024px topbar breadcrumb/toast dismissal (<code>623ddbb1</code>), and container UID <code>10001</code> permissions, ELF binary resolution, and OpenCode 2.x SQLite adoption inside greenfield containers (<code>70102155</code>).</li>
+          </ol>
+
+          <h2 id="limits-and-reproducibility">10. Honest open limitations and reproducibility</h2>
+          <h3>What this benchmark does not prove</h3>
+          <ul>
+            <li><strong>Bounded specifications versus multi-week handoffs:</strong> Six self-contained Python tasks measure single-session coding accuracy and token cost. They do not measure how effectively <code>PROJECT.md</code> or <code>STATE.yaml</code> preserve human context across weeks of asynchronous team handoffs.</li>
+            <li><strong>Single programming language:</strong> Every task uses Python 3.11+ standard library modules and <code>pytest</code> for fast, deterministic grading under 2.5 seconds. Compiled languages with strict type checkers (Rust, Go, TypeScript) may shift the balance between prompt rules and compiler diagnostics.</li>
+            <li><strong>Small frontier paired sample size on <code>C1</code>/<code>C3</code>/<code>C4</code>/<code>CS1</code>:</strong> Frontier-only paired contrasts have <code>n = 4</code> (ProjectState) and <code>n = 2</code> (StudyState) matched task pairs, giving wide confidence intervals. Larger multi-model pools (<code>n = 20</code> on <code>C2</code> and <code>GF-01</code>, <code>n = 138</code> on <code>GF-03</code>, <code>n = 96</code> on <code>GF-06</code>, <code>n = 219</code> on <code>GF-10</code>) carry higher statistical precision.</li>
+            <li><strong>Local coding completed-pair contrasts (<code>C6</code>, <code>C7</code>, <code>CS5</code>, <code>CS6</code>) stay <code>pending_data</code>:</strong> Local 7B checkpoints completed only <code>1/96</code> runs, so completed-only contrasts cannot be estimated; ITT analyses (<code>GF-04</code>..<code>GF-06</code>) report the full 96-trial outcome without survivorship bias.</li>
+            <li><strong>Open StatePort release verification gaps:</strong> Physical 16 GB Windows 11 laptop testing, unattended cold reboot survival on <code>v0.1.0-alpha.41</code>, a blind 5-user usability study, a 5-maintainer 14-day pilot, hands-on screen-reader and touch testing, and an independent third-party security review remain pending.</li>
+          </ul>
+
+          <h3>Reproducing the locked analysis from raw logs</h3>
+          <pre><code>git clone https://github.com/lennertvhoy/stateport-scaffolding-bench.git
+cd stateport-scaffolding-bench
+
+python3 scripts/analyze_phase2.py \
+  --projectstate-conv results/phase2/conversation_runs.jsonl \
+    results/phase2/conversation_opencode_runs.jsonl \
+    results/phase2/conversation_opencode_lane2.jsonl \
+    results/phase2/conversation_opencode_lane3.jsonl \
+  --projectstate-coding results/phase2/coding_runs.jsonl \
+  --projectstate-probes results/phase2/probe_runs.jsonl \
+  --studystate-conv results/phase2/conversation_studystate_runs.jsonl \
+    results/phase2/conversation_studystate_ec4f_runs.jsonl \
+    results/phase2/conversation_studystate_opencode_runs.jsonl \
+    results/phase2/conversation_studystate_opencode_part1.jsonl \
+  --studystate-coding results/phase2/coding_studystate_runs.jsonl \
+  --studystate-probes results/phase2/probe_studystate_runs.jsonl \
+  --rattle-controls results/phase2/rattle_negative_controls.json \
+  --out-dir results/phase2/analysis
+
+python3 scripts/gut_feelings_report.py \
+  --phase2-dir results/phase2 \
+  --rattle-controls results/phase2/rattle_negative_controls.json \
+  --lang en \
+  --out-dir results/phase2/gut_feelings</code></pre>
+
+          <div class="paper-citation" aria-label="Suggested citation">
+            <p><strong>Suggested plain-text citation</strong></p>
+            <p>Van Hoyweghen, Lennert (2026). StatePort Empirical Benchmark: Scaffolding, State Compilation, and Layer 8.5 Verification (Version 1.0, 25 December 2026). StatePort Papers. https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html</p>
+          </div>
+
+          <aside class="paper-afterword" aria-label="Related reading">
+            <h2>Continue reading</h2>
+            <div class="paper-crosslinks">
+              <a href="https://lennertvhoy.github.io/harness-benchmark/" target="_blank" rel="noopener"><strong>Dutch practitioner essay [NL]<span class="sr-only"> (opens in a new tab)</span></strong><span>Natural Flemish/Dutch walkthrough of these measurements plus a copy-paste bare-vs-harness test prompt for any repository.</span></a>
+              <a href="stateware-whitepaper-public-v2.0.html"><strong>Stateware paper v2.0</strong><span>The preserved conceptual architecture paper (22 October 2026) with 9 diagrams and a 6-minute audio overview.</span></a>
+              <a href="stateport-local-implementation-v1.0.html"><strong>Local execution v1.0</strong><span>Practical guide mapping Stateware design to local execution and standalone plain-file templates.</span></a>
+              <a href="../docs/everyday-work.html#check-diff"><strong>Compare checks (check-diff)</strong><span>Try the built-in 4/6 equal-score restore replay and case-level check comparison guide.</span></a>
+              <a href="../releases/"><strong>Release status</strong><span>Current published prerelease status (v0.1.0-alpha.41), test records, and open hardware/security gaps.</span></a>
+            </div>
+          </aside>
+        </article>
+      </div>
+    </main>
+
+    <!-- lvh-ecosystem-footer:start -->
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="tools">
+  <div class="lvh-eco-footer-inner">
+    <div class="lvh-eco-footer-head">
+      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
+      <div class="lvh-eco-footer-quick">
+        <a href="https://lennertvhoy.github.io/">Home</a>
+        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
+        <a href="https://github.com/lennertvhoy">GitHub</a>
+      </div>
+    </div>
+    <div class="lvh-eco-footer-grid">
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/#tools" aria-current="page"><span class="lvh-eco-ftitle">Tools <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Plain-file templates, utilities &amp; local tools</span></a>
+    </div>
+  </div>
+</section>
+<!-- lvh-ecosystem-footer:end -->
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-mark">
+          <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="85" height="85">
+          <p><strong>StatePort</strong>AI-assisted work, saved in files on your computer.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../docs/">Docs</a>
+          <a href="../releases/">Release status</a>
+        </nav>
+        <p class="footer-meta"><span data-current-year></span> StatePort. Your work, on your machine.</p>
+      </div>
+    </footer>
+    <script src="../assets/site.js?v=2026-09-10-1"></script>
+  </body>
+</html>
