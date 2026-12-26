@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1568" height="278" viewBox="0 0 784 139" role="img" aria-labelledby="title summary">
+  <title id="title">How StatePort reviews changes</title>
+  <desc id="summary">StatePort runs the coding agent in a sandbox and asks for approval before saving changes to your copy of the app.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path fill="#155fdc" d="M0 0 6 3 0 6Z"/>
+    </marker>
+  </defs>
+  <g stroke="#155fdc" stroke-width="1.5">
+    <rect x="7" y="21" width="139" height="97" rx="4" fill="#eee8df"/>
+    <rect x="188" y="21" width="182" height="97" rx="4" fill="#1856af"/>
+    <rect x="412" y="31" width="139" height="77" rx="4" fill="#eee8df"/>
+    <g marker-end="url(#arrow)">
+      <path d="M146 69H187"/>
+      <path d="M370 69H411"/>
+      <path d="M551 69H592"/>
+    </g>
+  </g>
+  <path fill="#0b132b" d="M593 21a92 15 0 0 1 184 0v97a92 15 0 0 1-184 0Z"/>
+  <path stroke="#8193b5" fill="none" d="M593 21a92 15 0 0 0 184 0"/>
+  <g font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="#0b132b">
+    <text x="76" y="52" font-weight="bold">Template</text>
+    <text x="76" y="75">readable files<tspan x="76" dy="21">+ scripts</tspan></text>
+    <text x="279" y="52" font-weight="bold" fill="white">StatePort</text>
+    <text x="279" y="75" fill="white">runs the agent<tspan x="279" dy="21">and asks you first</tspan></text>
+    <text x="481" y="63" font-weight="bold">Coding agent</text>
+    <text x="481" y="85">in a sandbox</text>
+    <text x="685" y="61" font-weight="bold" fill="white">Your copy of the app</text>
+    <text x="685" y="84" fill="white">decisions, files,<tspan x="685" dy="21">history, receipts</tspan></text>
+  </g>
+</svg>

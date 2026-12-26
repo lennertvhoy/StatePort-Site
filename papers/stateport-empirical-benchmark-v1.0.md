@@ -66,7 +66,9 @@ In 20 matched comparisons, the longer version used **1.22 times as many tokens**
 
 The group labelled “frontier” in the study contained one model, Gemini 4 Neon High. It passed all checks with either setup in four pairs. The other models passed in 16 of 16 bare runs and 13 of 16 longer ones. On the **fraction of checks passed**, the change differed between groups by −2.29 percentage points.
 
-The planned analysis (comparison `C2`) resampled four tasks and adjusted for multiple comparisons using Holm’s method. It gave a 95% interval of −3.60 to −0.56 points and an adjusted p-value of 0.0344. A sensitivity test that flipped the signs of the four task differences gave 0.2477. **The conclusion depends on the test.** Four tasks give little evidence for a general rule about model ability or instruction length.
+The planned analysis (comparison `C2`) resampled four tasks and adjusted for multiple comparisons using Holm’s method. It gave a 95% interval of −3.60 to −0.56 points and an adjusted p-value of 0.0344.
+
+For a separate sign-flip test, I sampled signs at random. The published Monte Carlo estimate was p = 0.2477. The script (`scripts/reproduce.py`) tries every way to flip the signs of four task contributions. In 4 of 16 cases the difference was at least as large in either direction, giving an **exact two-sided p-value of 0.25**. **The conclusion depends on the test.** Four tasks give little evidence for a general rule about model ability or instruction length.
 
 [Figure 1. Scores by template and model group](assets/chart1_scaffolding_crossover.svg) · [Figure 2. How the template files changed](assets/chart2_historical_migration.svg) · [Figure 3. Token use and elapsed time](assets/chart3_bloat_vs_friction.svg)
 

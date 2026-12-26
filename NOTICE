@@ -25,6 +25,7 @@ assets in this repository, as required by the licensing boundary in
 | Overview video and captions (CC BY 4.0) | `assets/media/stateport-overview.mp4`, `assets/media/stateport-overview.vtt` | Locally rendered 19.3-second overview clip; MP4 SHA-256 `bccf9121e2ecd43779599c48ffead2675fd0043b2bdf1d5b3fb0b6fca85c09b5`. Local build source remains outside the published Pages tree |
 | Audio companions (CC BY 4.0) | `assets/media/stateport-overview-audio.mp3`, `assets/media/stateport-overview-chapters.json`, `assets/media/stateware-v2-audio.mp3`, `assets/media/stateware-v2-chapters.json` | Spoken audio guides rendered at build time from `scripts/audio/*.txt` with chapter metadata |
 | Diagrams (CC BY 4.0) | `assets/diagrams/stateport-diagram-*.png`, `assets/diagrams/stateport-change-path.svg`, `assets/diagrams/paper/*.svg` | Rendered from in-repo Mermaid sources with `@mermaid-js/mermaid-cli` (Apache-2.0 tool); generated images are the author's own work |
+| Template diagram (CC BY 4.0) | `assets/diagrams/stateport-diagram-template.svg` | Vector layout of `assets/diagrams/src/stateport-diagram-template.mmd` with scalable text |
 
 ## Third-party services used at build time (not redistributed)
 

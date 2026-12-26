@@ -26,8 +26,8 @@
     <link rel="alternate icon" href="assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="assets/site.css?v=2026-09-10-1">
-    <link rel="stylesheet" href="assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
+    <link rel="stylesheet" href="assets/site.css?v=2026-12-26-zoom">
+    <link rel="stylesheet" href="assets/site-enhancements.css?v=2026-12-26-zoom" data-site-enhancements>
     <title>StatePort: AI-assisted work saved in files on your computer</title>
     <script type="application/ld+json">
       {
@@ -386,8 +386,11 @@
               <p>Your decisions, history, and change receipts stay together locally in a format you can inspect or back up.</p>
             </article>
           </div>
-          <figure class="diagram-figure reveal">
-            <img src="assets/diagrams/stateport-diagram-template.png" alt="Design diagram: a template of readable files and scripts goes through StatePort, which runs work on a copy and asks you first. The approved result goes into your own copy of the app." width="1568" height="278" loading="lazy" decoding="async">
+          <figure class="diagram-figure reveal" aria-label="How StatePort reviews changes">
+            <picture>
+              <source srcset="assets/diagrams/stateport-diagram-template.svg" type="image/svg+xml">
+              <img src="assets/diagrams/stateport-diagram-template.png" alt="Design diagram: a template of readable files and scripts goes through StatePort, which runs work on a copy and asks you first. The approved result goes into your own copy of the app." width="1568" height="278" loading="lazy" decoding="async">
+            </picture>
             <figcaption>How it works: a template becomes your own copy of an app. Proposed edits run on a copy inside a sandbox, StatePort checks the output and asks you first, and your copy keeps only the approved change.</figcaption>
           </figure>
         </div>
@@ -533,7 +536,8 @@
         <p class="footer-meta"><span data-current-year></span> StatePort. Your work, on your machine.</p>
       </div>
     </footer>
-    <script src="assets/site.js?v=2026-09-10-1"></script>
+    <script src="assets/diagram-viewer.js?v=2026-12-26-zoom"></script>
+    <script src="assets/site.js?v=2026-12-26-zoom"></script>
     <script src="assets/audio-player.js" defer></script>
   </body>
 </html>

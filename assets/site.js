@@ -196,108 +196,12 @@
     closeButton.addEventListener("click", () => gallery.close());
     gallery.addEventListener("click", (e) => { if (e.target === gallery) gallery.close(); });
     gallery.addEventListener("keydown", (e) => {
-      if (e.key === "Tab") trapDialogFocus(gallery, e);
-      else if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
     });
     gallery.addEventListener("close", () => {
       if (returnFocus?.isConnected) returnFocus.focus();
       returnFocus = null;
-    });
-  }
-
-  function initDiagramSpotlight() {
-    const images = qsa("figure.diagram-figure img, figure.paper-diagram img");
-    if (!images.length || typeof HTMLDialogElement === "undefined") return;
-
-    let dialog, titleEl, imgEl, viewEl, footerEl, capEl, closeBtn, returnFocus;
-
-    const ensureDialog = () => {
-      if (dialog) return dialog;
-      dialog = el("dialog", "diagram-spotlight");
-      dialog.setAttribute("aria-labelledby", "diagram-spotlight-title");
-
-      const shell = el("div", "diagram-spotlight-shell");
-      const header = el("header", "diagram-spotlight-header");
-      titleEl = el("h2", "diagram-spotlight-title");
-      titleEl.id = "diagram-spotlight-title";
-
-      closeBtn = el("button", "diagram-spotlight-close");
-      closeBtn.type = "button";
-      closeBtn.setAttribute("aria-label", "Close enlarged diagram");
-      const x = el("span", "", "×");
-      x.setAttribute("aria-hidden", "true");
-      closeBtn.append(x);
-      header.append(titleEl, closeBtn);
-
-      viewEl = el("div", "diagram-spotlight-viewport");
-      viewEl.tabIndex = 0;
-      imgEl = el("img", "diagram-spotlight-image");
-      viewEl.append(imgEl);
-
-      footerEl = el("footer", "diagram-spotlight-footer");
-      capEl = el("p", "diagram-spotlight-caption");
-      footerEl.append(capEl);
-
-      shell.append(header, viewEl, footerEl);
-      dialog.append(shell);
-      document.body.append(dialog);
-
-      closeBtn.addEventListener("click", () => dialog.close());
-      dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-      dialog.addEventListener("keydown", (e) => trapDialogFocus(dialog, e));
-      dialog.addEventListener("close", () => {
-        if (returnFocus?.isConnected) returnFocus.focus();
-        returnFocus = null;
-      });
-      return dialog;
-    };
-
-    images.forEach((img) => {
-      const figure = img.closest("figure");
-      if (!figure || qs(".diagram-zoom-btn", figure)) return;
-
-      const captionEl = qs("figcaption", figure);
-      const strong = captionEl ? qs("strong", captionEl) : null;
-      const titleText = strong?.textContent?.trim() || "Architecture diagram";
-      let captionText = "";
-      if (strong) {
-        captionText = img.alt || "";
-      } else if (captionEl) {
-        const clone = captionEl.cloneNode(true);
-        qsa(".paper-diagram-links,.diagram-zoom-btn", clone).forEach((n) => n.remove());
-        captionText = clone.textContent.trim();
-      }
-
-      const btn = el("button", "diagram-zoom-btn");
-      btn.type = "button";
-      btn.setAttribute("aria-label", `Zoom diagram: ${titleText}`);
-      const arrow = el("span", "", "↗");
-      arrow.setAttribute("aria-hidden", "true");
-      btn.append("Zoom diagram ", arrow);
-      if (captionEl) figure.insertBefore(btn, captionEl);
-      else figure.append(btn);
-
-      const openSpotlight = (trigger) => {
-        const modal = ensureDialog();
-        if (typeof modal.showModal !== "function") return;
-        const w = Number(img.getAttribute("width")) || img.naturalWidth || 0;
-        const h = Number(img.getAttribute("height")) || img.naturalHeight || 0;
-        titleEl.textContent = titleText;
-        imgEl.src = img.currentSrc || img.src;
-        imgEl.alt = img.alt || titleText;
-        imgEl.classList.toggle("diagram-spotlight-image--wide", figure.classList.contains("diagram-figure") || (w > 0 && h > 0 && w / h > 2));
-        capEl.textContent = captionText;
-        footerEl.hidden = !captionText;
-        returnFocus = trigger;
-        trigger.focus({ preventScroll: true });
-        modal.showModal();
-        viewEl.scrollLeft = viewEl.scrollTop = 0;
-        closeBtn.focus();
-      };
-
-      img.addEventListener("click", () => openSpotlight(btn));
-      btn.addEventListener("click", () => openSpotlight(btn));
     });
   }
 
@@ -569,7 +473,7 @@
     initPrimaryNavigation();
     initReveals();
     initPrototypeGallery();
-    initDiagramSpotlight();
+    qsa("dialog").forEach((dialog) => dialog.addEventListener("keydown", (e) => trapDialogFocus(dialog, e)));
     initBreadcrumbs();
     initDocumentationNavigation();
     initPageTableOfContents();

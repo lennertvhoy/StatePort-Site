@@ -23,8 +23,8 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-zoom">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-zoom" data-site-enhancements>
     <link rel="stylesheet" href="../assets/whitepaper-diagrams.css?v=2026-09-09-svg-text">
     <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-2">
     <title>What passing tests missed in 316 StatePort runs</title>
@@ -265,7 +265,8 @@
           <p>I compared the same task and model with different sets of files. The bare repository (<code>H0</code> in the charts) had no workflow instructions. The longer ProjectState version (<code>H2</code>) included 89 files. A control matched its size with neutral material. A later version (<code>H3</code>) kept seven files, including two Python programs that check the work.</p>
           <p>In 20 matched comparisons, the longer version used <strong>1.22 times as many tokens</strong> as the bare repository. Tokens are the pieces of text a model processes. Against the size-matched control the ratio was 1.11 across 18 pairs, with a 95% confidence interval from 0.94 to 1.37. That range includes equal use. I cannot tell how much of the extra work came from following rules.</p>
           <p>The group labelled “frontier” in the study contained one model, Gemini 4 Neon High. It passed all checks with either setup in four pairs. The other models passed in 16 of 16 bare runs and 13 of 16 longer ones. On the <strong>fraction of checks passed</strong>, the change differed between groups by −2.29 percentage points.</p>
-          <p>The planned analysis (comparison <code>C2</code>) resampled four tasks and adjusted for multiple comparisons using Holm’s method. It gave a 95% interval of −3.60 to −0.56 points and an adjusted p-value of 0.0344. A sensitivity test that flipped the signs of the four task differences gave 0.2477. <strong>The conclusion depends on the test.</strong> Four tasks give little evidence for a general rule about model ability or instruction length.</p>
+          <p>The planned analysis (comparison <code>C2</code>) resampled four tasks and adjusted for multiple comparisons using Holm’s method. It gave a 95% interval of −3.60 to −0.56 points and an adjusted p-value of 0.0344.</p>
+          <p>For a separate sign-flip test, I sampled signs at random. The published Monte Carlo estimate was p = 0.2477. The script (<code>scripts/reproduce.py</code>) tries every way to flip the signs of four task contributions. In 4 of 16 cases the difference was at least as large in either direction, giving an <strong>exact two-sided p-value of 0.25</strong>. <strong>The conclusion depends on the test.</strong> Four tasks give little evidence for a general rule about model ability or instruction length.</p>
           <p class="paper-diagram-links-inline"><a data-print-url="off" href="assets/chart1_scaffolding_crossover.svg" id="figure-1">Figure 1. Scores by template and model group</a> <a href="assets/chart1_scaffolding_crossover.png">[PNG]</a> · <a data-print-url="off" href="assets/chart2_historical_migration.svg" id="figure-2">Figure 2. How the template files changed</a> <a href="assets/chart2_historical_migration.png">[PNG]</a> · <a data-print-url="off" href="assets/chart3_bloat_vs_friction.svg" id="figure-3">Figure 3. Token use and elapsed time</a> <a href="assets/chart3_bloat_vs_friction.png">[PNG]</a></p>
           <h2 id="local-repair-loop">What happened in the local loop?</h2>
           <p>I tested four compressed model configurations on 64 project runs and 32 study runs. Three used Qwen2.5-Coder-7B at different precision settings and one used DeepSeek-Coder-6.7B. Each has roughly seven billion parameters. The loop allowed up to 12 attempts.</p>
@@ -358,31 +359,31 @@ python3 -m venv .venv
           <details class="paper-charts" id="charts"><summary>Reading the seven charts</summary>
           <p>These are the original plots from the study. “Conversation” means cloud agents using the browser. “Coding” means local models in the automated repair loop. The labels H and SS identify versions of the project and study templates. The charts use ITT (intention to treat) for scores that count unfinished runs as zero. A confidence interval shows the uncertainty in an estimate under the analysis assumptions.</p>
           <p>The last chart uses verdicts such as “confirmed” for predictions that matched the recorded runs. For example, agents obeyed all 24 freezes in this sample. That finding covers only the instructions and tasks tested here.</p>
-          <figure class="paper-diagram"><picture>
+          <figure class="paper-diagram" aria-labelledby="figure-1" data-zoom-top="0.14"><picture>
           <source srcset="assets/chart1_scaffolding_crossover.svg" type="image/svg+xml"/>
           <img alt="Figure 1. The model groups differ most on the longer project template. Local completion is too low to compare finished pairs." height="2147" loading="lazy" src="assets/chart1_scaffolding_crossover.png" width="2572"/>
           </picture><figcaption>Figure 1. The model groups differ most on the longer project template. Local completion is too low to compare finished pairs.</figcaption></figure>
-          <figure class="paper-diagram"><picture>
+          <figure class="paper-diagram" aria-labelledby="figure-2" data-zoom-top="0.2"><picture>
           <source srcset="assets/chart2_historical_migration.svg" type="image/svg+xml"/>
           <img alt="Figure 2. The share of bytes in executable checks grew in later versions of both templates. File size alone cannot tell us whether the checks were useful." height="1122" loading="lazy" src="assets/chart2_historical_migration.png" width="2751"/>
           </picture><figcaption>Figure 2. The share of bytes in executable checks grew in later versions of both templates. File size alone cannot tell us whether the checks were useful.</figcaption></figure>
-          <figure class="paper-diagram"><picture>
+          <figure class="paper-diagram" aria-labelledby="figure-3" data-zoom-top="0.17"><picture>
           <source srcset="assets/chart3_bloat_vs_friction.svg" type="image/svg+xml"/>
           <img alt="Figure 3. The left panel covers only the frontier model. The 1.22 ratio in the text includes all 20 matched cloud pairs." height="1122" loading="lazy" src="assets/chart3_bloat_vs_friction.png" width="2655"/>
           </picture><figcaption>Figure 3. The left panel covers only the frontier model. The 1.22 ratio in the text includes all 20 matched cloud pairs.</figcaption></figure>
-          <figure class="paper-diagram"><picture>
+          <figure class="paper-diagram" aria-labelledby="figure-4" data-zoom-top="0.135"><picture>
           <source srcset="assets/chart4_quantization_sensitivity.svg" type="image/svg+xml"/>
           <img alt="Figure 4. Only one local run finished, at the middle precision setting. It failed five of six hidden checks." height="1062" loading="lazy" src="assets/chart4_quantization_sensitivity.png" width="2896"/>
           </picture><figcaption>Figure 4. Only one local run finished, at the middle precision setting. It failed five of six hidden checks.</figcaption></figure>
-          <figure class="paper-diagram"><picture>
+          <figure class="paper-diagram" aria-labelledby="figure-5" data-zoom-top="0.12"><picture>
           <source srcset="assets/chart5_e4_and_failure_modes.svg" type="image/svg+xml"/>
           <img alt="Figure 5. The failure rates on the left use completed runs that passed visible tests. The right panel also counts runs that did not finish." height="997" loading="lazy" src="assets/chart5_e4_and_failure_modes.png" width="2725"/>
           </picture><figcaption>Figure 5. The failure rates on the left use completed runs that passed visible tests. The right panel also counts runs that did not finish.</figcaption></figure>
-          <figure class="paper-diagram"><picture>
+          <figure class="paper-diagram" aria-labelledby="figure-6" data-zoom-top="0.13"><picture>
           <source srcset="assets/chart6_compiler_probes.svg" type="image/svg+xml"/>
           <img alt="Figure 6. The probes cover leaving working code alone, respecting freezes and proving one approval rule." height="1062" loading="lazy" src="assets/chart6_compiler_probes.png" width="2896"/>
           </picture><figcaption>Figure 6. The probes cover leaving working code alone, respecting freezes and proving one approval rule.</figcaption></figure>
-          <figure class="paper-diagram"><picture>
+          <figure class="paper-diagram" aria-labelledby="figure-7"><picture>
           <source srcset="assets/chart_gut_feelings_scorecard.svg" type="image/svg+xml"/>
           <img alt="Figure 7. Ten predictions summarise the same runs. The verdicts do not add independent observations." height="1811" loading="lazy" src="assets/chart_gut_feelings_scorecard.png" width="2412"/>
           </picture><figcaption>Figure 7. Ten predictions summarise the same runs. The verdicts do not add independent observations.</figcaption></figure>
@@ -425,6 +426,7 @@ python3 -m venv .venv
         <p class="footer-meta"><span data-current-year></span> StatePort. Your work, on your machine.</p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-09-10-1"></script>
+    <script src="../assets/diagram-viewer.js?v=2026-12-26-zoom"></script>
+    <script src="../assets/site.js?v=2026-12-26-zoom"></script>
   </body>
 </html>
