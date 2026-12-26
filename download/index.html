@@ -272,7 +272,22 @@
 
           <section id="verify" aria-labelledby="verify-heading">
             <h2 id="verify-heading">Verify download checksums</h2>
-            <p>Always verify the SHA-256 checksum of any downloaded archive before running it. Target <code>v0.1.0-alpha.41</code> digests (cosign-signed with <code>stateport-alpha-private-2026-08</code>, offline bundle verification via <code>cosign verify-blob --key stateport-alpha-2026-08-cosign.pub --bundle SHA256SUMS.sigstore.json --insecure-ignore-tlog=true SHA256SUMS</code>; see <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>): Linux ZIP <code>693c08593bb8e9c506cca6d7e9f227cd8a5b1195a6afdb07d60d60248bb67c82</code>, Windows ZIP <code>18a646b91b0302e246c5004bcccd54772ead65db33f369091a1f02fc57977601</code>, Source bundle <code>b0c15480021f7a8fcd6f4805ac9aa237b8896ed70de5c269f1b2a1ebd343f46e</code>, Compose <code>312360e516104c64353f95a0283a081164d1b34c15d3b7f74130e19cc7474c3e</code>, Quadlet tarball <code>1882e467acc795756906818bbc564455362b90d7bba33e8ebb11e1f8c48ef481</code>. Checksums confirm file integrity, not publisher identity. Run the matching check for your platform:</p>
+            <p>Before you extract or run a download, compare its SHA-256 checksum with the value for the same filename in <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>. A match confirms file integrity. The checksum alone cannot tell you who published the file.</p>
+            <h3>SHA-256 checksums for <code>v0.1.0-alpha.41</code></h3>
+            <ul>
+              <li><strong>StatePort-0.1.0-alpha.41-Linux.zip</strong><br><code>693c08593bb8e9c506cca6d7e9f227cd8a5b1195a6afdb07d60d60248bb67c82</code></li>
+              <li><strong>StatePort-0.1.0-alpha.41-Windows.zip</strong><br><code>18a646b91b0302e246c5004bcccd54772ead65db33f369091a1f02fc57977601</code></li>
+              <li><strong>StatePort-0.1.0-alpha.41-Source.bundle</strong><br><code>b0c15480021f7a8fcd6f4805ac9aa237b8896ed70de5c269f1b2a1ebd343f46e</code></li>
+              <li><strong>compose.release.yaml</strong><br><code>312360e516104c64353f95a0283a081164d1b34c15d3b7f74130e19cc7474c3e</code></li>
+              <li><strong>quadlet-0.1.0-alpha.41.tar.gz</strong><br><code>1882e467acc795756906818bbc564455362b90d7bba33e8ebb11e1f8c48ef481</code></li>
+            </ul>
+            <h3>Verify the signature on the checksum list</h3>
+            <p>StatePort signed <code>SHA256SUMS</code> with the cosign key <code>stateport-alpha-private-2026-08</code>. Save the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub">public key</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json">signature bundle</a> alongside <code>SHA256SUMS</code>. With cosign installed, run this command in that folder.</p>
+            <div class="sp-cmd-box">
+              <span class="sp-cmd-label">Offline signature check</span>
+              <code>cosign verify-blob --key stateport-alpha-2026-08-cosign.pub --bundle SHA256SUMS.sigstore.json --insecure-ignore-tlog=true SHA256SUMS</code>
+            </div>
+            <p>Then check the downloaded file using the instructions for your platform.</p>
             <div class="sp-split-grid">
               <div class="sp-card sp-card--subtle">
                 <p class="sp-card-eyebrow">Linux / WSL2 Ubuntu</p>
