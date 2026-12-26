@@ -1,36 +1,4 @@
-:root {--surface-soft:rgba(255, 255, 255, 0.54);--surface-strong:rgba(255, 255, 255, 0.78);--shadow-soft:0 1.2rem 3.2rem rgba(20, 33, 61, 0.09)}
-html {scroll-padding-top:2rem}
 html,body {overflow-x: clip}
-body {overflow-wrap:break-word}
-img,video {max-width:100%;height:auto}
-[hidden] {display:none !important}
-.site-nav a,.footer-nav a,.doc-sidebar a,.page-toc a,.doc-pagination a {text-underline-offset:0.2em}
-.site-nav a {display:inline-flex;min-width:0;min-height:44px;align-items:center}
-.nav-toggle {min-width:44px;min-height:44px}
-.hero .availability {flex-wrap:wrap}
-.hero .availability strong {color:var(--white);font-weight:700}
-.hero .availability a {color:#b9c8e4;text-decoration-color:rgba(185, 200, 228, 0.5);text-underline-offset:0.24em}
-.hero .availability a:hover {color:var(--cyan)}
-.home-section[id],.prototype-section[id],.route-section[id] {scroll-margin-top:1rem}
-.prototype-gallery-intro {margin:clamp(2rem, 4vw, 3.4rem) 0 0;color:#aebbd2;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;text-transform:uppercase}
-.prototype-frame-link {position:relative;display:block;overflow:hidden;border:1px solid rgba(172, 195, 236, 0.3);background:#0b132b;box-shadow:0 1.2rem 3rem rgba(2, 7, 22, 0.23);color:var(--white);text-decoration:none}
-.prototype-frame-link:hover {color:var(--white)}
-.prototype-frame-link img {display:block;aspect-ratio:8 / 5;border:0;object-fit:cover;transition:transform 260ms var(--ease), filter 260ms ease}
-.prototype-frame-zoom {position:absolute;right:0.75rem;bottom:0.75rem;display:inline-flex;align-items:center;gap:0.35rem;padding:0.42rem 0.58rem;color:var(--white);background:rgba(11, 19, 43, 0.82);font-family:var(--mono);font-size:0.62rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;opacity:0;transform:translateY(0.35rem);transition:opacity 180ms ease, transform 180ms ease, background 180ms ease}
-.prototype-frame-link:hover img,.prototype-frame-link:focus-visible img {filter:brightness(1.04);transform:scale(1.018)}
-.prototype-frame-link:hover .prototype-frame-zoom,.prototype-frame-link:focus-visible .prototype-frame-zoom {opacity:1;transform:translateY(0)}
-@media (hover: none) {
-.prototype-frame-zoom {opacity:1;transform:translateY(0)}
-}
-@media (max-width: 520px) {
-.prototype-gallery {width:calc(100vw - 1rem);max-height:calc(100svh - 1rem)}
-.prototype-gallery-header,.prototype-gallery-footer {gap:0.7rem;padding:0.82rem}
-.prototype-gallery-description {max-width:28ch}
-.prototype-gallery-viewport {padding:0.75rem}
-.prototype-gallery-control--previous {left:0.35rem}
-.prototype-gallery-control--next {right:0.35rem}
-.prototype-gallery-counter {padding-top:0.12rem}
-}
 .principles-section {padding-top:clamp(5.2rem, 10vw, 8.5rem)}
 .principles-header {display:grid;grid-template-columns:minmax(130px, 0.32fr) minmax(0, 1fr);gap:clamp(2rem, 6vw, 8.4rem);margin-bottom:clamp(3rem, 7vw, 5.5rem)}
 .principles-header .section-heading {max-width:12ch}
@@ -503,4 +471,104 @@ html:not(.js) .reveal,
 @media (max-height: 480px) {
   .prototype-gallery-header,.prototype-gallery-footer {padding:.45rem .7rem}
   .prototype-gallery-description,.prototype-gallery-summary {display:none}
+}
+
+
+/* Keep Copy in its own row. Soft wraps leave the clipboard text intact. */
+@media screen {
+  .prose pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .prose pre:has(> button.copy-button) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .6rem;
+    padding-top: .75rem;
+  }
+  .prose pre > .copy-button { position: static; grid-row: 1; justify-self: end; }
+
+  /* Local covers hide each edge cue when the table reaches that end. */
+  .prose .table-scroll, .paper-prose .paper-table-wrap {
+    --table-bg: var(--paper);
+    background-image:
+      linear-gradient(to right, var(--table-bg) 50%, transparent),
+      linear-gradient(to left, var(--table-bg) 50%, transparent),
+      linear-gradient(to right, var(--line), transparent),
+      linear-gradient(to left, var(--line), transparent);
+    background-size: 2rem 100%, 2rem 100%, 1rem 100%, 1rem 100%;
+    background-position: left, right, left, right;
+    background-repeat: no-repeat;
+    background-attachment: local, local, scroll, scroll;
+    scrollbar-color: var(--muted) var(--paper-deep);
+  }
+  .prose .table-scroll { --table-bg: var(--white); }
+  .prose .table-scroll tr:has(td code) > :not(:last-child) code { overflow-wrap: normal; }
+}
+
+@media screen and (max-width: 800px) {
+  /* Do not animate from the expanded, script-free navigation on startup. */
+  .js .site-nav:not([data-open="true"]) { transition: none; }
+}
+
+@media screen and (prefers-color-scheme: dark) and (forced-colors: none) {
+  :root {
+    color-scheme: dark;
+    --paper: var(--night-soft);
+    --paper-deep: #202034;
+    --ink: #edf0fc;
+    --muted: #bac5de;
+    --line: rgb(195 208 242 / 24%);
+    --blue: #88b5f7;
+    --blue-deep: #accfff;
+    --foam-paper: var(--foam);
+    --iris-paper: var(--iris);
+    --rose-paper: var(--rose);
+    --gold-paper: var(--gold);
+    --surface-soft: #25283e;
+    --surface-strong: #303750;
+  }
+
+  .prose p, .prose li, .boundary-list dd, .notice, .article-hero .notice { color: #d6def3; }
+  .article-hero .notice a { color: var(--blue-deep); }
+  .prose :not(pre, .sp-cmd-box) > code, .try-card code, .try-help code {
+    color: #c8dfff;
+    background: #293b5b;
+  }
+  .notice:not(.notice--quiet), .sp-callout:not(.sp-callout--muted),
+  .sp-badge--preview, .sp-compare-table thead th { background: #203352; }
+  .sp-badge--signed { background: var(--foam-soft); }
+  .sp-compare-table tbody tr:nth-child(even) { background: rgb(172 207 255 / 5%); }
+  .sp-release-band { background: var(--paper-deep); }
+
+  .reader-path, .quick-routes > a, .try-card, .audience-path, .sp-card,
+  .sp-download-link, .sp-spec-item, .docs-filter input, .prose .table-scroll,
+  .home-page .diagram-figure, .diagram-zoom-btn {
+    background-color: var(--surface-soft);
+  }
+  .prose .table-scroll { --table-bg: var(--surface-soft); }
+  .quick-routes a:hover, .sp-download-link:hover { background: var(--surface-strong); }
+  .docs-filter input::placeholder { color: var(--muted); }
+
+  /* Filled buttons use the same light accents as links, with dark lettering. */
+  .button--ink, .button--primary, .button--outlined, .site-nav a[aria-current],
+  .diagram-zoom-btn:hover { --white: var(--night); }
+  .site-nav .nav-release:hover { color: var(--night); }
+  .copy-button, .prototype-gallery-close, .prototype-gallery-control,
+  .diagram-spotlight button { border-color: var(--muted); }
+
+  .audio-companion:not(.audio-companion--dark) :is(.audio-btn, .audio-chapter) {
+    background: var(--surface-soft);
+    color: var(--ink);
+  }
+  .audio-companion:not(.audio-companion--dark) :is(.audio-btn--primary, .audio-chapter.is-active) {
+    background: var(--blue-deep);
+    color: var(--night);
+  }
+  .audio-chapter.is-active .audio-chapter-time { color: var(--night); }
+
+  /* papers.css loads later. Keep the original light canvas for diagram labels. */
+  body :is(.paper-edition, .paper-format-bar, .paper-format-link, .paper-edition-note,
+    .paper-source-note, .paper-toc, .paper-afterword, .paper-crosslinks a),
+  body .paper-prose .paper-diagram { background: var(--surface-soft); }
+  body .paper-format-link[aria-current="page"] { color: var(--night); }
+  body .paper-format-link[aria-current="page"]:hover { background: var(--blue); color: var(--night); }
+  .diagram-figure img, .paper-diagram img { background: white; }
 }
