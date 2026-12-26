@@ -1,7 +1,4 @@
 html,body {overflow-x: clip}
-.principles-section {padding-top:clamp(5.2rem, 10vw, 8.5rem)}
-.principles-header {display:grid;grid-template-columns:minmax(130px, 0.32fr) minmax(0, 1fr);gap:clamp(2rem, 6vw, 8.4rem);margin-bottom:clamp(3rem, 7vw, 5.5rem)}
-.principles-header .section-heading {max-width:12ch}
 .audience-section {display:grid;grid-template-columns:minmax(0, 0.78fr) minmax(0, 1.22fr);gap:clamp(2.5rem, 7vw, 8rem);align-items:start}
 .audience-intro .section-heading {max-width:11ch;margin-top:0.7rem}
 .audience-intro > p:last-child {max-width:30rem;margin:1.45rem 0 0;color:var(--muted);line-height:1.65}
@@ -101,7 +98,6 @@ html,body {overflow-x: clip}
    flex-wrap: wrap;
    white-space: normal;
  }
- .principles-header {grid-template-columns:1fr;gap:1.2rem}
  .article-shell--docs-overview {grid-template-columns:1fr}
  .doc-sidebar {max-height:none;overflow:visible}
  .js .doc-sidebar.doc-nav-enhanced {padding:0;border:0}
@@ -230,13 +226,21 @@ body.home-page .hero-inner {
 .home-page .prototype-frames figcaption span {margin-bottom:0.55rem;color:var(--blue-deep)}
 .home-page .prototype-frames figcaption strong {color:var(--ink);font-size:clamp(1.35rem, 2vw, 1.7rem)}
 .home-page .prototype-frames figcaption p {color:var(--muted);font-size:1rem;line-height:1.55}
-.home-page .principles-section {border-top:1px solid var(--line);background:var(--paper-deep)}
-.home-page .principles-header {margin-bottom:clamp(2.5rem, 5vw, 4rem)}
-.home-page .principles,.home-page .route-list,.home-page .release-status-list {border-top-color:var(--ink)}
+/* The band spans the viewport. Keep the text aligned to the reading column. */
+.home-page .principles-section {
+  width: 100%;
+  padding-inline: max(24px, (100% - var(--page)) / 2);
+  background: var(--paper-deep);
+}
+.home-page .principles-header .section-heading {max-width:24ch;text-wrap:balance}
+.home-page .principles,.home-page .route-list,.home-page .release-status-list {border-top-color:var(--line)}
 .home-page .principle {min-height:7rem}
+.home-page :is(.principle,.route-step):last-child {border-bottom:0;padding-bottom:0}
+.home-page :is(.principle,.route-step) {padding-block:clamp(1.25rem,2.4vw,2rem)}
+.home-page .principle-index {font-variant-numeric:tabular-nums}
 .home-page .principle p,.home-page .route-step p,.home-page .audience-intro > p:last-child,.home-page .audience-path p:not(.audience-label),.home-page .roadmap-note {line-height:1.6}
 .home-page .route-step p {color:var(--muted)}
-.home-page .route-section {color:var(--ink);background:var(--paper);border-top:1px solid var(--line)}
+.home-page .route-section {color:var(--ink);background:var(--paper);border:0}
 .home-page .route-step,.home-page .release-status-list > div {border-bottom-color:var(--line)}
 .home-page .diagram-figure {padding:0;background:transparent}
 .home-page .diagram-figure figcaption {font-size:0.9rem}
@@ -500,4 +504,11 @@ html:not(.js) .reveal,
     font: 400 1rem/1.5 var(--sans);
     color: #dce5f6;
   }
+}
+
+@media screen and (max-width: 800px) {
+  .home-page .principles-section, .home-page .route-section .home-section {padding-block: 2.75rem}
+  .home-page .principle, .home-page .route-step {align-items:baseline}
+  .home-page .principle h3, .home-page .route-step h3 {font-size:clamp(1.4rem,4vw,1.8rem)}
+  .home-page .principle p, .home-page .route-step p {overflow-wrap:anywhere}
 }

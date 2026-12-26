@@ -2,12 +2,12 @@
   :root {
     color-scheme: dark;
     --paper: var(--night-soft);
-    --paper-deep: #1c2a42;
-    --ink: #edf0fc;
+    --paper-deep: #1a2d51;
+    --ink: #f2f7ff;
     --muted: #bac5de;
     --line: rgb(195 208 242 / 24%);
-    --blue: #ffc8d8;
-    --blue-deep: #ffafc8;
+    --blue: #a8cdff;
+    --blue-deep: #9ccaff;
     --foam-paper: var(--foam);
     --iris-paper: var(--blue-deep);
     --rose-paper: var(--blue-deep);
@@ -19,8 +19,8 @@
   .prose p, .prose li, .boundary-list dd, .notice, .article-hero .notice { color: #d6def3; }
   .article-hero .notice a { color: var(--blue-deep); }
   .prose :not(pre, .sp-cmd-box) > code, .try-card code, .try-help code {
-    color: #ffd1df;
-    background: #282f46;
+    color: #c1deff;
+    background: #1e3457;
   }
   .sp-compare-table thead th { background: #203352; }
   .sp-compare-table tbody tr:nth-child(even) { background: rgb(172 207 255 / 5%); }

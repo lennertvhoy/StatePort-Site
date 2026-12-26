@@ -1,26 +1,26 @@
 :root {
-  --night: #101a2d;
-  --night-soft: #152035;
-  --ink: #1e202b;
-  --muted: #49434a;
-  --paper: #fbf9f3;
-  --paper-deep: #f2ede5;
-  --line: rgba(37, 36, 51, 0.16);
-  --blue: #982344;
-  --blue-deep: #802045;
-  --cyan: #ffafc8;
-  --rose: #eba0ac;
-  --rose-soft: rgba(235, 160, 172, 0.14);
-  --foam: #ffafc8;
-  --foam-soft: rgba(148, 226, 213, 0.13);
-  --iris: #c4a7e7;
-  --iris-soft: rgba(196, 167, 231, 0.14);
-  --gold: #f6c177;
-  --gold-soft: rgba(246, 193, 119, 0.14);
-  --rose-paper: #802045;
-  --foam-paper: #802045;
-  --iris-paper: #802045;
-  --gold-paper: #802045;
+  --night: #0b132b;
+  --night-soft: #14203f;
+  --ink: #15213d;
+  --muted: #414f68;
+  --paper: #ffffff;
+  --paper-deep: #f0f5fc;
+  --line: rgba(21, 33, 61, 0.16);
+  --blue: #155fdc;
+  --blue-deep: #15488c;
+  --cyan: #87d9ff;
+  --rose: #a8cdff;
+  --rose-soft: rgba(47, 125, 255, 0.14);
+  --foam: #87d9ff;
+  --foam-soft: rgba(34, 182, 238, 0.13);
+  --iris: #a8cdff;
+  --iris-soft: rgba(81, 148, 255, 0.14);
+  --gold: #a8cdff;
+  --gold-soft: rgba(81, 148, 255, 0.14);
+  --rose-paper: #15488c;
+  --foam-paper: #15488c;
+  --iris-paper: #15488c;
+  --gold-paper: #15488c;
   --white: #ffffff;
   --display: Georgia, "Iowan Old Style", Palatino, serif;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -453,7 +453,7 @@ select {
   height: 0.52rem;
   border-radius: 50%;
   background: var(--cyan);
-  box-shadow: 0 0 0 5px rgba(148, 226, 213, 0.18);
+  box-shadow: 0 0 0 5px rgba(34, 182, 238, 0.18);
   content: "";
 }
 
@@ -482,7 +482,7 @@ select {
   overflow: hidden;
   color: var(--white);
   background: var(--night-soft);
-  border-top: 2px solid rgba(196, 167, 231, 0.35);
+  border-top: 2px solid rgba(81, 148, 255, 0.35);
 }
 
 .prototype-inner,
@@ -568,11 +568,11 @@ select {
   align-items: start;
   margin: 0;
   padding-top: 1rem;
-  border-top: 1px solid rgba(196, 167, 231, 0.32);
+  border-top: 1px solid rgba(81, 148, 255, 0.32);
 }
 
 .prototype-frames figure:nth-child(2n) {
-  border-top-color: rgba(235, 160, 172, 0.34);
+  border-top-color: rgba(47, 125, 255, 0.34);
 }
 
 .prototype-frames img {
@@ -706,13 +706,13 @@ select {
 }
 
 .principles {
-  margin-top: clamp(3rem, 7vw, 6.4rem);
+  margin-top: clamp(1.75rem, 3.2vw, 2.75rem);
   border-top: 1px solid var(--line);
 }
 
 .principle {
   display: grid;
-  grid-template-columns: minmax(3rem, 0.18fr) minmax(10rem, 0.58fr) minmax(0, 1.2fr);
+  grid-template-columns: 3rem minmax(0, .63fr) minmax(0, 1fr);
   gap: 1.4rem;
   align-items: baseline;
   padding: 1.7rem 0;
@@ -728,11 +728,12 @@ select {
 
 .principle h3 {
   margin: 0;
+  text-wrap: balance;
   font-family: var(--display);
   font-size: clamp(1.45rem, 2.5vw, 2rem);
   font-weight: 650;
   letter-spacing: -0.048em;
-  line-height: 1;
+  line-height: 1.15;
 }
 
 .principle p {
@@ -747,7 +748,7 @@ select {
   overflow: hidden;
   color: var(--white);
   background: var(--night-soft);
-  border-top: 2px solid rgba(148, 226, 213, 0.32);
+  border-top: 2px solid rgba(34, 182, 238, 0.32);
 }
 
 .route-section .home-section {
@@ -760,17 +761,17 @@ select {
 }
 
 .route-section .section-heading {
-  max-width: 15ch;
+  max-width: 24ch;
 }
 
 .route-list {
-  margin: 3.5rem 0 0;
+  margin: clamp(1.75rem, 3.2vw, 2.75rem) 0 0;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .route-step {
   display: grid;
-  grid-template-columns: minmax(3.5rem, 0.19fr) minmax(11rem, 0.7fr) minmax(0, 1.25fr);
+  grid-template-columns: 8rem minmax(0, .61fr) minmax(0, 1fr);
   gap: 1.4rem;
   align-items: start;
   padding: 1.8rem 0;
@@ -787,11 +788,12 @@ select {
 
 .route-step h3 {
   margin: 0;
+  text-wrap: balance;
   font-family: var(--display);
   font-size: clamp(1.5rem, 2.8vw, 2.25rem);
   font-weight: 600;
   letter-spacing: -0.046em;
-  line-height: 1.04;
+  line-height: 1.15;
 }
 
 .route-step p {
@@ -1754,14 +1756,15 @@ figure.paper-diagram .paper-diagram-scroll img:hover {
     margin-top: 0;
   }
 
+  .principle { grid-template-columns: 2rem 1fr; }
+  .route-step { grid-template-columns: 7.5rem 1fr; }
   .principle,
   .route-step {
-    grid-template-columns: 3rem 1fr;
     gap: 0.9rem;
   }
 
-  .principle p,
-  .route-step p {
+  .principle p:not(.principle-index),
+  .route-step p:not(.route-number) {
     grid-column: 2;
   }
 
@@ -1831,8 +1834,8 @@ figure.paper-diagram .paper-diagram-scroll img:hover {
     gap: 0.58rem;
   }
 
-  .principle p,
-  .route-step p {
+  .principle p:not(.principle-index),
+  .route-step p:not(.route-number) {
     grid-column: auto;
   }
 

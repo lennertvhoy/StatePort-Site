@@ -17,7 +17,7 @@
 .paper-edition {
   padding: clamp(1.3rem, 2.8vw, 2rem);
   border: 1px solid var(--line);
-  background: #fffdf7;
+  background: var(--paper);
 }
 
 .paper-edition--primary {
@@ -132,7 +132,7 @@
   min-height: 2.15rem;
   padding: 0.32rem 0.72rem;
   border: 1px solid var(--blue-deep);
-  background: #fffdf7;
+  background: var(--paper);
   color: var(--blue-deep);
   font-family: var(--sans);
   font-size: 0.88rem;
@@ -162,7 +162,7 @@
 
 .paper-edition-note--historical {
   border-left-color: var(--gold-paper);
-  background: #f6efe3;
+  background: var(--paper-deep);
 }
 
 .paper-edition-note p {
@@ -183,7 +183,7 @@
   padding: 1rem 1.15rem;
   border: 1px solid var(--line);
   border-left: 4px solid var(--ink);
-  background: #f8f5ef;
+  background: var(--paper-deep);
 }
 
 .paper-source-note h3 {
@@ -230,7 +230,7 @@
   margin-top: 2.5rem;
   padding: 1.35rem 1.4rem;
   border-top: 2px solid var(--ink);
-  background: #fffdf7;
+  background: var(--paper);
 }
 
 .paper-afterword h2 {
@@ -250,7 +250,7 @@
   display: block;
   padding: 0.95rem 1rem;
   border: 1px solid var(--line);
-  background: #fffdf7;
+  background: var(--paper);
   color: var(--ink);
   text-decoration: none;
 }
@@ -278,7 +278,7 @@
   margin: 1.8rem 0;
   padding: 0.9rem;
   border: 1px solid var(--line);
-  background: #fffdf7;
+  background: var(--paper);
 }
 
 .paper-prose .paper-diagram-scroll {
