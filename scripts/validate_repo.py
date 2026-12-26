@@ -162,6 +162,16 @@ def validate_mascot_size_contract() -> None:
     css = require("assets/site.css").read_text(encoding="utf-8")
     if "--mascot-header-size: clamp(72px, 7.3828125vw, 138px)" not in css:
         raise AssertionError("header mascot token is stale")
+    # A token alone cannot size the artwork. Check each square dimension
+    # and catch later breakpoint rules that replace it with a small icon.
+    rules = re.findall(r"\.brand\s+img\s*\{([^}]*)\}", css)
+    for dimension in ("width", "height"):
+        sizes = [
+            size.strip() for rule in rules
+            for size in re.findall(rf"(?:^|;)\s*{dimension}\s*:\s*([^;]+)", rule)
+        ]
+        if not sizes or any(value != "var(--mascot-header-size)" for value in sizes):
+            raise AssertionError(f"brand image must use header mascot size for {dimension}")
     if "--mascot-footer-size: clamp(41.25px, 3.75vw, 63.75px)" not in css:
         raise AssertionError("footer mascot token is stale")
     favicon = require("assets/favicon-block-arch.svg").read_text(encoding="utf-8")
