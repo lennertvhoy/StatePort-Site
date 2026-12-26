@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="../assets/site.css?v=2026-09-10-1">
     <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-09-10-1" data-site-enhancements>
     <link rel="stylesheet" href="../assets/whitepaper-diagrams.css?v=2026-09-09-svg-text">
-    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26">
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-2">
     <title>What passing tests missed in 316 StatePort runs</title>
     <script type="application/ld+json">
       {
@@ -119,7 +119,7 @@
           <h2 class="paper-cover-title">What passing tests missed in 316 StatePort runs</h2>
           <p class="paper-cover-subtitle">Two versions of a database passed 11 of 12 checks. They failed different checks.</p>
           <div class="paper-cover-notice">
-            <p>StatePort is a local browser app for reviewing changes proposed by coding agents. Of 138 completed cloud runs that passed the visible tests, 36 failed at least one hidden check.</p>
+            <p>StatePort is a local browser app for reviewing changes proposed by coding agents. Of 138 completed cloud runs that passed the visible tests, 36 failed at least one hidden check. In 15 cases the test expected a rule I had left out of the prompt.</p>
             <p>The study covers 242 confirmatory runs, 56 probes and 18 A/B runs. You can repeat the analysis on Linux or macOS with Git and Python 3.11+ with venv and pip. No account, graphical interface, graphics processor or model calls are needed.</p>
           </div>
         </div>
@@ -154,7 +154,7 @@
           <h1 id="paper-title">What passing tests missed in 316 StatePort runs</h1>
           <p>Two versions of a database passed 11 of 12 checks. They failed different checks.</p>
           <p>StatePort is a local app for reviewing AI changes. Check the results with Git and Python 3.11+ on Linux or macOS. No model account required.</p>
-          <p class="paper-hero-meta">8 min read · <a href="#limits-and-reproducibility">Reproduce the analysis</a> · <a href="stateport-empirical-benchmark-v1.0.pdf">Download PDF</a></p>
+          <p class="paper-hero-meta">8 min read · <a href="#reproduce-the-analysis">Reproduce the analysis</a> · <a href="stateport-empirical-benchmark-v1.0.pdf">Download PDF</a></p>
         </div>
       </section>
 
@@ -188,8 +188,8 @@
           <p>I asked a coding agent to build a small database. One version could reload the right data after a mix of reads and writes. It failed a check on keeping old data available to an active reader. A second version passed that check and failed the reload test. <strong>Both scored 11/12.</strong> Looking at the totals, I would have missed the regression.</p>
           <p>I ran the experiment in <strong>StatePort</strong>, a local browser app for reviewing changes that coding agents propose. If you review those changes, try asking which tests stopped passing before you accept a patch. The <a data-print-url="off" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">benchmark field note</a> gives the short version. This paper shows the counts and how to check them.</p>
           <p>To repeat the analysis on Linux or macOS you need Git and Python 3.11+ with <code>venv</code> and <code>pip</code>. The <a data-print-url="off" href="#reproduce-the-analysis">commands below</a> use saved results. You need no account, graphical interface (GUI), graphics processor (GPU) or model calls.</p>
-          <details class="paper-toc paper-toc--columns paper-screen-only"><summary>Contents</summary><ol><li><a href="#scope-and-glossary">The bug that changed places</a></li><li><a href="#green-lies-layer85">What counted as a pass</a></li><li><a href="#experimental-design">How I counted the runs</a></li><li><a href="#confirmatory-tests">Did longer instructions help?</a></li><li><a href="#local-repair-loop">What happened in the local loop?</a></li><li><a href="#check-comparison">Which checks changed?</a></li><li><a href="#gut-feelings">What did the 56 probes test?</a></li><li><a href="#template-ab">What changed when I cut the prose?</a></li><li><a href="#engineering-fixes">What these results cover</a></li><li><a href="#limits-and-reproducibility">Reproduce the analysis</a></li></ol></details><h2 id="green-lies-layer85">What counted as a pass</h2>
-          <p>The agent could run a few starter tests while it worked. I kept a second set of checks outside its workspace to test requirements the starter tests did not cover. I counted a run as a success only if it finished and passed every hidden check. The logs label a completed run that passes the visible tests but fails a hidden check <code>E4</code>.</p>
+          <details class="paper-toc paper-toc--columns paper-screen-only"><summary>Contents</summary><ol><li><a href="#scope-and-glossary">The bug that changed places</a></li><li><a href="#green-lies-layer85">What counted as a pass</a></li><li><a href="#experimental-design">How I counted the runs</a></li><li><a href="#confirmatory-tests">Did longer instructions help?</a></li><li><a href="#local-repair-loop">What happened in the local loop?</a></li><li><a href="#check-comparison">Which checks changed?</a></li><li><a href="#gut-feelings">What did the 56 probes test?</a></li><li><a href="#template-ab">What changed when I cut the prose?</a></li><li><a href="#engineering-fixes">What these results cover</a></li><li><a href="#reproduce-the-analysis">Reproduce the analysis</a></li></ol></details><h2 id="green-lies-layer85">What counted as a pass</h2>
+          <p>The agent could run starter tests while it worked. I kept a second set of checks outside its workspace. To count as a success, a run had to finish and pass every hidden check. The logs use <code>E4</code> for a completed run that passes the visible tests and fails a hidden check.</p>
           <p>Of 146 cloud runs, eight failed to finish. All <strong>138 completed runs</strong> passed the visible tests. <strong>36 of 138 (26.1%)</strong> still failed at least one hidden check. The split matters more than the average.</p>
           <div aria-label="What counted as a pass" class="paper-table-wrap" role="region" tabindex="0"><table>
           <thead>
@@ -216,7 +216,12 @@
           </tbody>
           </table></div>
           <p>ProjectState is a plain-file template for recording a project’s goal, progress and checks. Its four tasks covered configuration, approval expiry, the database and a build scheduler. StudyState is a template for planning lessons and reviews. Its two tasks used invented learning records to schedule reviews and decide when a learner could advance.</p>
-          <p>On <strong>29 of the 34</strong> completed study runs the agent passed exactly 11 of 12 checks. A high average score and very few fully correct solutions can coexist. The tasks differed in difficulty and coverage, so the gap alone tells us little about the templates.</p>
+          <p>On <strong>29 of the 34</strong> completed study runs the agent passed exactly 11 of 12 checks. I went back to the failing lines to see what the scores meant.</p>
+          <h3 id="what-if-the-same-quiz-attempt-arrives-twice">What if the same quiz attempt arrives twice?</h3>
+          <p>In the <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">assessment prompt (ss-02)</a> I asked for a unique identifier for each answer option. I left out a different rule about attempts. My <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">hidden test at line 298</a> submitted a second score with the same attempt ID, <code>a1</code>, and expected the program to reject it.</p>
+          <p>Of 18 completed cloud runs on this task, <strong>15 failed, all at that duplicate ID check</strong>. They had already passed the check for future-dated attempts. Receipt tampering was a separate test.</p>
+          <p>All 16 completed cloud runs on the <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/task.json">review scheduler (ss-01)</a> failed at least one hidden check. In <strong>14 of 16</strong>, the scheduler missed a change from “Good” to “Easy” in a saved review. The <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/grader/test_hidden.py#L287-L294">test at line 293</a> kept the original hash, a fingerprint of the record. Here the prompt explicitly required detection of altered records.</p>
+          <p>The 36 failures measure disagreement with hidden expectations. The count alone cannot tell us whether an agent overlooked a stated rule or I left it out. The two templates also had different tasks, so the gap in failure rates cannot tell us which template works better.</p>
           <h2 id="experimental-design">How I counted the runs</h2>
           <p>The 316 runs comprise <strong>242 confirmatory runs</strong>, <strong>56 separate probes</strong> and <strong>18 A/B runs</strong> comparing template versions. I excluded the exploratory pilot. Each row below answers a different question.</p>
           <div aria-label="How I counted the runs" class="paper-table-wrap" role="region" tabindex="0"><table>
@@ -233,7 +238,7 @@
           <td data-label="Group">Cloud GUI</td>
           <td data-label="Runs">146</td>
           <td data-label="Completed">138</td>
-          <td data-label="Question">Did the agent meet the requirements?</td>
+          <td data-label="Question">Did the code pass every hidden check?</td>
           </tr>
           <tr>
           <td data-label="Group">Local HTTP</td>
@@ -304,7 +309,7 @@
           </ul>
           <p class="paper-diagram-links-inline"><a data-print-url="off" href="assets/chart6_compiler_probes.svg" id="figure-6">Figure 6. The three probes</a> <a href="assets/chart6_compiler_probes.png">[PNG]</a> · <a data-print-url="off" href="assets/chart_gut_feelings_scorecard.svg" id="figure-7">Figure 7. Ten predictions compared with the results</a> <a href="assets/chart_gut_feelings_scorecard.png">[PNG]</a></p>
           <h2 id="template-ab">What changed when I cut the prose?</h2>
-          <p>I shortened <code>AGENTS.md</code>, the file that tells a coding agent how to work in a repository, and kept the executable checks. For each task Gemini 4 Neon High ran once with a bare repository, once with the original template and once with the shorter version. Those six groups of three account for the 18 A/B runs.</p>
+          <p>I shortened <code>AGENTS.md</code>, the file that guides a coding agent, and kept the executable checks. I used <strong>one model, Gemini 4 Neon High</strong>, for all 18 A/B runs. It tried each of the six tasks with a bare repository, the original template and the shorter version.</p>
           <div aria-label="What changed when I cut the prose?" class="paper-table-wrap" role="region" tabindex="0"><table>
           <thead>
           <tr>
@@ -330,12 +335,12 @@
           </tbody>
           </table></div>
           <p>I set aside <strong>one held-out pair per template</strong> to check the choice after tuning. The scoring program favoured both shorter versions, including on each held-out pair. It rewarded smaller instruction files and a higher share of executable checks. Its weighted loss, where lower is better, fell from 0.0444 to 0.0254 for ProjectState and from 0.4364 to 0.3203 for StudyState. The reading effort score used the byte counts of the instructions and other text files. No readers took a usability test.</p>
-          <p><strong>Correctness stayed the same.</strong> All 12 project runs passed. All six study runs passed the visible tests and each failed <strong>one of 12 hidden checks</strong>. All three scheduler runs missed the check for damaged records or an unknown card. All three assessment runs missed the check on which attempts count as evidence. Shortening the file left both problems in place.</p>
-          <p>My next step as a reviewer would be to add those examples to the visible tests and reserve different cases for an independent check. I have yet to test that change.</p>
+          <p><strong>Shorter instructions gave no correctness gain.</strong> All 12 project runs passed. Each of the six study runs passed the visible tests and failed <strong>one of 12 hidden checks</strong>. All three assessment variants missed the duplicate attempt ID check. All three scheduler variants missed the changed rating. One held-out comparison per template gives little evidence about other tasks or models.</p>
+          <p>I would first add the missing rule to the assessment prompt and repeat the comparison with new tasks. I have yet to test that change.</p>
           <h2 id="engineering-fixes">What these results cover</h2>
           <p>The six Python tasks measure a single work session. They say little about handing a project to a colleague weeks later. The same tasks and models recur in the data. Treating every run as an independent project would overstate the evidence.</p>
           <p>I used development builds after StatePort <code>v0.1.0-alpha.41</code> (<code>b48b9ffa</code>, <code>56ae7e84</code> and <code>ec4f4310</code>). The <a data-print-url="off" href="../releases/">release record</a> covers the signed prerelease and its outstanding tests. The benchmark cannot establish production readiness, security or performance on a physical Windows machine.</p>
-          <span id="reproduce-the-analysis"></span><h2 id="limits-and-reproducibility">Reproduce the analysis</h2>
+          <span id="limits-and-reproducibility"></span><h2 id="reproduce-the-analysis">Reproduce the analysis</h2>
           <p>On Linux or macOS, install Git and Python 3.11 or later with <code>venv</code> and <code>pip</code>. Run these commands in a terminal from a directory where you can create a new folder. Downloading the repository and Python packages requires an internet connection.</p>
           <pre class="bash"><code>git clone https://github.com/lennertvhoy/stateport-scaffolding-bench.git
 cd stateport-scaffolding-bench

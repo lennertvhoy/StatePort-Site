@@ -10,7 +10,7 @@
 
 ## Review a coding agent’s work
 
-Two versions of a database passed 11 of 12 checks. They failed different checks. Read the [field note](https://lennertvhoy.github.io/field-notes/harness-benchmark/) or [reproduce the 316-run benchmark analysis](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html#limits-and-reproducibility) from saved results.
+Two versions of a database passed 11 of 12 checks. They failed different checks. Read the [field note](https://lennertvhoy.github.io/field-notes/harness-benchmark/) or [reproduce the 316-run benchmark analysis](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html#reproduce-the-analysis) from saved results.
 
 For plain files without the app, use [ProjectState](https://github.com/lennertvhoy/ProjectState_Template) to track a project or [StudyState](https://github.com/lennertvhoy/StudyState_Template) to plan study sessions. Both work with Git and a text editor.
 

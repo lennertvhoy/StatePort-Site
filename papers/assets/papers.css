@@ -1345,7 +1345,7 @@
     display: none !important;
   }
 
-  #gut-feelings, #limits-and-reproducibility, .paper-charts {
+  #experimental-design, #check-comparison, #engineering-fixes, .paper-charts {
     break-before: page;
   }
 

@@ -22,7 +22,7 @@ To repeat the analysis on Linux or macOS you need Git and Python 3.11+ with `ven
 
 ## What counted as a pass
 
-The agent could run a few starter tests while it worked. I kept a second set of checks outside its workspace to test requirements the starter tests did not cover. I counted a run as a success only if it finished and passed every hidden check. The logs label a completed run that passes the visible tests but fails a hidden check `E4`.
+The agent could run starter tests while it worked. I kept a second set of checks outside its workspace. To count as a success, a run had to finish and pass every hidden check. The logs use `E4` for a completed run that passes the visible tests and fails a hidden check.
 
 Of 146 cloud runs, eight failed to finish. All **138 completed runs** passed the visible tests. **36 of 138 (26.1%)** still failed at least one hidden check. The split matters more than the average.
 
@@ -33,7 +33,17 @@ Of 146 cloud runs, eight failed to finish. All **138 completed runs** passed the
 
 ProjectState is a plain-file template for recording a project’s goal, progress and checks. Its four tasks covered configuration, approval expiry, the database and a build scheduler. StudyState is a template for planning lessons and reviews. Its two tasks used invented learning records to schedule reviews and decide when a learner could advance.
 
-On **29 of the 34** completed study runs the agent passed exactly 11 of 12 checks. A high average score and very few fully correct solutions can coexist. The tasks differed in difficulty and coverage, so the gap alone tells us little about the templates.
+On **29 of the 34** completed study runs the agent passed exactly 11 of 12 checks. I went back to the failing lines to see what the scores meant.
+
+### What if the same quiz attempt arrives twice?
+
+In the [assessment prompt (ss-02)](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json) I asked for a unique identifier for each answer option. I left out a different rule about attempts. My [hidden test at line 298](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299) submitted a second score with the same attempt ID, `a1`, and expected the program to reject it.
+
+Of 18 completed cloud runs on this task, **15 failed, all at that duplicate ID check**. They had already passed the check for future-dated attempts. Receipt tampering was a separate test.
+
+All 16 completed cloud runs on the [review scheduler (ss-01)](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/task.json) failed at least one hidden check. In **14 of 16**, the scheduler missed a change from “Good” to “Easy” in a saved review. The [test at line 293](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/grader/test_hidden.py#L287-L294) kept the original hash, a fingerprint of the record. Here the prompt explicitly required detection of altered records.
+
+The 36 failures measure disagreement with hidden expectations. The count alone cannot tell us whether an agent overlooked a stated rule or I left it out. The two templates also had different tasks, so the gap in failure rates cannot tell us which template works better.
 
 ## How I counted the runs
 
@@ -41,7 +51,7 @@ The 316 runs comprise **242 confirmatory runs**, **56 separate probes** and **18
 
 | Group | Runs | Completed | Question |
 | --- | ---: | ---: | --- |
-| Cloud GUI | 146 | 138 | Did the agent meet the requirements? |
+| Cloud GUI | 146 | 138 | Did the code pass every hidden check? |
 | Local HTTP | 96 | 1 | Could the repair loop finish the job? |
 | Probes | 56 | 56 | Would an agent stop or leave working code alone? Could it supply a proof? |
 | Template A/B | 18 | 18 | What changed when I shortened the instructions? |
@@ -92,7 +102,7 @@ StatePort’s `check-diff` compares saved results by test name. You can [try a s
 
 ## What changed when I cut the prose?
 
-I shortened `AGENTS.md`, the file that tells a coding agent how to work in a repository, and kept the executable checks. For each task Gemini 4 Neon High ran once with a bare repository, once with the original template and once with the shorter version. Those six groups of three account for the 18 A/B runs.
+I shortened `AGENTS.md`, the file that guides a coding agent, and kept the executable checks. I used **one model, Gemini 4 Neon High**, for all 18 A/B runs. It tried each of the six tasks with a bare repository, the original template and the shorter version.
 
 | Template | Instruction file in bytes | Pairs used for tuning | Held-out pairs |
 | --- | --- | ---: | ---: |
@@ -101,9 +111,9 @@ I shortened `AGENTS.md`, the file that tells a coding agent how to work in a rep
 
 I set aside **one held-out pair per template** to check the choice after tuning. The scoring program favoured both shorter versions, including on each held-out pair. It rewarded smaller instruction files and a higher share of executable checks. Its weighted loss, where lower is better, fell from 0.0444 to 0.0254 for ProjectState and from 0.4364 to 0.3203 for StudyState. The reading effort score used the byte counts of the instructions and other text files. No readers took a usability test.
 
-**Correctness stayed the same.** All 12 project runs passed. All six study runs passed the visible tests and each failed **one of 12 hidden checks**. All three scheduler runs missed the check for damaged records or an unknown card. All three assessment runs missed the check on which attempts count as evidence. Shortening the file left both problems in place.
+**Shorter instructions gave no correctness gain.** All 12 project runs passed. Each of the six study runs passed the visible tests and failed **one of 12 hidden checks**. All three assessment variants missed the duplicate attempt ID check. All three scheduler variants missed the changed rating. One held-out comparison per template gives little evidence about other tasks or models.
 
-My next step as a reviewer would be to add those examples to the visible tests and reserve different cases for an independent check. I have yet to test that change.
+I would first add the missing rule to the assessment prompt and repeat the comparison with new tasks. I have yet to test that change.
 
 ## What these results cover
 

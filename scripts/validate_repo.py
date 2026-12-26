@@ -527,6 +527,8 @@ def validate_local_references() -> None:
         parser = AssetReferenceParser()
         parser.feed(page.read_text(encoding="utf-8"))
         for reference in parser.references:
+            if "<" in reference or ">" in reference:
+                raise AssertionError(f"Markup in URL in {page.relative_to(ROOT)}: {reference!r}")
             parsed = urlsplit(reference)
             if parsed.scheme or parsed.netloc or reference.startswith("#"):
                 continue
