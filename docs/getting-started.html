@@ -87,10 +87,16 @@
     <main id="main">
       <section class="article-hero" aria-labelledby="getting-started-title">
         <div class="article-hero-inner">
-          <p class="document-kicker">Documentation / Getting started</p>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><a href="./">Documentation</a></li>
+              <li><span aria-current="page">Getting started</span></li>
+            </ol>
+          </nav>
           <h1 id="getting-started-title">Install and open StatePort</h1>
-          <p>StatePort lets you review proposed changes to files in a local browser. For the current release, follow the <a href="../download/#linux">Linux x86-64 instructions</a> or the <a href="../download/#windows">Windows x64 instructions</a>. The older walkthrough below is for Alpha.26 only.</p>
-          <p>Not sure what StatePort is? Read the <a href="faq.html#what-is-stateport">short answer</a> or <a href="../index.html#journey">follow one study example</a> first.</p>
+          <p>StatePort lets you review proposed file changes in a browser on your computer. To try the current release, <strong>v0.1.0-alpha.41</strong>, choose <a href="#linux">Linux x86-64</a> or <a href="#windows">Windows 10 or 11 x64</a>. Both need Python 3.11 or later, Git and an internet connection for setup.</p>
+          <p>This is an early alpha. Use sample files and keep backups. You can try the <a href="everyday-work.html#check-diff">restore example</a> without a model account, or use <a href="templates.html">plain-file templates</a> without installing StatePort.</p>
         </div>
       </section>
 
@@ -117,45 +123,65 @@
         </aside>
 
         <article class="prose">
-<p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
-<p class="notice notice--quiet">Native Windows uses Python 3.11+ and Git for Windows without the Linux sandbox. For Linux isolation, use Ubuntu 24.04 under Windows Subsystem for Linux 2 (WSL2). You can also use the <a href="templates.html">plain-file templates</a> without installing StatePort.</p>
-<p class="notice notice--quiet"><strong>Historical Alpha.26 installer note.</strong> The detailed one-line script walkthrough below reflects the immutable historical <code>0.1.0-alpha.26</code> Windows WSL2 installer (about 8 minutes / 3.8 GB). In that historical installer: (1) your own OpenCode API key or sign-in powered <em>read-only chat</em> only (template agent actions used OpenCode&rsquo;s anonymous free tier), and (2) if <code>~/.local/share/opencode/auth.json</code> existed in your Ubuntu account, the installer copied its OpenCode entries via <code>sudo</code> with no opt-out, and <code>stateport purge</code> left those copies behind (<a href="security-and-privacy.html#opencode-sign-in">paths and manual cleanup command</a>). Check the <a href="../download/">download page</a> for current <code>v0.1.0-alpha.40</code> downloads and <a href="everyday-work.html#check-diff">Your first session</a> to run the standalone <code>restore-demo</code>.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#requirements">What you need for Alpha.26</a></li><li data-level="2"><a href="#wsl">Step 1. Set up WSL2 and Ubuntu 24.04</a></li><li data-level="2"><a href="#check">Step 2. Check your setup</a></li><li data-level="2"><a href="#dry-run">Step 3. Try it without installing</a></li><li data-level="2"><a href="#install">Step 4. Run the install</a></li><li data-level="2"><a href="#success">What success looks like</a></li><li data-level="2"><a href="#open">Step 5. Open StatePort</a></li><li data-level="2"><a href="#route">Step 6. Choose an AI route</a></li><li data-level="2"><a href="#first">What to try first</a></li><li data-level="2"><a href="#keeping-running">Keeping StatePort running</a></li><li data-level="2"><a href="#stops">If something stops</a></li></ol></details>
+<h2 id="current">Verify and open Alpha.41</h2>
+<p>Choose one ZIP below. Save it in an empty folder with the Alpha.41 <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">checksum list (SHA256SUMS)</a>, its <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json">signature bundle</a> and the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub">public key</a>.</p>
+<p>In that folder, use Cosign, a signature verification tool, to <a href="../download/#verify">check the signature on the list</a> against the public key you trust.</p>
+<pre><code>cosign verify-blob --key stateport-alpha-2026-08-cosign.pub --bundle SHA256SUMS.sigstore.json --insecure-ignore-tlog=true SHA256SUMS</code></pre>
+<p>This release uses an offline signature bundle, so the command skips the public log check. Next, compare the ZIP with its entry in the signed list. <strong>If either check fails, stop before extracting or running anything.</strong></p>
+
+<h3 id="linux">Linux x86-64</h3>
+<p>Use the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">Alpha.41 Linux ZIP</a>. You also need a systemd user session to manage services and <code>uv</code> to run Python tools. After you <a href="#current">verify the checksum list</a>, open a terminal in the download folder.</p>
+<pre><code>sha256sum --check --ignore-missing SHA256SUMS</code></pre>
+<p>Look for <code>StatePort-0.1.0-alpha.41-Linux.zip: OK</code>. Only then extract the ZIP. Open a terminal in the extracted folder containing <code>stateport-linux.pyz</code> and start StatePort as described in the <a href="../download/#linux">Linux instructions</a>.</p>
+<pre><code>python3 -IB stateport-linux.pyz "$HOME/stateport" --port 21780</code></pre>
+<p>Leave the terminal open and <a href="#open-current">open StatePort in your browser</a>.</p>
+
+<h3 id="windows">Windows 10 or 11 x64</h3>
+<p>Use the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">Alpha.41 Windows ZIP</a> and Git for Windows. This version runs directly on Windows without the Linux sandbox. After you <a href="#current">verify the checksum list</a>, open PowerShell in the download folder.</p>
+<pre><code>Get-FileHash -Algorithm SHA256 .\StatePort-0.1.0-alpha.41-Windows.zip</code></pre>
+<p>Compare the full hash with the line for <code>StatePort-0.1.0-alpha.41-Windows.zip</code> in <code>SHA256SUMS</code>. If they match, extract the ZIP. In the top-level folder, run <code>Install-StatePort.cmd</code> and then <code>Start-StatePort.cmd</code>. The <a href="../download/#windows">Windows instructions</a> also cover stopping StatePort and the optional Ubuntu setup.</p>
+
+<h3 id="open-current">Open Alpha.41</h3>
+<p>On either platform, open <a href="http://127.0.0.1:21780/">http://127.0.0.1:21780/</a> in your browser and follow <a href="everyday-work.html">your first session</a>. See <a href="limitations.html#measured">what remains untested</a>.</p>
+
+<details id="alpha26">
+<summary><strong>Historical walkthrough for Alpha.26 on Windows 11 with Ubuntu</strong></summary>
+<p>Use these steps only to reproduce the older installation under Windows Subsystem for Linux 2 (WSL2). For a new installation, use the <a href="#current">current release</a> above.</p>
+<p class="notice"><strong>Alpha.26 copies existing OpenCode sign-ins.</strong> If your Ubuntu account has <code>~/.local/share/opencode/auth.json</code>, the installer uses <code>sudo</code> to copy the OpenCode entries without asking. Even <code>stateport purge</code> leaves those copies behind. Read <a href="security-and-privacy.html#opencode-sign-in">where the copies go and how to remove them</a> before installing. Alpha.26 uses your account only for read-only chat. Template actions use OpenCode’s free models.</p>
+<details class="page-toc" open><summary>Alpha.26 walkthrough</summary><ol><li data-level="2"><a href="#requirements">What you need for Alpha.26</a></li><li data-level="2"><a href="#wsl">Step 1. Set up WSL2 and Ubuntu 24.04</a></li><li data-level="2"><a href="#check">Step 2. Check your setup</a></li><li data-level="2"><a href="#dry-run">Step 3. Verify and test the Alpha.26 script</a></li><li data-level="2"><a href="#install">Step 4. Install Alpha.26 from the same file</a></li><li data-level="2"><a href="#success">What success looks like</a></li><li data-level="2"><a href="#open">Step 5. Open StatePort</a></li><li data-level="2"><a href="#route">Step 6. Choose an AI route</a></li><li data-level="2"><a href="#first">What to try first</a></li><li data-level="2"><a href="#keeping-running">Keeping StatePort running</a></li><li data-level="2"><a href="#stops">If something stops</a></li></ol></details>
 <h2 id="requirements">What you need for Alpha.26</h2>
 <ul>
 <li><strong>Windows 11 (build 22000 or newer) on 64-bit Intel or AMD (AMD64).</strong> The installer stops on Windows 10 or older builds with <code>Windows 11 build 22000 or newer is required.</code></li>
-<li><strong>WSL2 (not WSL1) with stock Ubuntu 24.04.</strong> The installer stops on WSL1 or native Linux with <code>WSL2 is required; WSL1 and native Linux are not this release target.</code></li>
+<li><strong>WSL2 (not WSL1) with stock Ubuntu 24.04.</strong> The installer stops on WSL1 or native Linux.</li>
 <li><strong>systemd running as PID 1 (first system process) inside Ubuntu.</strong> Step 1 shows how to check.</li>
 <li><strong>A normal Ubuntu user account with <code>sudo</code>.</strong> Do not run the installer as root.</li>
 <li><strong>Windows interoperability enabled</strong> (on by default in WSL) so Ubuntu can invoke <code>powershell.exe</code>.</li>
 <li><strong>An internet connection during the install</strong> to download the verified release files and container images.</li>
 </ul>
-<p>These restrictions apply to the historical Alpha.26 installer. See the <a href="limitations.html#supported">current platform list</a> for newer downloads.</p>
-<p class="notice notice--quiet"><strong>The web interface is already built.</strong> The Linux package runs without Node.js or npm. Windows setup can still install them inside Ubuntu. A source build needs both.</p>
-<p><strong>WSL2 tips (DrvFs and <code>.wslconfig</code>):</strong> Keep StatePort&rsquo;s install and data folders inside the Linux filesystem (for example under <code>$HOME/</code> in Ubuntu), never under <code>/mnt/c/</code> (DrvFs, the Windows drive mount in WSL2, which is slower and handles Linux permissions poorly). To cap WSL2 memory on a 16 GB Windows PC, add <code>%UserProfile%\.wslconfig</code> in Windows with <code>[wsl2]</code> (<code>memory=4GB</code>, <code>swap=2GB</code>; never <code>swap=0</code>) and <code>[experimental]</code> (<code>autoMemoryReclaim=gradual</code>, <code>sparseVhd=true</code>; putting <code>autoMemoryReclaim</code> under <code>[wsl2]</code> triggers an <code>Unknown key</code> warning), then run <code>wsl --shutdown</code> in PowerShell and reopen Ubuntu.</p>
+<p>Keep the installation and data in your Ubuntu home folder. Windows drives mounted under <code>/mnt/c/</code> handle permissions differently.</p>
 
 <h2 id="wsl">Step 1. Set up WSL2 and Ubuntu 24.04</h2>
 <p class="notice notice--quiet"><strong>These are standard WSL steps from Microsoft, not StatePort commands.</strong> Skip any step you have already done. Microsoft documents them in <a href="https://learn.microsoft.com/windows/wsl/install" target="_blank" rel="noopener">How to install Linux on Windows with WSL</a> and <a href="https://learn.microsoft.com/windows/wsl/systemd" target="_blank" rel="noopener">Use systemd to manage Linux services with WSL</a>.</p>
 <h3 id="wsl-install">Install WSL2 and Ubuntu 24.04</h3>
-<p>Open PowerShell as administrator (right-click it and choose Run as administrator) and run:</p>
+<p>Right-click PowerShell, choose <strong>Run as administrator</strong> and install Ubuntu with this command.</p>
 <pre><code>wsl --install -d Ubuntu-24.04</code>
 </pre>
-<p>Restart Windows if it asks you to. Then open <strong>Ubuntu 24.04</strong> from the Start menu. The first time, it asks you to create a user name and password. That is the normal Ubuntu user you will run the installer as. To confirm it runs as WSL2, run this in PowerShell and look for <code>2</code> in the VERSION column:</p>
+<p>Restart Windows if prompted. Open <strong>Ubuntu 24.04</strong> from the Start menu and create your Ubuntu username and password. In PowerShell, check that the VERSION column shows <code>2</code> for Ubuntu.</p>
 <pre><code>wsl -l -v</code>
 </pre>
 <p>If it says <code>1</code>, run <code>wsl --set-version Ubuntu-24.04 2</code> in PowerShell.</p>
 <h3 id="wsl-systemd">Make sure systemd is on</h3>
-<p>Inside Ubuntu, run:</p>
+<p>Check which process starts first inside Ubuntu.</p>
 <pre><code>ps -p 1 -o comm=</code>
 </pre>
 <p>If it prints <code>systemd</code>, skip to Step 2. If not, edit the WSL settings file. Microsoft's documentation says current Ubuntu images installed by <code>wsl --install</code> have this on already, but check anyway.</p>
 <pre><code>sudo nano /etc/wsl.conf</code>
 </pre>
-<p>Add these two lines. If the file already has content, keep it, and add the line under an existing <code>[boot]</code> section if there is one:</p>
+<p>Keep the existing settings. If the file already has a <code>[boot]</code> section, add only the second line under it. Otherwise, add both lines.</p>
 <pre><code>[boot]
 systemd=true</code>
 </pre>
-<p>Save and leave the editor (in nano: Ctrl+O, Enter, Ctrl+X). Then, in PowerShell, run the following, and open Ubuntu again. This stops every running WSL distribution, so save your work in all of them first.</p>
+<p>In nano, press Ctrl+O, Enter and Ctrl+X to save and exit. Save your work in every running WSL distribution. The next PowerShell command stops all of them. Reopen Ubuntu afterwards.</p>
 <pre><code>wsl --shutdown</code>
 </pre>
 
@@ -176,21 +202,18 @@ id -u</code>
 </ul>
 <p>The installer also checks the Windows build and that Ubuntu can run <code>powershell.exe</code>. If a check fails, the message is explained in <a href="troubleshooting.html#host-checks">troubleshooting</a>.</p>
 
-<h2 id="dry-run">Step 3. Try it without installing</h2>
-<p>This is the same command as the real install, with one extra option. It checks your computer, downloads the list of container images with their fingerprints, checks those fingerprints, and installs nothing. It does not ask for <code>sudo</code>.</p>
-<pre><code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh) --transport-probe</code>
-</pre>
-<p>When it works, the last line says the transport probe passed and that the installer was not executed. If it stops instead, its message names the problem; look it up in <a href="troubleshooting.html">troubleshooting</a> before you go on.</p>
-<p>There is a second, optional dry run. It checks that the installer's helper can be fetched and verified and that its files would be created in a safe order, and it changes no packages or system files. Add <code>--materialization-preflight</code> in place of <code>--transport-probe</code>. It is not needed for a normal install.</p>
-<p>Before running any downloaded release archive or script, verify its integrity against the published <code>SHA256SUMS</code> file (for <code>v0.1.0-alpha.41</code>, see the <a href="../download/#verify">download page</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>; do not skip verification). On Linux or inside Ubuntu WSL2, run <code>sha256sum --check --ignore-missing SHA256SUMS</code>. On Windows PowerShell, run <code>Get-FileHash .\StatePort-0.1.0-alpha.41-Windows.zip -Algorithm SHA256</code> and compare the output with the matching line in <code>SHA256SUMS</code>.</p>
-<p>A checksum verifies file integrity. To check the signing key as well, follow the <a href="../download/#verify">Alpha.41 signature instructions</a>.</p>
+<h2 id="dry-run">Step 3. Verify and test the Alpha.26 script</h2>
+<p>In Ubuntu, start in an empty folder under your home directory. You need <code>curl</code> to download the script and <code>sha256sum</code> to check it. The commands below save the versioned script once and check its SHA-256 checksum before the test runs.</p>
+<pre><code>curl -fsSL -o stateport-alpha.26.sh https://lennertvhoy.github.io/StatePort-Site/download/0.1.0-alpha.26/bootstrap.sh &amp;&amp;
+printf '%s\n' 'a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a  stateport-alpha.26.sh' | sha256sum --check - &amp;&amp;
+bash ./stateport-alpha.26.sh --transport-probe</code></pre>
+<p>Look for <code>stateport-alpha.26.sh: OK</code> and then <code>StatePort Alpha.26 transport probe passed</code>. The probe checks your setup and seven container image descriptions without installing packages or asking for <code>sudo</code>. If either check fails, stop and see <a href="troubleshooting.html">troubleshooting</a>.</p>
 
-<h2 id="install">Step 4. Run the install</h2>
-<p>Run this as your normal Ubuntu user, in an interactive Ubuntu window:</p>
-<pre><code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)</code>
-</pre>
-<p>You can run it from your home folder or any other working directory.</p>
-<p>What you will see, in order:</p>
+<h2 id="install">Step 4. Install Alpha.26 from the same file</h2>
+<p>Continue only after <a href="#dry-run">Step 3</a> passes and you have read <a href="security-and-privacy.html#opencode-sign-in">how Alpha.26 copies OpenCode sign-ins</a>. Stay in the same Ubuntu folder as your normal user. This checks the saved file again and runs it only if the checksum still matches.</p>
+<pre><code>printf '%s\n' 'a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a  stateport-alpha.26.sh' | sha256sum --check - &amp;&amp;
+bash ./stateport-alpha.26.sh</code></pre>
+<p>The Alpha.26 installer asks you to confirm two plans.</p>
 <ol>
 <li>The host checks from Step 2.</li>
 <li>Downloads. Each file is checked against a fingerprint built into the installer, and the release signature is checked.</li>
@@ -200,43 +223,24 @@ id -u</code>
 <li>Services are installed and started, and their health is checked.</li>
 <li>It prints the address to open and the commands you use to manage StatePort afterwards.</li>
 </ol>
-<p>Let it finish and keep the window open; an interrupted run can leave files behind (see <a href="troubleshooting.html#image-archive-conflict">troubleshooting</a>). Lines that start with <code>StatePort download retry</code> or <code>StatePort apt update retry</code> mean the installer is retrying a step by itself. A line saying StatePort held packages is normal: the installer pins the exact packages it installed so that ordinary updates do not change them.</p>
+<p>Keep the window open until the installer finishes. An interrupted run can <a href="troubleshooting.html#image-archive-conflict">leave files behind</a>. Messages that start with <code>StatePort download retry</code> or <code>StatePort apt update retry</code> mean the installer is trying again. It holds packages at the installed versions so routine updates leave them in place.</p>
 <p>On the historical reference test machine (a local Windows 11 virtual machine), the Alpha.26 install took 466 seconds (about 8 minutes) once. <!-- facts:install-seconds --> Allow more time on a slower computer or a slower connection.</p>
 
 <h2 id="success">What success looks like</h2>
-<p>Near the end you see this, with your own port and your own paths:</p>
-<pre><code>StatePort is installed and healthy.
-  OpenCode sign-in: none found on this account; nothing was copied.
-
-  Open StatePort at: http://127.0.0.1:&lt;port&gt;/
-    On Windows, open that same address in your normal Windows browser;
-    WSL forwards localhost, so it is the same localhost address there.
-    The first screen is Applications: click "Open the study sample" to start.
-  install receipt: /home/&lt;you&gt;/.local/state/stateport-install/receipts/&lt;receipt file&gt;
-  Your data and install records live under: /home/&lt;you&gt;/.local/state/stateport-install
-
-  Commands for this installation (type them in this Ubuntu terminal):
-    Open StatePort:  /home/&lt;you&gt;/.local/state/stateport-install/bin/stateport open
-    Show local URL:  /home/&lt;you&gt;/.local/state/stateport-install/bin/stateport url
-    Status:          /home/&lt;you&gt;/.local/state/stateport-install/bin/stateport status
-    Uninstall:       /home/&lt;you&gt;/.local/state/stateport-install/bin/stateport uninstall    (stops and removes StatePort; your data is kept)
-    Reinstall:       STATEPORT_REINSTALL=1 bash &lt;(curl -fsSL &lt;address of this release&gt;/bootstrap.sh)    (your data is kept)
-    Upgrade:         bash &lt;(curl -fsSL &lt;address of the install script&gt;)    (installs a newer published release; your data is kept)
-    Purge:           /home/&lt;you&gt;/.local/state/stateport-install/bin/stateport purge    (DELETES all StatePort data; asks you to type purge)</code>
-</pre>
-<p>The port is chosen by the installer and can differ between computers. Use the address your installer printed. Your own home folder, receipt file and release addresses appear where this example has placeholders, and the commands are printed with their full paths. The line that starts with <code>OpenCode sign-in:</code> says whether the installer copied an existing OpenCode sign-in; <a href="security-and-privacy.html#what-leaves">security and privacy</a> explains what that means. You may also see lines that start with <code>notice:</code>; on a successful install they were informational. The closing lines say where your data and install records live and give the exact commands to open, check, remove, reinstall, upgrade or purge StatePort. You may also see <code>Note: this machine is not one of the tested setups; it has every capability StatePort needs, so the install continues.</code> That is a note, not a refusal (see <a href="troubleshooting.html#not-tested-setup">troubleshooting</a>).</p>
+<p>Look for <code>StatePort is installed and healthy.</code> The installer prints a local address, a receipt path and the commands for managing this installation. The port varies by computer. Use the address printed in your terminal.</p>
+<p>The <code>OpenCode sign-in</code> line tells you whether the installer copied an existing sign-in. See <a href="security-and-privacy.html#opencode-sign-in">how to remove those copies</a>. If you see a note about an untested setup, <a href="troubleshooting.html#not-tested-setup">check what it means</a>.</p>
 <p>The install receipt is a file that records what was installed. The address is stored in it too, in a field called <code>localUrl</code>, if you lose the printed line. Receipts live in <code>~/.local/state/stateport-install/receipts/</code>.</p>
 
 <h2 id="open">Step 5. Open StatePort</h2>
-<p>Open the printed address in a web browser on the same computer. Use <code>http</code>, not <code>https</code>. The address <code>127.0.0.1</code> means this computer only: nobody else on your network can open it, and you should not expose it to the internet.</p>
-<p>You can also let the product open it for you:</p>
+<p>Open the printed address in a browser on the same computer. Keep the <code>http</code> prefix. The address <code>127.0.0.1</code> points to your computer. Keep the service off the public internet.</p>
+<p>You can also open StatePort from Ubuntu with this command.</p>
 <pre><code>~/.local/state/stateport-install/bin/stateport open</code>
 </pre>
-<p>The first screen is the Applications page. While you have no applications it shows three steps: choose an AI route, create your first application, and run its first action. The first step is optional, because the study sample and every check work without an AI model; Step 6 explains it. For the second step you can choose <strong>Open the study sample</strong>, <strong>Import a template</strong> or <strong>Browse catalog</strong>. <a href="templates.html">Templates</a> explains the difference.</p>
+<p>On the Applications page, choose <strong>Open the study sample</strong>, <strong>Import a template</strong> or <strong>Browse catalog</strong>. <a href="templates.html">Templates</a> explains the difference. You can skip the model setup in Step 6. The study sample and checks work without it.</p>
 <p>If the page does not load, see <a href="troubleshooting.html#after-install">troubleshooting</a>.</p>
 
 <h2 id="route">Step 6. Choose an AI route</h2>
-<p>StatePort can ask an AI model to do work for you, but only if a model is available. The first step on the first screen offers two routes:</p>
+<p>To use a model in Alpha.26, choose one of the two options on the Applications page.</p>
 <ul>
 <li><strong>Use free models (no account).</strong> These are OpenCode's free models. You do not need an account and you do not need a key. Before the first request, the product shows you the provider's terms and asks you to accept them. During a model's free period, OpenCode states that data sent to that model may be used to improve it. Read the terms before you accept. The agent actions use this route in this release.</li>
 <li><strong>Connect your own OpenCode sign-in or API key.</strong> You connect an account you already have. In this release only the chat uses it. The agent actions, and the practice runs on the Models page, use only the free models, so they stay off until you accept the free-model terms. What that provider does with your data is covered by your own agreement with them.</li>
@@ -261,7 +265,9 @@ id -u</code>
 
 <h2 id="stops">If something stops</h2>
 <p>A message that begins <code>StatePort install:</code> comes from the installer script. A message that begins <code>install refused</code> comes from the installer's own checks and writes a <em>refusal record</em> file you can attach to a report. <a href="troubleshooting.html">Troubleshooting</a> lists each message, its cause, and what to do. If you have tried to install on this computer before and the run stops with <code>image_archive_conflict</code>, there is a specific entry for it.</p>
-<p>To report a problem, see <a href="troubleshooting.html#report">how to report a problem</a>. Next: <a href="updates.html">updates, backup, and recovery</a> and <a href="faq.html">the FAQ</a>.</p>
+<p>See <a href="troubleshooting.html#report">how to report a problem</a>, <a href="updates.html">updates and recovery</a> or <a href="faq.html">frequently asked questions</a>.</p>
+
+</details>
 
 <div class="inline-actions">
 <a class="button button--ink" href="troubleshooting.html">Troubleshooting</a>
