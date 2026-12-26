@@ -2678,6 +2678,7 @@ img,video {max-width:100%;height:auto}
   .button--quiet:hover, .prose .paper-actions a.button:hover,
   .prose a.button--outlined:hover, .sp-card a.button--outlined:hover {
     color: var(--ink);
+    background: transparent;
     text-decoration-thickness: 2px;
   }
   .hero-actions .button { font-size: .94rem; }
