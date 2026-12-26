@@ -1,17 +1,18 @@
 # StatePort Site
 
-The public website, documentation, architecture papers, and release-status record for StatePort.
+[StatePort](https://lennertvhoy.github.io/StatePort-Site/) is a local browser app for reviewing AI-assisted changes to projects and study plans. It keeps the files and a record of what you approved on your computer. This repository contains the public website, documentation and papers.
 
-Live site: <https://lennertvhoy.github.io/StatePort-Site/>  
-Archived Alpha.26 source snapshot (read-only since 2026-12-13): <https://github.com/lennertvhoy/StatePort-Source>
+[Download the signed Alpha.41 prerelease](https://lennertvhoy.github.io/StatePort-Site/download/) for Linux x86-64 or Windows x64. Setup needs internet access. The ten bundled starters work offline without an AI account. Use sample data and keep backups. Physical Windows testing, cold reboot checks and independent security review remain open.
 
-StatePort is one open-source local browser app that keeps AI-assisted work, study plans, and project handoffs in plain files on your own computer. It checks proposed changes, waits for your explicit approval before writing, and records a receipt on disk.
+- Linux needs Python 3.11+, Git, the Python package manager `uv` and a systemd user session for background services.
+- Native Windows needs Python 3.11+ and Git for Windows. It lacks Linux sandboxing. For Linux isolation, use Ubuntu 24.04 with systemd in Windows Subsystem for Linux 2 (WSL2).
+- The [release record](https://lennertvhoy.github.io/StatePort-Site/releases/) covers signatures, checksums and older builds. The [Alpha.26 source snapshot](https://github.com/lennertvhoy/StatePort-Source) has been read-only since 13 December 2026.
 
-- **Current prerelease ([`v0.1.0-alpha.40`](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40), unsigned):** One unified StatePort product across Linux x86-64 (native), Windows 11 x64 with WSL2 (Windows Subsystem for Linux 2) and Ubuntu 24.04 (systemd enabled), a Git source bundle, and an optional container/Quadlet (systemd integration for rootless Podman containers) route. The browser interface listens on `http://127.0.0.1:21780` with loopback-only service ports `21790` and `21791`. Release links and SHA-256 verification instructions are listed on `download/index.html` and `download/technical-release-files.html` (source commit `eb574ab2a590215d35173f658b681e1789c0ce76`, public snapshot `9e475b688ae02c6427d9a82a3193f7510b12871d`). `0.1.0-alpha.40` completes `assistant.edit` approval, apply, typed `stateport.assistant-edit-closure-receipt/v1` closure receipts, and clean restart survival; makes the **Fix with agent** repair drawer read-only on open while executing the chosen safe fix (including `clear_stale_leases`) and issuing a receipt on click; displays a compact `Fallback: <provider> · <model>` pill (and `{N} starts`) when a real provider fallback happens; completes the remaining UI audit fixes (`Ctrl+Shift+Enter` composer shortcut, rebindable `conversation.*` shortcuts, busy guards, honest HTTP `Decided (not projected)` toggle, model-fetch Retry, budget Reset, bounded `[Attached context]` chip prefix); and upgrades `audience-lab` to commit `5c1e038473febdb1e274625b8e12f7adcb693f5a` (18 actions, pure Python stdlib + SQLite, all synthetic data and local-fixture sinks). It retains the integrated **Fix with agent** repair drawer, **private GitHub repository sync with optional automatic write-back**, true full-screen **Focus Mode**, and live execution trace strip from `0.1.0-alpha.38` and `0.1.0-alpha.39`. It builds on `0.1.0-alpha.37` Layer 8.5 `check-diff` regression comparison (`stateport check-diff {restore-demo,compare,select}`, `GET /v1/layer85/restore-demo`, `POST /v1/layer85/check-diff`, `ProposalReview.tsx` hidden-regression warnings), the standalone Python 3.9+ stdlib `fixtures/layer85-restore/restore_replay.py` example showing why a `4/6 -> 4/6` score hides lost `archive` and `trees` checks (18 rows, 54 outcomes), runtime `claim_verify.py` wiring (`cli_uninstrumented` / `outside_observed_channel` when CLIs emit no structured read spans), complete candidate manifests (`manifestComplete`, `baseManifestDigest`, `candidateManifestDigest`) independent of 256 KiB diff preview truncation, `file_change_writer.py` `StaleBaseError` (`STALE_BASE:`) and `--journal` / `reconcile` recovery states (`completed`, `unchanged`, `partial`, `unresolved`), `kernel_probe.py` `enforcementLayers` (`supported` separated from `requested`/`installed`/`tested`), and `cli_harness_sandbox.py` `ll_status_file` keeping `egress_dir` read-only. See `docs/everyday-work.html#check-diff` for runnable `restore-demo` and `compare` commands and exit codes (`--fail-on-regression` exits `1` on `REGRESSION` and `0` on `CLEAN`, `GAINED`, or `UNKNOWN`). It builds on `0.1.0-alpha.36`'s always-visible Composer model/reasoning/Auto pill (`ModelSwitcherPopover.tsx`), cached (300 s) `GET /v1/provider/models` dropdowns across all 6 coding CLIs, quota-safe `Auto` routing, `agy` read-only chat fix, allowlisted outbound egress, Landlock/seccomp `io_uring` controls, secret masking inside mounted `/work`, `edit`-mode `workspaceDiff` proposals with `risk_tiers` badges, and `#/updater` HTTP `200 OK` (`no_state`). Open limits: HTTP `/v1/approvals` returns pending rows only (no decided-history endpoint yet), structured `contextChips` are forwarded as bounded text references, a pre-fix `assistant.edit` run remains `INTERRUPTED` in historical logs (its applied file stayed intact), `compare --fail-on-regression` exits `0` on `UNKNOWN`, uninstrumented CLIs emit no structured byte-range read spans, `agy` bash hits `EACCES` on `/dev/ptmx` inside `bwrap`, Composer pill briefly shows the prior harness name for ~1s when toggling `Auto`, historical cancelled/error replies can appear out of order, `opencode` dropdown lists 10 curated `free`/`subscription` models, same-UID compromise, kernel patch lag (`CVE-2026-145930` fixed in `7.3.9`/`6.18.68`), per-conversation turn snapshots, held-out A-E benchmark, 5-maintainer Day 14 pilot, physical 16 GB Windows 11 PC testing, cold reboot survival on `0.1.0-alpha.40`, hardware minimums, blind 5-user test, and independent security review.
-- **10 included offline starters:** All 10 offline, stdlib-only starters from [StatePort-Catalog (`main` @ `4bd149e`, with `audience-lab` upgraded to `5c1e038473febdb1e274625b8e12f7adcb693f5a`)](https://github.com/lennertvhoy/StatePort-Catalog/tree/main) ship bundled in `0.1.0-alpha.40`: Audience lab (18-action synthetic Belgian SME B2B dataset with SQLite), Decision log, Expense ledger, Project handoff, Incident postmortem, Lesson prep, Meeting notes, Reading queue, Recall practice, and Renewal calendar. They need no AI account and work offline after setup. (The earlier [`v1.0.0`](https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0) tag contains only the original 4 standalone ZIP archives.)
-- **Why WSL2 on Windows today:** StatePort's sandbox and file checks rely on Linux namespaces and POSIX file permissions. A remote Linux host browser client is an unbuilt future option.
-- **Plain-file templates (no WSL required):** Clone [ProjectState_Template](https://github.com/lennertvhoy/ProjectState_Template) or [StudyState_Template](https://github.com/lennertvhoy/StudyState_Template) directly on Windows, macOS, or Linux in any editor or AI tool.
-- **Historical archives (immutable):** Earlier releases (`Layer 9 Preview 1.1`, `Layer 9 Preview 1`, signed `0.1.0-alpha.26`, and older alphas) remain preserved under `releases/` and `download/` for history only. Do not mix files across versions.
+## Review a coding agent’s work
+
+Two versions of a database passed 11 of 12 checks. They failed different checks. Read the [field note](https://lennertvhoy.github.io/field-notes/harness-benchmark/) or [reproduce the 316-run benchmark analysis](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html#limits-and-reproducibility) from saved results.
+
+For plain files without the app, use [ProjectState](https://github.com/lennertvhoy/ProjectState_Template) to track a project or [StudyState](https://github.com/lennertvhoy/StudyState_Template) to plan study sessions. Both work with Git and a text editor.
 
 Report bugs in [GitHub issues](https://github.com/lennertvhoy/StatePort-Site/issues) and suspected security vulnerabilities privately via [GitHub private vulnerability reporting](https://github.com/lennertvhoy/StatePort-Site/security/advisories/new).
 
@@ -27,7 +28,9 @@ The site uses static HTML, CSS, and small progressive-enhancement JavaScript. Th
 - `docs/` holds setup, privacy, templates, backup, troubleshooting, and walkthrough guides.
 - `releases/` is the public release-status record and chronological history.
 
-## Run locally
+## Preview the website locally
+
+You need Git and Python 3.
 
 ```bash
 git clone https://github.com/lennertvhoy/StatePort-Site.git
@@ -43,7 +46,10 @@ Then visit <http://127.0.0.1:4173>.
 python3 scripts/validate_repo.py
 python3 scripts/check_site_quality.py
 PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s scripts -p 'test_*.py'
+python3 scripts/projectstate_gate.py
 ```
+
+The last command checks the recorded acceptance criteria. Outstanding release tests can keep that check open after the site tests pass.
 
 ## Publishing
 

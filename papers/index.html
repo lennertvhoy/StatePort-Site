@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="StatePort papers on durable AI work: locked Phase 2 empirical benchmark v1.0, direction &amp; 90-day roadmap, local execution guide, and preserved Stateware v2.0.">
+    <meta name="description" content="Read the StatePort coding agent benchmark, roadmap, local execution guide and original design paper.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="Papers - StatePort">
-    <meta property="og:description" content="Read and download the StatePort Empirical Benchmark v1.0 (316 live GUI trials), Direction &amp; Roadmap v1.0, Local Execution v1.0, and preserved Stateware v2.0 in HTML, Markdown, or PDF.">
+    <meta property="og:description" content="Read and download the StatePort Empirical Benchmark v1.0 (316 runs), Direction &amp; Roadmap v1.0, Local Execution v1.0, and preserved Stateware v2.0 in HTML, Markdown, or PDF.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/papers/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -32,9 +32,9 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "StatePort Papers",
-        "description": "StatePort papers covering the locked Phase 2 empirical benchmark v1.0, 90-day direction and roadmap, practical local execution guide, and preserved Stateware v2.0 design paper.",
+        "description": "StatePort papers covering the coding agent benchmark v1.0, 90-day direction and roadmap, practical local execution guide, and preserved Stateware v2.0 design paper.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/papers/",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-26",
         "inLanguage": "en"
       }
     </script>
@@ -103,7 +103,7 @@
           <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><span aria-current="page">Papers</span></li></ol></nav>
           <p class="document-kicker">Papers</p>
           <h1 id="papers-title">The ideas and implementation behind StatePort</h1>
-          <p>Stateware is the architectural idea of keeping the state of AI-assisted work in plain files you own. Read the preserved design paper, or start with the practical guide comparing what you can run today on Linux and Windows.</p>
+          <p>StatePort is a local browser app for reviewing changes that coding agents propose. Start with the experiment on what tests miss, or explore how the app keeps your work in plain files.</p>
           <div class="inline-actions">
             <a class="button" href="stateport-empirical-benchmark-v1.0.html">Read empirical benchmark v1.0</a>
             <a class="button button--quiet" href="stateport-direction-and-roadmap-v1.0.html">Read direction &amp; 90-day roadmap</a>
@@ -133,17 +133,18 @@
           <p class="notice notice--quiet"><strong>Design is separate from release status.</strong> Architecture papers describe intended boundaries, not guarantees about every build. Check the <a href="../releases/">release status page</a> for what works today and what remains unmeasured.</p>
 
           <h2 id="papers">Published papers</h2>
+          <p>For a practical introduction, <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> covers human review. Try comparing test results in the <a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5 labs</a>, or follow a local model on a home graphics card in the <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor field note</a>.</p>
           <div class="paper-collection">
             <section class="paper-edition paper-edition--primary" aria-labelledby="paper-title-benchmark">
               <div class="paper-badges">
                 <span class="paper-status-badge paper-status-badge--preview">Empirical benchmark</span>
                 <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
               </div>
-              <h3 id="paper-title-benchmark">StatePort Empirical Benchmark: Scaffolding, State Compilation, and Layer 8.5 Verification</h3>
-              <p class="paper-summary">Locked Phase 2 measurements across 316 live StatePort GUI trials (298 confirmatory/probe runs plus 18 live paired Template A/B Round 1 runs) on ProjectState and StudyState templates across 11 model configurations: statistically significant scaffolding x capability crossover (C2, p_Holm = 0.0344), 26.1% cloud E4 green-lie rate (4.8% ProjectState / 91.2% StudyState), 0.0% local 7B multi-turn true fix with 67.7% 2-cycle oscillation, 1/219 equal-score check-diff swap caught, 8/8 dual-kernel Rattle/AnTT VERIFIED proofs plus 3/3 negative controls, 10/10 Developer Gut Feelings scorecard, and live Template A/B promotions.</p>
+              <h3 id="paper-title-benchmark">What passing tests missed in 316 StatePort runs</h3>
+              <p class="paper-summary">Two versions of a database scored 11/12. Each failed a different check. See how often visible tests missed defects, how local models handled retries and what changed when I shortened the instructions.</p>
               <ul class="paper-facts" aria-label="About the empirical benchmark paper">
-                <li>About 18 minutes</li>
-                <li>7 vector SVG charts</li>
+                <li>About 8 minutes</li>
+                <li>7 charts</li>
                 <li>Version 1.0</li>
                 <li>Published 25 December 2026</li>
               </ul>
@@ -151,9 +152,9 @@
                 <a class="button button--ink" href="stateport-empirical-benchmark-v1.0.html">Read HTML</a>
                 <a class="button button--outlined" href="stateport-empirical-benchmark-v1.0.md" download>Markdown (.md)</a>
                 <a class="button button--outlined" href="stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
-                <a class="button button--outlined" href="https://lennertvhoy.github.io/harness-benchmark/" target="_blank" rel="noopener">Dutch essay [NL]<span class="sr-only"> (opens in a new tab)</span></a>
+                <a class="button button--outlined" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Read the field note</a>
               </p>
-              <p class="edition-note">Works without JavaScript. Pairs with published cosign-signed prerelease <code>v0.1.0-alpha.41</code> and pinned post-alpha.41 verification commits (<code>b48b9ffa</code>, <code>56ae7e84</code>, <code>ec4f4310</code>).</p>
+              <p class="edition-note">These runs used development builds after Alpha.41. <a href="stateport-empirical-benchmark-v1.0.html#limits-and-reproducibility">Reproduce the analysis</a> on Linux or macOS with Git and Python 3.11+.</p>
             </section>
 
             <section class="paper-edition paper-edition--secondary" aria-labelledby="paper-title-direction">
@@ -238,7 +239,7 @@
                   <td data-label="Edition"><a href="stateport-empirical-benchmark-v1.0.html">Empirical benchmark v1.0</a></td>
                   <td data-label="Date">25 December 2026</td>
                   <td data-label="Status">Current empirical companion</td>
-                  <td data-label="Role">Locked Phase 2 measurements (316 live GUI trials, 7 SVG charts, Layer 8.5 E4 and check-diff, Rattle/AnTT proofs, 10 Developer Gut Feelings, live Template A/B Round 1)</td>
+                  <td data-label="Role">242 confirmatory runs across two setups, 56 probes and 18 A/B runs including baselines</td>
                 </tr>
                 <tr>
                   <td data-label="Edition"><a href="stateport-direction-and-roadmap-v1.0.html">Direction and roadmap v1.0</a></td>
@@ -296,7 +297,7 @@
           <ul>
             <li><strong>Conceptual claims.</strong> Stateware v2.0 defines intended boundaries for durable state, outcomes, evaluators, leases, and improvement loops. Those requirements do not certify any released code path.</li>
             <li><strong>Release specifications.</strong> Platform targets, loopback ports, starter counts, release zip filenames, and catalog commits describe unified StatePort (cosign-signed prerelease <code>v0.1.0-alpha.41</code>, plus preserved historical releases documented in this repository).</li>
-            <li><strong>Empirical benchmark measurements.</strong> Locked Phase 2 trials are published in <a href="stateport-empirical-benchmark-v1.0.html">StatePort Empirical Benchmark v1.0</a> with raw JSONL logs and reproducible scripts; a companion Dutch practitioner essay is available at <a href="https://lennertvhoy.github.io/harness-benchmark/" target="_blank" rel="noopener">lennertvhoy.github.io/harness-benchmark/ [NL]<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+            <li><strong>Benchmark data.</strong> Read the <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">field note</a> for the experiment or inspect the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">saved runs and analysis scripts</a>.</li>
             <li><strong>Measured status and gaps.</strong> Only the <a href="../releases/">release status page</a> records what has been tested. No hardware minimum, physical 16 GB Windows 11 PC run, cold reboot check, independent security audit, hands-on user review, or universal production readiness is claimed here.</li>
           </ul>
 
@@ -315,7 +316,7 @@
           <h2 id="cite">How to cite</h2>
           <div class="paper-citation" aria-label="Citations">
             <p><strong>Empirical benchmark paper (v1.0)</strong></p>
-            <p>Van Hoyweghen, Lennert (2026). StatePort Empirical Benchmark: Scaffolding, State Compilation, and Layer 8.5 Verification (Version 1.0, 25 December 2026). StatePort Papers. https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html</p>
+            <p>Van Hoyweghen, Lennert (2026). What passing tests missed in 316 StatePort runs (Version 1.0, 25 December 2026). StatePort Papers. https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html</p>
             <p><strong>Direction and roadmap paper (v1.0)</strong></p>
             <p>Van Hoyweghen, Lennert (2026). StatePort Architecture Direction and 90-Day Roadmap (Version 1.0, 21 December 2026). StatePort Papers. https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html</p>
             <p><strong>Practical companion paper (v1.0)</strong></p>

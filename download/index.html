@@ -33,7 +33,7 @@
         "name": "Download StatePort 0.1.0-alpha.41",
         "description": "Install targets, prerequisites, checksum verification, and immutable historical archives for StatePort.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/download/",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-26",
         "inLanguage": "en"
       }
     </script>
@@ -104,7 +104,7 @@
           <p>StatePort is one open-source local browser app that keeps AI-assisted work in plain files on your computer. The current prerelease is <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><strong>v0.1.0-alpha.41</strong><span class="sr-only"> (opens in a new tab)</span></a> (cosign-signed; offline Sigstore bundles, no Rekor log / no Windows Authenticode). Want to see it first? Watch the <a href="../demos/">five short captioned walkthrough videos</a>.</p>
           <div class="hero-actions">
             <a class="button" href="#linux">Linux x86-64</a>
-            <a class="button button--quiet" href="#windows">Windows 11 + WSL2</a>
+            <a class="button button--quiet" href="#windows">Windows x64</a>
             <a class="button button--quiet" href="#verify">Verify checksums</a>
           </div>
           <p>Want plain-file workflows without WSL2 or any installer? Jump to <a href="#templates-only">standalone templates</a>.</p>
@@ -118,7 +118,7 @@
           <nav>
             <a href="#alpha28" aria-current="page">0.1.0-alpha.41 overview</a>
             <a href="#linux">Linux x86-64</a>
-            <a href="#windows">Windows 11 + WSL2</a>
+            <a href="#windows">Windows x64</a>
             <a href="#templates-only">Templates without WSL</a>
             <a href="#source">Source bundle</a>
             <a href="#container">Container / Quadlet</a>
@@ -290,7 +290,7 @@
                 <p>Print the hash of the downloaded ZIP and compare it character by character with the matching line in <code>SHA256SUMS</code>:</p>
                 <div class="sp-cmd-box">
                   <span class="sp-cmd-label">PowerShell</span>
-                  <code>Get-FileHash -Algorithm SHA256 .\StatePort-Windows.zip</code>
+                  <code>Get-FileHash -Algorithm SHA256 .\StatePort-0.1.0-alpha.41-Windows.zip</code>
                 </div>
                 <p>Replace the filename if the published archive uses a versioned name. Do not extract or run an archive whose hash does not match.</p>
               </div>

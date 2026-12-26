@@ -592,7 +592,7 @@
 
 @page empirical-benchmark-v1 {
   @top-left {
-    content: "StatePort Empirical Benchmark: Scaffolding, State Compilation, and Layer 8.5";
+    content: "What passing tests missed in 316 StatePort runs";
     font-family: Inter, ui-sans-serif, system-ui, sans-serif;
     font-size: 7.2pt;
     font-weight: 600;
@@ -1325,5 +1325,46 @@
   .paper-prose .paper-toc a::after,
   .paper-prose .paper-diagram-links a::after {
     content: none !important;
+  }
+}
+
+.paper-charts summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.paper-charts img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+}
+
+@media print {
+  body[data-paper="empirical-benchmark-v1"] .paper-toc {
+    display: none !important;
+  }
+
+  #gut-feelings, #limits-and-reproducibility, .paper-charts {
+    break-before: page;
+  }
+
+  .paper-charts::details-content {
+    content-visibility: visible;
+  }
+
+  .paper-charts summary {
+    font-size: 14pt;
+  }
+}
+
+@media screen {
+  [data-paper="empirical-benchmark-v1"] pre:has(.copy-button) {
+    padding-top: 4rem;
+  }
+
+  [data-paper="empirical-benchmark-v1"] pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }

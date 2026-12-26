@@ -116,13 +116,13 @@
         </aside>
 
         <article class="prose">
-<p class="notice"><strong>Early alpha (published prerelease: StatePort v0.1.0-alpha.40).</strong> StatePort is one product with its cockpit interface built in. The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40" target="_blank" rel="noopener"><code>v0.1.0-alpha.40</code><span class="sr-only"> (opens in a new tab)</span></a> prerelease is unsigned (verify SHA-256 checksums before running). Do not use StatePort for irreplaceable data. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+<p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
 <p class="notice notice--quiet"><strong>Checking an existing install.</strong> On Windows with a historical Layer 9 Preview 1.1 folder, run <code>Status-StatePort.cmd /Doctor</code> from the extracted folder. On Linux, run <code>"$HOME/stateport-layer9/stateport" status</code> (or <code>~/.local/state/stateport-install/bin/stateport status</code> on historical Alpha.26). For a starter you already installed, <a href="../catalog/#local-install">open the original or create a separate copy</a>.</p>
 <p class="notice notice--quiet"><strong>Ground rules.</strong> Do not edit the installer, skip its checks, or run it with <code>sudo</code>. Do not delete folders you did not create, and do not remove package-manager lock files. After you fix a cause, run the same command again. A message that begins <code>StatePort install:</code> comes from the installer script and stops it.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#host-checks">Host checks</a></li><li data-level="2"><a href="#tools">Missing tools and temporary files</a></li><li data-level="2"><a href="#downloads">Downloads and checksums</a></li><li data-level="2"><a href="#confirmations">Confirmations, sudo, and packages</a></li><li data-level="2"><a href="#system-folders">System folder checks</a></li><li data-level="2"><a href="#refusals">Installer refusals and a leftover from an earlier attempt</a></li><li data-level="3"><a href="#package-installation-invalid">package_installation_invalid</a></li><li data-level="3"><a href="#image-archive-conflict">image_archive_conflict</a></li><li data-level="2"><a href="#after-install">After a successful install</a></li><li data-level="2"><a href="#models">Models and agent actions</a></li><li data-level="2"><a href="#report">Report a problem</a></li></ol></details>
 
 <h2 id="host-checks">Host checks</h2>
-<p>These run first on Windows 11 with WSL2 (Windows Subsystem for Linux 2), in both the real install and the dry run, before anything is changed. The setup they check is in <a href="getting-started.html#check">Step 2 of getting started</a>.</p>
+<p>These checks belong to the historical Alpha.26 installer on Windows 11 with WSL2 (Windows Subsystem for Linux 2), in both the real install and the dry run, before anything is changed. The setup they check is in <a href="getting-started.html#check">Step 2 of getting started</a>.</p>
 <h3 id="not-root"><code>Run this as your normal WSL user, not root.</code></h3>
 <p><strong>You see</strong> the installer stop right away.</p>
 <p><strong>Cause.</strong> You ran it as the root account, for example after <code>sudo -i</code> or in a session that opened as root.</p>
@@ -158,7 +158,7 @@
 <h3 id="windows-11"><code>Windows 11 build 22000 or newer is required.</code></h3>
 <p><strong>You see</strong> the installer stop.</p>
 <p><strong>Cause.</strong> This is Windows 10 or an older build. Build 22000 is the first Windows 11 build.</p>
-<p><strong>What to do.</strong> This release supports Windows 11 only.</p>
+<p><strong>What to do.</strong> The Alpha.26 installer requires Windows 11. For current options see the <a href="../download/#windows">Windows download instructions</a>.</p>
 <h3 id="usage"><code>Usage: &lt;script&gt; [--transport-probe|--materialization-preflight]</code></h3>
 <p><strong>You see</strong> the installer stop before it does anything.</p>
 <p><strong>Cause.</strong> You added an option or an extra word the installer does not know. Only <code>--transport-probe</code> and <code>--materialization-preflight</code> exist.</p>
