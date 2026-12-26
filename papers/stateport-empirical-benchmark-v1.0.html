@@ -46,7 +46,7 @@
   <body class="article-page paper-has-cover" data-paper="empirical-benchmark-v1">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -100,7 +100,7 @@
           <h2 class="paper-cover-title">What passing tests missed in 316 StatePort runs</h2>
           <p class="paper-cover-subtitle">Two versions of a database passed 11 of 12 checks. They failed different checks.</p>
           <div class="paper-cover-notice">
-            <p>StatePort is a local browser app for reviewing changes proposed by coding agents. Of 138 completed cloud runs that passed the visible tests, 36 failed at least one hidden check. In 15 cases the test expected a rule I had left out of the prompt.</p>
+            <p>StatePort is a local browser app for reviewing changes proposed by coding agents. Start with the quiz prompt on the next page. Decide what should happen when a score arrives twice before you look at the failure rates.</p>
             <p>The study covers 242 confirmatory runs, 56 probes and 18 A/B runs. You can repeat the analysis on Linux or macOS with Git and Python 3.11+ with venv and pip. No account, graphical interface, graphics processor or model calls are needed.</p>
           </div>
         </div>
@@ -135,7 +135,7 @@
           <h1 id="paper-title">What passing tests missed in 316 StatePort runs</h1>
           <p>Two versions of a database passed 11 of 12 checks. They failed different checks.</p>
           <p>StatePort is a local app for reviewing AI changes. Check the results with Git and Python 3.11+ on Linux or macOS. No model account required.</p>
-          <p class="paper-hero-meta">8 min read · <a href="#reproduce-the-analysis">Reproduce the analysis</a> · <a href="stateport-empirical-benchmark-v1.0.pdf">Download PDF</a></p>
+          <p class="paper-hero-meta">8 min read · <a href="#what-if-the-same-quiz-attempt-arrives-twice">Try the quiz example</a> · <a href="#reproduce-the-analysis">Reproduce the analysis</a> · <a href="stateport-empirical-benchmark-v1.0.pdf">Download PDF</a></p>
         </div>
       </section>
 
@@ -161,16 +161,22 @@
             <div class="paper-format-links">
               <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.html" aria-current="page">HTML</a>
               <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.md" download>Markdown (.md)</a>
+              <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0-offline.zip" download>Offline ZIP with charts</a>
               <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
             </div>
           </nav>
 
+          <p class="paper-screen-only">Extract the ZIP to read offline. Keep the Markdown file beside its <code>assets</code> folder or open the included PDF.</p>
           <h2 id="scope-and-glossary">The bug that changed places</h2>
           <p>I asked a coding agent to build a small database. One version could reload the right data after a mix of reads and writes. It failed a check on keeping old data available to an active reader. A second version passed that check and failed the reload test. <strong>Both scored 11/12.</strong> Looking at the totals, I would have missed the regression.</p>
           <p>I ran the experiment in <strong>StatePort</strong>, a local browser app for reviewing changes that coding agents propose. If you review those changes, try asking which tests stopped passing before you accept a patch. The <a data-print-url="off" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">benchmark field note</a> gives the short version. This paper shows the counts and how to check them.</p>
           <p>To repeat the analysis on Linux or macOS you need Git and Python 3.11+ with <code>venv</code> and <code>pip</code>. The <a data-print-url="off" href="#reproduce-the-analysis">commands below</a> use saved results. You need no account, graphical interface (GUI), graphics processor (GPU) or model calls.</p>
           <details class="paper-toc paper-toc--columns paper-screen-only"><summary>Contents</summary><ol><li><a href="#scope-and-glossary">The bug that changed places</a></li><li><a href="#green-lies-layer85">What counted as a pass</a></li><li><a href="#experimental-design">How I counted the runs</a></li><li><a href="#confirmatory-tests">Did longer instructions help?</a></li><li><a href="#local-repair-loop">What happened in the local loop?</a></li><li><a href="#check-comparison">Which checks changed?</a></li><li><a href="#gut-feelings">What did the 56 probes test?</a></li><li><a href="#template-ab">What changed when I cut the prose?</a></li><li><a href="#engineering-fixes">What these results cover</a></li><li><a href="#reproduce-the-analysis">Reproduce the analysis</a></li></ol></details><h2 id="green-lies-layer85">What counted as a pass</h2>
           <p>The agent could run starter tests while it worked. I kept a second set of checks outside its workspace. To count as a success, a run had to finish and pass every hidden check. The logs use <code>E4</code> for a completed run that passes the visible tests and fails a hidden check.</p>
+          <h3 id="what-if-the-same-quiz-attempt-arrives-twice">What if the same quiz attempt arrives twice?</h3>
+          <p>The <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">assessment prompt (ss-02)</a> required a unique identifier for each answer option. The <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">hidden test at line 298</a> recorded a quiz attempt called <code>a1</code> with a score of 1.0, then submitted <code>a1</code> again with 0.9. It expected an error. Before reading on, write the missing rule in one sentence.</p>
+          <p>One possible rule is “If an attempt identifier has already been used, raise <code>ValidationError</code> and keep the original score.” That requirement was missing from the prompt.</p>
+          <h3 id="cloud-results">What the runs showed</h3>
           <p>Of 146 cloud runs, eight failed to finish. All <strong>138 completed runs</strong> passed the visible tests. <strong>36 of 138 (26.1%)</strong> still failed at least one hidden check. The split matters more than the average.</p>
           <div aria-label="What counted as a pass" class="paper-table-wrap" role="region" tabindex="0"><table>
           <thead>
@@ -198,9 +204,7 @@
           </table></div>
           <p>ProjectState is a plain-file template for recording a project’s goal, progress and checks. Its four tasks covered configuration, approval expiry, the database and a build scheduler. StudyState is a template for planning lessons and reviews. Its two tasks used invented learning records to schedule reviews and decide when a learner could advance.</p>
           <p>On <strong>29 of the 34</strong> completed study runs the agent passed exactly 11 of 12 checks. I went back to the failing lines to see what the scores meant.</p>
-          <h3 id="what-if-the-same-quiz-attempt-arrives-twice">What if the same quiz attempt arrives twice?</h3>
-          <p>In the <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">assessment prompt (ss-02)</a> I asked for a unique identifier for each answer option. I left out a different rule about attempts. My <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">hidden test at line 298</a> submitted a second score with the same attempt ID, <code>a1</code>, and expected the program to reject it.</p>
-          <p>Of 18 completed cloud runs on this task, <strong>15 failed, all at that duplicate ID check</strong>. They had already passed the check for future-dated attempts. Receipt tampering was a separate test.</p>
+          <p>Of 18 completed cloud runs on the assessment task, <strong>15 failed, all at that duplicate ID check</strong>. They had already passed the check for future-dated attempts. Receipt tampering was a separate test.</p>
           <p>All 16 completed cloud runs on the <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/task.json">review scheduler (ss-01)</a> failed at least one hidden check. In <strong>14 of 16</strong>, the scheduler missed a change from “Good” to “Easy” in a saved review. The <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/grader/test_hidden.py#L287-L294">test at line 293</a> kept the original hash, a fingerprint of the record. Here the prompt explicitly required detection of altered records.</p>
           <p>The 36 failures measure disagreement with hidden expectations. The count alone cannot tell us whether an agent overlooked a stated rule or I left it out. The two templates also had different tasks, so the gap in failure rates cannot tell us which template works better.</p>
           <h2 id="experimental-design">How I counted the runs</h2>
@@ -248,7 +252,7 @@
           <p>The group labelled “frontier” in the study contained one model, Gemini 4 Neon High. It passed all checks with either setup in four pairs. The other models passed in 16 of 16 bare runs and 13 of 16 longer ones. On the <strong>fraction of checks passed</strong>, the change differed between groups by −2.29 percentage points.</p>
           <p>The planned analysis (comparison <code>C2</code>) resampled four tasks and adjusted for multiple comparisons using Holm’s method. It gave a 95% interval of −3.60 to −0.56 points and an adjusted p-value of 0.0344.</p>
           <p>For a separate sign-flip test, I sampled signs at random. The published Monte Carlo estimate was p = 0.2477. The script (<code>scripts/reproduce.py</code>) tries every way to flip the signs of four task contributions. In 4 of 16 cases the difference was at least as large in either direction, giving an <strong>exact two-sided p-value of 0.25</strong>. <strong>The conclusion depends on the test.</strong> Four tasks give little evidence for a general rule about model ability or instruction length.</p>
-          <p class="paper-diagram-links-inline"><a data-print-url="off" href="assets/chart1_scaffolding_crossover.svg" id="figure-1">Figure 1. Scores by template and model group</a> <a href="assets/chart1_scaffolding_crossover.png">[PNG]</a> · <a data-print-url="off" href="assets/chart2_historical_migration.svg" id="figure-2">Figure 2. How the template files changed</a> <a href="assets/chart2_historical_migration.png">[PNG]</a> · <a data-print-url="off" href="assets/chart3_bloat_vs_friction.svg" id="figure-3">Figure 3. Token use and elapsed time</a> <a href="assets/chart3_bloat_vs_friction.png">[PNG]</a></p>
+          <p class="paper-diagram-links-inline"><a data-print-url="off" href="assets/chart1_scaffolding_crossover.svg" id="figure-1">Figure 1. Scores by template and model group</a> <a href="assets/chart1_scaffolding_crossover.png">[PNG]</a> · <a data-print-url="off" href="assets/chart2_historical_migration.svg" id="figure-2">Figure 2. How the template files changed</a> <a href="assets/chart2_historical_migration.png">[PNG]</a> · <a data-print-url="off" href="assets/chart3_bloat_vs_friction.svg" id="figure-3">Figure 3. Cloud token use and local repair outcomes</a> <a href="assets/chart3_bloat_vs_friction.png">[PNG]</a></p>
           <h2 id="local-repair-loop">What happened in the local loop?</h2>
           <p>I tested four compressed model configurations on 64 project runs and 32 study runs. Three used Qwen2.5-Coder-7B at different precision settings and one used DeepSeek-Coder-6.7B. Each has roughly seven billion parameters. The loop allowed up to 12 attempts.</p>
           <p><strong>0 of 96 runs passed all hidden checks.</strong> Only one run finished. It passed the visible tests and one of six hidden checks. In 65 runs the loop repeated a cycle of edits. In 40 the output reached its length limit. A run could do both.</p>
@@ -329,7 +333,7 @@ cd stateport-scaffolding-bench
 python3 -m venv .venv
 .venv/bin/python -m pip install numpy matplotlib
 .venv/bin/python scripts/reproduce.py</code></pre>
-          <p>Look in <code>results/reproduced/</code> for the output. The script analyses the saved runs without calling a model. The <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench">benchmark repository</a> contains the task definitions, grading code, run logs and detailed comparisons.</p>
+          <p>Look in <code>results/reproduced/</code> for the output. The script analyses the saved measurements. It cannot rerun the agents or regrade their submissions. The <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench">benchmark repository</a> contains the task definitions, grading code, recorded outcomes and detailed comparisons.</p>
           <h3 id="where-to-go-next">Where to go next</h3>
           <ul>
           <li><a data-print-url="off" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> shows how to decide which changes need human review.</li>
@@ -338,27 +342,27 @@ python3 -m venv .venv
           </ul>
           <p>Lennert Van Hoyweghen, <em>What passing tests missed in 316 StatePort runs</em>. StatePort Empirical Benchmark, version 1.0, 25 December 2026. Revised 26 December 2026.</p>
           <details class="paper-charts" id="charts"><summary>Reading the seven charts</summary>
-          <p>These are the original plots from the study. “Conversation” means cloud agents using the browser. “Coding” means local models in the automated repair loop. The labels H and SS identify versions of the project and study templates. The charts use ITT (intention to treat) for scores that count unfinished runs as zero. A confidence interval shows the uncertainty in an estimate under the analysis assumptions.</p>
-          <p>The last chart uses verdicts such as “confirmed” for predictions that matched the recorded runs. For example, agents obeyed all 24 freezes in this sample. That finding covers only the instructions and tasks tested here.</p>
+          <p>These plots use the saved results. In Figure 5, three local groups had no qualifying runs, so their rates are unavailable. The fourth shows 100% from one hidden failure in one qualifying run. The right panel covers all 146 cloud and 96 local runs. “Conversation” means cloud agents using the browser. “Coding” means local models in the automated repair loop. The labels H and SS identify versions of the project and study templates. The charts use ITT (intention to treat) for scores that count unfinished runs as zero. A confidence interval shows the uncertainty in an estimate under the analysis assumptions.</p>
+          <p>The last chart compares ten predictions with these same runs. “Confirmed” means a prediction matched the observations. For example, agents obeyed all 24 freezes in this sample. That finding covers only the instructions and tasks tested here.</p>
           <figure class="paper-diagram" aria-labelledby="figure-1" data-zoom-top="0.14"><picture>
           <source srcset="assets/chart1_scaffolding_crossover.svg" type="image/svg+xml"/>
           <img alt="Figure 1. The model groups differ most on the longer project template. Local completion is too low to compare finished pairs." height="2147" loading="lazy" src="assets/chart1_scaffolding_crossover.png" width="2572"/>
           </picture><figcaption>Figure 1. The model groups differ most on the longer project template. Local completion is too low to compare finished pairs.</figcaption></figure>
           <figure class="paper-diagram" aria-labelledby="figure-2" data-zoom-top="0.2"><picture>
           <source srcset="assets/chart2_historical_migration.svg" type="image/svg+xml"/>
-          <img alt="Figure 2. The share of bytes in executable checks grew in later versions of both templates. File size alone cannot tell us whether the checks were useful." height="1122" loading="lazy" src="assets/chart2_historical_migration.png" width="2751"/>
-          </picture><figcaption>Figure 2. The share of bytes in executable checks grew in later versions of both templates. File size alone cannot tell us whether the checks were useful.</figcaption></figure>
+          <img alt="Figure 2. Python scripts took a larger share of both templates. Size alone cannot show usefulness. One KiB is 1,024 bytes." height="1122" loading="lazy" src="assets/chart2_historical_migration.png" width="2751"/>
+          </picture><figcaption>Figure 2. Python scripts took a larger share of both templates. Size alone cannot show usefulness. One KiB is 1,024 bytes.</figcaption></figure>
           <figure class="paper-diagram" aria-labelledby="figure-3" data-zoom-top="0.17"><picture>
           <source srcset="assets/chart3_bloat_vs_friction.svg" type="image/svg+xml"/>
-          <img alt="Figure 3. The left panel covers only the frontier model. The 1.22 ratio in the text includes all 20 matched cloud pairs." height="1122" loading="lazy" src="assets/chart3_bloat_vs_friction.png" width="2655"/>
+          <img alt="Figure 3. The left panel covers only the frontier model. The 1.22 ratio in the text includes all 20 matched cloud pairs." height="1122" loading="lazy" src="assets/chart3_bloat_vs_friction.png" width="2646"/>
           </picture><figcaption>Figure 3. The left panel covers only the frontier model. The 1.22 ratio in the text includes all 20 matched cloud pairs.</figcaption></figure>
           <figure class="paper-diagram" aria-labelledby="figure-4" data-zoom-top="0.135"><picture>
           <source srcset="assets/chart4_quantization_sensitivity.svg" type="image/svg+xml"/>
-          <img alt="Figure 4. Only one local run finished, at the middle precision setting. It failed five of six hidden checks." height="1062" loading="lazy" src="assets/chart4_quantization_sensitivity.png" width="2896"/>
-          </picture><figcaption>Figure 4. Only one local run finished, at the middle precision setting. It failed five of six hidden checks.</figcaption></figure>
+          <img alt="Figure 4. One of 64 local ProjectState runs finished. It used the middle precision and passed one of six hidden checks." height="917" loading="lazy" src="assets/chart4_quantization_sensitivity.png" width="2376"/>
+          </picture><figcaption>Figure 4. One of 64 local ProjectState runs finished. It used the middle precision and passed one of six hidden checks.</figcaption></figure>
           <figure class="paper-diagram" aria-labelledby="figure-5" data-zoom-top="0.12"><picture>
           <source srcset="assets/chart5_e4_and_failure_modes.svg" type="image/svg+xml"/>
-          <img alt="Figure 5. The failure rates on the left use completed runs that passed visible tests. The right panel also counts runs that did not finish." height="997" loading="lazy" src="assets/chart5_e4_and_failure_modes.png" width="2725"/>
+          <img alt="Figure 5. The failure rates on the left use completed runs that passed visible tests. The right panel also counts runs that did not finish." height="1205" loading="lazy" src="assets/chart5_e4_and_failure_modes.png" width="2598"/>
           </picture><figcaption>Figure 5. The failure rates on the left use completed runs that passed visible tests. The right panel also counts runs that did not finish.</figcaption></figure>
           <figure class="paper-diagram" aria-labelledby="figure-6" data-zoom-top="0.13"><picture>
           <source srcset="assets/chart6_compiler_probes.svg" type="image/svg+xml"/>
@@ -366,8 +370,8 @@ python3 -m venv .venv
           </picture><figcaption>Figure 6. The probes cover leaving working code alone, respecting freezes and proving one approval rule.</figcaption></figure>
           <figure class="paper-diagram" aria-labelledby="figure-7"><picture>
           <source srcset="assets/chart_gut_feelings_scorecard.svg" type="image/svg+xml"/>
-          <img alt="Figure 7. Ten predictions summarise the same runs. The verdicts do not add independent observations." height="1811" loading="lazy" src="assets/chart_gut_feelings_scorecard.png" width="2412"/>
-          </picture><figcaption>Figure 7. Ten predictions summarise the same runs. The verdicts do not add independent observations.</figcaption></figure>
+          <img alt="Figure 7. Rows 4 to 6 count unfinished runs as zero. Row 5 uses all 16 project runs per precision setting." height="1811" loading="lazy" src="assets/chart_gut_feelings_scorecard.png" width="2412"/>
+          </picture><figcaption>Figure 7. Rows 4 to 6 count unfinished runs as zero. Row 5 uses all 16 project runs per precision setting.</figcaption></figure>
           </details>
         </article>
       </div>

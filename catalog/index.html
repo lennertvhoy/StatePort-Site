@@ -41,7 +41,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -102,6 +102,7 @@
           <p class="notice"><strong>Try these with sample data.</strong> All ten starters ship with the <a href="../download/">signed StatePort v0.1.0-alpha.41 prerelease</a> for Linux x86-64 and Windows x64. Native Windows runs without Linux sandboxing. The prebuilt downloads need no Node.js installation.</p>
 
           <h2 id="featured-starters">Featured starters</h2>
+          <p>Follow the <a href="#local-install">local installation steps</a> for <strong>Expense ledger</strong>. Choose <strong>Add expense</strong> and use 2026-12-01, train ticket, travel, <code>1250</code>, <code>EUR</code>, pending, no receipt. Run <strong>Check ledger</strong>. Look for €12.50 pending and a missing receipt. Amounts use cents for euros.</p>
           <p>You can inspect each starter’s files in an editor. In StatePort, run a check to inspect your data. When an action would change a file, you can review the proposed change before saving.</p>
 
           <div class="docs-catalogue">
@@ -176,6 +177,7 @@
 
           <h2 id="version-trust">Exact version trust and upgrades</h2>
           <p>Trust attaches to the exact starter version you approved, not to a moving branch name or an automatic feed. StatePort does not silently rewrite an installed starter when a newer release appears in the catalog.</p>
+          <p>Moving that ticket to another laptop? Match the exact starter version, then choose <strong>Create separate copy</strong> if the destination ledger has any edits. A transfer expects untouched initial data and cannot merge two ledgers. Keep the existing ledger, preview the transfer and verify the ticket after approval.</p>
           <ul>
             <li><strong>Pinned local copies.</strong> Each installed application keeps its own copy of the starter files, versioned goals, and receipts. Later edits to the public catalog never alter your existing local copy.</li>
             <li><strong>Move saved data to another installation.</strong> Approve a fresh copy of the exact same starter version on the receiving computer. <a href="../docs/layer9-preview.html#upgrade">Transfer your saved data</a> and check the receipt. Matching starters transfer <code>state/data.json</code> up to 1 MiB (1,048,576 bytes). The destination must still contain its initial data. Other versions cannot receive this export.</li>

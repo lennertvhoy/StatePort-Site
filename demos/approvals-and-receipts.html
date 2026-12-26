@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Silent 27-second walkthrough of pending Approvals, honest Decided (not projected) HTTP state, a read-only check run, and the Receipts drawer on StatePort.">
+    <meta name="description" content="Silent 27-second walkthrough of pending approvals, a read-only check run, and the Receipts drawer on StatePort.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="Approvals Queue, Runs, and Receipts | StatePort Demos">
-    <meta property="og:description" content="Silent walkthrough of the Approvals queue, the honest Decided (not projected) HTTP state, a completed read-only check run, and the application Receipts drawer on StatePort 0.1.0-alpha.40.">
+    <meta property="og:description" content="Silent walkthrough of the Approvals queue, the pending-only approval state, a completed read-only check run, and the application Receipts drawer on StatePort 0.1.0-alpha.40.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/demos/approvals-and-receipts.html">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "VideoObject",
         "name": "Approvals queue, runs, and receipts",
-        "description": "Silent walkthrough of the Approvals queue, the honest Decided (not projected) HTTP state, a completed read-only check run, and the application Receipts drawer on StatePort 0.1.0-alpha.40.",
+        "description": "Silent walkthrough of the Approvals queue, the pending-only approval state, a completed read-only check run, and the application Receipts drawer on StatePort 0.1.0-alpha.40.",
         "thumbnailUrl": "https://lennertvhoy.github.io/StatePort-Site/assets/media/demo-03-approvals-and-receipts-poster.jpg",
         "contentUrl": "https://lennertvhoy.github.io/StatePort-Site/assets/media/demo-03-approvals-and-receipts.mp4",
         "duration": "PT27S",
@@ -42,7 +42,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -83,7 +83,7 @@
         <div class="article-hero-inner">
           <p class="document-kicker">Walkthrough 03 of 05 / StatePort 0.1.0-alpha.40</p>
           <h1 id="demo-title">Approvals queue, runs, and receipts</h1>
-          <p>Inspect pending change proposals, see why the local HTTP service labels decided approvals as not projected yet, check a completed read-only run, and open a receipt drawer.</p>
+          <p>Inspect pending proposals, a completed check and a saved import receipt. Learn where to look for earlier outcomes.</p>
         </div>
       </section>
 
@@ -105,7 +105,7 @@
 
         <article class="prose" data-no-toc>
           <p class="demo-meta"><span>Duration: 27s</span><span>Silent + English captions</span><span>Recorded on Linux · 0.1.0-alpha.40</span><span>1280&times;720 H.264</span></p>
-          <p>No proposal is accepted or rejected during this recording. It shows how StatePort separates pending reviews from saved history, and how the local HTTP API honestly reports that decided-history rows are not projected yet.</p>
+          <p>No proposal is accepted or rejected during this recording. The local service returns pending items only. An empty Decided tab cannot rule out past activity. Open Audience lab, then <strong>Receipts → Template import</strong> to inspect the saved import record. For an applied change, see the <a href="../docs/study-state.html#watch">study example</a>.</p>
 
           <div class="media-player">
             <video controls preload="metadata" playsinline width="1280" height="720" poster="../assets/media/demo-03-approvals-and-receipts-poster.jpg" aria-describedby="demo-03-caption">
@@ -113,7 +113,7 @@
               <track kind="captions" srclang="en" label="English" src="../assets/media/demo-03-approvals-and-receipts.vtt" default>
               Your browser cannot play this video. Read the transcript below.
             </video>
-            <p id="demo-03-caption">Silent walkthrough of the Approvals queue, the honest Decided (not projected) HTTP state, a completed read-only check run, and the application Receipts drawer on StatePort 0.1.0-alpha.40.</p>
+            <p id="demo-03-caption">The queue shows pending work. Runs and Receipts show earlier activity in Audience lab on Alpha.40.</p>
             <details class="video-transcript" id="demo-03-transcript">
               <summary>Read the full transcript</summary>
               <p>Approvals collects pending change proposals waiting for your decision before files are modified. Open a pending request to review its scope, reversibility, target files, and affected run details. Select Decided to see that this local service returns pending approvals only, not decided history.</p>

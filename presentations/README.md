@@ -1,28 +1,44 @@
-# StatePort slides maintained through code
+# A five-slide introduction to StatePort
 
-Edit `deck.json`, then rebuild. `build.mjs` creates editable PowerPoint text boxes and
-embedded screenshots, plus a standalone HTML presentation with all assets included. This
-is a local JavaScript CLI workflow with no hosted API, accounts, subscriptions, or
-third-party runtime scripts. Source screenshots come from `../assets/media/` in this
-repository.
+StatePort is a local browser application for reviewing proposed changes to files.
+These slides show students and project owners how to start a study activity, check
+the receipt and save a reflection without a model account.
 
-## Build
+The screenshots in `assets/media/` were published on 20 December 2026. They show
+an earlier build. The [Alpha.41 release record](https://lennertvhoy.github.io/StatePort-Site/releases/)
+covers the signed checksum list, native Windows without Linux sandboxing and the
+remaining gaps in testing. A restart in the earlier walkthrough does not establish
+recovery after a power loss.
 
-Install Node.js and a local `pptxgenjs` package (or set `RUNTIME_NODE_MODULES` to your
-local `node_modules` directory), then run `build.mjs` into an output directory outside
-this repository:
+## Build from the source files
+
+Edit `presentations/deck.json` and rebuild to update both the standalone browser
+presentation and the editable PowerPoint file. The browser presentation embeds
+its images and needs no account. PowerPoint or another compatible viewer is
+needed for the slide file. Install DejaVu Sans to preserve the typeface.
+
+The build runs locally. It requires Git, Bash, Node.js 24 and an existing
+presentation runtime with the `@oai/artifact-tool` package and Python environment.
+It also requires the Presentations skill with its package and layout validators.
+These dependencies are supplied separately from this repository. A standalone
+Node.js installation is insufficient. The steps below use Linux and ask for
+both installed directories. Set the runtime directory to the folder containing
+`dependencies` and the skill directory to the folder containing `container_tools`.
 
 ```bash
-export RUNTIME_NODE_MODULES="/path/to/node_modules"
-node presentations/build.mjs presentations/deck.json /tmp/stateport-slides-out
+git clone https://github.com/lennertvhoy/StatePort-Site.git
+cd StatePort-Site
+read -r -p "Presentation runtime directory > " RUNTIME_ROOT
+read -r -p "Presentations skill directory > " PRESENTATIONS_SKILL
+export RUNTIME_ROOT PRESENTATIONS_SKILL
+export PATH="$RUNTIME_ROOT/dependencies/node/bin:$PATH"
+workspace=$(mktemp -d)
+node presentations/build.mjs presentations/deck.json "$workspace"
 ```
 
-Use a fresh output directory for each revision: finalization refuses to overwrite an
-existing final PPTX. Keep generated outputs outside the public site tree. The output
-folder contains `stateport-introduction.pptx` and `stateport-introduction.html`. Open the
-HTML directly in a browser without build tools or credentials. The PPTX requires a
-compatible presentation viewer (DejaVu Sans is the configured font; another machine may
-substitute it if unavailable).
+Open `stateport-introduction.html` or `stateport-introduction.pptx` inside the
+printed `output` folder. Use a fresh workspace for every build. The validator
+refuses to overwrite a final slide file. Keep generated files outside the site.
 
 ## Present and control
 
@@ -54,10 +70,12 @@ node presentations/edit.mjs original.pptx new-candidate.pptx 1 'Old title' 'New 
 To inspect exported slides visually, convert the PPTX to PDF with headless LibreOffice:
 
 ```bash
-soffice --headless --convert-to pdf --outdir /tmp/slides-preview /tmp/stateport-slides-out/stateport-introduction.pptx
+soffice --headless --convert-to pdf --outdir "$workspace" "$workspace/output/stateport-introduction.pptx"
 ```
 
-## Tested results and limits
+## Earlier tests and limits
+
+These observations describe the original build workflow. Verify new exports separately.
 
 - Five-slide source-first deck (`deck.json` -> `build.mjs`): package, geometry, and font
   checks passed, and all five slides rendered cleanly in headless LibreOffice. Text

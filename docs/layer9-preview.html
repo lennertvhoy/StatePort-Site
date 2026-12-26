@@ -41,7 +41,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -108,7 +108,8 @@
         </aside>
 
         <article class="prose">
-          <p class="notice"><strong>Unified product notice.</strong> StatePort is now one product with a single prerelease line (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a>, signed with cosign). The cockpit interface tested in <em>Layer 9 Preview 1</em> and <em>Preview 1.1</em> is simply StatePort&rsquo;s built-in main interface, not a separate product, edition, opt-in mode, or installer. This page stays online at its original URL as an immutable historical reference for anyone holding an older Preview 1.1 installation. For current setup guidance, start at <a href="getting-started.html">Install and open StatePort</a> and <a href="limitations.html">Current limitations</a>.</p>
+          <p>Already using this preview? <a href="#backup">Back up the preview folder</a> before following <a href="#remove">its removal steps</a>. Keep the Alpha.26 installer away from these directories.</p>
+          <p class="notice">For <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41">Alpha.41</a>, whose checksum list is signed with Cosign, start at <a href="getting-started.html">Install and open StatePort</a> and <a href="limitations.html">Current limitations</a>.</p>
 
           <details class="page-toc" open>
             <summary>On this page</summary>
@@ -154,6 +155,8 @@
 
           <h3 id="install-linux">Native Linux x86-64</h3>
           <p>Save <code>StatePort-Layer9-Linux.zip</code> and <code>SHA256SUMS</code> in a new folder. Open a terminal there. The first check verifies the ZIP. The second checks the files inside it. If either check fails, stop and download a fresh copy.</p>
+          <p>Check that your ZIP and list both came from <code>layer9-preview-1.1</code>. Compare the full archive hash below before following either installation path. Stop if it differs or if you cannot establish the source. These unsigned hashes only check integrity.</p>
+          <p>Linux users can run <code>sha256sum StatePort-Layer9-Linux.zip</code>. Expect <code>022e426b02944efe635becb97d8c830e658407858ecaea6a98677bf33d572e93</code>.</p>
           <pre><code>sha256sum --check --ignore-missing SHA256SUMS &amp;&amp;
 unzip StatePort-Layer9-Linux.zip &amp;&amp;
 cd StatePort-Layer9 &amp;&amp;
@@ -162,6 +165,7 @@ python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code></pr
           <p>When setup finishes, open <code>http://127.0.0.1:21780</code>. The service runs in the background. Your data and the command to manage the service are in <code>$HOME/stateport-layer9</code>. To check the service, run <code>"$HOME/stateport-layer9/stateport" status</code>.</p>
 
           <h3 id="install-windows">Windows 11 x64 with WSL2 Ubuntu 24.04</h3>
+          <p>Use only the <code>layer9-preview-1.1</code> archive. Stop before extraction if the full Windows ZIP hash differs from <code>7d2f35abb3e072f59eb7d5da0da11a8db883985086f89207ad5c75febd732781</code>.</p>
           <ol>
             <li>Make sure WSL2 is installed with Ubuntu-24.04 and systemd enabled. If you need help preparing Ubuntu-24.04, follow the Microsoft WSL steps in <a href="getting-started.html#wsl">Step 1 of the getting started guide</a>.</li>
             <li>Download <code>StatePort-Layer9-Windows.zip</code> and <code>SHA256SUMS</code>, then verify the archive hash in PowerShell with <code>Get-FileHash StatePort-Layer9-Windows.zip -Algorithm SHA256</code> and compare it to the matching line in <code>SHA256SUMS</code>.</li>

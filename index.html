@@ -44,7 +44,7 @@
   <body class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -87,6 +87,7 @@
             <p class="eyebrow">Open source · Linux x86-64 and Windows x64</p>
             <h1 id="hero-title" aria-label="StatePort. AI-assisted work, kept in files on your computer.">StatePort<span aria-hidden="true">AI-assisted work, kept in files on your computer.</span></h1>
             <p class="hero-deck">Review an AI assistant’s proposed edits before saving them. StatePort keeps your work and a record of each change on your computer. Try any of the ten starter apps offline without an AI account.</p>
+            <p class="hero-deck">You asked for “Reciept” to become “Receipt”. The assistant also deleted a paragraph. Would you approve? Reject the combined edit and ask for the spelling fix alone.</p>
             <div class="hero-actions">
               <a class="button" href="download/">Download StatePort</a>
               <a class="button button--quiet" href="#journey">Follow the study example</a>
@@ -107,6 +108,37 @@
         </div>
       </section>
 
+      <section class="home-section" id="journey" aria-labelledby="journey-heading">
+        <div class="audience-intro reveal">
+          <p class="section-kicker">The study example</p>
+          <h2 class="section-heading" id="journey-heading">The study sample, step by step</h2>
+          <p>The bundled sample app is a small study planner called StudyState. It keeps a goal and a few activities. You start an activity and approve the change it proposes. Then you write a reflection and approve saving it. The goal, activities, and reflection are saved as files on your computer.</p>
+        </div>
+        <p class="prototype-gallery-intro reveal">These screens show the sample. A receipt records the change you approved. The reflection is your own account of what you learned. Click a screen to enlarge it, or <a href="docs/study-state.html#watch">watch the 72-second walkthrough</a>.</p>
+        <div class="prototype-frames" role="group" aria-label="StudyState Sample journey screens">
+          <figure class="reveal">
+            <a class="prototype-frame-link" href="assets/media/frame-conversation.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Review a change" data-gallery-summary="Review the exact proposed activity change before approving it." aria-label="Open the change review screenshot in the full-size gallery">
+              <img src="assets/media/frame-conversation.png?v=2026-12-20-1" alt="Review the proposed activity change from not started to in progress." width="1280" height="800" loading="lazy" decoding="async">
+              <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
+            </a>
+            <figcaption><span>01 / REVIEW</span><strong>Review a change</strong><p>Before: the activity is not started. Review and approve the change to in progress.</p></figcaption>
+          </figure>
+          <figure class="reveal">
+            <a class="prototype-frame-link" href="assets/media/frame-result.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Inspect the receipt" data-gallery-summary="A receipt records the change applied to your study activity." aria-label="Open the applied change receipt in the full-size gallery">
+              <img src="assets/media/frame-result.png?v=2026-12-20-1" alt="Receipt showing the change applied to a study activity." width="1280" height="800" loading="lazy" decoding="async">
+              <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
+            </a>
+            <figcaption><span>02 / SAVE</span><strong>Inspect the receipt</strong><p>The receipt says “Learning activity started”. Saving a reflection requires a separate approval. <a href="docs/everyday-work.html#check-diff">If two checks catch four faults each, what did the new one miss?</a></p></figcaption>
+          </figure>
+          <figure class="reveal">
+            <a class="prototype-frame-link" href="assets/media/frame-mobile.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Continue on a smaller screen" data-gallery-summary="StudyState Sample in a narrow layout, showing the last receipt and the next activity." aria-label="Open the mobile screenshot in the full-size gallery">
+              <img src="assets/media/frame-mobile.png?v=2026-12-20-1" alt="StudyState lists “Activity evidence saved” and the next activity marked “Not started”." width="390" height="844" loading="lazy" decoding="async">
+              <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
+            </a>
+            <figcaption><span>03 / SMALL SCREEN</span><strong>Use the same clear view</strong><p>On a narrow screen, check the last receipt and the next activity. The next one has not started yet.</p></figcaption>
+          </figure>
+        </div>
+      </section>
       <section class="home-section" id="what-is-it" aria-labelledby="what-is-it-heading">
         <div class="audience-intro reveal">
           <p class="section-kicker">Getting started</p>
@@ -122,7 +154,7 @@
           <article class="try-card reveal">
             <p class="try-step">02 / Plain files</p>
             <h3>Starter folders &amp; templates</h3>
-            <p>Browse the <a href="catalog/">StatePort catalog</a> or clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a>. They work on Windows, macOS, and Linux in any editor with no installer or WSL.</p>
+            <p>Browse the <a href="catalog/">StatePort catalog</a> or clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a>. You review changes, run checks and keep backups yourself. They work on Windows, macOS, and Linux in any editor with no installer or WSL.</p>
           </article>
           <article class="try-card reveal">
             <p class="try-step">03 / Browser app</p>
@@ -167,7 +199,7 @@
               <h3>Run on Linux</h3>
               <p>You need Python 3.11+, a systemd user session for background services, Git and the Python package manager <code>uv</code>. The prebuilt archive includes the browser interface.</p>
               <div class="sp-cmd-box">
-                <span class="sp-cmd-label">Inside the extracted folder</span>
+                <span class="sp-cmd-label">After verifying the signature and Linux ZIP, inside the extracted folder</span>
                 <code>python3 -IB stateport-linux.pyz "$HOME/stateport" --port 21780</code>
               </div>
               <div class="sp-card-actions">
@@ -192,7 +224,7 @@
           </div>
 
           <div class="sp-callout">
-            <p><strong>What is included.</strong> Ten account-free offline starters from <code>StatePort-Catalog</code> (base <code>4bd149e</code>, with <code>audience-lab</code> upgraded to 18 actions on a synthetic Belgian SME B2B SQLite dataset): Audience lab, Decision log, Expense ledger, Project handoff, Incident postmortem, Lesson prep, Meeting notes, Reading queue, Recall practice, and Renewal calendar. New in <code>0.1.0-alpha.41</code>: staged assistant edits now approve, apply, seal with typed closure receipts, and survive restarts cleanly; the Repair agent opens safely in read-only mode and auto-executes the chosen safe fix (including clearing stale leases) on click; honest fallback provider pills show when a fallback model ran; remaining UI audit fixes (including <code>Ctrl+Shift+Enter</code> composer focus, rebindable conversation shortcuts, busy guards, honest pending-only approvals toggle, model-fetch Retry, and budget Reset); and the upgraded 18-action <code>audience-lab</code> starter (pure Python standard library plus SQLite, local-fixture sinks only). Retains Layer 8.5 <code>check-diff</code> regression comparison (<code>stateport check-diff</code> and the standalone Python 3.9+ <code>restore_replay.py</code> 4/6 equal-score example), live execution trace strip, private GitHub sync, Focus Mode, live Composer model/reasoning/Auto pill across all 6 coding CLIs (<code>opencode</code>, <code>codex</code>, <code>claude</code>, <code>agy</code>, <code>pi</code>, <code>gemini</code>), allowlisted outbound egress in bubblewrap and rootless Podman (container tool that runs without administrator privileges), Landlock and seccomp sandbox controls, secret masking inside mounted workspaces, backed-up app removal, versioned goals, receipt search, exact change review, and recovery. <a href="docs/everyday-work.html#check-diff">Try the 4/6 restore replay and check-diff guide</a>.</p>
+            <p><strong>What is included.</strong> Ten account-free offline starters from <code>StatePort-Catalog</code> (base <code>4bd149e</code>, with <code>audience-lab</code> upgraded to 18 actions on a synthetic Belgian SME B2B SQLite dataset): Audience lab, Decision log, Expense ledger, Project handoff, Incident postmortem, Lesson prep, Meeting notes, Reading queue, Recall practice, and Renewal calendar. Included since Alpha.40, staged assistant edits produce a receipt after approval and application. The saved changes survived a service restart in testing. The Repair agent opens safely in read-only mode and auto-executes the chosen safe fix (including clearing stale leases) on click; honest fallback provider pills show when a fallback model ran; remaining UI audit fixes (including <code>Ctrl+Shift+Enter</code> composer focus, rebindable conversation shortcuts, busy guards, honest pending-only approvals toggle, model-fetch Retry, and budget Reset); and the upgraded 18-action <code>audience-lab</code> starter (pure Python standard library plus SQLite, local-fixture sinks only). Retains Layer 8.5 <code>check-diff</code> regression comparison (<code>stateport check-diff</code> and the standalone Python 3.9+ <code>restore_replay.py</code> 4/6 equal-score example), live execution trace strip, <a href="docs/security-and-privacy.html#what-leaves">private GitHub sync</a>, Focus Mode, live Composer model/reasoning/Auto pill across all 6 coding CLIs (<code>opencode</code>, <code>codex</code>, <code>claude</code>, <code>agy</code>, <code>pi</code>, <code>gemini</code>), allowlisted outbound egress in bubblewrap and rootless Podman (container tool that runs without administrator privileges), Landlock and seccomp sandbox controls, secret masking inside mounted workspaces, backed-up app removal, versioned goals, receipt search, exact change review, and recovery. <a href="docs/everyday-work.html#check-diff">Try the 4/6 restore replay and check-diff guide</a>.</p>
             <p><strong>Honest early-alpha limits.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open. A browser client connecting to a remote Linux host is an unbuilt future option. <a href="releases/">Read the release status</a> before using important data.</p>
           </div>
 
@@ -205,37 +237,6 @@
         </div>
       </section>
 
-      <section class="home-section" id="journey" aria-labelledby="journey-heading">
-        <div class="audience-intro reveal">
-          <p class="section-kicker">The study example</p>
-          <h2 class="section-heading" id="journey-heading">The study sample, step by step</h2>
-          <p>The bundled sample app is a small study planner called StudyState. It keeps a goal and a few activities. You start an activity and approve the change it proposes. Then you write a reflection and approve saving it. The goal, activities, and reflection are saved as files on your computer.</p>
-        </div>
-        <p class="prototype-gallery-intro reveal">These screens show the sample. A receipt records the change you approved. The reflection is your own account of what you learned. Click a screen to enlarge it, or <a href="docs/study-state.html#watch">watch the 72-second walkthrough</a>.</p>
-        <div class="prototype-frames" role="group" aria-label="StudyState Sample journey screens">
-          <figure class="reveal">
-            <a class="prototype-frame-link" href="assets/media/frame-conversation.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Review a change" data-gallery-summary="Review the exact proposed activity change before approving it." aria-label="Open the change review screenshot in the full-size gallery">
-              <img src="assets/media/frame-conversation.png?v=2026-12-20-1" alt="Review the proposed activity change from not started to in progress." width="1280" height="800" loading="lazy" decoding="async">
-              <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
-            </a>
-            <figcaption><span>01 / REVIEW</span><strong>Review a change</strong><p>Before: the activity is not started. Review and approve the change to in progress.</p></figcaption>
-          </figure>
-          <figure class="reveal">
-            <a class="prototype-frame-link" href="assets/media/frame-result.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Inspect the receipt" data-gallery-summary="A receipt records the change applied to your study activity." aria-label="Open the applied change receipt in the full-size gallery">
-              <img src="assets/media/frame-result.png?v=2026-12-20-1" alt="Receipt showing the change applied to a study activity." width="1280" height="800" loading="lazy" decoding="async">
-              <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
-            </a>
-            <figcaption><span>02 / SAVE</span><strong>Inspect the receipt</strong><p>After reviewing and saving a reflection, inspect the receipt to see what was applied.</p></figcaption>
-          </figure>
-          <figure class="reveal">
-            <a class="prototype-frame-link" href="assets/media/frame-mobile.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Continue on a smaller screen" data-gallery-summary="StudyState Sample in a narrow layout, showing saved progress and a reflection." aria-label="Open the mobile screenshot in the full-size gallery">
-              <img src="assets/media/frame-mobile.png?v=2026-12-20-1" alt="StudyState Sample in a narrow layout, showing saved progress." width="390" height="844" loading="lazy" decoding="async">
-              <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
-            </a>
-            <figcaption><span>03 / SMALL SCREEN</span><strong>Use the same clear view</strong><p>Your progress and reflections in a narrow layout, as on a phone.</p></figcaption>
-          </figure>
-        </div>
-      </section>
 
       <section class="reader-paths" aria-labelledby="reader-paths-heading">
         <div class="reader-paths-intro"><p class="section-kicker">More</p><h2 id="reader-paths-heading">Where to read next</h2></div>
@@ -268,11 +269,13 @@
               <p>A real app retains its context: the study plan, the progress, the evidence, not a blank chat box.</p>
               <p>And every run leaves a receipt: what was asked, what was allowed, what was done.</p>
             </details>
+            <p>Suppose you reject both changes in the spelling example, then approve a second proposal for the title alone. Compare each request and decision with the recorded result. Reopen the file. The title should say “Receipt” and the paragraph should still be there. An approval alone cannot tell you whether the write finished.</p>
           </div>
 
           <section class="audio-companion audio-companion--dark reveal" aria-labelledby="overview-audio-heading" data-audio-player data-audio-id="stateport-overview" data-chapters-src="assets/media/stateport-overview-chapters.json" data-duration="181.70">
             <p class="audio-kicker">Audio companion · 3 min · 3 chapters</p>
             <h3 id="overview-audio-heading">Listen to the plain-file overview</h3>
+            <p>The recording describes reviewed proposals. Approval authorizes a write. Check the receipt and reopen the saved file to confirm it finished. Optional <a href="docs/security-and-privacy.html#what-leaves">repository sync</a> can also send saved changes to GitHub.</p>
             <p class="audio-lead">An evergreen three-minute spoken walkthrough of why plain-file AI apps matter, how approvals work, and when to start with standalone templates instead.</p>
             <audio preload="none" controls aria-labelledby="overview-audio-heading">
               <source src="assets/media/stateport-overview-audio.mp3" type="audio/mpeg">
@@ -300,11 +303,12 @@
               <p><strong>0:00 · What problem plain-file AI apps solve.</strong> Most AI tools treat every session like a disposable chat. You spend an hour shaping a study plan, sorting out project decisions, or tracking what you still need to test. Then the chat window scrolls out of reach, or you switch models next week, and the useful state is buried in a long transcript.</p>
               <p>StatePort starts from a simpler habit: keep the real work in plain files on your own computer. Your goals, progress, reflections, and open questions live in ordinary text and structured files inside a local folder that belongs to you. The chat interface can help you work on those files, and a browser view can make them easy to read, but the files are the record that survives.</p>
               <p>When you open a new session tomorrow, or point a different AI tool at the same folder, you do not have to re-explain the whole history from memory. The application starts from what is already saved on disk.</p>
-              <p><strong>1:03 · How diff review and explicit approvals work.</strong> Keeping work in plain files only solves half the problem. The other half is trust. If an AI assistant can silently overwrite your plan, your notes, or your project rules, you never quite know what changed while you were not looking.</p>
+              <p><strong>0:58 · How diff review and explicit approvals work.</strong> Keeping work in plain files only solves half the problem. The other half is trust. If an AI assistant can silently overwrite your plan, your notes, or your project rules, you never quite know what changed while you were not looking.</p>
               <p>StatePort splits proposing work from applying it. When you trigger an action, such as starting a study activity or asking an assistant to update a plan, the system shows you the exact proposed change first. You inspect the difference between the current file and the proposed update before anything touches your saved state.</p>
               <p>Nothing moves into your canonical files until you approve it. Once you approve, StatePort applies the change and writes a receipt that records what was requested, what was allowed, and what actually changed. A receipt does not prove that a reflection was brilliant or that an idea will succeed, but it gives you an honest trail you can inspect later.</p>
-              <p><strong>2:05 · When to use plain templates vs StatePort.</strong> You do not always need a local web platform to work this way. If you are already comfortable with Git, a text editor, and running a coding agent from the terminal, start directly with the plain-file templates: StudyState for structured learning, or ProjectState for software and project work. Those templates are lightweight, require no extra server, and work with any editor or AI tool that can read a folder.</p>
+              <p><strong>1:59 · When to use plain templates vs StatePort.</strong> You do not always need a local web platform to work this way. If you are already comfortable with Git, a text editor, and running a coding agent from the terminal, start directly with the plain-file templates: StudyState for structured learning, or ProjectState for software and project work. Those templates are lightweight, require no extra server, and work with any editor or AI tool that can read a folder.</p>
               <p>StatePort is for the next step, when you want a browser interface around those same templates, consistent diff review, explicit approval gates, receipts, and backups in one local place. The historical Alpha.26 source snapshot is archived read-only while the standalone ProjectState and StudyState templates remain active on GitHub, and the docs include ready-to-paste chat and starter prompts for everyday work. Either way, keep important work backed up, check the release status page for what has been measured today, keep your state in plain files you own, and let the AI tools stay replaceable.</p>
+              <p><strong>Try switching assistants.</strong> Save the goal, the accepted draft and one open question. The next assistant needs those files. If you also need to explain why a paragraph stayed, keep the review record with them.</p>
             </details>
           </section>
         </div>
@@ -360,7 +364,7 @@
               <source srcset="assets/diagrams/stateport-diagram-template.svg" type="image/svg+xml">
               <img src="assets/diagrams/stateport-diagram-template.png" alt="Design diagram: a template of readable files and scripts goes through StatePort, which runs work on a copy and asks you first. The approved result goes into your own copy of the app." width="1568" height="278" loading="lazy" decoding="async">
             </picture>
-            <figcaption>How it works: a template becomes your own copy of an app. Proposed edits run on a copy inside a sandbox, StatePort checks the output and asks you first, and your copy keeps only the approved change.</figcaption>
+            <figcaption>How it works: a template becomes your own copy of an app. Proposed edits run on a copy with isolation depending on your platform, StatePort checks the output and asks you first, and your copy keeps only the approved change.</figcaption>
           </figure>
         </div>
       </section>
@@ -371,7 +375,7 @@
             <p class="release-label">Current status</p>
             <h2 id="status-heading">One product, early alpha</h2>
             <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> The current published prerelease is <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a> (cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert; verify SHA-256 checksums and bundles before running).</p>
-            <p><strong>What changed in Alpha.41?</strong> You can now run StatePort directly on Windows. The <a href="download/">download page</a> also lists the signed container images and installers.</p>
+            <p><strong>What changed in Alpha.41?</strong> You can now run StatePort directly on Windows. The <a href="download/">download page</a> also lists the signed container images and archive verification steps.</p>
             <p><strong>Can you trust a passing test?</strong> In the <a href="papers/stateport-empirical-benchmark-v1.0.html">316-run benchmark</a>, 36 of 138 completed cloud runs passed the visible tests and failed hidden checks. Read the <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">field note</a> or <a href="docs/everyday-work.html#check-diff">compare two sets of results yourself</a>.</p>
             <p><strong>What remains open.</strong> Physical Windows testing, cold reboot checks, hardware minimums, a user pilot and an independent security review are still pending. Read the <a href="docs/limitations.html">known limits</a> before you try it.</p>
             <p><strong>Previous releases (historical archives).</strong> Immutable earlier builds remain available for reference under <a href="download/#older-releases">Previous releases</a> and <a href="releases/">Release status</a>, including signed <code>0.1.0-alpha.26</code>, unsigned <code>Layer 9 Preview 1.1</code>, and unsigned <code>Layer 9 Preview 1</code>. Do not mix files or installers from different versions.</p>

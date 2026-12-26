@@ -29,7 +29,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -97,31 +97,34 @@
         </aside>
         <article class="prose">
 <p class="notice"><strong>Early alpha (published prerelease: StatePort v0.1.0-alpha.41).</strong> StatePort is one product with its cockpit interface built in. The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a> prerelease is cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles (no public Rekor log upload and no Windows Authenticode EV cert; verify published <code>SHA256SUMS</code> and bundles before running). Do not use StatePort for irreplaceable data, and keep your own backups. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#choose-an-application">Choose an application</a></li><li data-level="2"><a href="#two-kinds-of-action">Two kinds of action</a></li><li data-level="2"><a href="#agent-actions">Agent actions: the model works on a copy</a></li><li data-level="2"><a href="#review-and-apply">Review and apply</a></li><li data-level="2"><a href="#reading-a-change-record">Reading a change record (receipt)</a></li><li data-level="2"><a href="#cancel-and-recover">Cancel and recover</a></li><li data-level="2"><a href="#chat">Chat and workspace tool modes (0.1.0-alpha.41)</a></li><li data-level="2"><a href="#check-diff">Compare checker changes with check-diff (0.1.0-alpha.41)</a></li><li data-level="2"><a href="#prompt-examples">Prompts you can paste into Chat (Ask)</a></li><li data-level="2"><a href="#a-daily-loop">A daily loop</a></li><li data-level="2"><a href="#backup">Backup</a></li></ol></details>
+<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#choose-an-application">Choose an application</a></li><li data-level="2"><a href="#two-kinds-of-action">Which actions can you run?</a></li><li data-level="2"><a href="#agent-actions">Agent actions: the model works on a copy</a></li><li data-level="2"><a href="#review-and-apply">Review and apply</a></li><li data-level="2"><a href="#reading-a-change-record">Reading a change record (receipt)</a></li><li data-level="2"><a href="#cancel-and-recover">Cancel and recover</a></li><li data-level="2"><a href="#chat">Chat and workspace tool modes (0.1.0-alpha.41)</a></li><li data-level="2"><a href="#check-diff">Compare checker changes with check-diff (0.1.0-alpha.41)</a></li><li data-level="2"><a href="#prompt-examples">Prompts you can paste into Chat (Ask)</a></li><li data-level="2"><a href="#a-daily-loop">A daily loop</a></li><li data-level="2"><a href="#backup">Backup</a></li></ol></details>
 
+<p class="notice"><strong>Before your first request.</strong> Native Windows has no Linux sandbox. Use invented data. On Linux, check which <a href="limitations.html#security">isolation controls</a> actually ran. Review <a href="security-and-privacy.html#what-leaves">what can leave the machine</a>, including repository sync.</p>
 <h2 id="choose-an-application">Choose an application</h2>
-<p>StatePort calls the things you work in <em>applications</em>. Each one is a folder of plain files with a name, a history, and a set of actions. There are two ways to get one:</p>
+<p>StatePort calls the things you work in <em>applications</em>. Each one is a folder of plain files with a name, a history, and a set of actions. Choose a starting point.</p>
 <ul>
-<li><strong>Open the bundled study sample.</strong> It is a small study-plan app that ships with StatePort, and it is the fastest way to see how the loop works.</li>
-<li><strong>Import a template.</strong> You give StatePort a Git repository, and it makes your own copy of it. <a href="templates.html">Templates</a> explains how that works and which templates are available.</li>
+<li><strong>Open the bundled study sample.</strong> Use <a href="study-state.html#try-sample">three fixed scripts</a> without a model. Run <strong>Start learning activity</strong>. After applying it, look for “In progress” when you reload.</li>
+<li><strong>Choose a starter.</strong> In <a href="../catalog/#local-install">Catalog</a>, choose one of ten offline apps and select <strong>Review and install</strong>. In Expense ledger, add the <a href="../catalog/#featured-starters">sample train ticket</a>. Run <strong>Check ledger</strong> and look for €12.50 pending.</li>
+<li><strong>Import a template.</strong> Import the ProjectState project tracker. If you have a model connected, run <strong>Do the next action</strong> and check that the proposal addresses only the step recorded in <code>STATE.yaml</code>. <a href="templates.html">Templates</a> explains how that works and which templates are available.</li>
 </ul>
-<p>Importing makes a separate copy with its own history. The repository you imported from stays where it is, and StatePort does not change it.</p>
+<p>Importing makes a separate copy with its own history. The repository you imported from stays where it is, and the import leaves it unchanged. Optional repository sync is a separate setting.</p>
 
-<h2 id="two-kinds-of-action">Two kinds of action</h2>
-<p>Every application offers two kinds of action, and the difference between them matters.</p>
+<h2 id="two-kinds-of-action">Which actions can you run?</h2>
+<p>The available actions depend on the application. Check the list under <strong>Runs</strong> before choosing a model.</p>
 <ul>
-<li><strong>Check actions.</strong> These read the files of the application and give a verdict: <strong>passed</strong>, <strong>not yet</strong>, or <strong>invalid</strong>, with the reason. They change nothing, and no model is involved. The verdict comes from a check that the template ships, and it runs in a sandbox.</li>
+<li><strong>Check actions.</strong> These read the files of the application and give a verdict: <strong>passed</strong>, <strong>not yet</strong>, or <strong>invalid</strong>, with the reason. They change nothing, and no model is involved. The verdict comes from a check that the template ships, and isolation depends on your platform.</li>
+<li><strong>Scripted changes.</strong> The study sample can propose saving a reflection without asking an AI assistant. Review and apply the proposal before you count the reflection as saved.</li>
 <li><strong>Agent actions.</strong> These ask a model to do a piece of work on your application. The model works on a copy, and what it produces is a proposal for you to look at.</li>
 </ul>
-<p>Both kinds leave a record that you can read later.</p>
+<p>Check the run record to see what happened.</p>
 
 <h2 id="agent-actions">Agent actions: the model works on a copy</h2>
-<p>When you start an agent action, StatePort:</p>
+<p>Follow the action from request to review.</p>
 <ol>
-<li>makes a copy of your application and gives that copy to the model;</li>
-<li>runs the model inside a sandbox where it can see the copy and nothing else on your machine;</li>
-<li>lets it reach only the model provider's addresses on the network;</li>
-<li>compares the copy with the original once the model stops.</li>
+<li>StatePort prepares a copy of the application for the model.</li>
+<li>Check which isolation controls the run used.</li>
+<li>On Linux, active forwarding controls restrict network destinations.</li>
+<li>StatePort compares the copy with the original once the model stops.</li>
 </ol>
 <p>Your own files are not touched while the model works. The result is a proposal, and it has three parts:</p>
 <ul>
@@ -135,8 +138,8 @@
 <p>Open <strong>Approvals</strong> in the main navigation (or the proposal panel inside the application) to review a proposed change. Before you approve a proposal, check what outcome it asks for, the current base revision, the files or operations in scope, and any side effects. If the base state or proposal content changes before you act, the earlier approval no longer applies.</p>
 <p>Two buttons are offered: <strong>Apply</strong> and <strong>Reject</strong>.</p>
 <ul>
-<li><strong>Apply</strong> makes the change in your application as one commit in its history. You can see exactly what changed, and undo it by hand if you want to.</li>
-<li><strong>Reject</strong> throws the proposal away and leaves your application as it was. Rejecting is normal and costs you nothing.</li>
+<li><strong>Apply</strong> asks StatePort to write the reviewed changes. Check the result before continuing. You can see exactly what changed, and undo it by hand if you want to.</li>
+<li><strong>Reject</strong> throws the proposal away and leaves your application as it was. Rejecting does not reverse a provider request already made.</li>
 </ul>
 <p>Only apply a proposal you have read. The diff tells you what the model proposes; the check tells you whether the files agree with each other. Neither replaces your judgment.</p>
 
@@ -150,28 +153,51 @@
 <li>What still needs attention?</li>
 </ol>
 <p>A change record cannot tell you whether a choice was the right one for your goal, and it cannot promise that an outside service can undo a request once sent. If the browser loses its connection between applying and displaying the result, inspect the saved state and Receipts before applying again.</p>
+<p>Suppose you approve a rename and lose the connection. Reopen the application and check the old and new names, the receipt and the run status. If they disagree, <a href="updates.html#recovery-journal">investigate the interruption</a> before retrying.</p>
 
 <h2 id="cancel-and-recover">Cancel and recover</h2>
 <p>Open <strong>Runs</strong> (the list of recorded actions, checks, and background executions) in the main navigation and use <strong>Cancel</strong> on a selected run to interrupt it. Read the confirmation carefully: output may be incomplete, and StatePort does not resume a cancelled operation. A stopped workspace can usually be started again, while a cancelled operation requires a new request.</p>
 <p>When the execution host (the sandboxed run environment, shown in the application&rsquo;s workspace panel) offers <strong>Recover application workspace</strong>, recovery reuses the workspace&rsquo;s saved profile and reattaches kept data without overwriting existing files. If provider work must stop, open <strong>Settings &rarr; Models &rarr; Coding provider</strong> and click <strong>Disconnect StatePort</strong> to stop the running assistant and cancel queued requests while keeping the transcript.</p>
 
+<h2 id="a-daily-loop">A daily loop</h2>
+<ol>
+<li>Open the application and read its current state.</li>
+<li>Run a check if one is available. If the verdict is <em>not yet</em>, the reason tells you what is missing.</li>
+<li>Choose one small change. Use a scripted action in the sample or request an edit if the application offers an agent action.</li>
+<li>Read the proposal: the diff, and the check before and after.</li>
+<li>Apply it or reject it.</li>
+<li>Read the change record (receipt) of what happened using the <a href="#reading-a-change-record">five review questions above</a>.</li>
+</ol>
+<p>Each application has its own actions:</p>
+<ul>
+<li><strong>ProjectState</strong> offers four: <strong>Inspect project outcome</strong>, <strong>Check the project gate</strong>, <strong>Do the next action</strong> and <strong>Set up this project</strong>.</li>
+<li><strong>StudyState</strong> offers four: <strong>Inspect study state</strong>, <strong>Check study state</strong>, <strong>Plan the next study session</strong> and <strong>Set up my study</strong>.</li>
+<li><strong>Decision Log</strong> offers four: <strong>Check the decision log</strong>, <strong>List what is due</strong>, <strong>Draft the oldest open decision</strong> and <strong>Add an open question</strong>.</li>
+<li>The <strong>study sample</strong> that ships with StatePort has its own actions, for example <strong>Plan next learning activity</strong>, <strong>Start learning activity</strong> and <strong>Complete activity and record evidence</strong>.</li>
+</ul>
+<p><a href="templates.html">Templates</a> describes what each one does.</p>
+
 <h2 id="chat">Chat and workspace tool modes (<code>0.1.0-alpha.41</code>)</h2>
-<p>Chat mounts your validated app folder instead of running against an empty <code>/work</code> directory with a truncated 12 KiB snippet. Pick the harness, model, reasoning effort, and quota-safe <code>Auto</code> routing directly from the always-visible Composer pill (<code>ModelSwitcherPopover.tsx</code>, synced live with <code>OrchestrationBar</code> and Coding provider settings), with tool mode, isolation mode, time limit, and step budget in the conversation bar. In <code>0.1.0-alpha.36</code> and later, <code>agy</code> read-only chat applies <code>_AGY_READ_SETTINGS</code> allow-rules (note: <code>agy</code> bash hits <code>EACCES</code> on <code>/dev/ptmx</code> inside <code>bwrap</code>, i.e., bubblewrap, and falls back to read-only file lookup), and all 6 harnesses run behind allowlisted outbound network egress (<code>--unshare-net</code> / <code>--network none</code> plus multi-relay <code>sandbox_forwarder.py</code>, including a <code>pi</code> local loopback relay on <code>127.0.0.1:8414</code>), with secret files masked inside mounted <code>/work</code> via <code>/dev/null</code> binds, hardlink rejection (<code>st_nlink &gt; 1</code>), and <code>lstat</code> diff safety:</p>
+<p>The tool mode determines access beyond the automatic excerpt. The Linux details below apply when isolation is active. Pick the harness, model, reasoning effort, and quota-safe <code>Auto</code> routing directly from the always-visible Composer pill (<code>ModelSwitcherPopover.tsx</code>, synced live with <code>OrchestrationBar</code> and Coding provider settings), with tool mode, isolation mode, time limit, and step budget in the conversation bar. In <code>0.1.0-alpha.36</code> and later, <code>agy</code> read-only chat applies <code>_AGY_READ_SETTINGS</code> allow-rules (note: <code>agy</code> bash hits <code>EACCES</code> on <code>/dev/ptmx</code> inside <code>bwrap</code>, i.e., bubblewrap, and falls back to read-only file lookup), and all 6 harnesses run behind allowlisted outbound network egress (<code>--unshare-net</code> / <code>--network none</code> plus multi-relay <code>sandbox_forwarder.py</code>, including a <code>pi</code> local loopback relay on <code>127.0.0.1:8414</code>), with secret files masked inside mounted <code>/work</code> via <code>/dev/null</code> binds, hardlink rejection (<code>st_nlink &gt; 1</code>), and <code>lstat</code> diff safety:</p>
 <ul>
 <li><strong><code>read</code> (default):</strong> mounts the validated app folder read-only (<code>--ro-bind</code> in bubblewrap, <code>:ro</code> in rootless Podman) with read-only tools enabled.</li>
 <li><strong><code>none</code>:</strong> text-only chat with no file tools mounted.</li>
-<li><strong><code>edit</code>:</strong> copies regular files into an isolated temporary staging folder, sweeps orphan staging directories at startup, and bridges <code>workspaceDiff</code> to a <code>stateport.file-change-proposal/v1</code> proposal with <code>risk_tiers</code> badges (<strong>Review diff</strong> / <strong>Approval required</strong>) without modifying the live app folder before you approve it. In <code>0.1.0-alpha.41</code> (shipped since <code>0.1.0-alpha.40</code>), approved staged edits apply atomically with pre-image and blob-digest checks, record a typed <code>stateport.assistant-edit-closure-receipt/v1</code> receipt (zero fabricated script digest or Git SHA), seal the bundle as <code>CLOSED</code>, survive restarts cleanly, and appear grouped under <strong>Runs</strong>. Even when the human-readable unified diff preview hits its 256 KiB cap (<code>previewTruncated</code>), StatePort still computes complete <code>baseManifestDigest</code> and <code>candidateManifestDigest</code> hashes across every added, modified, and deleted path (<code>manifestComplete</code>).</li>
+<li><strong><code>edit</code>:</strong> copies regular files into an isolated temporary staging folder, sweeps orphan staging directories at startup, and bridges <code>workspaceDiff</code> to a <code>stateport.file-change-proposal/v1</code> proposal with <code>risk_tiers</code> badges (<strong>Review diff</strong> / <strong>Approval required</strong>) without modifying the live app folder before you approve it. In <code>0.1.0-alpha.41</code> (shipped since <code>0.1.0-alpha.40</code>), approved staged edits apply with pre-image and blob-digest checks, record a typed <code>stateport.assistant-edit-closure-receipt/v1</code> receipt (zero fabricated script digest or Git SHA), seal the bundle as <code>CLOSED</code>, survive restarts cleanly, and appear grouped under <strong>Runs</strong>. Even when the human-readable unified diff preview hits its 256 KiB cap (<code>previewTruncated</code>), StatePort still computes complete <code>baseManifestDigest</code> and <code>candidateManifestDigest</code> hashes across every added, modified, and deleted path (<code>manifestComplete</code>).</li>
 </ul>
-<p>A chat message never edits your live application files directly. To apply a reviewed change to saved state, use an action and approve the proposal. Chat needs a model. <a href="models.html">Models and keeping up</a> explains how to get one, including a route that needs no account at all.</p>
+<p>A chat message never edits your live application files directly. To apply a reviewed change to saved state, approve the action or edit proposal and check its receipt. Chat needs a model. <a href="models.html">Models and keeping up</a> explains how to get one, including a route that needs no account at all.</p>
 
 <h2 id="check-diff">Compare checker changes with <code>check-diff</code> (<code>0.1.0-alpha.41</code>)</h2>
-<p>When you replace or update an automated check (for example, switching from one backup-verification script to another), a plain summary score can mislead you. A new checker that still catches <strong>4 of 6</strong> test faults looks unchanged on paper even if it silently stopped catching two real faults and started catching two different ones.</p>
-<p>Open <strong>Work review</strong> and choose <strong>Compare checks</strong>. The restore example uses invented data and works without a model account or a previous coding task. Expand the case outcomes to see which faults each checker caught.</p>
-<p>Under <strong>Compare custom outcomes</strong>, paste one JSON object in each box. JSON is a text format for structured data. Each key names a fault. For example, enter <code>{"archive":"caught","notes":"missed"}</code> under <strong>Previous outcomes (JSON)</strong> and <code>{"archive":"missed","notes":"caught"}</code> under <strong>Proposed outcomes (JSON)</strong>. Choose <strong>Run comparison</strong>. Both caught one of two faults, but the proposed checker missed the archive change.</p>
+<p>In <strong>Work review</strong>, open <strong>Compare checks</strong> and choose <strong>Compare custom outcomes</strong>. Paste these two sets of saved results. Each key names a fault. Which fault would get through if you switched? Predict the result before choosing <strong>Run comparison</strong>.</p>
+<p>Previous outcomes (JSON, a structured text format)</p>
+<pre><code>{"archive":"caught","notes":"missed"}</code></pre>
+<p>Proposed outcomes (JSON)</p>
+<pre><code>{"archive":"missed","notes":"caught"}</code></pre>
+<details><summary>Check your prediction</summary><p>Both catch one fault. The new checker catches the notes error but lets a damaged archive through. This loss is a regression. Even a higher total can hide one. A new checker that gains spelling and date checks but loses duplicate detection still needs a fix.</p></details>
+<p>Now open the built-in restore example. It uses invented data and needs no model account. Expand the six case outcomes to see how each checker caught four faults. Then <a href="#layer85-review-evolution">compare the recorded database case</a>.</p>
 <p>These results describe the records you supply. The comparison does not run your tests. An empty comparison reports <code>UNKNOWN</code>. Each case needs its own identifier. Developers can also use <code>GET /v1/layer85/restore-demo</code> and <code>POST /v1/layer85/check-diff</code> through an authenticated local session.</p>
 
 <h3 id="restore-demo-run">Run the clean-room <code>restore-demo</code></h3>
-<p><strong>Prerequisites:</strong> Download and verify the <a href="../download/">source bundle</a>. Open its folder in a Linux terminal with Git and Python 3.11 or later for the command-line tools. The standalone example alone works with Python 3.9 or later. If you already installed StatePort, you can also run <code>./stateport check-diff restore-demo</code> from your installation folder. The standalone script uses only the Python standard library and needs <strong>no network access, no model account, no private data, and no installed StatePort daemon</strong>.</p>
+<p><strong>Prerequisites:</strong> Download and verify the <a href="../download/">source bundle</a>. Open its download folder in a Linux x86-64 terminal with Bash and Git. The command-line example uses uv (a Python environment manager) to install Python 3.13 and the verified dependency list. This setup needs internet access. Install Python 3.9 or later for the two standalone commands. If you already installed StatePort on Linux, you can also run <code>./stateport check-diff restore-demo</code> from your installation folder. The standalone script uses only the Python standard library and needs <strong>no network access, no model account, no private data, and no installed StatePort daemon</strong>.</p>
 <pre><code>git clone --branch public-main StatePort-0.1.0-alpha.41-Source.bundle stateport-src
 cd stateport-src
 
@@ -181,7 +207,12 @@ python3 fixtures/layer85-restore/restore_replay.py
 # Same replay, but writes synthetic projects A and B to a temporary folder and hashes them with SHA-256
 python3 fixtures/layer85-restore/restore_replay.py --materialize
 
-# StatePort CLI review card (human-readable) or full JSON
+# Set up the command-line tools once. Stop if setup fails.
+uv venv --python 3.13 .venv &amp;&amp;
+source .venv/bin/activate &amp;&amp;
+uv pip install --require-hashes -r requirements/runtime-linux-amd64.txt
+
+# StatePort review card or full JSON
 ./stateport check-diff restore-demo
 ./stateport check-diff restore-demo --json</code></pre>
 <p>Running <code>./stateport check-diff restore-demo</code> prints this review card and exits <code>0</code>:</p>
@@ -215,7 +246,7 @@ Case rows: 18 | Outcomes: 54</code></pre>
 <p>Treat a flat <code>4/6 &rarr; 4/6</code> card marked <code>[REGRESSION]</code> as a stop sign: you gained two checks, but you lost protection against corrupt backup bytes and cross-project file swaps. Keep the lost checks before switching over.</p>
 
 <h3 id="check-diff-compare">Compare your own outcome files and read the exit status</h3>
-<p>Save two JSON objects mapping case IDs to outcomes (<code>caught</code>, <code>rejected</code>, <code>fail_expected</code>, <code>failed_expected</code> for detected faults; <code>missed</code>, <code>accepted</code>, <code>passed_fault</code>, <code>pass_unexpected</code> for missed faults; or non-comparable labels such as <code>invalid</code>, <code>missing</code>, <code>retired</code>, <code>inapplicable</code>, <code>timed_out</code>, and <code>requirement_changed</code>). Missing cases stay in the denominator so shrinking a test list cannot inflate your score.</p>
+<p>From the <a href="#restore-demo-run">prepared source folder</a> with the virtual environment active, save two JSON objects mapping case IDs to outcomes (<code>caught</code>, <code>rejected</code>, <code>fail_expected</code>, <code>failed_expected</code> for detected faults; <code>missed</code>, <code>accepted</code>, <code>passed_fault</code>, <code>pass_unexpected</code> for missed faults; or non-comparable labels such as <code>invalid</code>, <code>missing</code>, <code>retired</code>, <code>inapplicable</code>, <code>timed_out</code>, and <code>requirement_changed</code>). Missing cases stay in the denominator so shrinking a test list cannot inflate your score.</p>
 <pre><code>cat &lt;&lt;'EOF' &gt; old.json
 {"choice": "caught", "notes": "missed", "shown": "missed", "trees": "caught", "archive": "caught", "role": "caught"}
 EOF
@@ -227,6 +258,17 @@ EOF
   --old old.json --new new.json \
   --old-label install+tree --new-label audit_only \
   --card --fail-on-regression</code></pre>
+<p><strong>Try a missing result.</strong> In the same source folder, save a second pair. Imagine the archive test timed out. The only comparable outcome still agrees.</p>
+<pre><code>printf '%s\n' '{"archive":"caught","notes":"caught"}' &gt; prior.json
+printf '%s\n' '{"notes":"caught"}' &gt; incomplete.json
+./stateport check-diff compare --old prior.json --new incomplete.json --fail-on-regression</code></pre>
+<p>Expect <code>UNKNOWN</code>, a missing <code>archive</code> and exit code zero. Require a successful command and a complete, comparable case set. For automation, accept only <code>CLEAN</code> or <code>GAINED</code> in the returned JSON. This example should stop the job.</p>
+<pre><code>./stateport check-diff compare --old prior.json --new incomplete.json --fail-on-regression &gt; comparison.json &amp;&amp;
+python3 -c 'import json, sys
+with open("comparison.json") as f:
+    verdict = json.load(f)["verdict"]
+print(verdict)
+sys.exit(0 if verdict in ("CLEAN", "GAINED") else 1)'</code></pre>
 <p>Pass <code>--cases metadata.json</code> to include requirement names or metadata, <code>--ignore-environment</code> only when intentionally comparing across different environments, or omit <code>--card</code> to receive full JSON. Use <code>./stateport check-diff select --cases cases.json --changed path1,path2</code> to pick historical replay cases by observed effects while recording skip reasons.</p>
 <div class="table-scroll">
   <table>
@@ -321,24 +363,6 @@ List only facts present in the attached files; mark anything not recorded in the
 <p>Running several plain-file applications in parallel? Pair this daily chain with <a href="templates.html#prompt-weekly-triage">Starter Prompt 4 (Weekly multi-project triage)</a> on the Templates page to pick one next step across your workspaces once a week.</p>
 
 <p>For more reusable prompts and end-to-end chains across coding agents and plain-file workflows, see the prompt library and <a href="https://lennertvhoy.github.io/governing-ai-agents/#chained-workflows" target="_blank" rel="noopener">4 chained prompt workflows in Governing AI Agents<span class="sr-only"> (opens in a new tab)</span></a> (the 10-chapter standalone handbook with 38 curated copy-paste templates) and <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/#chained-prompt-recipes" target="_blank" rel="noopener">Copy-Paste Prompt Patterns<span class="sr-only"> (opens in a new tab)</span></a> (in Lenny Guides).</p>
-
-<h2 id="a-daily-loop">A daily loop</h2>
-<ol>
-<li>Open the application and read its current state.</li>
-<li>Run its check action. If the verdict is <em>not yet</em>, the reason tells you what is missing.</li>
-<li>Ask for one small thing with an agent action.</li>
-<li>Read the proposal: the diff, and the check before and after.</li>
-<li>Apply it or reject it.</li>
-<li>Read the change record (receipt) of what happened using the <a href="#reading-a-change-record">five review questions above</a>.</li>
-</ol>
-<p>Each application has its own actions:</p>
-<ul>
-<li><strong>ProjectState</strong> offers four: <strong>Inspect project outcome</strong>, <strong>Check the project gate</strong>, <strong>Do the next action</strong> and <strong>Set up this project</strong>.</li>
-<li><strong>StudyState</strong> offers four: <strong>Inspect study state</strong>, <strong>Check study state</strong>, <strong>Plan the next study session</strong> and <strong>Set up my study</strong>.</li>
-<li><strong>Decision Log</strong> offers four: <strong>Check the decision log</strong>, <strong>List what is due</strong>, <strong>Draft the oldest open decision</strong> and <strong>Add an open question</strong>.</li>
-<li>The <strong>study sample</strong> that ships with StatePort has its own actions, for example <strong>Plan next learning activity</strong>, <strong>Start learning activity</strong> and <strong>Complete activity and record evidence</strong>.</li>
-</ul>
-<p><a href="templates.html">Templates</a> describes what each one does.</p>
 
 <h2 id="backup">Backup</h2>
 <p>Open any application from <strong>Applications</strong> to find its <strong>Back up now</strong> button. A backup is a copy of the files of that application. Restoring from the application&rsquo;s backups list creates a new application from the backup; it does not overwrite the application you already have. <a href="updates.html#back-up-and-recover">Updates, backup, and recovery</a> has the full checklist.</p>

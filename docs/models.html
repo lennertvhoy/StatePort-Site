@@ -29,7 +29,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -99,19 +99,20 @@
 <p class="notice notice--quiet"><strong>You do not need an account to use StatePort.</strong> Only the AI actions and chat need a model. Everything else (opening an application, running its checks, applying a change you have reviewed, backups, and the rest of the interface) works without one.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#when-you-need-a-model">When you need a model</a></li><li data-level="2"><a href="#two-ways">Two ways to get a model</a></li><li data-level="2"><a href="#free-route">What the free route sends out</a></li><li data-level="2"><a href="#provider-setup">Provider setup and readiness</a></li><li data-level="2"><a href="#picking">How StatePort picks a model</a></li><li data-level="2"><a href="#keep-up">Keep up automatically</a></li><li data-level="2"><a href="#pinning">Pinning a model</a></li><li data-level="2"><a href="#no-model">When no free model is available</a></li><li data-level="2"><a href="#not-measured">What is not measured yet</a></li></ol></details>
 
+<p><strong>Before your first request.</strong> Check the provider’s charges, usage limits and data terms, including any fallback account. A test request can use quota. Disabling file tools still allows an automatic excerpt from application files. <a href="security-and-privacy.html#what-leaves">Review what may leave the computer</a>. To avoid a model request, use the <a href="study-state.html#try-sample">scripted study sample</a>.</p>
 <h2 id="when-you-need-a-model">When you need a model</h2>
 <p>Two things in StatePort use an AI model:</p>
 <ul>
 <li><strong>Agent actions.</strong> A model works on a copy of one of your applications and hands you the result as a proposal. <a href="everyday-work.html">Your first session</a> shows the loop.</li>
 <li><strong>Chat.</strong> In <code>0.1.0-alpha.41</code> (building on <code>0.1.0-alpha.36</code> through <code>0.1.0-alpha.40</code>), default <code>read</code> mode mounts the validated app folder read-only with secret masking and read-only tools enabled; <code>none</code> keeps chat text-only; <code>edit</code> mode stages changes in an isolated temporary folder, computes complete candidate manifests independent of the 256 KiB diff preview cap, and bridges <code>workspaceDiff</code> to <code>stateport.file-change-proposal/v1</code> with <code>risk_tiers</code> badges without modifying the live app folder before approval. When a real provider fallback happens, a compact <code>Fallback: &lt;provider&gt; · &lt;model&gt;</code> pill surfaces the executed model honestly instead of hiding the switch. Uninstrumented CLI runs honestly record <code>outside_observed_channel</code> instead of inventing file-read spans. An always-visible Composer model/reasoning/Auto pill (<code>ModelSwitcherPopover.tsx</code>) stays synced live with <code>OrchestrationBar</code> and Coding provider settings, offering cached (300 s) <code>GET /v1/provider/models</code> grouped dropdowns across all 6 coding CLIs (<code>opencode</code>: 10 curated <code>free</code>/<code>subscription</code> models, <code>agy</code>: 23, <code>pi</code>: 2 local, <code>claude</code>: 4 aliases, <code>codex</code>: 1, <code>gemini</code>: 3) plus Refresh and Custom ID, reasoning effort chips (<code>Auto</code>, <code>Low</code>, <code>Med</code>, <code>High</code>, <code>XHigh</code>, <code>Max</code>) wired to CLI flags where supported (<code>agy --effort</code>, <code>claude --effort</code>, <code>pi --thinking</code>), and a quota-safe <code>Auto</code> router toggle (<code>routingMode: "auto"</code>) falling back <code>opencode/deepseek-v4.1-flash-free</code> &rarr; <code>agy/gemini-helium-low</code> &rarr; <code>pi/default</code> without silently choosing paid Codex or Claude accounts.</li>
 </ul>
-<p>Everything else is deterministic. The check actions read your files and give a verdict: passed, not yet, or invalid, with the reason. Those verdicts come from a script, not from a model.</p>
+<p>The check actions read your files and give a verdict: passed, not yet, or invalid, with the reason. Those verdicts come from a script, not from a model.</p>
 
 <h2 id="two-ways">Two ways to get a model</h2>
 <p>On the first screen, and later under <strong>Settings &rarr; Models</strong>, you can choose:</p>
 <ul>
 <li><strong>Use free models (no account).</strong> These are OpenCode's free models. You do not need an account and you do not need a key. Before the first request, StatePort shows you the provider's terms and asks you to accept them. The agent actions and the chat can both use this route.</li>
-<li><strong>Your own OpenCode sign-in or API key.</strong> You connect an account you already have, on the <strong>Coding provider</strong> page, which <strong>Settings &rarr; Models</strong> links to. In this release only the chat can use it. The agent actions, and the practice runs on the Models page, use only the free route. What that provider does with what it receives is covered by your agreement with them.</li>
+<li><strong>Your own OpenCode sign-in or API key.</strong> You connect an account you already have, on the <strong>Coding provider</strong> page, which <strong>Settings &rarr; Models</strong> links to. For the OpenCode route this account is for chat. The template agent actions and practice runs described here use the free route. What that provider does with what it receives is covered by your agreement with them.</li>
 </ul>
 <p>You can leave both alone. The rest of StatePort keeps working, and you can pick a route later.</p>
 
@@ -120,8 +121,8 @@
 <ul>
 <li>During a model's free period, OpenCode states that data sent to that model may be used to improve that model. StatePort shows you that text before you accept, together with a link to the provider's own page.</li>
 <li>Accepting is your choice. If you decline, no free-model request is made and the rest of StatePort is unaffected.</li>
-<li>When you use the free route, the model receives the work it was asked to do: the prompt for the action and the files of the copy it is working on. A chat message sends your question, the files StatePort put into it (at most about 12 KB) and the pending approvals and recent records. It does not receive your other applications, your conversations from other applications, or your account details.</li>
-<li>The model runs inside a sandbox that has no access to anything else on the machine, and it can reach only the model provider's addresses. <a href="security-and-privacy.html">Security and privacy</a> explains what that means in detail.</li>
+<li>A remote request may include your question, selected files, recent records and pending approvals. The automatic application excerpt has a 12 KiB limit (12,288 bytes). That limit covers only the excerpt. In <a href="reference.html#does-chat-save-state">read or edit mode</a>, tools can request additional file contents. Those results may also reach the provider.</li>
+<li>Native Windows runs without Linux sandboxing. On Linux, check <a href="security-and-privacy.html">which controls were active</a> for the run before relying on file or network restrictions.</li>
 <li>You can withdraw the consent later. The route then stops being used.</li>
 </ul>
 
@@ -141,6 +142,9 @@
 </ul>
 <p>The scores come from StatePort's own practice tasks: small, fixed jobs with a clear right answer, run through the same runner and the same sandbox that your agent actions use. <strong>Your data is never used for measuring.</strong> The practice tasks belong to StatePort and never touch your applications. The page says so in the same words, so a score is never mistaken for a judgment about your work.</p>
 <p>Each model in use is replaced only when the new one does everything the current one does, and does more, or the same work faster. When two models are equal, the one you already use stays.</p>
+<p>Suppose the current model catches both a duplicate invoice and a wrong date. A faster candidate catches the date and a typo but misses the duplicate. Keep the current model. The total is still two, but a payment check has disappeared.</p>
+<h3 id="fallback-example">Who answered?</h3>
+<p>In a sample run from the Alpha.41 interface tests, the request names OpenCode and DeepSeek. The run shows <code>2 starts</code> and <code>Fallback: agy-local · gemini-helium-low</code>. Record <code>agy-local</code> as the provider that ran the Gemini model. This example uses synthetic results. In a real run, inspect the final provider and model under <strong>Runs</strong>. A selection or a start count alone cannot identify the answer.</p>
 
 <h2 id="keep-up">Keep up automatically</h2>
 <p>You can switch on <strong>Keep up automatically</strong>. It is a permission you give for 30 days, and you can take it away at any moment.</p>

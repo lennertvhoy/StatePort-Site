@@ -29,7 +29,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -97,11 +97,20 @@
 
         <article class="prose">
 <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
+<h2 id="choose-version">Check a native Alpha.41 installation first</h2>
+<p>On Linux run <code>"$HOME/stateport/stateport" version</code>. On native Windows open <code>%LOCALAPPDATA%\StatePort\source\VERSION</code>. Use the actual installation folder if you chose a different one. Expect <code>0.1.0-alpha.41</code>. If it matches, check service status below and open <code>http://127.0.0.1:21780/</code> for the default profile.</p>
+<ul>
+<li><strong>Alpha.41 native.</strong> Run <code>"$HOME/stateport/stateport" status</code> on Linux or <code>Status-StatePort.cmd</code> on Windows. Check <a href="getting-started.html#current">installation</a>, <a href="templates.html#troubleshooting-heading">missing repositories</a>, <a href="#models">model access</a> or <a href="#stale-base-error">stale proposals</a>.</li>
+<li><strong>Automation reports success with missing results.</strong> <a href="everyday-work.html#check-diff-compare">Check for UNKNOWN</a> even when the comparison exited zero.</li>
+<li><strong>Containers.</strong> Check the <a href="../download/#container">web service on port 8080</a> by default.</li>
+<li><strong>Historical.</strong> Choose <a href="layer9-preview.html">Layer 9 Preview 1.1</a> or <a href="#host-checks">Alpha.26 on Ubuntu</a>. Confirm the version in the install record before using any historical command.</li>
+</ul>
 <p class="notice notice--quiet"><strong>Checking an existing install.</strong> On Windows with a historical Layer 9 Preview 1.1 folder, run <code>Status-StatePort.cmd /Doctor</code> from the extracted folder. On Linux, run <code>"$HOME/stateport-layer9/stateport" status</code> (or <code>~/.local/state/stateport-install/bin/stateport status</code> on historical Alpha.26). For a starter you already installed, <a href="../catalog/#local-install">open the original or create a separate copy</a>.</p>
+<h2 id="alpha26-help">Historical Alpha.26 installer on Ubuntu</h2>
 <p class="notice notice--quiet"><strong>Ground rules.</strong> Do not edit the installer, skip its checks, or run it with <code>sudo</code>. Do not delete folders you did not create, and do not remove package-manager lock files. After you fix a cause, run the same command again. A message that begins <code>StatePort install:</code> comes from the installer script and stops it.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#host-checks">Host checks</a></li><li data-level="2"><a href="#tools">Missing tools and temporary files</a></li><li data-level="2"><a href="#downloads">Downloads and checksums</a></li><li data-level="2"><a href="#confirmations">Confirmations, sudo, and packages</a></li><li data-level="2"><a href="#system-folders">System folder checks</a></li><li data-level="2"><a href="#refusals">Installer refusals and a leftover from an earlier attempt</a></li><li data-level="3"><a href="#package-installation-invalid">package_installation_invalid</a></li><li data-level="3"><a href="#image-archive-conflict">image_archive_conflict</a></li><li data-level="2"><a href="#after-install">After a successful install</a></li><li data-level="2"><a href="#models">Models and agent actions</a></li><li data-level="2"><a href="#report">Report a problem</a></li></ol></details>
 
-<h2 id="host-checks">Host checks</h2>
+<h2 id="host-checks">Alpha.26 host checks</h2>
 <p>These checks belong to the historical Alpha.26 installer on Windows 11 with WSL2 (Windows Subsystem for Linux 2), in both the real install and the dry run, before anything is changed. The setup they check is in <a href="getting-started.html#check">Step 2 of getting started</a>.</p>
 <h3 id="not-root"><code>Run this as your normal WSL user, not root.</code></h3>
 <p><strong>You see</strong> the installer stop right away.</p>
@@ -222,7 +231,7 @@ refusal record: /home/&lt;you&gt;/.local/state/stateport-install/refusals/&lt;fi
 refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-package_installation_invalid-&lt;id&gt;.json</code>
 </pre>
 <p><strong>Cause.</strong> After it installs its packages, the installer asks Ubuntu&rsquo;s package tool (<code>dpkg --audit</code>) whether any package change is unfinished, and it stops if the tool prints anything. A freshly started Ubuntu runs its own automatic updates in the background a few minutes after it boots. If that update is in the middle of a step at the moment of the check, the check sees an unfinished change and the installer refuses. Nothing is left half installed that blocks the next attempt.</p>
-<p><strong>What to do.</strong> Wait a minute, then run the same one-line install command again. If you want to check first, run <code>sudo dpkg --audit</code> in Ubuntu: when it prints nothing, Ubuntu&rsquo;s update has finished. Do not remove package lock files and do not kill Ubuntu&rsquo;s update. If the same message appears again after several minutes, report it and attach the refusal record.</p>
+<p><strong>What to do.</strong> Wait a minute, then repeat the <a href="getting-started.html#dry-run">verified Alpha.26 procedure</a>. If you want to check first, run <code>sudo dpkg --audit</code> in Ubuntu: when it prints nothing, Ubuntu&rsquo;s update has finished. Do not remove package lock files and do not kill Ubuntu&rsquo;s update. If the same message appears again after several minutes, report it and attach the refusal record.</p>
 <h3 id="not-tested-setup">Note: this machine is not one of the tested setups</h3>
 <p><strong>You see</strong> this line in step 2 of 7. The install carries on.</p>
 <pre><code>Note: this machine is not one of the tested setups; it has every capability StatePort needs, so the install continues.</code>
@@ -241,7 +250,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <p>Then move the folder aside with this command (it moves the folder, it does not delete it):</p>
 <pre><code>mv ~/.local/state/stateport-install/updater/bundles/image-archives ~/.local/state/stateport-install/updater/bundles/image-archives.old</code>
 </pre>
-<p>Then run the one-line install command again. If you report this, attach the refusal record and the output of the <code>ls -l</code> command. Files whose names end in <code>.superseded-</code> and a number are old archives the installer set aside by itself; leave them where they are.</p>
+<p>Then repeat the <a href="getting-started.html#dry-run">verified Alpha.26 procedure</a>. If you report this, attach the refusal record and the output of the <code>ls -l</code> command. Files whose names end in <code>.superseded-</code> and a number are old archives the installer set aside by itself; leave them where they are.</p>
 <p>For any other <code>install refused</code> code, keep the message and the refusal record, do not change files in <code>~/.local/state/stateport-install</code>, and report it.</p>
 
 <h2 id="after-install">After a successful install</h2>
@@ -267,6 +276,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <p><strong>Cause.</strong> The cause is not known from the address alone.</p>
 <p><strong>What to do.</strong> Keep the terminal output and the receipt path. Do not delete containers or volumes, do not edit generated files, and do not copy another installation's state. Report it.</p>
 <h3 id="template-import-ownership">Template import: the checkout does not appear, or inspection is refused</h3>
+<p>For native Alpha.41 follow the <a href="templates.html#import-heading">native import guide</a>. The paths and ownership steps below are only for historical Alpha.26 on Ubuntu.</p>
 <p><strong>You see</strong> no repositories under <strong>Catalog &rarr; Import a repository &rarr; Import from a local source folder</strong>, or <strong>Inspect</strong> stops with <code>Git repository inspection was refused</code>.</p>
 <p><strong>Cause.</strong> The checkout is not where the installer expects it, is not a real directory, is a symbolic link, does not keep its <code>.git</code> folder, or is owned by another user. Git refuses to work in a repository owned by someone else.</p>
 <p><strong>What to do.</strong> Check that the checkout sits in <code>/var/lib/stateport/imports</code> with its <code>.git</code> folder, refresh the list, and inspect again. If the checkout belongs to another user, you can change the owner once in Ubuntu:</p>
@@ -275,20 +285,20 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <p>Then open Catalog and import again. If it still does not appear, report it.</p>
 <h3 id="upgrade-offered">The installer says an older version is installed and asks me to type upgrade</h3>
 <p><strong>You see</strong> the installer offer an upgrade in place, and wait for you to type <code>upgrade</code>.</p>
-<p><strong>Cause.</strong> You ran the one-line command of a newer release over an install of an older release.</p>
+<p><strong>Cause.</strong> The historical Alpha.26 installer recognizes the signed Alpha.24 predecessor. <a href="updates.html#updating">Check both versions before proceeding</a>.</p>
 <p><strong>What to do.</strong> Read what it prints first. If you want the newer version, type <code>upgrade</code> and let it run; your applications and their data are kept. If you would rather keep what you have, stop the run and start the older version's installer again. <a href="updates.html">Updates and removal</a> has the details.</p>
 <h3 id="http-400-concurrency">HTTP 400 error when triggering concurrent requests</h3>
 <p><strong>You see</strong> an HTTP 400 response when two requests or browser actions overlap.</p>
 <p><strong>Cause and status.</strong> Concurrent requests could trigger an HTTP 400 error in earlier builds. A concurrency fix is included in <code>v0.1.0-alpha.35</code> source and awaits dedicated release-level stress verification. In <code>v0.1.0-alpha.35</code>, <code>#/updater</code> returns HTTP <code>200 OK</code> (<code>no_state</code>, zero console error) when no updater state file exists (fixing the earlier HTTP <code>409</code> in <code>0.1.0-alpha.34</code>), and <code>workspace_authority_missing</code> is explained in plain language with a link from the status popover.</p>
 <p><strong>What to do.</strong> Wait for the active check or action to finish before triggering the next one, and refresh the page (or check <strong>Runs</strong> and <strong>Receipts</strong>) before retrying.</p>
 
-<h3 id="command-missing">The command stateport is not found</h3>
+<h3 id="command-missing">Historical Alpha.26 command not found</h3>
 <p><strong>You see</strong> the shell says <code>stateport: command not found</code>, or <code>No such file or directory</code> for the path.</p>
 <p><strong>Cause.</strong> The command lives in your own home folder, at <code>~/.local/state/stateport-install/bin/stateport</code>, and that folder is not on your path.</p>
 <p><strong>What to do.</strong> Call it with its full path:</p>
 <pre><code>~/.local/state/stateport-install/bin/stateport status</code>
 </pre>
-<p>If the file is not there at all, the install did not finish. Run the one-line command again and read what it says.</p>
+<p>If the file is not there at all, the install did not finish. Repeat the <a href="getting-started.html#dry-run">verified Alpha.26 steps</a> and read the output.</p>
 
 <h2 id="models">Models and agent actions</h2>
 <h3 id="no-model">An agent action says no model is available</h3>
@@ -313,12 +323,12 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <h3 id="stale-base-error"><code>STALE_BASE:</code> or interrupted multi-file apply</h3>
 <p><strong>You see</strong> <code>STALE_BASE:</code> when applying a proposal, or an apply stopped midway.</p>
 <p><strong>Cause.</strong> A target file changed on disk after the proposal was built. <code>file_change_writer.py</code> refuses to overwrite the newer file and leaves no journal.</p>
-<p><strong>What to do.</strong> Rebuild or re-review the proposal against the updated files. If an apply using <code>--journal</code> stopped midway, run <code>reconcile --root PATH --journal PATH</code> to check whether files are <code>completed</code>, <code>unchanged</code>, <code>partial</code>, or <code>unresolved</code> without modifying unrelated edits. See <a href="updates.html#recovery-journal">recovery journals</a>.</p>
+<p><strong>What to do.</strong> Rebuild or re-review the proposal against the updated files. If an apply using <code>--journal</code> stopped midway, follow the <a href="updates.html#recovery-journal">recovery journal instructions</a> to check whether files are <code>completed</code>, <code>unchanged</code>, <code>partial</code>, or <code>unresolved</code> without modifying unrelated edits. See <a href="updates.html#recovery-journal">recovery journals</a>.</p>
 
 <h2 id="report">Report a problem</h2>
 <p><a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue on GitHub</a> and include:</p>
 <ul>
-<li>the release version (for example <code>0.1.0-alpha.40</code>, or historical <code>Alpha.26</code> / <code>Layer 9 Preview 1.1</code>), and whether any dry run passed;</li>
+<li>the release version (for example <code>0.1.0-alpha.41</code>, or historical <code>Alpha.26</code> / <code>Layer 9 Preview 1.1</code>), and whether any dry run passed;</li>
 <li>the step you were on and the exact message, copied from the terminal;</li>
 <li>the output of the five checks in <a href="getting-started.html#check">Step 2</a>;</li>
 <li>the refusal record, if the installer printed one, after you check it for private content.</li>

@@ -29,7 +29,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -97,7 +97,7 @@
         </aside>
         <article class="prose">
 <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
-<p class="notice notice--quiet"><strong>Native Windows runs without the Linux sandbox.</strong> The Linux controls below apply on Linux and on Ubuntu under Windows Subsystem for Linux 2 (WSL2). StatePort has not had an independent security review. See <a href="../download/#windows">Windows installation options</a>.</p>
+<p class="notice notice--quiet"><strong>Native Windows runs without the Linux sandbox.</strong> Linux and Ubuntu under Windows Subsystem for Linux 2 (WSL2) can support these controls. Check the actual run before relying on them. StatePort has not had an independent security review. See <a href="../download/#windows">Windows installation options</a>.</p>
 
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#main-risks">Main risks</a></li><li data-level="2"><a href="#what-leaves">What leaves your machine, and when</a></li><li data-level="2"><a href="#the-sandbox">The sandbox</a></li><li data-level="2"><a href="#egress">The list of addresses a model may reach</a></li><li data-level="2"><a href="#privacy">Privacy</a></li><li data-level="3"><a href="#free-models">Using free models</a></li><li data-level="3"><a href="#opencode-sign-in">An OpenCode sign-in already on your computer</a></li><li data-level="3"><a href="#before-connecting-an-ai-tool">Before connecting an AI tool</a></li><li data-level="3"><a href="#sharing-diagnostics">Sharing diagnostics</a></li><li data-level="2"><a href="#current-limits">Current limits</a></li><li data-level="2"><a href="#reporting-a-security-issue">Report a vulnerability</a></li></ol></details>
 
@@ -106,30 +106,31 @@
 
 <h2 id="what-leaves">What leaves your machine, and when</h2>
 <p>StatePort runs as local services and prints an address on your own computer (<code>127.0.0.1</code>). Other devices cannot reach it, and you should not expose it to the internet.</p>
-<p>Four things can leave your machine, and only four:</p>
+<p>Check these connections before you put private material in an application.</p>
 <ul>
-<li><strong>During the install.</strong> The installer downloads the release files and the container images from this site and from GitHub, and checks each one against a fingerprint before using it. It also runs <code>apt-get update</code> and installs a few ordinary Ubuntu packages, for example <code>python3-venv</code>, <code>fuse3</code> and <code>nftables</code>, from the package mirrors your Ubuntu is set up to use. The container runtime packages come from a signed bundle on this site, not from those mirrors.</li>
-<li><strong>When you import a template from a public repository.</strong> StatePort reads the repository you name. It does not send anything else, and it does not run the code of that repository while inspecting it.</li>
-<li><strong>When you ask a model to do something.</strong> An agent action or a chat message sends the work to the model provider you chose. A chat message also carries the files StatePort read for it: the files that the template says a model may read, at most about 12 KB, together with your pending approvals and the recent import or run records. Apart from the next item, that is the only time your content is sent to someone else.</li>
+<li><strong>Installation.</strong> Downloads contact GitHub and may contact package or container registries. Native Windows fetches a Python dependency. The historical Alpha.26 installer also updates Ubuntu package lists.</li>
+<li><strong>Repository imports.</strong> Fetching a public template contacts the remote repository. Inspection reads the source without running repository code.</li>
+<li><strong>Remote models.</strong> The selected provider can receive prompts, conversation text, attachments, application context and files returned by tools. The <a href="models.html">automatic excerpt limit</a> does not bound an entire request. Check fallback providers too.</li>
 <li><strong>A daily pass, after you accept the free-model terms.</strong> A few seconds after StatePort&rsquo;s service starts, and then once a day, StatePort refreshes OpenCode&rsquo;s list of free models (it contacts <code>models.opencode.ai</code>) and sends each model it currently uses, or is about to switch to, one short test prompt (it contacts <code>opencode.ai</code>), to see whether the model still answers. The test prompt is fixed text and carries none of your content. If you have switched on <strong>Keep up automatically</strong> and there is work to do, the pass can also run StatePort&rsquo;s own practice tasks on up to three models, at most once a day; those tasks send StatePort&rsquo;s own sample files, never your work. Until you accept the terms, StatePort does not run this pass by itself. The Models page also has a <strong>Check the model list</strong> button that refreshes the list by hand.</li>
+<li><strong>Private GitHub synchronization.</strong> Enabling repository sync can send application files to GitHub. Automatic write-back can publish later changes to that private repository without another model request. Review the destination, who has access, file contents and exclusions before enabling it. Check for notes, exports and credentials.</li>
 </ul>
-<p>Everything else stays where it is. Your applications, their files, their history, your backups and the record of what happened all stay inside the Ubuntu distribution where you installed StatePort. Check actions, applying a change you have reviewed, and the whole interface work without a model and without a network.</p>
+<p>Local checks and the scripted study sample do not require a model. Turning off model calls still leaves enabled repository synchronization as an outbound route. Check this separately before saving sensitive changes.</p>
 
 <h2 id="the-sandbox">The sandbox</h2>
-<p>When a model works on an application, it does not work on your machine. It works in a sandbox, and the sandbox is built so that a confused or malicious model has very little to reach:</p>
+<p>Native Windows runs processes under your account without Linux isolation. For Linux runs configured with a sandbox, check <a href="limitations.html#security">which controls were installed and tested</a>. The intended restrictions for a sandboxed agent action are below.</p>
 <ul>
-<li>It sees a copy of the one application it was asked to work on, and nothing else. Not your other applications, not the rest of your files, not the conversations of other applications.</li>
+<li>The action works on a copy of the selected application. For chat, <a href="reference.html#does-chat-save-state">tool mode</a> determines whether the workspace is empty, read-only or staged for editing.</li>
 <li>It sees the system files it needs to run (the read-only system libraries, the CA bundle and the pinned programs) as read-only.</li>
 <li>It gets a clean environment, its own working folder and its own process group, and it cannot start processes that outlive it.</li>
 <li>It has a wall-clock limit and a limit on how much it can write. When the limit is reached, it is stopped.</li>
 <li>It cannot reach the loopback address of the StatePort services themselves, so it cannot ask them to do anything.</li>
 </ul>
-<p>Only one file can be given to it on purpose: when the chat uses your own account (an adopted OpenCode sign-in or a stored API key), the single credential file that account needs is copied into the run&rsquo;s own home folder. Agent actions are never given a credential file. The agent can read that file, and the address list below bounds where it could send it. The copy is deleted with the run, and the record of the run states that this route exposes the credential to the model.</p>
+<p>For the historical Alpha.26 Ubuntu setup, when the chat uses your own account (an adopted OpenCode sign-in or a stored API key), the single credential file that account needs is copied into the run&rsquo;s own home folder. Agent actions are never given a credential file. The agent can read that file, and the address list below bounds where it could send it. The copy is deleted with the run, and the record of the run states that this route exposes the credential to the model.</p>
 <p><strong>Codex sandbox note.</strong> StatePort bundles OpenCode as its default coding tool in the historical Alpha.26 build; OpenAI Codex CLI (command-line interface) is not bundled by default. If you choose to run Codex separately against plain-file repositories or configure an external coding tool, Codex&rsquo;s own sandbox rules apply and do not replace StatePort&rsquo;s copy-and-diff review boundary. Do not assume an external agent sandbox prevents data from reaching that provider once you send context to it.</p>
 <p>StatePort itself computes the difference between the copy and your application, so the proposal you review is the real change, not a summary from the model. A proposal that touches a file outside the application is refused before you see it.</p>
 
 <h2 id="egress">The list of addresses a model may reach</h2>
-<p>The sandbox has no network of its own. A small forwarder inside it relays to one socket, and behind that socket StatePort acts as a gatekeeper:</p>
+<p>On the Linux route with network isolation and forwarding enabled, the sandbox has no network of its own. A small forwarder inside it relays to one socket, and behind that socket StatePort acts as a gatekeeper:</p>
 <ul>
 <li>Only the addresses on the route&rsquo;s list are allowed, and only on port 443. For the free models, that list is the model provider&rsquo;s addresses and whatever else the program needs to reach, measured rather than guessed.</li>
 <li>Everything else is refused, and the refusal is written down.</li>
@@ -138,7 +139,7 @@
 <p>Each run records which addresses were asked for, how many bytes went each way, and which requests were allowed or refused. You can read that in the record of the run.</p>
 
 <h2 id="privacy">Privacy</h2>
-<p>Your applications stay on your machine. What you send to a model provider is what that provider receives, including the conversation. Private notes, conversations, identifiers, file paths and credentials should not become data you send.</p>
+<p>Local storage and remote synchronization are separate choices. What you send to a model provider is what that provider receives, including the conversation. Private notes, conversations, identifiers, file paths and credentials should not become data you send.</p>
 
 <h3 id="free-models">Using free models</h3>
 <p>You do not need an account to use StatePort. The free route needs no sign-in and no key, which is why it is offered with its terms in front of you:</p>
@@ -150,7 +151,8 @@
 </ul>
 <p><a href="models.html">Models and keeping up</a> has the full picture, including how StatePort measures models on its own practice tasks without ever using your data.</p>
 
-<h3 id="opencode-sign-in">An OpenCode sign-in already on your computer</h3>
+<h3 id="opencode-sign-in">OpenCode sign-in copies in historical Alpha.26 on Ubuntu</h3>
+<p><strong>These paths and cleanup commands apply only to the Alpha.26 Ubuntu installer.</strong> Confirm that release in your install record first. On Alpha.41 check the Coding provider settings for your chosen account. Do not use the historical cleanup command on a native profile.</p>
 <p>At the end of an install, the installer looks in the account that ran it for <code>~/.local/share/opencode/auth.json</code>, the file where OpenCode keeps its sign-ins. It checks that the file is there without opening it. If it is, the installer uses <code>sudo</code> to copy the records of OpenCode Go and OpenCode, and only those, into StatePort&rsquo;s private provider folders under <code>/var/lib/stateport-control</code> and <code>/var/lib/stateport-exec</code>. Records for any other provider are never copied. The original file is not changed, and nothing is sent anywhere. If there is no file, or no OpenCode record in it, nothing is copied. The line that starts with <code>OpenCode sign-in:</code> near the end of the install says which of these happened. The one-line command has no option to skip the copy.</p>
 <ul>
 <li>In the web interface, only the chat can use the copy, and only for an OpenCode or OpenCode Go model. Agent actions never use it.</li>
@@ -170,7 +172,7 @@
 <p>A backup is also a copy of private application data. The check on a backup tests its integrity. It is not encryption. Keep backups protected and choose your own retention rules. See <a href="updates.html#back-up-and-recover">updates, backup, and recovery</a>.</p>
 
 <h2 id="current-limits">Current limits</h2>
-<p>The installer uses <code>sudo</code>. It installs system packages and services in the Ubuntu distribution you run it in and registers one Windows scheduled task, so use a distribution or virtual machine you can afford to lose. You can remove it again with the commands in <a href="updates.html#removal">updates and removal</a>.</p>
+<p>The historical Alpha.26 installer uses <code>sudo</code>. It installs system packages and services in the Ubuntu distribution you run it in and registers one Windows scheduled task, so use a distribution or virtual machine you can afford to lose. You can remove it again with the commands in <a href="updates.html#removal">updates and removal</a>.</p>
 <p>StatePort has no security certification and no penetration test. It makes no claim of GDPR, NIS2 or other legal compliance. Review your own setup, data, providers and retention rules before you use it.</p>
 <p><strong>Same-user boundary and status.</strong> Plaintext local backups (<code>0600</code> permissions) and keyless receipt records protect against crashes, accidental edits, and mistaken agent proposals; they do not protect against a malicious process running as the same operating-system user (same-UID compromise). In <code>0.1.0-alpha.35</code> and later, <code>backup_crypt</code> and <code>keyring_store</code> status are surfaced in the app alongside honest <code>kernel_probe.py</code> reporting (checking <code>bwrap &gt;= 0.12.0</code>, the <code>CVE-2026-145930</code> &ldquo;Dirty Wrap&rdquo; kernel floor fixed in Linux <code>7.3.9</code> / <code>6.18.68</code>, <code>tls</code> module load state, and WSL interop). In <code>0.1.0-alpha.40</code>, <code>kernel_probe.py</code> also reports <code>enforcementLayers</code> so host capability support is never mistaken for a confirmed per-run control (<code>requested</code>, <code>installed</code>, <code>tested</code>), and <code>claim_verify.py</code> is wired into runtime runs (marking uninstrumented CLIs <code>outside_observed_channel</code> because byte-range spans require tool or MCP wrappers rather than path-level Landlock alone). Planned work in the <a href="../papers/stateport-direction-and-roadmap-v1.0.html">direction and 90-day roadmap</a> covers keyless public release provenance (GitHub Artifact Attestations with Cosign v3 and Rekor v2).</p>
 

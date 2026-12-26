@@ -42,7 +42,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -105,7 +105,7 @@
 
         <article class="prose" data-no-toc>
           <p class="demo-meta"><span>Duration: 25s</span><span>Silent + English captions</span><span>Recorded on Linux · 0.1.0-alpha.40</span><span>1280&times;720 H.264</span></p>
-          <p>In StatePort, proposed edits run inside an isolated staged copy before anything touches your saved files. This clip inspects an existing synthetic-data conversation in <strong>Audience lab</strong> without sending a paid model turn.</p>
+          <p>The recorded Linux setup stages proposed edits on a separate copy. <a href="../docs/limitations.html#supported">Native Windows</a> lacks the Linux sandbox. This clip inspects an existing synthetic-data conversation in <strong>Audience lab</strong> without sending a paid model turn.</p>
 
           <div class="media-player">
             <video controls preload="metadata" playsinline width="1280" height="720" poster="../assets/media/demo-02-conversation-and-models-poster.jpg" aria-describedby="demo-02-caption">
@@ -114,6 +114,7 @@
               Your browser cannot play this video. Read the transcript below.
             </video>
             <p id="demo-02-caption">Silent walkthrough of Audience lab's conversation view showing the staged-copy boundary, model switcher popover, sandbox and budget controls, run metadata drawer, and Ctrl+Shift+Enter composer focus without sending a paid model turn.</p>
+            <p>Changing the picker does not test the provider. No new request runs here. In this <a href="../docs/models.html#fallback-example">sample fallback</a>, the request names OpenCode but the completed run identifies <code>agy-local</code> and a Gemini model. Check the completed run to identify the provider that actually responded.</p>
             <details class="video-transcript" id="demo-02-transcript">
               <summary>Read the full transcript</summary>
               <p>In Audience lab Conversation, a top banner confirms edits run in an isolated staged copy first. Scroll the existing synthetic-data thread showing customer counts and notes prepared without modifying raw data. The always-visible composer pill opens the model switcher with Auto routing and available local tools.</p>

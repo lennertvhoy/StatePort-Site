@@ -30,7 +30,7 @@
   <body class="article-page release-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -107,6 +107,13 @@
             </div>
             <h2 id="alpha29-files-heading">StatePort v0.1.0-alpha.41 (signed prerelease)</h2>
             <p>The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41">Alpha.41 release</a> identifies source commit <code>312a7db573d83c75201490e158594e18b1809e26</code> and public snapshot <code>10b136e1975f488d43ad5c77b2d5cc778bb7c762</code>. Download your archive and the checksum list together, then <a href="./#verify">verify the signature and the file checksum</a> before extracting it.</p>
+            <p>After <a href="./#verify">verifying the signed checksum list and source bundle</a>, check the declared version in the downloaded snapshot. In a terminal with Git, from the folder containing the bundle, run</p>
+            <pre><code>git clone --branch public-main StatePort-0.1.0-alpha.41-Source.bundle stateport-audit &amp;&amp;
+cd stateport-audit &amp;&amp;
+git rev-parse HEAD &amp;&amp;
+git show HEAD:VERSION</code></pre>
+            <p><a href="./#verify">Check the signature and source bundle checksum</a> before cloning.</p>
+            <p>Expect the public snapshot beginning <code>10b136e1</code> and <code>0.1.0-alpha.41</code>. If a release label and its signed contents disagree, stop and record both identifiers. The historical Alpha.13 label and Alpha.12 payload below illustrate why.</p>
             <div class="sp-download-grid">
               <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">
                 <span class="sp-dl-kind">Linux x86-64 native</span>
@@ -162,7 +169,7 @@
               </a>
             </div>
             <div class="sp-callout sp-callout--muted">
-              <p><strong>Catalog and source boundary.</strong> Standalone starter files live in <a href="https://github.com/lennertvhoy/StatePort-Catalog/tree/main" target="_blank" rel="noopener">StatePort-Catalog <code>main</code> (<code>4bd149e</code>, all 10 bundled in <code>0.1.0-alpha.41</code>)<span class="sr-only"> (opens in a new tab)</span></a>; the earlier <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener"><code>v1.0.0</code> release<span class="sr-only"> (opens in a new tab)</span></a> contains only the original 4 standalone ZIP archives. See the <a href="../catalog/">starter catalog page</a>. The earlier Alpha.26 snapshot in <code>StatePort-Source</code> stays archived read-only.</p>
+              <p><strong>Catalog and source boundary.</strong> Standalone starter files live in <a href="https://github.com/lennertvhoy/StatePort-Catalog/tree/main" target="_blank" rel="noopener">StatePort-Catalog <code>main</code> (base <code>4bd149e</code>, with Audience lab at <code>5c1e0384</code> for Alpha.41)<span class="sr-only"> (opens in a new tab)</span></a>; the earlier <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener"><code>v1.0.0</code> release<span class="sr-only"> (opens in a new tab)</span></a> contains only the original 4 standalone ZIP archives. See the <a href="../catalog/">starter catalog page</a>. The earlier Alpha.26 snapshot in <code>StatePort-Source</code> stays archived read-only.</p>
             </div>
             <p><a href="./#older-releases">Return to previous releases</a> or report issues at <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site issues<span class="sr-only"> (opens in a new tab)</span></a>.</p>
           </section>

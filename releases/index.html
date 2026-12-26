@@ -41,7 +41,7 @@
   <body class="article-page release-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -108,6 +108,12 @@
 
         <article class="prose release-overview" data-no-toc>
           <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Use sample or test data while evaluating it and keep your own backups.</p>
+          <h2 id="platform-evidence">Which build was tested?</h2>
+          <ul>
+            <li><strong>Linux.</strong> The five <a href="../demos/">recordings</a> show Alpha.40. The signed Alpha.41 download is a later build.</li>
+            <li><strong>Native Windows.</strong> Alpha.41 adds a launcher and simulated Windows import checks. Physical Windows startup after a power loss remains unverified.</li>
+            <li><strong>Ubuntu on Windows.</strong> Older virtual machine tests include manual reopening after restart. A manual start on an older build cannot establish unattended recovery on Alpha.41.</li>
+          </ul>
 
           <section id="current-release" aria-labelledby="current-release-heading">
             <div class="release-summary">

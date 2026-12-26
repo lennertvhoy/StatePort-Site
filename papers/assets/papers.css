@@ -542,7 +542,7 @@
     white-space: nowrap;
   }
   @top-right {
-    content: "VERSION 1.0  ·  20 DEC 2026";
+    content: "HISTORICAL ALPHA.40  ·  V1.0  ·  20 DEC 2026";
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
     font-size: 6.8pt;
     letter-spacing: 0.04em;
@@ -569,7 +569,7 @@
     white-space: nowrap;
   }
   @top-right {
-    content: "VERSION 1.0  ·  21 DEC 2026";
+    content: "ALPHA.40 PLAN  ·  V1.0  ·  21 DEC 2026";
     font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
     font-size: 6.8pt;
     letter-spacing: 0.04em;
@@ -713,6 +713,10 @@
     print-color-adjust: exact;
   }
 
+  body[data-paper="direction-v1"] {
+    page: direction-v1;
+  }
+
   body[data-paper="local-impl-v1"] {
     page: local-impl;
   }
@@ -738,6 +742,7 @@
   .paper-actions,
   .inline-actions,
   .paper-format-bar,
+  .paper-formats,
   .paper-diagram-links,
   .paper-screen-only,
   .audio-companion,
@@ -1106,6 +1111,10 @@
   .paper-section-break {
     break-before: page;
     page-break-before: always;
+  }
+
+  #capability-is-an-intersection {
+    break-before: page;
   }
 
   /* Editorial panels */

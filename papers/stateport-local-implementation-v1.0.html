@@ -46,7 +46,7 @@
   <body class="article-page paper-has-cover" data-paper="local-impl-v1">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -98,9 +98,9 @@
           </div>
           <p class="paper-cover-kicker">StatePort implementation note</p>
           <h2 class="paper-cover-title">From Stateware Design to Local Execution</h2>
-          <p class="paper-cover-subtitle">Mapping Stateware onto unified StatePort (unsigned prerelease 0.1.0-alpha.40) and standalone templates, while preserving historical Alpha.26 and Layer 9 Preview 1/1.1 evidence.</p>
+          <p class="paper-cover-subtitle">Historical guide to unsigned Alpha.40 and standalone templates, with earlier observations from Alpha.26 and Layer 9 Preview 1/1.1.</p>
           <div class="paper-cover-notice">
-            <p><strong>Unified product boundary (updated 21 December 2026).</strong> StatePort is one product on unsigned prerelease v0.1.0-alpha.40 (not signed; verify published SHA256SUMS) with 10 bundled offline starters, a prebuilt UI, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff, full manifest, claim-evidence, and recovery-journal tools. Earlier Alpha.26 and unsigned Layer 9 Preview 1/1.1 snapshots remain immutable historical records.</p>
+            <p><strong>Historical Alpha.40 release (21 December 2026).</strong> This paper covers StatePort on unsigned prerelease v0.1.0-alpha.40 (not signed; verify published SHA256SUMS) with 10 bundled offline starters, a prebuilt UI, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff, full manifest, claim-evidence, and recovery-journal tools. Earlier Alpha.26 and unsigned Layer 9 Preview 1/1.1 snapshots remain immutable historical records.</p>
             <p>No hardware minimum, automatic test gating, automatic recovery, or production safety is claimed. The comparison was tested in a Linux browser. No physical 16 GB Windows 11 verification, cold reboot survival on 0.1.0-alpha.40, blind 5-user usability testing, independent security review, repo-local CLI config isolation, per-conversation turn snapshots, or tool/MCP wrappers for byte-range OPEN_READ spans is closed yet.</p>
           </div>
         </div>
@@ -133,8 +133,8 @@
           <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">StatePort</a></li><li><a href="./">Papers</a></li><li><span aria-current="page">Local implementation 1.0</span></li></ol></nav>
           <p class="document-kicker">Practical paper · Version 1.0 · Published 20 December 2026 (updated 21 December 2026)</p>
           <h1 id="paper-title">From Stateware Design to Local Execution</h1>
-          <p>Mapping Stateware onto unified StatePort (unsigned prerelease 0.1.0-alpha.40) and standalone templates, while preserving historical Alpha.26 and Layer 9 Preview 1/1.1 evidence.</p>
-          <p class="paper-hero-meta">About 10 minutes · 3 diagrams · <a href="./">Papers index</a></p>
+          <p>Historical guide to unsigned Alpha.40 and standalone templates, with earlier observations from Alpha.26 and Layer 9 Preview 1/1.1.</p>
+          <p class="paper-hero-meta"><a href="../docs/getting-started.html">Install StatePort on your platform</a> · About 10 minutes · 3 diagrams · <a href="./">Papers index</a></p>
         </div>
       </section>
 
@@ -164,7 +164,8 @@
             </div>
           </nav>
 
-          <p class="notice"><strong>Historical context.</strong> This edition describes StatePort, a local app for reviewing AI changes, as it worked in unsigned Alpha.40. Its Windows instructions apply to that version. See the <a href="../releases/">current release and platform limits</a> or read <a href="stateport-empirical-benchmark-v1.0.html">what passing tests missed in 316 runs</a>.</p>
+          <p class="edition-note paper-screen-only">The Markdown file uses Mermaid, a text format for diagrams. Use a viewer with Mermaid support or open the HTML or PDF to see the drawings.</p>
+          <p class="notice"><strong>Historical context.</strong> This edition describes StatePort, a local app for reviewing AI changes, as it worked in unsigned Alpha.40. For installation, use the <a href="../docs/getting-started.html">current platform guide</a>. See the <a href="../releases/">current release and platform limits</a> or read <a href="stateport-empirical-benchmark-v1.0.html">what passing tests missed in 316 runs</a>.</p>
 
           <details class="paper-toc paper-toc--columns" open>
             <summary>Contents</summary>
@@ -184,7 +185,7 @@
           <h2 id="purpose-and-scope">1. Purpose and scope</h2>
           <p>Stateware is an architectural design described in <a href="stateware-whitepaper-public-v2.0.html">Version 2.0 of the Stateware paper</a>. That paper explains why durable files, explicit checks, and clear authority belong at the boundary of AI-assisted work. A design paper leaves a practical question open for readers who want to try software today. Which parts are available right now, on which operating system, and under what limits?</p>
           <p>This short companion paper answers that question plainly. <strong>StatePort is one product</strong> on a single unified prerelease line, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40" target="_blank" rel="noopener"><code>v0.1.0-alpha.40</code><span class="sr-only"> (opens in a new tab)</span></a> (unsigned, verify published <code>SHA256SUMS</code>; source <code>eb574ab2a590215d35173f658b681e1789c0ce76</code>, audited public snapshot <code>9e475b688ae02c6427d9a82a3193f7510b12871d</code>), with the cockpit interface (historically tested under the name <em>Layer 9</em>) built in as its main interface and <strong>10 offline stdlib-only starters</strong> bundled. Standalone plain-file templates (<code>ProjectState_Template</code> and <code>StudyState_Template</code>) remain available separately for anyone who wants readable files without installing a StatePort runtime or WSL (Windows Subsystem for Linux).</p>
-          <p>On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) is the verified execution substrate today. Native Linux x86-64 is also targeted. A remote Linux host client for Windows is an unbuilt future option. This paper distinguishes the unified published prerelease, its immutable historical test snapshots (<code>Alpha.26</code>, <code>Layer 9 Preview 1</code>, and <code>Layer 9 Preview 1.1</code>), and broader design goals. Section 7 preserves December 2026 virtual-machine and Linux measurements as <strong>historical observations</strong> from those earlier builds.</p>
+          <p>On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) was the Windows setup described for Alpha.40. Native Linux x86-64 is also targeted. A remote Linux host client for Windows is an unbuilt future option. This paper distinguishes the unified published prerelease, its immutable historical test snapshots (<code>Alpha.26</code>, <code>Layer 9 Preview 1</code>, and <code>Layer 9 Preview 1.1</code>), and broader design goals. Section 7 preserves December 2026 virtual-machine and Linux measurements as <strong>historical observations</strong> from those earlier builds.</p>
 
           <h2 id="three-tracks">2. One product line and historical snapshots</h2>
           <p>When Version 1.0 of this paper was first published on 20 December 2026, StatePort briefly shipped three separate paths: standalone plain-file templates, signed Windows <code>Alpha.26</code>, and unsigned <code>Layer 9 Preview 1.1</code>. That split is now <strong>historical</strong>. StatePort unified onto one product (<code>0.1.0-alpha.40</code>) with the cockpit interface built in.</p>
@@ -281,6 +282,7 @@
           <h2 id="design-to-today">5. Mapping Stateware v2.0 design to historical and unified StatePort</h2>
           <p>The table below separates long-term design concepts from what runs in <code>v0.1.0-alpha.40</code> and what was historically exercised in <code>Alpha.26</code> and <code>Layer 9 Preview 1.1</code>. Keep in mind that design claims in <a href="stateware-whitepaper-public-v2.0.html">Stateware Version 2.0</a> describe target architecture rather than current guarantees.</p>
 
+          <p><strong>Trace one claim.</strong> Find “Recovery and portability” in the table. Which cell describes a feature and which records a test? In Section 7, Preview 1 reopened saved work after someone ran Start-StatePort.cmd in a virtual machine. What would you have to observe on a physical laptop to claim it reopens automatically?</p>
           <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Mapping Stateware v2.0 concepts to unified StatePort and historical snapshots">
             <table>
               <thead>
@@ -288,7 +290,7 @@
                   <th scope="col">Stateware v2.0 concept</th>
                   <th scope="col">Unified prerelease (0.1.0-alpha.40)</th>
                   <th scope="col">Historical Alpha.26 snapshot (immutable)</th>
-                  <th scope="col">Beyond current releases or unmeasured</th>
+                  <th scope="col">Beyond Alpha.40 or unmeasured</th>
                 </tr>
               </thead>
               <tbody>
@@ -343,7 +345,7 @@
 <p>Open <strong>Work review</strong> and choose <strong>Compare checks</strong>. Use <strong>Run comparison</strong> to compare pasted JSON outcomes. The example uses invented records. The tool does not run external tests.</p>
 <ul><li><code>StatePort-0.1.0-alpha.40-Linux.zip</code> (9,943,812 bytes)<br>SHA-256 <code>284d3d6ede491c8792d26bca0c03a165dd1e97e6d0c76628c8b4af5d4ba0ea8b</code></li><li><code>StatePort-0.1.0-alpha.40-Windows.zip</code> (9,975,612 bytes)<br>SHA-256 <code>3957f892343b1fb7a3818b3f130375942f3996c960e8de2e43ddf9fdd31899af</code></li><li><code>StatePort-0.1.0-alpha.40-Source.bundle</code> (8,877,115 bytes)<br>SHA-256 <code>261125418d24d93772813a0cb8ce1ed12811f8bd24e24e37521547e2f89115f6</code></li></ul>
           <ul class="paper-artifact-list">
-            <li><strong>Current unsigned prerelease (<code>v0.1.0-alpha.40</code>).</strong> Source <code>eb574ab2a590215d35173f658b681e1789c0ce76</code>, audited public snapshot <code>9e475b688ae02c6427d9a82a3193f7510b12871d</code>. Release tag: <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40" target="_blank" rel="noopener">GitHub Releases<span class="sr-only"> (opens in a new tab)</span></a> (unsigned; verify published <code>SHA256SUMS</code> for file integrity). Archive filenames follow the release layout (<code>StatePort-0.1.0-alpha.40-Linux.zip</code>, <code>StatePort-0.1.0-alpha.40-Windows.zip</code>, <code>StatePort-0.1.0-alpha.40-Source.bundle</code>, <code>SHA256SUMS</code>); exact byte sizes and SHA-256 digests are listed on GitHub Releases, the <a href="../download/">StatePort download page</a>, and the <a href="../releases/">release status page</a>.</li>
+            <li><strong>Historical unsigned prerelease (<code>v0.1.0-alpha.40</code>).</strong> Source <code>eb574ab2a590215d35173f658b681e1789c0ce76</code>, audited public snapshot <code>9e475b688ae02c6427d9a82a3193f7510b12871d</code>. Release tag: <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40" target="_blank" rel="noopener">GitHub Releases<span class="sr-only"> (opens in a new tab)</span></a> (unsigned; verify published <code>SHA256SUMS</code> for file integrity). Archive filenames follow the release layout (<code>StatePort-0.1.0-alpha.40-Linux.zip</code>, <code>StatePort-0.1.0-alpha.40-Windows.zip</code>, <code>StatePort-0.1.0-alpha.40-Source.bundle</code>, <code>SHA256SUMS</code>); exact byte sizes and SHA-256 digests are listed on GitHub Releases, the <a href="../download/">StatePort download page</a>, and the <a href="../releases/">release status page</a>.</li>
             <li><strong>Historical Alpha.26 snapshot.</strong> Preserved immutably; the <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> repository was archived read-only at Alpha.26 on 13 December 2026.</li>
             <li><strong>Historical Layer 9 Preview 1.1 release bundle.</strong> Preserved release assets under tag <code>layer9-preview-1.1</code> on <code>StatePort-Site</code> are <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>, and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle</a>. Because that historical snapshot is unsigned, verify <code>SHA256SUMS</code> before unpacking either zip archive.</li>
             <li><strong>Open starter catalog (<code>StatePort-Catalog</code> base <code>4bd149e</code>; <code>audience-lab</code> upgraded to <code>5c1e0384</code>).</strong> All <strong>10 offline, stdlib-only starters</strong> (<code>audience-lab</code> with 18 actions on synthetic Belgian SME B2B SQLite data, <code>decision-log</code>, <code>expense-ledger</code>, <code>handoff-book</code>, <code>incident-postmortem</code>, <code>lesson-prep</code>, <code>meeting-notes</code>, <code>reading-queue</code>, <code>recall-practice</code>, <code>renewal-calendar</code>) are bundled inside <code>0.1.0-alpha.40</code> (catalog bundle SHA-256 <code>abde77ffc4cb2d8b40a868ed91c6f6bdaad96aefa00a997b0618f4db7dd24687</code>) and maintained in the public <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> repository (historical release <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a> stays available for the original four starters).</li>
@@ -404,7 +406,7 @@
             </table>
           </div>
 
-          <h2 class="paper-section-break" id="provenance-and-citation">9. Provenance and citation</h2>
+          <h2 id="provenance-and-citation">9. Provenance and citation</h2>
           <p>This practical paper was written on 20 December 2026 as Version 1.0 and updated on 21 December 2026 to bridge the historical architectural edition of <a href="stateware-whitepaper-public-v2.0.html">Stateware Version 2.0</a> (22 October 2026) and unified StatePort (<code>0.1.0-alpha.40</code> unsigned prerelease with 10 bundled offline starters, live Composer model/reasoning/Auto switching, network-isolated 6-CLI sandboxing, explicit Layer 8.5 <code>check-diff</code> API/CLI and review cards, complete file manifests independent of preview truncation, claim-evidence reporting, read-only recovery-journal reconciliation, and explicit <code>enforcementLayers</code> host-probe status), while preserving historical observations from <code>Alpha.26</code> and <code>Layer 9 Preview 1/1.1</code>. Lennert Van Hoyweghen owns the product direction, scope, and acceptance boundaries.</p>
           <div class="paper-citation" aria-label="Suggested citation">
             <p><strong>Suggested plain-text citation</strong></p>

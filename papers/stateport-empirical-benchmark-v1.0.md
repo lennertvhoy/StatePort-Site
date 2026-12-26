@@ -10,7 +10,7 @@ status: "Empirical benchmark on development builds after v0.1.0-alpha.41"
 lang: en
 ---
 
-Read the [web edition](stateport-empirical-benchmark-v1.0.html), [Markdown](stateport-empirical-benchmark-v1.0.md) or [PDF](stateport-empirical-benchmark-v1.0.pdf).
+Read the [web edition](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html), [Markdown](stateport-empirical-benchmark-v1.0.md) or [PDF](stateport-empirical-benchmark-v1.0.pdf).
 
 ## The bug that changed places
 
@@ -24,6 +24,14 @@ To repeat the analysis on Linux or macOS you need Git and Python 3.11+ with `ven
 
 The agent could run starter tests while it worked. I kept a second set of checks outside its workspace. To count as a success, a run had to finish and pass every hidden check. The logs use `E4` for a completed run that passes the visible tests and fails a hidden check.
 
+### What if the same quiz attempt arrives twice?
+
+The [assessment prompt (ss-02)](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json) required a unique identifier for each answer option. The [hidden test at line 298](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299) recorded a quiz attempt called `a1` with a score of 1.0, then submitted `a1` again with 0.9. It expected an error. Before reading on, write the missing rule in one sentence.
+
+One possible rule is “If an attempt identifier has already been used, raise `ValidationError` and keep the original score.” That requirement was missing from the prompt.
+
+### What the runs showed
+
 Of 146 cloud runs, eight failed to finish. All **138 completed runs** passed the visible tests. **36 of 138 (26.1%)** still failed at least one hidden check. The split matters more than the average.
 
 | Task group | Passed visible tests | Failed hidden checks | Failure rate |
@@ -35,11 +43,7 @@ ProjectState is a plain-file template for recording a project’s goal, progress
 
 On **29 of the 34** completed study runs the agent passed exactly 11 of 12 checks. I went back to the failing lines to see what the scores meant.
 
-### What if the same quiz attempt arrives twice?
-
-In the [assessment prompt (ss-02)](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json) I asked for a unique identifier for each answer option. I left out a different rule about attempts. My [hidden test at line 298](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299) submitted a second score with the same attempt ID, `a1`, and expected the program to reject it.
-
-Of 18 completed cloud runs on this task, **15 failed, all at that duplicate ID check**. They had already passed the check for future-dated attempts. Receipt tampering was a separate test.
+Of 18 completed cloud runs on the assessment task, **15 failed, all at that duplicate ID check**. They had already passed the check for future-dated attempts. Receipt tampering was a separate test.
 
 All 16 completed cloud runs on the [review scheduler (ss-01)](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/task.json) failed at least one hidden check. In **14 of 16**, the scheduler missed a change from “Good” to “Easy” in a saved review. The [test at line 293](https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/grader/test_hidden.py#L287-L294) kept the original hash, a fingerprint of the record. Here the prompt explicitly required detection of altered records.
 
@@ -70,7 +74,7 @@ The planned analysis (comparison `C2`) resampled four tasks and adjusted for mul
 
 For a separate sign-flip test, I sampled signs at random. The published Monte Carlo estimate was p = 0.2477. The script (`scripts/reproduce.py`) tries every way to flip the signs of four task contributions. In 4 of 16 cases the difference was at least as large in either direction, giving an **exact two-sided p-value of 0.25**. **The conclusion depends on the test.** Four tasks give little evidence for a general rule about model ability or instruction length.
 
-[Figure 1. Scores by template and model group](assets/chart1_scaffolding_crossover.svg) · [Figure 2. How the template files changed](assets/chart2_historical_migration.svg) · [Figure 3. Token use and elapsed time](assets/chart3_bloat_vs_friction.svg)
+[Figure 1. Scores by template and model group](assets/chart1_scaffolding_crossover.svg) · [Figure 2. How the template files changed](assets/chart2_historical_migration.svg) · [Figure 3. Cloud token use and local repair outcomes](assets/chart3_bloat_vs_friction.svg)
 
 ## What happened in the local loop?
 
@@ -92,7 +96,7 @@ I compared the outcome of each named test across **219 pairs with equal scores**
 | Keep data needed by an active reader | Fail | Pass |
 | Other ten checks | Pass | Pass |
 
-StatePort’s `check-diff` compares saved results by test name. You can [try a six-check example](../docs/everyday-work.html#check-diff) or use the [Layer 8.5 labs](https://lennertvhoy.github.io/layer-8-5/) to practise spotting regressions and limiting what an agent can change.
+StatePort’s `check-diff` compares saved results by test name. You can [try a six-check example](https://lennertvhoy.github.io/StatePort-Site/docs/everyday-work.html#check-diff) or use the [Layer 8.5 labs](https://lennertvhoy.github.io/layer-8-5/) to practise spotting regressions and limiting what an agent can change.
 
 ## What did the 56 probes test?
 
@@ -121,7 +125,7 @@ I would first add the missing rule to the assessment prompt and repeat the compa
 
 The six Python tasks measure a single work session. They say little about handing a project to a colleague weeks later. The same tasks and models recur in the data. Treating every run as an independent project would overstate the evidence.
 
-I used development builds after StatePort `v0.1.0-alpha.41` (`b48b9ffa`, `56ae7e84` and `ec4f4310`). The [release record](../releases/) covers the signed prerelease and its outstanding tests. The benchmark cannot establish production readiness, security or performance on a physical Windows machine.
+I used development builds after StatePort `v0.1.0-alpha.41` (`b48b9ffa`, `56ae7e84` and `ec4f4310`). The [release record](https://lennertvhoy.github.io/StatePort-Site/releases/) covers the signed prerelease and its outstanding tests. The benchmark cannot establish production readiness, security or performance on a physical Windows machine.
 
 ## Reproduce the analysis
 
@@ -135,7 +139,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/reproduce.py
 ```
 
-Look in `results/reproduced/` for the output. The script analyses the saved runs without calling a model. The [benchmark repository](https://github.com/lennertvhoy/stateport-scaffolding-bench) contains the task definitions, grading code, run logs and detailed comparisons.
+Look in `results/reproduced/` for the output. The script analyses the saved measurements. It cannot rerun the agents or regrade their submissions. The [benchmark repository](https://github.com/lennertvhoy/stateport-scaffolding-bench) contains the task definitions, grading code, recorded outcomes and detailed comparisons.
 
 ### Where to go next
 
@@ -147,20 +151,20 @@ Lennert Van Hoyweghen, *What passing tests missed in 316 StatePort runs*. StateP
 
 ## Reading the seven charts
 
-These are the original plots from the study. “Conversation” means cloud agents using the browser. “Coding” means local models in the automated repair loop. The labels H and SS identify versions of the project and study templates. The charts use ITT (intention to treat) for scores that count unfinished runs as zero. A confidence interval shows the uncertainty in an estimate under the analysis assumptions.
+These plots use the saved results. In Figure 5, three local groups had no qualifying runs, so their rates are unavailable. The fourth shows 100% from one hidden failure in one qualifying run. The right panel covers all 146 cloud and 96 local runs. “Conversation” means cloud agents using the browser. “Coding” means local models in the automated repair loop. The labels H and SS identify versions of the project and study templates. The charts use ITT (intention to treat) for scores that count unfinished runs as zero. A confidence interval shows the uncertainty in an estimate under the analysis assumptions.
 
-The last chart uses verdicts such as “confirmed” for predictions that matched the recorded runs. For example, agents obeyed all 24 freezes in this sample. That finding covers only the instructions and tasks tested here.
+The last chart compares ten predictions with these same runs. “Confirmed” means a prediction matched the observations. For example, agents obeyed all 24 freezes in this sample. That finding covers only the instructions and tasks tested here.
 
 ![Figure 1. The model groups differ most on the longer project template. Local completion is too low to compare finished pairs.](assets/chart1_scaffolding_crossover.svg)
 
-![Figure 2. The share of bytes in executable checks grew in later versions of both templates. File size alone cannot tell us whether the checks were useful.](assets/chart2_historical_migration.svg)
+![Figure 2. Python scripts took a larger share of both templates. Size alone cannot show usefulness. One KiB is 1,024 bytes.](assets/chart2_historical_migration.svg)
 
 ![Figure 3. The left panel covers only the frontier model. The 1.22 ratio in the text includes all 20 matched cloud pairs.](assets/chart3_bloat_vs_friction.svg)
 
-![Figure 4. Only one local run finished, at the middle precision setting. It failed five of six hidden checks.](assets/chart4_quantization_sensitivity.svg)
+![Figure 4. One of 64 local ProjectState runs finished. It used the middle precision and passed one of six hidden checks.](assets/chart4_quantization_sensitivity.svg)
 
 ![Figure 5. The failure rates on the left use completed runs that passed visible tests. The right panel also counts runs that did not finish.](assets/chart5_e4_and_failure_modes.svg)
 
 ![Figure 6. The probes cover leaving working code alone, respecting freezes and proving one approval rule.](assets/chart6_compiler_probes.svg)
 
-![Figure 7. Ten predictions summarise the same runs. The verdicts do not add independent observations.](assets/chart_gut_feelings_scorecard.svg)
+![Figure 7. Rows 4 to 6 count unfinished runs as zero. Row 5 uses all 16 project runs per precision setting.](assets/chart_gut_feelings_scorecard.svg)

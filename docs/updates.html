@@ -29,7 +29,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -98,55 +98,28 @@
         <article class="prose">
 <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
 <p class="notice notice--quiet"><strong>Existing historical installs.</strong> If you are still running an immutable historical <code>Layer 9 Preview 1.1</code> install, follow the <a href="layer9-preview.html#pause-restart">historical pause/restart</a>, <a href="layer9-preview.html#backup">backup</a>, and <a href="layer9-preview.html#remove">removal steps</a> rather than mixing directories with the historical <code>Alpha.26</code> installer commands below. Always verify downloaded archives with <code>sha256sum --check --ignore-missing SHA256SUMS</code> (Linux/Ubuntu) or <code>Get-FileHash &lt;archive&gt;.zip -Algorithm SHA256</code> (Windows PowerShell) against <code>SHA256SUMS</code>.</p>
-<p class="notice notice--quiet"><strong>Rolling back to a retained release (<code>v0.1.0-alpha.41</code>).</strong> Native <code>v0.1.0-alpha.41</code> installs include <code>stateport rollback</code> (<code>--list</code>, <code>--to &lt;sha&gt;</code>, <code>--dry-run</code>, <code>--json</code>), which switches the <code>current</code> symlink atomically back to a retained previous release snapshot without touching user data folders. In <code>v0.1.0-alpha.35</code> and later, <code>backup_crypt</code> and <code>keyring_store</code> status are surfaced alongside <code>#/updater</code> returning HTTP <code>200 OK</code> (<code>no_state</code>, zero console error) when no updater state file exists. In <code>v0.1.0-alpha.41</code>, <code>file_change_writer.py</code> adds stale-base rejection (<code>STALE_BASE:</code>) and an optional recovery journal (<code>--journal</code> / <code>reconcile</code>). Fully automatic crash rollback and cross-version schema downgrades remain separate unbuilt work. Historical <code>Alpha.26</code> container installs do not include rollback.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#supported">What this release supports</a></li><li data-level="2"><a href="#manage-the-install">Manage the install (CLI reference)</a></li><li data-level="2"><a href="#updating">Updating</a></li><li data-level="2"><a href="#reinstalling">Reinstalling the same version</a></li><li data-level="2"><a href="#back-up-and-recover">Back up and recover</a></li><li data-level="3"><a href="#before-a-backup">Before a backup</a></li><li data-level="3"><a href="#restore-a-separate-instance">Restore a separate instance</a></li><li data-level="3"><a href="#recovery-journal">Interrupted applies and recovery journals (0.1.0-alpha.41)</a></li><li data-level="3"><a href="#what-recovery-does-not-undo">What recovery does not undo</a></li><li data-level="2"><a href="#moving">Moving to another computer</a></li><li data-level="2"><a href="#removal">Removing StatePort</a></li></ol></details>
+<p class="notice notice--quiet"><strong>Rolling back to a retained release (<code>v0.1.0-alpha.41</code>).</strong> Native Linux <code>v0.1.0-alpha.41</code> installs include <code>stateport rollback</code> (<code>--list</code>, <code>--to &lt;sha&gt;</code>, <code>--dry-run</code>, <code>--json</code>), which switches the <code>current</code> symlink atomically back to a retained previous release snapshot without touching user data folders. In <code>v0.1.0-alpha.35</code> and later, <code>backup_crypt</code> and <code>keyring_store</code> status are surfaced alongside <code>#/updater</code> returning HTTP <code>200 OK</code> (<code>no_state</code>, zero console error) when no updater state file exists. In <code>v0.1.0-alpha.41</code>, <code>file_change_writer.py</code> adds stale-base rejection (<code>STALE_BASE:</code>) and an optional recovery journal (<code>--journal</code> / <code>reconcile</code>). Fully automatic crash rollback and cross-version schema downgrades remain separate unbuilt work. Historical <code>Alpha.26</code> container installs do not include rollback.</p>
+<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#supported">What this release supports</a></li><li data-level="2"><a href="#native">Update or remove Alpha.41</a></li><li data-level="2"><a href="#back-up-and-recover">Back up and recover</a></li><li data-level="3"><a href="#before-a-backup">Before a backup</a></li><li data-level="3"><a href="#restore-a-separate-instance">Restore a separate instance</a></li><li data-level="3"><a href="#recovery-journal">Interrupted applies and recovery journals (0.1.0-alpha.41)</a></li><li data-level="3"><a href="#what-recovery-does-not-undo">What recovery does not undo</a></li><li data-level="2"><a href="#moving">Moving to another computer</a></li><li data-level="2"><a href="#manage-the-install">Alpha.26 commands</a></li><li data-level="2"><a href="#updating">Updating Alpha.26</a></li><li data-level="2"><a href="#reinstalling">Reinstalling Alpha.26</a></li><li data-level="2"><a href="#removal">Removing Alpha.26</a></li></ol></details>
 
 <h2 id="supported">What this release supports</h2>
 <p>Keep three things apart: StatePort itself, the template that defines an application, and your application, which holds your actual work. Replacing StatePort does not back up your work, and importing a newer template does not change an application you already have.</p>
 <ul>
-<li><strong>Fresh install on the supported setup:</strong> one command, in any folder, including your home folder. <a href="getting-started.html">Getting started</a> has the steps.</li>
-<li><strong>Update in place:</strong> run the one-line command of a newer release over your existing install. It offers an upgrade, you type <code>upgrade</code>, and your data is kept.</li>
-<li><strong>Roll back (native <code>v0.1.0-alpha.41</code>):</strong> run <code>stateport rollback --list</code> to see retained release snapshots, or <code>stateport rollback --to &lt;sha&gt;</code> to switch back atomically without touching your data folders. Data saved by a newer release may still require a backup if its schema changed. Historical <code>Alpha.26</code> container installs have no rollback.</li>
+<li>For a fresh copy, <a href="getting-started.html">verify the signed list and the platform ZIP</a>. Use an empty installation folder.</li>
+<li>Before updating, record the installed version, application identities and template revisions. <a href="#back-up-and-recover">Test your backups</a> outside the installation folder. Keep the original until the new copy passes the same checks.</li>
+<li><strong>Roll back (native Linux <code>v0.1.0-alpha.41</code>):</strong> in the installation folder run <code>./stateport rollback --list</code> to see retained release snapshots, or <code>./stateport rollback --to &lt;sha&gt;</code> to switch back atomically without touching your data folders. Data saved by a newer release may still require a backup if its schema changed. Historical <code>Alpha.26</code> container installs have no rollback.</li>
 <li><strong>Remove an application with backup (<code>v0.1.0-alpha.41</code>):</strong> choose <strong>Remove application</strong> in the Applications menu or overview header (<code>DELETE /v1/instances/&lt;id&gt;?mode=archive|remove</code>). Removing creates a timestamped <code>0700</code> backup folder containing <code>0600</code> <code>metadata.json</code> and <code>snapshot.tar.gz</code> before deleting the registry entry.</li>
-<li><strong>Reinstall the same version:</strong> supported. Running the same one-line command again keeps your install. With <code>STATEPORT_REINSTALL=1</code> in front of it, the installer reinstalls and keeps your data.</li>
-<li><strong>Remove:</strong> two commands. <code>uninstall</code> stops StatePort and keeps your data. <code>purge</code> deletes your data as well, asks you to type a confirmation, and needs your <code>sudo</code> password.</li>
 </ul>
 
-<h2 id="manage-the-install">Manage the install (CLI reference)</h2>
-<p>The installer leaves a small command at <code>~/.local/state/stateport-install/bin/stateport</code>. Run it from your Ubuntu window as your normal user:</p>
-<pre><code>~/.local/state/stateport-install/bin/stateport status
-~/.local/state/stateport-install/bin/stateport open
-~/.local/state/stateport-install/bin/stateport url</code>
-</pre>
-<ul>
-<li><code>status</code> shows what is installed and whether the local services answer.</li>
-<li><code>open</code> opens StatePort in your browser.</li>
-<li><code>url</code> prints the local address, useful if you closed the install terminal.</li>
-</ul>
-<p>The install receipt is a JSON file in <code>~/.local/state/stateport-install/receipts/</code>. Install records belong to one installation: do not copy them to another computer or mix records across installations.</p>
-
-<h2 id="updating">Updating</h2>
-<p>To move to a newer release, run the one-line install command of that release:</p>
-<pre><code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)</code>
-</pre>
-<p>The installer sees that you already have an older version and offers an upgrade in place. Read what it prints, type <code>upgrade</code>, and let it run. Your applications and their data are kept.</p>
-<p>Before you upgrade:</p>
-<ul>
-<li>Write down the installed release, each application&rsquo;s identity, and its template source commit.</li>
-<li>Make a backup of each application you care about, and keep a copy outside the Ubuntu distribution. See <a href="#back-up-and-recover">Back up and recover</a> below.</li>
-<li>Do not replace the trusted key, do not edit generated files, and do not mix files from different releases.</li>
-<li>Do not run the installer of an older release against a newer installation.</li>
-<li>Check the <a href="../releases/">release status</a> and the <a href="../download/">download page</a> for what is current.</li>
-</ul>
-
-<h2 id="reinstalling">Reinstalling the same version</h2>
-<p>Running the one-line command again over a finished install of the same version keeps the install and changes nothing. If you want it reinstalled anyway while keeping your data, put <code>STATEPORT_REINSTALL=1</code> in front of the command:</p>
-<pre><code>STATEPORT_REINSTALL=1 bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)</code>
-</pre>
-<p>If an earlier attempt left a different copy of a retained image archive behind, the installer moves it aside automatically. The run can still stop with <code>image_archive_conflict</code> when the existing path is not a regular file; <a href="troubleshooting.html#image-archive-conflict">troubleshooting</a> has the workaround.</p>
-
+<h2 id="native">Update or remove Alpha.41</h2>
+<p><strong>Linux, including a native installation inside Ubuntu.</strong> In the installation folder, run <code>./stateport version</code> and <code>./stateport status</code>. For an existing native profile, use the verified Alpha.41 Linux package from the <a href="getting-started.html#current">installation guide</a>. In its extracted folder run the command below with the original destination. The installer reuses the saved ports. Keep historical preview and Alpha.26 folders separate.</p>
+<pre><code>python3 -IB stateport-linux.pyz "$HOME/stateport"</code></pre>
+<p>Check <code>"$HOME/stateport/stateport" version</code> for <code>0.1.0-alpha.41</code>, check status again and reopen a known record. To retire the install, run <code>"$HOME/stateport/stateport" stop</code> and confirm it has stopped. Move the entire installation folder to private storage. This includes the data. There is no native <code>purge</code> command.</p>
+<p><strong>Native Windows.</strong> Run <code>Stop-StatePort.cmd</code>, then <code>Status-StatePort.cmd</code> from your extracted package. Keep that package and the complete <a href="faq.html#where-is-my-data">installation folder</a> together. Move them to private storage once stopped to remove the active installation. The launcher can reuse existing source files, so reinstalling over an old folder does not prove an upgrade.</p>
+<p>For a fresh replacement, keep the default installation path empty and <a href="getting-started.html#windows">install the verified Windows ZIP</a>. Check <code>%LOCALAPPDATA%\StatePort\source\VERSION</code>, start it and verify status. <a href="../catalog/#version-trust">Transfer compatible starter data</a> only into fresh copies. Keep the old installation for anything you cannot recover. The launcher has no upgrade or uninstall command.</p>
+<p><strong>Recognize the old route.</strong> <code>download/install.sh</code> sets <code>STATEPORT_VERSION="0.1.0-alpha.26"</code>. It cannot install Alpha.41.</p>
 <span id="backup"></span>
 <h2 id="back-up-and-recover">Back up and recover</h2>
+<p><strong>Try a recovery drill with sample data.</strong> Write down the application name, backup time, activity “Check a restore”, status “completed” and reflection “I found the missing note”. Restore separately and look for every item. If the plan opens but the note is missing, record an incomplete recovery and keep the original even if the archive passed verification.</p>
 <p><strong>How it works.</strong> Every application has its own <strong>Back up now</strong> button. A backup is an archive of that application&rsquo;s files. Restoring creates a <em>new</em> application from the backup; it never overwrites the application you already have, so you can compare the two and keep the one you want.</p>
 <p><strong>What a backup contains.</strong> The files of the application only. It does not include the application&rsquo;s Git history, conversations, the index of change records (receipts), or approvals. Container images, the install receipt, and installer records are not a backup of your application data.</p>
 
@@ -155,7 +128,7 @@
 <li>Finish or review pending changes so you know which state you are keeping.</li>
 <li>Write down the application&rsquo;s identity and a few facts you expect to see after a restore, such as the current project step or your last study reflection.</li>
 <li>Use <strong>Back up now</strong> and check the backup status and change record. A backup attempt is not the same as a stored archive.</li>
-<li>Keep backups private and copy anything important outside the Ubuntu distribution (and keep live working folders on the Linux filesystem rather than <code>/mnt/c/</code> DrvFs; see <a href="getting-started.html#requirements">WSL2 tips</a>). The backup check tests integrity; it is not encryption, and there is no built-in schedule or retention policy.</li>
+<li>Keep backups private and copy anything important outside the installation, including outside Ubuntu if you use it (and keep live working folders on the Linux filesystem rather than <code>/mnt/c/</code> DrvFs; see <a href="getting-started.html#requirements">WSL2 tips</a>). The backup check tests integrity; it is not encryption, and there is no built-in schedule or retention policy.</li>
 </ul>
 
 <h3 id="restore-a-separate-instance">Restore a separate instance</h3>
@@ -171,7 +144,9 @@
 <p>The <a href="https://lennertvhoy.github.io/stateport-recovery/">StatePort recovery walkthrough</a> explores how to tell whether a paid request went through after an interruption.</p>
 <h3 id="recovery-journal">Interrupted applies and recovery journals (<code>0.1.0-alpha.41</code>)</h3>
 <p>When applying multi-file proposals, <code>file_change_writer.py</code> checks each target file&rsquo;s pre-image digest first and raises <code>StaleBaseError</code> (<code>STALE_BASE:</code>) without modifying files or writing a journal if a file changed underneath you. When passed <code>--journal PATH</code>, <code>apply()</code> writes a <code>stateport.file-change-recovery-journal/v1</code> record before modifying files and marks it <code>completed</code> afterwards.</p>
-<p>If an apply is interrupted mid-way, run <code>reconcile --root PATH --journal PATH</code> on the destination folder. It measures actual file digests on disk without modifying files or overwriting unrelated edits, returning one of four states: <code>completed</code>, <code>unchanged</code>, <code>partial</code>, or <code>unresolved</code> (when a concurrent edit conflicts with both expected pre- and post-digests). To test whether a replacement backup check silently drops coverage, see the <a href="everyday-work.html#check-diff"><code>restore-demo</code> and <code>check-diff</code> guide</a>.</p>
+<p>If an apply is interrupted mid-way, keep the affected files and journal. For developers using the <a href="everyday-work.html#restore-demo-run">verified Alpha.41 source checkout</a> on Linux, open the repository root in a terminal. Substitute the absolute paths of the affected folder and the existing journal in this command.</p>
+<pre><code>PYTHONPATH=packages/statedd-core/src python3 packages/portable-execution/src/stateport_portable_execution/file_change_writer.py reconcile --root "/path/to/application" --journal "/path/to/journal.json"</code></pre>
+<p>Use this only for an apply that recorded a journal. It measures actual file digests on disk without modifying files or overwriting unrelated edits, returning one of four states: <code>completed</code>, <code>unchanged</code>, <code>partial</code>, or <code>unresolved</code> (when a concurrent edit conflicts with both expected pre- and post-digests). To test whether a replacement backup check silently drops coverage, see the <a href="everyday-work.html#check-diff"><code>restore-demo</code> and <code>check-diff</code> guide</a>.</p>
 
 <h3 id="what-recovery-does-not-undo">What recovery does not undo</h3>
 <p>A restore puts files back. It does not recall a sent message, reverse a payment, remove a remote deployment, or undo a request that already reached a model provider. Check external effects yourself before continuing.</p>
@@ -180,10 +155,48 @@
 <p>Export and import exist for an application&rsquo;s files, and restoring an indexed backup works within a supported install. Grants, change records (receipts), Git history, and provider sign-ins do not travel, and there is no cross-machine migration wizard.</p>
 <p>To start fresh on another supported machine from the same template, keep the template source at a committed revision and import it there. Importing a template again creates a new copy without the old instance&rsquo;s saved state, history, or provider login. Keep the original machine and data until you have verified the result on the new machine. For an interrupted execution workspace on the same machine, use <strong>Recover application workspace</strong> when the execution host offers it; recovery reuses the saved profile and reattaches kept data without overwriting existing files.</p>
 
-<h2 id="removal">Removing StatePort</h2>
-<p>Two commands remove StatePort:</p>
-<pre><code>~/.local/state/stateport-install/bin/stateport uninstall
-~/.local/state/stateport-install/bin/stateport purge</code>
+<details id="alpha26"><summary>Historical Alpha.26 on Windows 11 with Ubuntu 24.04</summary>
+<h2 id="manage-the-install">Manage the historical Alpha.26 install</h2>
+<p>The installer leaves a small command at <code>~/.local/state/stateport-install/bin/stateport</code>. Run it from your Ubuntu window as your normal user:</p>
+<pre><code>~/.local/state/stateport-install/bin/stateport status
+~/.local/state/stateport-install/bin/stateport open
+~/.local/state/stateport-install/bin/stateport url</code>
+</pre>
+<ul>
+<li><code>status</code> shows what is installed and whether the local services answer.</li>
+<li><code>open</code> opens StatePort in your browser.</li>
+<li><code>url</code> prints the local address, useful if you closed the install terminal.</li>
+</ul>
+<p>The install receipt is a JSON file in <code>~/.local/state/stateport-install/receipts/</code>. Install records belong to one installation: do not copy them to another computer or mix records across installations.</p>
+
+<h2 id="updating">Updating from Alpha.24 to Alpha.26 only</h2>
+<p>Check the following before upgrading.</p>
+<ul>
+<li>Write down the installed release, each application&rsquo;s identity, and its template source commit.</li>
+<li>Make a backup of each application you care about, and keep a copy outside the Ubuntu distribution. See <a href="#back-up-and-recover">Back up and recover</a> below.</li>
+<li>Do not replace the trusted key, do not edit generated files, and do not mix files from different releases.</li>
+<li>Do not run the installer of an older release against a newer installation.</li>
+<li>Check the <a href="../releases/">release status</a> and the <a href="../download/">download page</a> for what is current.</li>
+</ul>
+<p>Only the signed Alpha.24 predecessor identified by this script is eligible. Before proceeding, check the installed version with the status command above. Complete the <a href="getting-started.html#dry-run">Alpha.26 setup checks and verified probe</a>. Read the sign-in warning there. In the same folder, verify the saved file again before execution.</p>
+<pre><code>printf '%s\n' 'a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a  stateport-alpha.26.sh' | sha256sum --check - &amp;&amp;
+bash ./stateport-alpha.26.sh</code>
+</pre>
+<p>Confirm that the installer names Alpha.24 as the installed version and Alpha.26 as its replacement. Only then type <code>upgrade</code>. The script is designed to retain data volumes. This upgrade has not been measured.</p>
+
+<h2 id="reinstalling">Reinstalling Alpha.26</h2>
+<p>Only if status identifies Alpha.26 and you have completed the <a href="getting-started.html#dry-run">verified Alpha.26 probe</a>, use the same local file to request an explicit reinstall. Check your backup first.</p>
+<pre><code>printf '%s\n' 'a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a  stateport-alpha.26.sh' | sha256sum --check - &amp;&amp;
+STATEPORT_REINSTALL=1 bash ./stateport-alpha.26.sh</code>
+</pre>
+<p>If an earlier attempt left a different copy of a retained image archive behind, the installer moves it aside automatically. The run can still stop with <code>image_archive_conflict</code> when the existing path is not a regular file; <a href="troubleshooting.html#image-archive-conflict">troubleshooting</a> has the workaround.</p>
+</details>
+
+<h2 id="removal">Removing historical Alpha.26 only</h2>
+<p>For Alpha.41 follow the <a href="#native">native removal instructions</a>. For Alpha.26 first confirm the version with <code>~/.local/state/stateport-install/bin/stateport status</code>, then verify your backups.</p>
+<p>Choose only one command. The first retains data. The second permanently deletes it.</p>
+<pre><code>~/.local/state/stateport-install/bin/stateport uninstall</code></pre>
+<pre><code>~/.local/state/stateport-install/bin/stateport purge</code>
 </pre>
 <ul>
 <li><code>uninstall</code> stops the services and removes StatePort while <strong>keeping your data</strong>. Use this if you plan to reinstall later.</li>

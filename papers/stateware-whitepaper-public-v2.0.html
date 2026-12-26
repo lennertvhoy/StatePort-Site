@@ -46,7 +46,7 @@
   <body class="article-page paper-has-cover" data-paper="whitepaper-v2">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -101,7 +101,7 @@
           <p class="paper-cover-subtitle">Durable AI applications that know what good looks like, and keep up with better instruments without losing their work.</p>
           <div class="paper-cover-notice paper-cover-notice--historical">
             <p><strong>Historical status (note updated 21 December 2026).</strong> The body text and Markdown source of Version 2.0 remain preserved verbatim from 22 October 2026. This paper presents an architectural model, not measured guarantees for any release.</p>
-            <p>StatePort is now one product on unsigned prerelease v0.1.0-alpha.40 with its cockpit interface (historically tested as Layer 9), 10 offline starters (including the upgraded 18-action Audience lab), live Composer model/reasoning/Auto switching, fallback provider pills, safe read-only-on-open Repair agent, typed staged-edit closure receipts, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff tools built in. For current scope and preserved historical evidence from Alpha.26 and Layer 9 Preview 1.1, read the companion guide From Stateware Design to Local Execution (Version 1.0) or the release status page. A 6-minute audio overview is available on the web edition.</p>
+            <p>On 21 December 2026, this note described the unsigned StatePort prerelease v0.1.0-alpha.40. It included the cockpit interface (historically tested as Layer 9), 10 offline starters (including the upgraded 18-action Audience lab), live Composer model/reasoning/Auto switching, fallback provider pills, safe read-only-on-open Repair agent, typed staged-edit closure receipts, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff tools built in. The companion guide <a href="stateport-local-implementation-v1.0.html">From Stateware Design to Local Execution (Version 1.0)</a> covers Alpha.26 and Layer 9 Preview 1.1. See the <a href="../releases/#current-release">signed Alpha.41 prerelease and its platform limits</a> for current information. A 6-minute audio overview is available on the web edition.</p>
           </div>
         </div>
         <dl class="paper-cover-meta">
@@ -163,7 +163,8 @@
     <a class="paper-format-link" href="#stateware-audio-heading">Listen (6 min)</a>
   </div>
 </nav>
-<p class="notice"><strong>Historical context.</strong> This design paper describes Stateware, an approach to keeping work in plain files. It predates the benchmark. See the <a href="../releases/">current release and platform limits</a> or read <a href="stateport-empirical-benchmark-v1.0.html">what passing tests missed in 316 runs</a>.</p>
+<p class="edition-note paper-screen-only">The Markdown file uses Mermaid, a text format for diagrams. Use a viewer with Mermaid support or open the HTML or PDF to see the drawings.</p>
+<p class="notice"><strong>Historical context.</strong> This design paper describes Stateware, an approach to keeping work in plain files. It predates the benchmark. The December notes describe unsigned Alpha.40. See the <a href="../releases/#current-release">current signed Alpha.41 prerelease and its platform limits</a> or read <a href="stateport-empirical-benchmark-v1.0.html">what passing tests missed in 316 runs</a>.</p>
 <aside class="paper-edition-note paper-edition-note--historical" aria-label="Edition status and companion guide">
   <p><strong>Edition note (updated 21 December 2026).</strong> The published Version 2.0 body text and Markdown source remain unchanged from 22 October 2026. This paper describes a conceptual architectural model, not a guarantee about any released build.</p>
   <p><strong>Companion guide and releases.</strong> <a href="stateport-local-implementation-v1.0.html">From Stateware Design to Local Execution (Version 1.0)</a> maps these ideas onto unified StatePort (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40" target="_blank" rel="noopener"><code>v0.1.0-alpha.40</code><span class="sr-only"> (opens in a new tab)</span></a>, unsigned prerelease) and standalone plain-file templates, while preserving historical observations from <code>Alpha.26</code> and unsigned <code>Layer 9 Preview 1/1.1</code>. <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only at Alpha.26 on 13 December 2026. Report bugs on <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site Issues</a> and private vulnerabilities on <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">GitHub Security Advisories</a>.</p>
@@ -213,6 +214,7 @@
     <button class="audio-chapter" type="button" data-chapter-start="190.11"><span class="audio-chapter-time">3:10</span><span class="audio-chapter-title">Why no improvement loop may edit its own evaluator or authority</span></button>
     <button class="audio-chapter" type="button" data-chapter-start="297.34"><span class="audio-chapter-time">4:57</span><span class="audio-chapter-title">Practical takeaway for builders</span></button>
   </div>
+  <p>After the 3:10 chapter, consider a test the agent cannot change. What if it misses a serious fault? Compare <a href="#the-fixed-point-law">the rule in Section 7.3</a> with <a href="#tradeoffs-and-questions-for-evaluation">the tradeoffs in Section 9</a>.</p>
   <details class="audio-transcript" id="stateware-audio-transcript">
     <summary>Read the full spoken transcript</summary>
     <p><strong>0:00 · The model-treadmill problem.</strong> Anyone building with AI runs into the same tension within a few months. The value of a real workspace grows slowly: weeks of study progress, months of project decisions, notes, and evidence of what worked. Meanwhile, the AI tools underneath move on a treadmill. A model released in spring is replaced by a stronger or cheaper one by summer. Agent harnesses gain new tools, and templates tighten their checks.</p>
@@ -614,6 +616,7 @@ operator policy ∩ host capability ∩ run lease</strong></p>
 person acting in two roles: deciding what one application may do, and
 deciding what the machine allows at all. Keeping the roles distinct
 matters as soon as one person hosts another’s instance.</p>
+<aside class="edition-note" aria-label="Study exercise added in December 2026"><p><strong>Exercise · December 2026.</strong> Cover the example below Figure 5. A template asks to read and write any file. The owner grants one study folder, policy permits reads only, the host exposes that folder and the lease ends at noon. Mark what remains at each arrow. What can the agent do at 11:59 and at 12:01?</p></aside>
 <figure class="paper-diagram" id="figure-5" data-mermaid-id="stateware-whitepaper-public-v2-0-05">
   <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 5: A request alone gives no permission">
     <img src="../assets/diagrams/paper/stateware-whitepaper-public-v2-0-05.svg" alt="Effective authority is the shared scope of the template request, the instance grant, operator policy, host capability and the run&#x27;s lease. Each restricts the request; if no shared permission remains, the operation is unavailable." width="279" height="562" loading="eager">
@@ -624,6 +627,7 @@ matters as soon as one person hosts another’s instance.</p>
 can grant access to one study folder; that does not grant access to the
 rest of the machine. The host must enforce that boundary when the action
 runs.</p>
+<aside class="edition-note" aria-label="Exercise answer"><p><strong>Exercise answer.</strong> At 11:59 the agent can only read the study folder. After noon the expired lease permits neither reading nor writing.</p></aside>
 <p>The execution environment supplies enforcement: restricted
 identities, filesystem access, network policy, and mediated interfaces
 where applicable. A browser must not receive the host control socket. An
@@ -999,6 +1003,7 @@ as a human contributor may. The candidate does not touch the running
 platform. It ships, if at all, as a separate signed release that has
 passed the same clean-machine journey any release must pass, and the
 owner’s acceptance remains the last step.</p>
+<aside class="edition-note" aria-label="Study question added in December 2026"><p><strong>Study question · December 2026.</strong> The <a href="stateport-empirical-benchmark-v1.0.html#what-if-the-same-quiz-attempt-arrives-twice">quiz benchmark</a> tested a rule missing from the prompt. Who may repair the mismatch? The task author can publish a revised prompt and test suite for a new comparison. Keep the old scores and rules together so every candidate in the original comparison faces the same test.</p></aside>
 <h3 id="measuring-before-trusting">7.4 Measuring before trusting</h3>
 <p>An evaluator compresses a judgment, and anything compressed can be
 gamed. Four practices keep the loop honest.</p>
@@ -1187,7 +1192,7 @@ Version 2.0 was published on 22 October 2026 as the public edition.</p>
   <p>This note sits outside the preserved 22 October 2026 paper body and its unchanged Markdown source.</p>
   <ul>
     <li><strong>Conceptual claims versus measured software.</strong> Sections 1 through 10 describe a conceptual architectural model. They contain no measured benchmarks, no invented external literature references, and no private research material.</li>
-    <li><strong>Unified StatePort prerelease (<code>v0.1.0-alpha.40</code>).</strong> StatePort is one product on unsigned prerelease <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40" target="_blank" rel="noopener"><code>v0.1.0-alpha.40</code><span class="sr-only"> (opens in a new tab)</span></a> (verify published <code>SHA256SUMS</code> for file integrity; not signed) with its cockpit interface, 10 offline starters, live Composer model/reasoning/Auto switching, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff, full manifest, claim-evidence, and recovery-journal tools built in. On Windows 11, WSL2 with Ubuntu 24.04 (x86-64) is the verified execution substrate today; plain-file templates work without WSL.</li>
+    <li><strong>StatePort on 21 December 2026.</strong> The unsigned prerelease <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40" target="_blank" rel="noopener"><code>v0.1.0-alpha.40</code><span class="sr-only"> (opens in a new tab)</span></a> (verify file integrity with the published <code>SHA256SUMS</code>) included the cockpit interface, 10 offline starters, live Composer model/reasoning/Auto switching, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff, full manifest, claim-evidence, and recovery-journal tools built in. That note described Windows 11 with Ubuntu 24.04 (x86-64) under Windows Subsystem for Linux 2 (WSL2). Plain-file templates worked without WSL. For current Windows options, see the <a href="../releases/#current-release">signed Alpha.41 prerelease</a>.</li>
     <li><strong>Historical Alpha.26 snapshot.</strong> Signed Windows <code>Alpha.26</code> remains immutable history. Its public snapshot <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source</a> was archived read-only on 13 December 2026.</li>
     <li><strong>Historical Layer 9 Preview 1.1 snapshot.</strong> Preserved release assets under tag <code>layer9-preview-1.1</code> on <code>StatePort-Site</code> are <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip" target="_blank" rel="noopener">StatePort-Layer9-Linux.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip" target="_blank" rel="noopener">StatePort-Layer9-Windows.zip</a>, <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS" target="_blank" rel="noopener">SHA256SUMS</a>, and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle" target="_blank" rel="noopener">StatePort-Layer9-Source.bundle</a>. Starters live in the open <a href="https://github.com/lennertvhoy/StatePort-Catalog" target="_blank" rel="noopener">StatePort-Catalog</a> repository at release <a href="https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a>.</li>
     <li><strong>Unmeasured boundary.</strong> No hardware minimum, physical 16 GB Windows 11 PC test, cold reboot check, independent audit, hands-on user review, or universal production claim applies to this paper.</li>

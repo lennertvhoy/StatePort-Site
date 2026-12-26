@@ -29,7 +29,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -96,7 +96,14 @@
         </aside>
 
         <article class="prose">
+<p><strong>Use sample files.</strong> On native Windows, avoid untrusted tools because Linux sandboxing is unavailable. On Linux and Ubuntu, avoid relying on isolation until you have checked which controls the run actually used. Do not rely on unattended restart after a power loss.</p>
 <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open. Use a computer or virtual machine where a mistake would not matter, use test data, and keep your own backups.</p>
+<h2 id="decisions">What are you deciding?</h2>
+<ul>
+<li><strong>Choose a platform.</strong> <a href="#supported">Native Windows</a> lacks the Linux sandbox. On Linux check the individual run’s <code>enforcementLayers</code>. Support or a request alone cannot establish enforcement. Look for installed controls and a successful test of each required restriction in that run.</li>
+<li><strong>Automate a decision.</strong> A comparison can exit successfully with <code>UNKNOWN</code>. <a href="everyday-work.html#check-diff-compare">Check the verdict</a> and any missing cases.</li>
+<li><strong>Recover after a crash.</strong> Compare <a href="#measured">restart evidence</a> for your release, then <a href="updates.html#back-up-and-recover">restore a separate copy</a> and check a known entry.</li>
+</ul>
 <details class="status-exact">
 <summary>Historical Alpha.26 status statement (22 October 2026 snapshot)</summary>
 <p>The block below preserves the exact historical status statement of the immutable <code>0.1.0-alpha.26</code> snapshot word for word. It mentions KVM (Linux's Kernel-based Virtual Machine) and WSL2 (Windows Subsystem for Linux 2). It does <strong>not</strong> describe the unified <code>0.1.0-alpha.41</code> prerelease.</p>
@@ -158,12 +165,12 @@
 <p>These are the current functional limits:</p>
 <ul>
 <li><strong>Concurrent requests (HTTP 400):</strong> a fix addressing HTTP 400 errors under concurrent requests is included in <code>v0.1.0-alpha.35</code> source and awaits dedicated release-level stress verification.</li>
-<li><strong>No automatic crash rollback:</strong> native installs include manual <code>stateport rollback</code> (<code>--list</code>, <code>--to &lt;sha&gt;</code>, <code>--dry-run</code>, <code>--json</code>), but automatic crash rollback and cross-version schema downgrades are not built.</li>
+<li><strong>No automatic crash rollback:</strong> native Linux installs include manual <code>stateport rollback</code> (<code>--list</code>, <code>--to &lt;sha&gt;</code>, <code>--dry-run</code>, <code>--json</code>), but automatic crash rollback and cross-version schema downgrades are not built.</li>
 <li><strong>The agent actions of the three templates were not measured in historical Alpha.26 testing.</strong> OpenCode&rsquo;s anonymous free route hit its usage limit during VM testing. The Decision Log template is published; its four actions are described in <a href="templates.html">the template guide</a>.</li>
 <li><strong>Chat <code>edit</code> mode stages changes as a proposal, not live writes:</strong> in <code>0.1.0-alpha.41</code> (building on <code>0.1.0-alpha.35</code> and <code>0.1.0-alpha.36</code>), default <code>read</code> mode mounts the validated app folder read-only with secret masking and read-only tools enabled; <code>none</code> keeps chat text-only; <code>edit</code> mode copies regular files into an isolated temporary staging folder, computes complete <code>baseManifestDigest</code> and <code>candidateManifestDigest</code> hashes independent of the 256 KiB diff preview cap, and bridges <code>workspaceDiff</code> to <code>stateport.file-change-proposal/v1</code> with <code>risk_tiers</code> badges (<strong>Review diff</strong> / <strong>Approval required</strong>) without modifying the live app folder before approval.</li>
 <li><strong>Only one undo exists</strong>, for the last evidence update in the study sample. Most changes cannot be undone.</li>
 <li><strong>A backup holds the files of one application.</strong> It does not hold the application's Git history, its conversations, the index of records or the approvals you gave, and a restore recreates files only.</li>
-<li><strong>Nothing travels to another computer for you.</strong> Application files (and state-only transfers up to 1 MiB for matching starters) can move. Permissions, records and provider logins do not travel.</li>
+<li><strong>A transfer is separate from <a href="security-and-privacy.html#what-leaves">optional GitHub synchronization</a>.</strong> Application files (and state-only transfers up to 1 MiB for matching starters) can move. Permissions, records and provider logins do not travel.</li>
 <li><strong>There is no team and no service.</strong> No accounts for other people, no hosted version, no supported way to reach it over a network.</li>
 <li><strong>No remote Linux host client on Windows yet.</strong> The browser and StatePort run on the same computer.</li>
 </ul>
@@ -192,7 +199,7 @@
 <h2 id="security">Security</h2>
 <ul>
 <li>StatePort has not had an independent security review or penetration test.</li>
-<li>The installer uses <code>sudo</code> and changes the Ubuntu distribution it runs in. Use a distribution or virtual machine you can afford to lose.</li>
+<li>The historical Alpha.26 installer uses <code>sudo</code> and changes the Ubuntu distribution it runs in. Use a distribution or virtual machine you can afford to lose.</li>
 <li>StatePort makes no legal or regulatory compliance claims.</li>
 </ul>
 <p>More in <a href="security-and-privacy.html">security and privacy</a>.</p>

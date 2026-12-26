@@ -41,7 +41,7 @@
   <body class="article-page release-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -87,6 +87,7 @@
             <a class="button button--quiet" href="#windows">Windows x64</a>
             <a class="button button--quiet" href="#verify">Verify checksums</a>
           </div>
+          <p>Both platforms require internet access, Git and Python 3.11 or later. Native Windows lacks the Linux sandbox. Linux needs a systemd user session and uv to manage Python. <a href="https://docs.sigstore.dev/cosign/system_config/installation/">Install Cosign</a>, the signature verification tool, before downloading the package.</p>
           <p>Prefer to explore first? Watch the <a href="../demos/">walkthroughs</a> or try the <a href="#templates-only">standalone templates</a> without installing StatePort.</p>
         </div>
       </section>
@@ -124,7 +125,7 @@
 
             <dl class="sp-spec-grid">
               <div class="sp-spec-item">
-                <dt>Browser address</dt>
+                <dt>Native browser address</dt>
                 <dd><code>http://127.0.0.1:21780</code></dd>
               </div>
               <div class="sp-spec-item">
@@ -141,6 +142,7 @@
               </div>
             </dl>
 
+            <p><strong>Choose how to verify.</strong> For the ZIPs, source bundle and container manifests, <a href="#verify">verify the signed list and the exact file</a> yourself before use. The optional script commands check the script fingerprint. The scripts check file hashes but verify the list signature only when Cosign is installed. They fetch the key from the release itself.</p>
             <div class="sp-download-grid">
               <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">
                 <span class="sp-dl-kind">Linux x86-64 (native)</span>
@@ -166,17 +168,58 @@
             <p class="sp-inline-note">Release page: <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener">StatePort v0.1.0-alpha.41 on GitHub Releases<span class="sr-only"> (opens in a new tab)</span></a> · <a href="../demos/">Watch 5 feature walkthrough videos</a> · <a href="#container">Podman / Quadlet digests</a>.</p>
           </section>
 
+          <section id="verify" aria-labelledby="verify-heading">
+            <h2 id="verify-heading">Verify download checksums</h2>
+            <p>Start in an empty folder. Save one package, the checksum list, the public key and the signature bundle there. Verify the list first, then compare the package with its exact entry. Stop before extraction if either check fails.</p>
+            <p>Before you extract or run a download, compare its SHA-256 checksum with the value for the same filename in <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>. A match confirms file integrity. The checksum alone cannot tell you who published the file.</p>
+            <h3>SHA-256 checksums for <code>v0.1.0-alpha.41</code></h3>
+            <ul>
+              <li><strong>StatePort-0.1.0-alpha.41-Linux.zip</strong><br><code>693c08593bb8e9c506cca6d7e9f227cd8a5b1195a6afdb07d60d60248bb67c82</code></li>
+              <li><strong>StatePort-0.1.0-alpha.41-Windows.zip</strong><br><code>18a646b91b0302e246c5004bcccd54772ead65db33f369091a1f02fc57977601</code></li>
+              <li><strong>StatePort-0.1.0-alpha.41-Source.bundle</strong><br><code>b0c15480021f7a8fcd6f4805ac9aa237b8896ed70de5c269f1b2a1ebd343f46e</code></li>
+              <li><strong>compose.release.yaml</strong><br><code>312360e516104c64353f95a0283a081164d1b34c15d3b7f74130e19cc7474c3e</code></li>
+              <li><strong>quadlet-0.1.0-alpha.41.tar.gz</strong><br><code>1882e467acc795756906818bbc564455362b90d7bba33e8ebb11e1f8c48ef481</code></li>
+              <li><strong>image-digests-0.1.0-alpha.41.json</strong><br><code>96451796f3514e357ed06131543a475dd1046fabab7047f10992a8be309dc36a</code></li>
+            </ul>
+            <h3>Verify the signature on the checksum list</h3>
+            <p>StatePort signed <code>SHA256SUMS</code> with the cosign key <code>stateport-alpha-private-2026-08</code>. Save the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub">public key</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json">signature bundle</a> alongside <code>SHA256SUMS</code>. With cosign installed, run this command in that folder.</p>
+            <p>For the key file itself, run <code>sha256sum stateport-alpha-2026-08-cosign.pub</code> on Linux or <code>Get-FileHash .\stateport-alpha-2026-08-cosign.pub -Algorithm SHA256</code> in PowerShell.</p>
+            <p>First compare the key with a previously trusted copy or confirm the full fingerprint with the maintainer through an independently authenticated channel. The value printed here is a cross-check only. This site does not provide an independent identity check. A key from the same download could have been replaced along with the files. The Alpha.41 key file has SHA-256 <code>798d6ea6e2703993758f0fb45618b1f05b40f6ef116e7d286fd5a6867859b8ad</code>. This offline check skips the public log. Stop if you cannot establish trust or if Cosign fails.</p>
+            <div class="sp-cmd-box">
+              <span class="sp-cmd-label">Offline signature check</span>
+              <code>cosign verify-blob --key stateport-alpha-2026-08-cosign.pub --bundle SHA256SUMS.sigstore.json --insecure-ignore-tlog=true SHA256SUMS</code>
+            </div>
+            <p>Only after the signature check succeeds, check the downloaded file using the instructions for your platform.</p>
+            <div class="sp-split-grid">
+              <div class="sp-card sp-card--subtle">
+                <p class="sp-card-eyebrow">Linux / WSL2 Ubuntu</p>
+                <h3>Verify with <code>sha256sum</code></h3>
+                <p>Run from the folder containing both the downloaded archive and <code>SHA256SUMS</code>:</p>
+                <div class="sp-cmd-box">
+                  <span class="sp-cmd-label">Bash</span>
+                  <code>sha256sum --check SHA256SUMS --ignore-missing</code>
+                </div>
+                <p>Require <code>StatePort-0.1.0-alpha.41-Linux.zip: OK</code> for Linux. A missing file is skipped. For other downloads require the exact filename followed by <code>: OK</code>. Stop on any failure.</p>
+              </div>
+              <div class="sp-card sp-card--subtle">
+                <p class="sp-card-eyebrow">Windows PowerShell</p>
+                <h3>Verify with <code>Get-FileHash</code></h3>
+                <p>Print the hash of the downloaded ZIP and compare it character by character with the matching line in <code>SHA256SUMS</code>:</p>
+                <div class="sp-cmd-box">
+                  <span class="sp-cmd-label">PowerShell</span>
+                  <code>Get-FileHash -Algorithm SHA256 .\StatePort-0.1.0-alpha.41-Windows.zip</code>
+                </div>
+                <p>Do not extract or run an archive whose hash does not match.</p>
+              </div>
+            </div>
+          </section>
           <section id="linux" class="sp-card sp-card--primary" aria-labelledby="linux-heading">
             <p class="sp-card-eyebrow">Linux x86-64 (native)</p>
             <h2 id="linux-heading">Install on Linux x86-64</h2>
-            <div class="sp-cmd-box">
-              <span class="sp-cmd-label">One-line install (downloads, verifies SHA-256, and starts on 127.0.0.1:21780)</span>
-              <code>curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install-linux.sh | bash</code>
-            </div>
             <p><strong>Prerequisites:</strong> 64-bit x86-64 Linux, Python 3.11+, a systemd (Linux service manager) user session, Git, and <code>uv</code> (Python package and environment runner). Node.js/npm are only needed for raw source checkouts, not the prebuilt release ZIP. Setup requires internet access; the 10 bundled starters work offline afterwards.</p>
             <ol>
-              <li>Or download <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">StatePort-0.1.0-alpha.41-Linux.zip</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a> into the same folder.</li>
-              <li>Check the archive fingerprint before extracting:
+              <li>Download <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">StatePort-0.1.0-alpha.41-Linux.zip</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a> into the same folder.</li>
+              <li>In the same folder, <a href="#verify">verify the signature on the list</a>, then check the ZIP. Stop unless the exact Linux filename reports <code>OK</code>.
                 <div class="sp-cmd-box">
                   <span class="sp-cmd-label">Linux terminal (folder containing the downloaded files)</span>
                   <code>sha256sum --check SHA256SUMS --ignore-missing</code>
@@ -190,25 +233,45 @@
               </li>
               <li>Open <code>http://127.0.0.1:21780</code> in your browser. Service ports <code>21790</code> and <code>21791</code> listen on loopback (your own computer only).</li>
             </ol>
+            <details><summary>Optional Linux shortcut for a fresh installation</summary>
+            <p>You also need curl, unzip and sha256sum. The script checks the archive checksum. It checks the signature only if Cosign is installed and downloads its own key. It replaces the extraction folder, so check <code>STATEPORT_DIST_DIR</code> before use. Read <a href="install-linux.sh">the script</a> first. The command checks its Alpha.41 fingerprint before running it.</p>
+            <div class="sp-cmd-box">
+              <span class="sp-cmd-label">Verified script in an empty folder (downloads, verifies SHA-256, and starts on 127.0.0.1:21780)</span>
+              <pre><code>curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install-linux.sh -o install-linux.sh &amp;&amp;
+printf '%s\n' '2e4c6552934d4e5f0d6cba7aa800e651cfe3eec7e80f2f61cde8c187f4d6d184  install-linux.sh' | sha256sum --check - &amp;&amp;
+bash ./install-linux.sh</code></pre>
+            </div>
+            </details>
           </section>
 
           <section id="windows" class="sp-card sp-card--primary" aria-labelledby="windows-heading">
             <p class="sp-card-eyebrow">Windows 10/11 x64 · WSL-free native Python host mode</p>
             <h2 id="windows-heading">Install on Windows (native, no WSL2 required)</h2>
-            <div class="sp-cmd-box">
-              <span class="sp-cmd-label">One-line install (PowerShell — downloads, verifies SHA-256, installs, and starts)</span>
-              <code>irm https://lennertvhoy.github.io/StatePort-Site/download/install-windows.ps1 | iex</code>
-            </div>
             <p><strong>How it works &amp; honest isolation limit:</strong> <code>0.1.0-alpha.41</code> adds a pure-stdlib <code>platform_compat.py</code> layer (<code>msvcrt.locking</code>, Win32 <code>OpenProcess</code>/<code>GetExitCodeProcess</code>, <code>taskkill /PID /T /F</code>, and symlink/reparse-point checks) so StatePort runs directly on Windows <code>python.exe</code> (Python 3.11+ and Git for Windows; installs <code>pyyaml==6.0.3</code> into <code>%LOCALAPPDATA%\StatePort\venv</code>). It explicitly runs in <code>isolationMode=degraded_windows_host</code>: Linux kernel sandboxing (<code>bubblewrap</code>, Landlock, seccomp, <code>systemd --user</code>, <code>AF_UNIX</code> multi-UID sockets, and rootless Podman) is unavailable natively on Windows.</p>
-            <p><strong>Optional WSL2 Ubuntu 24.04 path (for full Linux kernel sandboxing):</strong></p>
-            <div class="sp-cmd-box">
-              <span class="sp-cmd-label">One-line WSL2 install (PowerShell, Ubuntu 24.04 with systemd enabled)</span>
-              <code>wsl -d Ubuntu-24.04 -- bash -lc "curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install-linux.sh | bash"</code>
-            </div>
             <ol>
-              <li>If installing manually, download <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">StatePort-0.1.0-alpha.41-Windows.zip</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>, verify the hash in PowerShell (see <a href="#verify">Verify checksums</a>), extract, and double-click <code>Install-StatePort.cmd</code> then <code>Start-StatePort.cmd</code>.</li>
+              <li>If installing manually, download <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">StatePort-0.1.0-alpha.41-Windows.zip</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>, verify the list signature and the full hash in PowerShell (see <a href="#verify">Verify checksums</a>), extract, and double-click <code>Install-StatePort.cmd</code> then <code>Start-StatePort.cmd</code>.</li>
               <li>Visit <code>http://127.0.0.1:21780</code> in your browser. Use <code>Status-StatePort.cmd</code> to inspect or <code>Stop-StatePort.cmd</code> to stop cleanly. Optional WSL2 scripts remain inside the <code>wsl2-optional\</code> subfolder.</li>
             </ol>
+            <details><summary>Optional native Windows shortcut</summary>
+            <p>Read <a href="install-windows.ps1">the script</a> first. If PowerShell blocks it, use the manual ZIP steps above. The shortcut checks the ZIP checksum and verifies the list signature only if Cosign is installed. It downloads its own key. The “unsigned prerelease” message in the script and Windows readme is outdated. The list is signed, but Windows does not authenticate the launcher through Authenticode. Check <code>STATEPORT_DIST_DIR</code> first because the script replaces that folder.</p>
+            <div class="sp-cmd-box">
+              <span class="sp-cmd-label">Verified script in an empty folder (PowerShell — downloads, verifies SHA-256, installs, and starts)</span>
+              <pre><code>&amp; {
+  $ErrorActionPreference = 'Stop'
+  Invoke-WebRequest -UseBasicParsing -Uri 'https://lennertvhoy.github.io/StatePort-Site/download/install-windows.ps1' -OutFile .\install-windows.ps1
+  if ((Get-FileHash .\install-windows.ps1 -Algorithm SHA256).Hash -ne '7ac5660aeab9ffec2c6162c8f23eb6ac0b3729f25428208a6b0812ad814e26f9') {
+    throw 'Unexpected Alpha.41 script. Stop here.'
+  }
+  powershell.exe -NoProfile -File .\install-windows.ps1
+}</code></pre>
+            </div>
+            </details>
+            <p>For Ubuntu 24.04 under Windows Subsystem for Linux 2 (WSL2), follow the <a href="#linux">Linux steps</a> inside Ubuntu with systemd enabled. The Linux shortcut has the same requirements and conditional signature check inside Ubuntu.</p>
+            <p><strong>Optional WSL2 Ubuntu 24.04 path (for Linux tools):</strong></p>
+            <div class="sp-cmd-box">
+              <span class="sp-cmd-label">Open your installed Ubuntu distribution from PowerShell, then follow the Linux steps there</span>
+              <code>wsl -d Ubuntu-24.04</code>
+            </div>
             <div class="sp-callout">
               <p><strong>Testing status:</strong> Automated cross-platform import testing (<code>scripts/test_platform_compat.py</code>) blocks <code>fcntl</code>, <code>pwd</code>, <code>grp</code>, <code>termios</code>, <code>pty</code>, and <code>tty</code> under simulated <code>win32</code> and passes across all packages and native entrypoints. No physical 16 GB Windows 11 PC test or cold reboot test has been run on <code>0.1.0-alpha.41</code> yet.</p>
             </div>
@@ -227,8 +290,8 @@
           <section id="source" aria-labelledby="source-heading">
             <h2 id="source-heading">Source bundle</h2>
             <div class="sp-cmd-box">
-              <span class="sp-cmd-label">One-line download and clone</span>
-              <code>curl -fsSL https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Source.bundle -o StatePort.bundle &amp;&amp; git clone StatePort.bundle StatePort &amp;&amp; cd StatePort</code>
+              <span class="sp-cmd-label">After verifying the source bundle against the signed list</span>
+              <code>git clone --branch public-main StatePort-0.1.0-alpha.41-Source.bundle StatePort &amp;&amp; cd StatePort</code>
             </div>
             <p>The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Source.bundle">StatePort-0.1.0-alpha.41-Source.bundle</a> (8,895,303 bytes, SHA-256 <code>b0c15480021f7a8fcd6f4805ac9aa237b8896ed70de5c269f1b2a1ebd343f46e</code>) is available in the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener">v0.1.0-alpha.41 GitHub Release<span class="sr-only"> (opens in a new tab)</span></a>. It contains the audited public snapshot (<code>10b136e1</code>, source <code>312a7db5</code>).</p>
             <p>The earlier <code>0.1.0-alpha.26</code> source snapshot remains archived read-only at <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> (archived 13 December 2026, still inspectable and clonable).</p>
@@ -236,60 +299,29 @@
 
           <section id="container" aria-labelledby="container-heading">
             <h2 id="container-heading">Container / Quadlet route (Linux, pinned GHCR digests)</h2>
+            <p>Choose one route below. Review the <a href="install-compose.sh">Compose</a> or <a href="install-quadlet.sh">Quadlet</a> script first. Each command checks the script fingerprint before it runs. The script downloads the deployment files again.</p>
             <p>All seven <code>linux/amd64</code> OCI container images for <code>0.1.0-alpha.41</code> are built from snapshot <code>10b136e1</code> and published anonymously pullable on GitHub Container Registry (<code>ghcr.io/lennertvhoy</code>).</p>
+            <p>Use Linux x86-64 with Bash, curl and sha256sum. Compose needs Docker Compose or Podman with a Compose provider. Quadlet needs rootless Podman with Quadlet support, tar and a systemd user session. Each shortcut checks downloaded files against the list and checks its signature only when Cosign is installed. <a href="#verify">Verify the manifest or archive separately</a> before using it.</p>
             <div class="sp-cmd-box">
-              <span class="sp-cmd-label">One-line Podman / Docker Compose install</span>
-              <code>curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install-compose.sh | bash</code>
+              <span class="sp-cmd-label">Podman or Docker Compose in an empty folder</span>
+              <pre><code>curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install-compose.sh -o install-compose.sh &amp;&amp;
+printf '%s\n' '3f5db28268652bf9a94e8f97e37aab6f01f0e0a2f41b5b958d65572c1bc9ce4a  install-compose.sh' | sha256sum --check - &amp;&amp;
+bash ./install-compose.sh</code></pre>
             </div>
             <div class="sp-cmd-box">
-              <span class="sp-cmd-label">One-line rootless Podman Quadlet install (systemd --user)</span>
-              <code>curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install-quadlet.sh | bash</code>
+              <span class="sp-cmd-label">Rootless Podman Quadlet in an empty folder (systemd --user)</span>
+              <pre><code>curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install-quadlet.sh -o install-quadlet.sh &amp;&amp;
+printf '%s\n' '22653eab07de0cf49b12d0a6e0cfe39a94361d07163523baf9ff020d319a4a79  install-quadlet.sh' | sha256sum --check - &amp;&amp;
+bash ./install-quadlet.sh</code></pre>
             </div>
+            <p>Both scripts print <code>http://127.0.0.1:8080</code> by default. Compose respects <code>STATEPORT_WEB_PORT</code>. Test the web service at the selected port. For Quadlet also check the user service.</p>
+            <pre><code>curl -fsS http://127.0.0.1:8080/health</code></pre>
+            <pre><code>systemctl --user status stateport-web.service</code></pre>
+            <p>A failed request or an inactive service means setup needs investigation. A healthy response only confirms the web service answered.</p>
             <p>Pinned <code>linux/amd64</code> image tags (see <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/image-digests-0.1.0-alpha.41.json">image-digests-0.1.0-alpha.41.json</a> and <a href="technical-release-files.html">technical release files</a> for full immutable digests): <code>stateport-api</code> (<code>eaf2fc7f…</code>), <code>stateport-worker</code> (<code>362d4f40…</code>), <code>stateport-runner</code> (<code>146afe3c…</code>), <code>stateport-web</code> (<code>adf4ff08…</code>), <code>stateport-dev-workspace</code> (<code>61a8ace9…</code>), <code>stateport-playwright</code> (<code>2e0ab577…</code>), <code>stateport-execution-host</code> (<code>293071df…</code>).</p>
             <p>Direct manifests: <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/compose.release.yaml">compose.release.yaml</a> · <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/quadlet-0.1.0-alpha.41.tar.gz">quadlet-0.1.0-alpha.41.tar.gz</a> · <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/image-digests-0.1.0-alpha.41.json">image-digests-0.1.0-alpha.41.json</a>.</p>
           </section>
 
-          <section id="verify" aria-labelledby="verify-heading">
-            <h2 id="verify-heading">Verify download checksums</h2>
-            <p>Before you extract or run a download, compare its SHA-256 checksum with the value for the same filename in <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>. A match confirms file integrity. The checksum alone cannot tell you who published the file.</p>
-            <h3>SHA-256 checksums for <code>v0.1.0-alpha.41</code></h3>
-            <ul>
-              <li><strong>StatePort-0.1.0-alpha.41-Linux.zip</strong><br><code>693c08593bb8e9c506cca6d7e9f227cd8a5b1195a6afdb07d60d60248bb67c82</code></li>
-              <li><strong>StatePort-0.1.0-alpha.41-Windows.zip</strong><br><code>18a646b91b0302e246c5004bcccd54772ead65db33f369091a1f02fc57977601</code></li>
-              <li><strong>StatePort-0.1.0-alpha.41-Source.bundle</strong><br><code>b0c15480021f7a8fcd6f4805ac9aa237b8896ed70de5c269f1b2a1ebd343f46e</code></li>
-              <li><strong>compose.release.yaml</strong><br><code>312360e516104c64353f95a0283a081164d1b34c15d3b7f74130e19cc7474c3e</code></li>
-              <li><strong>quadlet-0.1.0-alpha.41.tar.gz</strong><br><code>1882e467acc795756906818bbc564455362b90d7bba33e8ebb11e1f8c48ef481</code></li>
-            </ul>
-            <h3>Verify the signature on the checksum list</h3>
-            <p>StatePort signed <code>SHA256SUMS</code> with the cosign key <code>stateport-alpha-private-2026-08</code>. Save the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub">public key</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json">signature bundle</a> alongside <code>SHA256SUMS</code>. With cosign installed, run this command in that folder.</p>
-            <div class="sp-cmd-box">
-              <span class="sp-cmd-label">Offline signature check</span>
-              <code>cosign verify-blob --key stateport-alpha-2026-08-cosign.pub --bundle SHA256SUMS.sigstore.json --insecure-ignore-tlog=true SHA256SUMS</code>
-            </div>
-            <p>Then check the downloaded file using the instructions for your platform.</p>
-            <div class="sp-split-grid">
-              <div class="sp-card sp-card--subtle">
-                <p class="sp-card-eyebrow">Linux / WSL2 Ubuntu</p>
-                <h3>Verify with <code>sha256sum</code></h3>
-                <p>Run from the folder containing both the downloaded archive and <code>SHA256SUMS</code>:</p>
-                <div class="sp-cmd-box">
-                  <span class="sp-cmd-label">Bash</span>
-                  <code>sha256sum --check SHA256SUMS --ignore-missing</code>
-                </div>
-                <p>Expected output ends with <code>: OK</code> for every archive present in the folder.</p>
-              </div>
-              <div class="sp-card sp-card--subtle">
-                <p class="sp-card-eyebrow">Windows PowerShell</p>
-                <h3>Verify with <code>Get-FileHash</code></h3>
-                <p>Print the hash of the downloaded ZIP and compare it character by character with the matching line in <code>SHA256SUMS</code>:</p>
-                <div class="sp-cmd-box">
-                  <span class="sp-cmd-label">PowerShell</span>
-                  <code>Get-FileHash -Algorithm SHA256 .\StatePort-0.1.0-alpha.41-Windows.zip</code>
-                </div>
-                <p>Replace the filename if the published archive uses a versioned name. Do not extract or run an archive whose hash does not match.</p>
-              </div>
-            </div>
-          </section>
 
           <section id="report" aria-labelledby="report-heading">
             <h2 id="report-heading">Report a problem or security issue</h2>
@@ -330,10 +362,10 @@
             <p>The historical Alpha.26 installer remains at <code>download/install.sh</code> (its SHA-256 fingerprint is <code>a1cd19571745631b3537c9458f1338c8231984870556fc34e3c5973bf16ecc5a</code>) and installs <strong>only <code>0.1.0-alpha.26</code></strong>, never <code>0.1.0-alpha.41</code>.</p>
             <details class="status-exact">
               <summary>Archived Alpha.26 install &amp; removal notes (historical reference)</summary>
-              <p><strong>Dry run (WSL2 Ubuntu 24.04, no sudo):</strong> <code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh) --transport-probe</code></p>
-              <p><strong>Install (WSL2 Ubuntu 24.04, normal sudo user, ~8 min, ~3.8 GB WSL disk):</strong> <code>bash &lt;(curl -fsSL https://lennertvhoy.github.io/StatePort-Site/download/install.sh)</code></p>
+              <p>In Ubuntu, <a href="../docs/getting-started.html#dry-run">download and verify the versioned Alpha.26 script before the probe</a>. Continue to the installation step there only if the probe passes and you accept the sign-in copying described below.</p>
+              <p>Allow about eight minutes and 3.8 GB of Ubuntu disk space based on the historical test.</p>
               <p>Alpha.26 registers a Windows scheduled task named <code>StatePortKeepAlive</code>, copies any existing <code>~/.local/share/opencode/auth.json</code> into StatePort&rsquo;s private folders without an opt-out, and leaves that copied sign-in behind on <code>stateport purge</code> (see <a href="../docs/security-and-privacy.html#opencode-sign-in">Security and privacy</a>).</p>
-              <p>Uninstall: <code>~/.local/state/stateport-install/bin/stateport uninstall</code> (keeps data) or <code>stateport purge</code> (deletes data). Delete the keep-alive task in PowerShell with <code>schtasks /Delete /TN StatePortKeepAlive /F</code>.</p>
+              <p>Uninstall: <code>~/.local/state/stateport-install/bin/stateport uninstall</code> (keeps data) or <code>~/.local/state/stateport-install/bin/stateport purge</code> (deletes data). Delete the keep-alive task in PowerShell with <code>schtasks /Delete /TN StatePortKeepAlive /F</code>.</p>
             </details>
             <p>Earlier alphas (Alpha.2, Alpha.3, Alpha.5 through Alpha.25) remain preserved in <a href="technical-release-files.html#older-releases">technical release files</a>. Do not install Alpha.2 or Alpha.3; see the <a href="erratum-alpha3.html">Alpha.3 erratum</a>.</p>
           </section>

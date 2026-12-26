@@ -29,7 +29,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -97,7 +97,7 @@
 
         <article class="prose">
 <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
-<p class="notice notice--quiet"><strong>Ten built-in starters, plus plain-file templates without WSL.</strong> Visit the <a href="../catalog/">Starter catalog</a> for all 10 offline, stdlib-only starters from <code>StatePort-Catalog</code> (<code>4bd149e</code>), built for StatePort&rsquo;s main interface. For standalone plain-file workflows on any OS with Git and no WSL (Windows Subsystem for Linux), clone <code>ProjectState_Template</code> or <code>StudyState_Template</code> directly.</p>
+<p class="notice notice--quiet"><strong>Ten built-in starters, plus plain-file templates without WSL.</strong> Visit the <a href="../catalog/">Starter catalog</a> for all 10 offline, stdlib-only starters from <code>StatePort-Catalog</code> (base <code>4bd149e</code> with the 18-action Audience lab at <code>5c1e0384</code>), built for StatePort&rsquo;s main interface. For standalone plain-file workflows on any OS with Git and no WSL (Windows Subsystem for Linux), clone <code>ProjectState_Template</code> or <code>StudyState_Template</code> directly.</p>
 <details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-a-template-is">What a template is</a></li><li data-level="2"><a href="#the-templates">The three templates</a></li><li data-level="2"><a href="#the-contract">The template contract</a></li><li data-level="2"><a href="#starter-prompts">Starter prompts for the three templates</a></li><li data-level="2"><a href="#import-heading">How import works</a></li><li data-level="2"><a href="#safety-heading">What StatePort copies and runs</a></li><li data-level="2"><a href="#troubleshooting-heading">If a repository does not appear</a></li></ol></details>
 
 <h2 id="what-a-template-is">What a template is</h2>
@@ -109,7 +109,7 @@
 <p><strong>ProjectState</strong> is a template for tracking a project. It keeps the goal, the one piece of work in progress, the working rules and the evidence in ordinary files, so that a person or an AI agent can pick the project up without replaying old conversations. Its public repository is <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">lennertvhoy/ProjectState_Template</a>. <a href="project-state.html">The ProjectState guide</a> has the details.</p>
 <p><strong>StudyState</strong> is a template for a study plan. It keeps your targets, activities, sources, sessions, reviews and evidence in readable files, so progress is kept outside a chat window. Its public repository is <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">lennertvhoy/StudyState_Template</a>. <a href="study-state.html">The StudyState guide</a> has the details.</p>
 <p>In <code>AGENTS.md</code>, the file that guides a coding agent, ProjectState 6.5.1 keeps its shared instructions to 19 lines. StudyState 0.15.3 includes those lines and adds 25 for study work. Those counts cover the sections maintained by the templates, excluding their boundary markers and any rules you add. See <a href="../papers/stateport-empirical-benchmark-v1.0.html#template-ab">what happened when I tested shorter instructions</a>.</p>
-<p><strong>Decision Log</strong> is an independent template that depends on neither of the other two. Every question that has to be settled gets an entry with a date by which it should be decided. When it is settled, the entry gets a short reason and a written record. Its public repository is <a href="https://github.com/lennertvhoy/StatePort-Source/tree/templates/decision-log" target="_blank" rel="noopener">lennertvhoy/StatePort-Source</a> (archived read-only on 13 December 2026; the branch remains inspectable and clonable), on the branch <code>templates/decision-log</code>. To import it, put <code>https://github.com/lennertvhoy/StatePort-Source</code> in <strong>Public HTTPS repository</strong> and <code>templates/decision-log</code> in <strong>Branch, tag or commit (optional)</strong>. It has four actions: Check the decision log, List what is due, Draft the oldest open decision, and Add an open question.</p>
+<p><strong>Decision Log</strong> is a separate template. The similarly named offline Decision log starter in Catalog has its own files and actions. Every question that has to be settled gets an entry with a date by which it should be decided. When it is settled, the entry gets a short reason and a written record. Its public repository is <a href="https://github.com/lennertvhoy/StatePort-Source/tree/templates/decision-log" target="_blank" rel="noopener">lennertvhoy/StatePort-Source</a> (archived read-only on 13 December 2026; the branch remains inspectable and clonable), on the branch <code>templates/decision-log</code>. To import it, put <code>https://github.com/lennertvhoy/StatePort-Source</code> in <strong>Public HTTPS repository</strong> and <code>templates/decision-log</code> in <strong>Branch, tag or commit (optional)</strong>. It has four actions: Check the decision log, List what is due, Draft the oldest open decision, and Add an open question.</p>
 <p>There is also a bundled study sample that ships with StatePort, so you can try the loop before you import anything.</p>
 
 <h2 id="the-contract">The template contract</h2>
@@ -121,7 +121,7 @@
 <li><strong>Its actions:</strong> named pieces of work, each either a <strong>check</strong> action (read-only) or an <strong>agent</strong> action (a model works on a copy).</li>
 <li><strong>Your grants:</strong> what may run, with which model, how much and until when.</li>
 </ul>
-<p>StatePort offers exactly the actions a template declares, and nothing more. A template cannot give itself access to something StatePort has not built.</p>
+<p>Check the actions declared by your installed template. StatePort can also show its own controls, such as template inspection. A template cannot give itself access to something StatePort has not built.</p>
 
 <h2 id="starter-prompts">Starter prompts for the three templates</h2>
 <p>These prompts work inside StatePort&rsquo;s template actions and also standalone in any coding CLI (command-line interface) after you clone the template repository directly. Replace each bracketed placeholder with your own details before you paste.</p>
@@ -176,11 +176,17 @@ For each repository, read only its canonical state files (PROJECT.md, STATE.yaml
 3. Any pending approval, open decision, or stale blocker waiting on me.
 4. Recommended single smallest next step (under [time budget, for example 45 minutes]).
 
-Rank the top 3 items to tackle this week and explain in one sentence why the #1 item comes first. Wait for my choice before running any changes.</code></pre>
+Rank up to 3 items to tackle this week and explain in one sentence why the #1 item comes first. Wait for my choice before running any changes.</code></pre>
+<p>Try two invented records. One has an overdue export review with a ready test file. The other has a failed release check and no available host. Ask for one achievable task today and compare both files with their originals afterwards. The recommendation should leave both unchanged.</p>
 
 <h2 id="import-heading">How import works</h2>
+<p>For native Alpha.41 use the <code>imports</code> folder inside your installation. With Git installed, clone into a new directory using the command for your platform. If the checkout is missing, use the <a href="#troubleshooting-heading">repository checklist</a>.</p>
+<p>Linux or Ubuntu using the native Linux guide</p>
+<pre><code>git clone https://github.com/lennertvhoy/ProjectState_Template.git "$HOME/stateport/imports/my-project"</code></pre>
+<p>Native Windows PowerShell with the default installation folder</p>
+<pre><code>git clone https://github.com/lennertvhoy/ProjectState_Template.git "$env:LOCALAPPDATA\StatePort\imports\my-project"</code></pre>
 <ol>
-<li>Give StatePort the repository, in one of two ways. Put a real Git checkout, with its <code>.git</code> folder, in the import folder the installer creates (<code>/var/lib/stateport/imports</code>) from Ubuntu, for example:
+<li>Give StatePort the repository, in one of two ways. Use a real Git checkout in your native import folder above, or supply a public repository address. For historical Alpha.26 only, put a real Git checkout, with its <code>.git</code> folder, in the import folder the installer creates (<code>/var/lib/stateport/imports</code>) from Ubuntu, for example:
 <pre><code>git clone https://github.com/lennertvhoy/ProjectState_Template.git /var/lib/stateport/imports/my-project</code></pre>
 (or copy an existing local repository with <code>cp -a ~/path/to/my-repo /var/lib/stateport/imports/my-repo</code>; if StatePort cannot read it, see <a href="troubleshooting.html#template-import-ownership">ownership troubleshooting</a>). A ZIP file has no Git history, so it cannot be used here. Or give a public HTTPS repository address directly in <strong>Public HTTPS repository</strong>.</li>
 <li>For a public repository, the second field, <strong>Branch, tag or commit (optional)</strong>, can stay empty. Empty means the repository&rsquo;s default branch. You can also type a branch or tag name, or a full 40-character commit.</li>
@@ -192,14 +198,15 @@ Rank the top 3 items to tackle this week and explain in one sentence why the #1 
 <li>Open the new application, or its record of the import.</li>
 </ol>
 <p>StatePort resolves the name you typed once, to the exact commit it points to. The review screen shows that commit, and your approval and the import record are bound to it, so a later push to the same branch does not change an application you already imported. If the source changes between the inspection and your approval, StatePort refuses the approval instead of quietly importing a different version.</p>
-<p><strong>Ownership.</strong> A checkout placed in the import folder by your normal Ubuntu user is listed, inspected and installed without any ownership change. If a checkout does not appear on your install, <a href="troubleshooting.html#template-import-ownership">troubleshooting</a> has the entry.</p>
+<p><strong>Historical Alpha.26 ownership.</strong> A checkout placed in the import folder by your normal Ubuntu user is listed, inspected and installed without any ownership change. If a checkout does not appear on your install, <a href="troubleshooting.html#template-import-ownership">troubleshooting</a> has the entry.</p>
 
 <h2 id="safety-heading">What StatePort copies and runs</h2>
 <ul>
-<li>The source repository is only read. It stays untouched.</li>
+<li>Inspection leaves the source repository untouched. <a href="security-and-privacy.html#what-leaves">Optional automatic write-back</a> is a separate setting.</li>
 <li>The managed copy is made from the exact snapshot you reviewed, with its own identity and a record of where it came from.</li>
 <li>Repository code is not run while StatePort finds or inspects a repository.</li>
-<li>A template may ship the code for its own check actions. That code runs only inside the sandbox: no network, a read-only copy of your files, a clean environment, a time limit and its own process.</li>
+<li>A template may ship the code for its own check actions. For a Linux run with these sandbox controls enabled, the intended restrictions are no network, a read-only copy of your files, a clean environment, a time limit and its own process.</li>
+<li>Native Windows lacks these Linux controls. Review any code before running it.</li>
 <li>The instructions of an agent action shape what the model is asked to do. They cannot widen what the model is allowed to do.</li>
 </ul>
 

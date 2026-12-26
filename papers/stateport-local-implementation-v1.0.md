@@ -1,6 +1,6 @@
 ---
 title: "From Stateware Design to Local Execution"
-subtitle: "Mapping Stateware onto unified StatePort (unsigned prerelease 0.1.0-alpha.40) and standalone templates, while preserving historical Alpha.26 and Layer 9 Preview 1/1.1 evidence."
+subtitle: "Historical guide to unsigned Alpha.40 and standalone templates, with earlier observations from Alpha.26 and Layer 9 Preview 1/1.1."
 kicker: "STATEPORT IMPLEMENTATION NOTE"
 version: "1.0"
 date: "2026-12-20"
@@ -10,6 +10,8 @@ status: "Companion practical paper (Version 1.0), published 20 December 2026; up
 lang: en
 ---
 
+**Historical Alpha.40 guide.** For installation, use the [current platform guide](../docs/getting-started.html).
+
 Read or download this paper as [HTML](stateport-local-implementation-v1.0.html), [Markdown](stateport-local-implementation-v1.0.md), or [PDF](stateport-local-implementation-v1.0.pdf). For the 90-day scope cuts, Windows/WASI/MCP evaluation, and signing plan, see [StatePort Architecture Direction and 90-Day Roadmap (v1.0)](stateport-direction-and-roadmap-v1.0.html).
 
 # 1. Purpose and scope
@@ -18,7 +20,7 @@ Stateware is an architectural design described in [Version 2.0 of the Stateware 
 
 This short companion paper answers that question plainly. **StatePort is one product** on a single unified prerelease line, **[`v0.1.0-alpha.40`](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40)** (unsigned, verify published `SHA256SUMS`; source `eb574ab2a590215d35173f658b681e1789c0ce76`, audited public snapshot `9e475b688ae02c6427d9a82a3193f7510b12871d`), with the cockpit interface (historically tested under the name *Layer 9*) built in as its main interface and **10 offline stdlib-only starters** bundled. Standalone plain-file templates (`ProjectState_Template` and `StudyState_Template`) remain available separately for anyone who wants readable files without installing a StatePort runtime or WSL (Windows Subsystem for Linux).
 
-On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) is the verified execution substrate today. Native Linux x86-64 is also targeted. A remote Linux host client for Windows is an unbuilt future option.
+On Windows 11 (x86-64), WSL2 (Windows Subsystem for Linux 2) with Ubuntu 24.04 and systemd (the Linux service manager) was the Windows setup described for Alpha.40. Native Linux x86-64 is also targeted. A remote Linux host client for Windows is an unbuilt future option.
 
 This paper distinguishes the unified published prerelease, its immutable historical test snapshots (`Alpha.26`, `Layer 9 Preview 1`, and `Layer 9 Preview 1.1`), and the broader design goals. The measurements in Section 7 are **historical observations** from December 2026 virtual-machine and Linux tests of those earlier snapshots.
 
@@ -118,7 +120,9 @@ Each part of the loop serves a specific job.
 
 The table below separates long-term design concepts from what runs in `v0.1.0-alpha.40` and what was historically exercised in `Alpha.26` and `Layer 9 Preview 1.1`. Keep in mind that design claims in [Stateware Version 2.0](stateware-whitepaper-public-v2.0.html) describe target architecture rather than current guarantees.
 
-| Stateware v2.0 concept | Unified prerelease (`0.1.0-alpha.40`) | Historical Alpha.26 snapshot (immutable) | Beyond current releases or unmeasured |
+**Trace one claim.** Find “Recovery and portability” in the table. Which cell describes a feature and which records a test? In Section 7, Preview 1 reopened saved work after someone ran Start-StatePort.cmd in a virtual machine. What would you have to observe on a physical laptop to claim it reopens automatically?
+
+| Stateware v2.0 concept | Unified prerelease (`0.1.0-alpha.40`) | Historical Alpha.26 snapshot (immutable) | Beyond Alpha.40 or unmeasured |
 | --- | --- | --- | --- |
 | Durable instance state | 10 bundled offline stdlib-only starters, study sample, backed-up removal (`metadata.json` + `snapshot.tar.gz`), `backup_crypt` + `keyring_store` status wiring, and versioned goals | Bundled study sample and imported Git template copies | Cross-machine automatic sync, multi-writer conflict merging, and per-conversation turn snapshots |
 | Deterministic checks and reviewed writes | Read checks, reviewed writes, workspace mounting (`none` / `read` default / staged `edit` producing `stateport.file-change-proposal/v1` with `risk_tiers` badges, complete manifests independent of the 256 KiB preview cap), `StaleBaseError` + optional `--journal` + read-only `file_change_writer.py reconcile`, Layer 8.5 `check-diff` API/CLI and `ProposalReview.tsx` cards, hardlink rejection (`st_nlink > 1`), `lstat` diff checks, orphan staging sweep, and exact work review and recheck | Template check actions and diff-based approvals | Automatic gating over external test suites, automatic conflict resolution, and byte-range `OPEN_READ` span verification via instrumented tool/MCP wrappers (Landlock logs denials only) |
@@ -143,7 +147,7 @@ Open **Work review** and choose **Compare checks**. Use **Run comparison** to co
 
 Published release files and source snapshots follow clear repository boundaries.
 
-- **Current unsigned prerelease (`v0.1.0-alpha.40`).** Source `eb574ab2a590215d35173f658b681e1789c0ce76`, audited public snapshot `9e475b688ae02c6427d9a82a3193f7510b12871d`. Release tag: [GitHub Releases](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40) (unsigned; verify published `SHA256SUMS` for file integrity). Archive filenames follow the release layout (`StatePort-0.1.0-alpha.40-Linux.zip`, `StatePort-0.1.0-alpha.40-Windows.zip`, `StatePort-0.1.0-alpha.40-Source.bundle`, `SHA256SUMS`); exact byte sizes and SHA-256 digests are listed on GitHub Releases, the [StatePort download page](../download/), and the [release status page](../releases/).
+- **Historical unsigned prerelease (`v0.1.0-alpha.40`).** Source `eb574ab2a590215d35173f658b681e1789c0ce76`, audited public snapshot `9e475b688ae02c6427d9a82a3193f7510b12871d`. Release tag: [GitHub Releases](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.40) (unsigned; verify published `SHA256SUMS` for file integrity). Archive filenames follow the release layout (`StatePort-0.1.0-alpha.40-Linux.zip`, `StatePort-0.1.0-alpha.40-Windows.zip`, `StatePort-0.1.0-alpha.40-Source.bundle`, `SHA256SUMS`); exact byte sizes and SHA-256 digests are listed on GitHub Releases, the [StatePort download page](../download/), and the [release status page](../releases/).
 - **Historical Alpha.26 snapshot.** Preserved immutably; the [StatePort-Source](https://github.com/lennertvhoy/StatePort-Source) repository was archived read-only at Alpha.26 on 13 December 2026.
 - **Historical Layer 9 Preview 1.1 release bundle.** Preserved release assets under tag `layer9-preview-1.1` on `StatePort-Site` are [StatePort-Layer9-Linux.zip](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Linux.zip), [StatePort-Layer9-Windows.zip](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Windows.zip), [SHA256SUMS](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/SHA256SUMS), and [StatePort-Layer9-Source.bundle](https://github.com/lennertvhoy/StatePort-Site/releases/download/layer9-preview-1.1/StatePort-Layer9-Source.bundle). Because that historical snapshot is unsigned, verify `SHA256SUMS` before unpacking either zip archive.
 - **Open starter catalog (`StatePort-Catalog` `main` @ `4bd149e`).** All **10 offline, stdlib-only starters** (`audience-lab`, `decision-log`, `expense-ledger`, `handoff-book`, `incident-postmortem`, `lesson-prep`, `meeting-notes`, `reading-queue`, `recall-practice`, `renewal-calendar`) are bundled inside `0.1.0-alpha.40` and maintained in the public [StatePort-Catalog](https://github.com/lennertvhoy/StatePort-Catalog) repository (historical release [v1.0.0](https://github.com/lennertvhoy/StatePort-Catalog/releases/tag/v1.0.0) stays available for the original four starters).

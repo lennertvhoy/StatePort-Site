@@ -1,6 +1,6 @@
 ---
 title: "StatePort Architecture Direction and 90-Day Roadmap"
-subtitle: "What we are keeping, what we are cutting, and how StatePort stays light, honest, and maintainable on ordinary laptops."
+subtitle: "A historical plan for Alpha.40. Which tests would justify delaying new features on ordinary laptops?"
 kicker: "STATEPORT DIRECTION AND ROADMAP"
 version: "1.0"
 date: "2026-12-21"
@@ -41,7 +41,7 @@ To protect solo-maintainer sustainability, we are explicitly freezing or retirin
 | Built-in native runtime (`web`, `api`, `worker`) and cockpit interface | **Keep (sole default)** | Measured at 117.0 MiB idle memory (down from 120.8 to 123.0 MiB in `0.1.0-alpha.28`) and 6 tasks on Linux x86-64. |
 | Standalone `ProjectState_Template` and `StudyState_Template` | **Keep (zero-WSL option)** | Serve readers who want plain files with Git alone on Windows, macOS, or Linux. |
 | `StatePort-Catalog` (`main` @ `4bd149e`, 10 offline stdlib-only starters) | **Keep (data-only)** | All 10 starters (`audience-lab`, `decision-log`, `expense-ledger`, `handoff-book`, `incident-postmortem`, `lesson-prep`, `meeting-notes`, `reading-queue`, `recall-practice`, `renewal-calendar`) are bundled inside `0.1.0-alpha.40`; validation never executes starter code. |
-| Full-stack 7-image rootless Podman/Quadlet edition | **Retire for new releases** | Uses roughly 10x more idle memory in WSL2 (`1.26` to `3.08 GiB` working set, `1.9 GB` image pull) and splits testing, docs, and signing. Rootless Podman stays strictly as an optional per-job worker backend that exits when finished. Historical `Alpha.26` stays archived. |
+| Full-stack 7-image rootless Podman/Quadlet edition | **Retire for new releases** | The WSL2 measurements (`1.26` to `3.08 GiB` working set, `1.9 GB` image pull) cover the whole setup. Separate editions split testing, docs and signing. Rootless Podman stays strictly as an optional per-job worker backend that exits when finished. Historical `Alpha.26` stays archived. |
 | Multi-instance personal control plane ("organism" proposal) | **Freeze / externalize** | External schedulers and messaging assistants already evolve outside StatePort. StatePort should be a clean local component called over a small interface, not an operating system. |
 | Disabled preview gateway, unwired mock secret store, unused intermediate representation modules | **Retire or archive** | Dead or mock code increases audit surface and misleads readers. Real credential storage will use native operating system keyrings directly when built. |
 | Benchmark suites and separate messaging adapter | **Decouple from core install** | Optional development or evaluation tools should not bloat end-user installs. |
@@ -64,11 +64,11 @@ External research from 2025 and 2026 points in the same direction:
 
 **Design decision:** StatePort will treat extra AI-generated advice prose as **off by default**. Screens will lead with concrete diffs, deterministic check results, failing assertions, receipt records, and explicit constraints. Optional narrative advice stays opt-in and visually marked as unverified text.
 
-# 4. Windows laptops and the virtualization tax
+# 4. Windows laptops and memory use
 
-On Linux x86-64, StatePort's native runtime uses about `121` to `123 MiB` of idle memory. Inside a Windows 11 virtual machine running WSL2 with Ubuntu 24.04, StatePort's own four service processes used `148 MiB` proportional memory, yet the WSL2 hypervisor process (`vmmemWSL`) held roughly **`2,165 MiB`** inside that 6 GiB guest VM. That is roughly a 15x virtualization overhead just to run a small local web app.
+Native StatePort on Linux used 121 to 123 MiB (mebibytes) at idle. In a Windows 11 virtual machine with 6 GiB of memory, the four Preview 1.1 services in Ubuntu 24.04 used 148 MiB, counting shared pages proportionally. Windows reported about 2,165 MiB for the whole Linux subsystem (vmmemWSL). Without an idle baseline, dividing 2,165 by 148 cannot tell us how much memory StatePort added. To estimate the app’s added cost, measure vmmemWSL on the same host with the subsystem idle, then with StatePort running. Keep other workloads fixed and repeat both measurements.
 
-We evaluated four alternatives using late-2026 platform data:
+The plan compared six options in late 2026.
 
 | Option | WSL2 needed? | Late-2026 assessment | Decision |
 | --- | --- | --- | --- |
@@ -118,7 +118,7 @@ The release includes ten offline starters, a prebuilt browser interface, model s
 
 The release is unsigned. The comparison uses supplied outcomes and the restore example uses invented records. The journal tool can classify an interrupted change when a journal was recorded. It does not automatically repair conflicts. Physical Windows testing, a cold restart, independent security review and the maintainer pilot remain open.
 
-What remains from 21 December 2026 to 21 March 2027:
+For the plan covering 21 December 2026 to 21 March 2027, cover the last column. How many of five users must spot the error on Card C for you to continue? Write down your stopping rule, then compare it with the plan. Does explaining a product’s value measure error detection?
 
 | Window | Focus | Remaining work | Measurable outcome | Stop or pivot condition |
 | --- | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ What remains from 21 December 2026 to 21 March 2027:
 
 # 10. Sources and verification notes
 
-- **Internal evidence (December 2026):** StatePort `v0.1.0-alpha.40` (source `eb574ab2a590215d35173f658b681e1789c0ce76`, audited public snapshot `9e475b688ae02c6427d9a82a3193f7510b12871d`, 10 bundled starters from `StatePort-Catalog` base `4bd149e` with `audience-lab` upgraded to `5c1e038473febdb1e274625b8e12f7adcb693f5a`, 18 actions; catalog bundle `abde77ffc4cb2d8b40a868ed91c6f6bdaad96aefa00a997b0618f4db7dd24687`); backend `ruff check` clean, pytest **140 passed** (`test_assistant_edit_apply.py` + 4 regression suites), `verify_starter_catalog.py` **10/10 verified** (`test_verify_starter_catalog` 11/11, `test_catalog_seed` 14/14, `test_web_control` 23/23, seeded `audience-lab` 16/16); frontend `npm run check:frontend` exit 0 (**147/147 Vitest files / 2,017/2,017 tests**, `tsc -b --noEmit`, `eslint .`, `vite build`, bundle `2,797,301` bytes, 0 violations); live multi-turn test on a fresh `Audience lab` install (read, auto fallback, staged edit approved and applied to disk, live Repair agent fixed budget and issued receipt). Prior `v0.1.0-alpha.37`–`alpha.39` baselines verified `check-diff`, `restore_replay.py --materialize`, `ll_exec.py --status-file`, `reconcile` fault test, Focus Mode, GitHub sync, and live execution trace strip. Earlier `v0.1.0-alpha.29` fresh Linux install measured `117.0 MiB` idle, 6 tasks, `1.01` CPU s; historical December 2026 Windows 11 Pro 25H2 KVM guest measured `148 MiB` PSS inside Ubuntu and roughly `2,165 MiB` `vmmemWSL`; 240-assignment test-design study (`265/288` without advice vs `245/288` with advice); 72-assignment coding study (`18/18` plain CLI vs `18/18` generated app vs `15/18` frozen preview vs `14/18` text alone). See the [release status page](../releases/) and [practical companion paper](stateport-local-implementation-v1.0.html).
+- **Internal evidence (December 2026):** StatePort `v0.1.0-alpha.40` (source `eb574ab2a590215d35173f658b681e1789c0ce76`, audited public snapshot `9e475b688ae02c6427d9a82a3193f7510b12871d`, 10 bundled starters from `StatePort-Catalog` base `4bd149e` with `audience-lab` upgraded to `5c1e038473febdb1e274625b8e12f7adcb693f5a`, 18 actions; catalog bundle `abde77ffc4cb2d8b40a868ed91c6f6bdaad96aefa00a997b0618f4db7dd24687`); backend `ruff check` clean, pytest **140 passed** (`test_assistant_edit_apply.py` + 4 regression suites), `verify_starter_catalog.py` **10/10 verified** (`test_verify_starter_catalog` 11/11, `test_catalog_seed` 14/14, `test_web_control` 23/23, seeded `audience-lab` 16/16); frontend `npm run check:frontend` exit 0 (**147/147 Vitest files / 2,017/2,017 tests**, `tsc -b --noEmit`, `eslint .`, `vite build`, bundle `2,797,301` bytes, 0 violations); live multi-turn test on a fresh `Audience lab` install (read, auto fallback, staged edit approved and applied to disk, live Repair agent fixed budget and issued receipt). Prior `v0.1.0-alpha.37`–`alpha.39` baselines verified `check-diff`, `restore_replay.py --materialize`, `ll_exec.py --status-file`, `reconcile` fault test, Focus Mode, GitHub sync, and live execution trace strip. Earlier `v0.1.0-alpha.29` fresh Linux install measured `117.0 MiB` idle, 6 tasks, an unresolved processor time (1.01 seconds in the original Markdown, 1.05 in the original HTML and PDF). The historical December 2026 Windows 11 Pro 25H2 KVM guest measured `148 MiB` PSS inside Ubuntu and roughly `2,165 MiB` `vmmemWSL`; 240-assignment test-design study (`265/288` without advice vs `245/288` with advice); 72-assignment coding study (`18/18` plain CLI vs `18/18` generated app vs `15/18` frozen preview vs `14/18` text alone). See the [release status page](../releases/) and [practical companion paper](stateport-local-implementation-v1.0.html).
 - **Microsoft Execution Containers (MXC):** `https://github.com/microsoft/mxc` (MIT, GA 7 October 2026, Windows 11 24H2/25H2) and public late-2026 OpenAI Codex issue reports (`#64276`, `#56910`, `#55046`, `#58539`, `#52908`, `#59163`, `#67097`).
 - **WASI 0.3.0:** Released 11 June 2026 (`https://wasi.dev`), supported in Wasmtime `v46+`; `componentize-py` interpreter bundling and pooling-allocator constraints.
 - **Model Context Protocol (MCP):** 28 July 2026 specification update (`https://modelcontextprotocol.io`), removing `Mcp-Session-Id` handshakes in favor of a stateless core, Streamable HTTP, OAuth 2.1 with RFC 9728 and RFC 8707, and Tasks as an official extension.

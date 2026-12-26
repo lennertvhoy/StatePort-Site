@@ -29,7 +29,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -141,7 +141,7 @@
           <h3 id="proposal">Proposal</h3>
 <p>A specific suggested change that you can inspect before applying. Requesting a change, approving it, and saving its result are separate steps.</p>
           <h3 id="grant-lease">Grant / Lease</h3>
-<p>A time-bounded permission you give an application or automation loop (for example, allowing automatic model updates for 30 days). A lease expires automatically and can be revoked at any time.</p>
+<p>A time-bounded permission you give an application or automation loop (for example, <a href="models.html#keep-up">allowing automatic model updates for 30 days</a>). A lease expires automatically and can be revoked at any time.</p>
           <h3 id="readiness">Readiness</h3>
 <p>Whether the current application has the tools, services, and access required for an operation. A visible web page does not mean its AI execution path is ready.</p>
           <h3 id="capability">Capability</h3>
@@ -157,7 +157,7 @@
           <h3 id="where-can-i-check-availability">Where can I check availability?</h3>
           <p>Use the <a href="../releases/">release status</a> page.</p>
           <h3 id="is-a-conversation-the-applications-truth">Is a conversation the application’s truth?</h3>
-          <p>No. A conversation can help with work, but important facts live in the application&rsquo;s files. The conversation is its own record and never replaces saved application state. Chat reads the files that the template&rsquo;s actions allow a model to read (about 12 KB max), plus pending approvals and recent change records (receipts), and never modifies files.</p>
+<p>No. A conversation records what was said. To establish what was saved, check the application files and the receipt for the applied change.</p>
           <h3 id="does-portability-mean-identical-behavior-everywhere">Does portability mean identical behavior everywhere?</h3>
           <p>No. It means your application data and history can survive while each tool reports what it can and cannot do.</p>
           <h3 id="does-a-change-record-prove-a-decision-was-good">Does a change record prove a decision was good?</h3>
@@ -168,7 +168,15 @@
           <h3 id="sample-or-template">Is the StudyState sample the same as my imported StudyState?</h3>
 <p>No. The sample is a small worked example. An imported repository has its own source identity, contract, content, and available controls. Follow <a href="templates.html">the import guide</a> and inspect the resulting application.</p>
           <h3 id="does-chat-save-state">Does asking in conversation save a change?</h3>
-<p>No. Chat is strictly read-only: it never runs tools, creates proposals, or modifies files. To propose a change, run an action. The <a href="everyday-work.html#review-and-apply">first-session guide</a> explains how review, approval, and change records work.</p>
+<p>A reply alone does not save an edit. In Alpha.41 check the tool mode for the run. The assistant may receive selected text even without file tools.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Assistant tool modes"><table>
+<thead><tr><th scope="col">Mode</th><th scope="col">What the assistant can do</th><th scope="col">Effect on saved files</th></tr></thead>
+<tbody>
+<tr><th scope="row">Text (<code>none</code>)</th><td>Reply from the supplied context without workspace tools.</td><td>No workspace edit.</td></tr>
+<tr><th scope="row">Read (<code>read</code>, default)</th><td>Inspect accessible files in the selected application when available.</td><td>No workspace edit.</td></tr>
+<tr><th scope="row">Edit (<code>edit</code>)</th><td>Change a temporary copy and propose the differences.</td><td>Review the proposal, approve it and confirm that applying it succeeded.</td></tr>
+</tbody></table></div>
+<p>If the proposal includes an extra deletion, reject it. Ask for the smaller change and <a href="everyday-work.html#review-and-apply">check the saved result</a>. Native Windows lacks the Linux sandbox. A mode describes the intended workflow, not a security guarantee.</p>
           <h3 id="why-action-unavailable">Why is an action unavailable?</h3>
 <p>The template may not declare it, your session may lack access, or a required service may be unavailable. Read the stated reason; changing models or resubmitting the same request is not a general fix. See <a href="models.html#provider-setup">provider setup and readiness</a>.</p>
           <h3 id="does-undo-reverse-everything">Does Undo reverse everything?</h3>

@@ -29,7 +29,7 @@
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -105,8 +105,10 @@
 
         <article class="prose">
 <h2 id="current">Verify and open Alpha.41</h2>
+<p><a href="https://docs.sigstore.dev/cosign/system_config/installation/">Install Cosign</a>, the signature verification tool, before downloading the package. On Linux you also need a systemd user session, the uv Python environment manager and sha256sum. On Windows use Git for Windows and PowerShell. Native Windows lacks the Linux sandbox.</p>
 <p>Choose one ZIP below. Save it in an empty folder with the Alpha.41 <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">checksum list (SHA256SUMS)</a>, its <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json">signature bundle</a> and the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub">public key</a>.</p>
 <p>In that folder, use Cosign, a signature verification tool, to <a href="../download/#verify">check the signature on the list</a> against the public key you trust.</p>
+<p>Compare the public key with a previously trusted copy or ask the maintainer to confirm its fingerprint through a channel you already trust outside this download site. If you have neither, you cannot establish publisher identity from these files alone. Stop before installation. <a href="../download/#verify">Check the key fingerprint</a>. The Windows readme describes an unsigned build, but the published Alpha.41 checksum list has a signature.</p>
 <pre><code>cosign verify-blob --key stateport-alpha-2026-08-cosign.pub --bundle SHA256SUMS.sigstore.json --insecure-ignore-tlog=true SHA256SUMS</code></pre>
 <p>This release uses an offline signature bundle, so the command skips the public log check. Next, compare the ZIP with its entry in the signed list. <strong>If either check fails, stop before extracting or running anything.</strong></p>
 
@@ -115,7 +117,7 @@
 <pre><code>sha256sum --check --ignore-missing SHA256SUMS</code></pre>
 <p>Look for <code>StatePort-0.1.0-alpha.41-Linux.zip: OK</code>. Only then extract the ZIP. Open a terminal in the extracted folder containing <code>stateport-linux.pyz</code> and start StatePort as described in the <a href="../download/#linux">Linux instructions</a>.</p>
 <pre><code>python3 -IB stateport-linux.pyz "$HOME/stateport" --port 21780</code></pre>
-<p>Leave the terminal open and <a href="#open-current">open StatePort in your browser</a>.</p>
+<p>When setup succeeds, <a href="#open-current">open StatePort in your browser</a>.</p>
 
 <h3 id="windows">Windows 10 or 11 x64</h3>
 <p>Use the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">Alpha.41 Windows ZIP</a> and Git for Windows. This version runs directly on Windows without the Linux sandbox. After you <a href="#current">verify the checksum list</a>, open PowerShell in the download folder.</p>
@@ -123,7 +125,7 @@
 <p>Compare the full hash with the line for <code>StatePort-0.1.0-alpha.41-Windows.zip</code> in <code>SHA256SUMS</code>. If they match, extract the ZIP. In the top-level folder, run <code>Install-StatePort.cmd</code> and then <code>Start-StatePort.cmd</code>. The <a href="../download/#windows">Windows instructions</a> also cover stopping StatePort and the optional Ubuntu setup.</p>
 
 <h3 id="open-current">Open Alpha.41</h3>
-<p>On either platform, open <a href="http://127.0.0.1:21780/">http://127.0.0.1:21780/</a> in your browser and follow <a href="everyday-work.html">your first session</a>. See <a href="limitations.html#measured">what remains untested</a>.</p>
+<p>On either platform, open <a href="http://127.0.0.1:21780/">http://127.0.0.1:21780/</a> in your browser and choose <a href="study-state.html#try-sample">Try the sample</a> to save a reflection without a model account. For assistant proposals, follow <a href="everyday-work.html">your first session</a>. See <a href="limitations.html#measured">what remains untested</a>.</p>
 
 <details id="alpha26">
 <summary><strong>Historical walkthrough for Alpha.26 on Windows 11 with Ubuntu</strong></summary>

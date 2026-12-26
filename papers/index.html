@@ -42,7 +42,7 @@
   <body class="article-page" data-paper="papers-index">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -112,7 +112,7 @@
                 <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
               </div>
               <h3 id="paper-title-benchmark"><a href="stateport-empirical-benchmark-v1.0.html">What passing tests missed in 316 StatePort runs</a></h3>
-              <p class="paper-summary">Two versions of a database scored 11/12. Each failed a different check. See why visible and hidden tests disagreed, how local models handled retries and what changed when I shortened the instructions.</p>
+              <p class="paper-summary">Two versions of a database scored 11/12. Which check stopped passing? Compare the results by name. These six tasks cannot tell you which coding agent will work best on your project.</p>
               <ul class="paper-facts" aria-label="About the empirical benchmark paper">
                 <li>About 8 minutes</li>
                 <li>7 charts</li>
@@ -125,7 +125,7 @@
                 <a class="button button--outlined" href="stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
                 <a class="button button--outlined" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Read the field note</a>
               </p>
-              <p class="edition-note">These runs used development builds after Alpha.41. <a href="stateport-empirical-benchmark-v1.0.html#reproduce-the-analysis">Reproduce the analysis</a> on Linux or macOS with Git and Python 3.11+.</p>
+              <p class="edition-note"><a href="stateport-empirical-benchmark-v1.0-offline.zip" download>Download the offline edition (ZIP)</a>. Extract it before opening the Markdown. Keep the <code>assets</code> folder beside it for all seven charts. The PDF is included. These runs used development builds after Alpha.41. <a href="stateport-empirical-benchmark-v1.0.html#reproduce-the-analysis">Reproduce the analysis</a> on Linux or macOS with Git and Python 3.11+.</p>
             </section>
 
             <section class="paper-edition paper-edition--secondary" aria-labelledby="paper-title-direction">
@@ -134,7 +134,7 @@
                 <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
               </div>
               <h3 id="paper-title-direction"><a href="stateport-direction-and-roadmap-v1.0.html">StatePort Architecture Direction and 90-Day Roadmap</a></h3>
-              <p class="paper-summary">What StatePort keeps, cuts, and builds next: single native runtime, prebuilt web assets, keyless public signing, verification-first UX, late-2026 Windows (WSL2 and MXC), WASI, and MCP analysis, plus measurable stop conditions.</p>
+              <p class="paper-summary">When should a team postpone a feature? Set a stopping rule for a Windows restart test. This Alpha.40 plan records proposed tests and decisions. It cannot tell you whether the tests later passed.</p>
               <ul class="paper-facts" aria-label="About the direction paper">
                 <li>About 12 minutes</li>
                 <li>Late-2026 research</li>
@@ -146,7 +146,7 @@
                 <a class="button button--outlined" href="stateport-direction-and-roadmap-v1.0.md" download>Markdown (.md)</a>
                 <a class="button button--outlined" href="stateport-direction-and-roadmap-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
               </p>
-              <p class="edition-note">Works without JavaScript. Published on 21 December 2026 for <code>v0.1.0-alpha.40</code>; current published prerelease is cosign-signed <code>v0.1.0-alpha.41</code>.</p>
+              <p class="edition-note">Works without JavaScript. Written for <code>v0.1.0-alpha.40</code>. See the <a href="../releases/">release notes for signed Alpha.41</a>.</p>
             </section>
 
             <section class="paper-edition paper-edition--secondary" aria-labelledby="paper-title-practical">
@@ -155,7 +155,7 @@
                 <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
               </div>
               <h3 id="paper-title-practical"><a href="stateport-local-implementation-v1.0.html">From Stateware Design to Local Execution</a></h3>
-              <p class="paper-summary">A concise guide mapping Stateware design onto unified StatePort (published for <code>0.1.0-alpha.40</code>, superseded by cosign-signed <code>0.1.0-alpha.41</code> with WSL-free native Windows host mode, 10 bundled offline starters, live Composer model/reasoning/Auto switching, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff API/CLI and review cards) and standalone plain-file templates, while preserving December 2026 observations from the historical Alpha.26 and Layer 9 Preview 1/1.1 builds.</p>
+              <p class="paper-summary">What survived a restart? Trace a design goal to an Alpha.40 feature and an earlier test in a virtual machine. That test cannot establish automatic recovery on a physical laptop.</p>
               <ul class="paper-facts" aria-label="About the practical paper">
                 <li>About 10 minutes</li>
                 <li>3 diagrams</li>
@@ -167,7 +167,7 @@
                 <a class="button button--outlined" href="stateport-local-implementation-v1.0.md" download>Markdown (.md)</a>
                 <a class="button button--outlined" href="stateport-local-implementation-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
               </p>
-              <p class="edition-note">Works without JavaScript. The print-formatted PDF is rendered directly from the HTML edition with a cover page, contents list, fitted diagrams, and source notes.</p>
+              <p class="edition-note">The Markdown file uses Mermaid, a text format for diagrams. Use a viewer with Mermaid support or open the HTML or PDF to see the drawings. For installation, use the <a href="../docs/getting-started.html">current platform guide</a>.</p>
             </section>
 
             <section class="paper-edition paper-edition--secondary" aria-labelledby="paper-title-main">
@@ -176,7 +176,7 @@
                 <span class="paper-status-badge paper-status-badge--history">Preserved edition v2.0</span>
               </div>
               <h3 id="paper-title-main"><a href="stateware-whitepaper-public-v2.0.html">Stateware: State as the Application Boundary</a></h3>
-              <p class="paper-summary">Why the saved record of your work, not the chat, should be the application. Version 2.0 introduces a declared outcome, a deterministic evaluator, leases, and an improvement loop that cannot rewrite its own evaluator or authority.</p>
+              <p class="paper-summary">Who can change the test that judges an agent’s work? Stateware is a design for keeping goals, files and permissions under the owner’s control. The design alone cannot prove that a particular release enforces those limits.</p>
               <ul class="paper-facts" aria-label="About the Stateware paper">
                 <li>About 25 minutes</li>
                 <li>9 diagrams</li>
@@ -189,7 +189,7 @@
                 <a class="button button--outlined" href="stateware-whitepaper-public-v2.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
                 <a class="button button--outlined" href="stateware-whitepaper-public-v2.0.html#stateware-audio-heading">Listen (6 min)</a>
               </p>
-              <p class="edition-note">Historical edition preserved verbatim from 22 October 2026 in both HTML body text and Markdown source. Added editorial notes clarify historical status and current release boundaries.</p>
+              <p class="edition-note">The Markdown file uses Mermaid, a text format for diagrams. Use a viewer with Mermaid support or open the HTML or PDF to see the drawings. The original October text is unchanged. The web and print editions add separate study notes.</p>
             </section>
           </div>
 
@@ -218,13 +218,13 @@
                 <tr>
                   <td data-label="Edition"><a href="stateport-direction-and-roadmap-v1.0.html">Direction and roadmap v1.0</a></td>
                   <td data-label="Date">21 December 2026</td>
-                  <td data-label="Status">Current direction paper</td>
-                  <td data-label="Role">Fixes scope cuts, late-2026 Windows/WASI/MCP/signing research, and 90-day plan with stop conditions</td>
+                  <td data-label="Status">Historical Alpha.40 plan</td>
+                  <td data-label="Role">Compares Windows options and proposes tests that could change the plan</td>
                 </tr>
                 <tr>
                   <td data-label="Edition"><a href="stateport-local-implementation-v1.0.html">Local execution v1.0</a></td>
                   <td data-label="Date">20 December 2026 (updated 21 December 2026)</td>
-                  <td data-label="Status">Current companion paper</td>
+                  <td data-label="Status">Historical Alpha.40 guide</td>
                   <td data-label="Role">Maps Stateware ideas to unified StatePort (written on <code>0.1.0-alpha.40</code>; current line is <code>0.1.0-alpha.41</code>), standalone templates, and historical Alpha.26 / Preview 1.1 evidence</td>
                 </tr>
                 <tr>
@@ -244,7 +244,7 @@
           </div>
 
           <h2 id="short-on-time">Short on time</h2>
-          <p>Read <a href="stateport-local-implementation-v1.0.html#three-tracks">Section 2 of the practical guide</a> for the unified product line and historical snapshots (about 2 minutes), or <a href="stateware-whitepaper-public-v2.0.html#abstract-and-thesis">Section 1</a> and <a href="stateware-whitepaper-public-v2.0.html#the-bet">Section 10</a> of Stateware v2.0 (about 3 minutes combined). You can also open the shorter docs directly.</p>
+          <p>Start with the <a href="stateport-empirical-benchmark-v1.0.html#check-comparison">two 11/12 scores</a>. For a planning exercise, <a href="stateport-direction-and-roadmap-v1.0.html#roadmap">cover the last column of the roadmap</a>. To compare releases, see <a href="stateport-local-implementation-v1.0.html#three-tracks">the historical snapshots</a>. For the design argument, read the <a href="stateware-whitepaper-public-v2.0.html#abstract-and-thesis">opening claim</a> and <a href="stateware-whitepaper-public-v2.0.html#the-bet">closing prediction</a>.</p>
           <div class="paper-crosslinks">
             <a href="../docs/reference.html"><strong>Core concepts and glossary</strong><span>Plain definitions for Stateware, StateSpec, templates, instances, and receipts.</span></a>
             <a href="../docs/everyday-work.html"><strong>Your first session</strong><span>How review, approval, and change records work in everyday practice.</span></a>
@@ -267,12 +267,12 @@
           </p>
 
           <h2 id="evidence-scope">Evidence scope</h2>
-          <p>Both papers separate conceptual architecture from observed software facts. Neither paper invents external literature citations or draws on private research material.</p>
+          <p>The four papers use different kinds of evidence. A proposed stopping rule tells you when to reconsider a plan. A recorded test tells you what happened on one setup.</p>
           <ul>
             <li><strong>Conceptual claims.</strong> Stateware v2.0 defines intended boundaries for durable state, outcomes, evaluators, leases, and improvement loops. Those requirements do not certify any released code path.</li>
             <li><strong>Release specifications.</strong> Platform targets, loopback ports, starter counts, release zip filenames, and catalog commits describe unified StatePort (cosign-signed prerelease <code>v0.1.0-alpha.41</code>, plus preserved historical releases documented in this repository).</li>
             <li><strong>Benchmark data.</strong> Read the <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">field note</a> for the experiment or inspect the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">saved runs and analysis scripts</a>.</li>
-            <li><strong>Measured status and gaps.</strong> Only the <a href="../releases/">release status page</a> records what has been tested. No hardware minimum, physical 16 GB Windows 11 PC run, cold reboot check, independent security audit, hands-on user review, or universal production readiness is claimed here.</li>
+            <li><strong>Measured status and gaps.</strong> Check the <a href="../releases/">release status page</a> for tests of the current build. No hardware minimum, physical 16 GB Windows 11 PC run, cold reboot check, independent security audit, hands-on user review, or universal production readiness is claimed here.</li>
           </ul>
 
           <h2 id="terms">Terms used in these papers</h2>

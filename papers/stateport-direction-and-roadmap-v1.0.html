@@ -45,7 +45,7 @@
   <body class="article-page paper-has-cover" data-paper="direction-v1">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
-    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
       <div class="lvh-eco-inner">
         <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
         <ul class="lvh-eco-links">
@@ -97,9 +97,9 @@
           </div>
           <p class="paper-cover-kicker">StatePort direction and roadmap</p>
           <h2 class="paper-cover-title">StatePort Architecture Direction and 90-Day Roadmap</h2>
-          <p class="paper-cover-subtitle">What we are keeping, what we are cutting, and how StatePort stays light, honest, and maintainable on ordinary laptops.</p>
+          <p class="paper-cover-subtitle">A historical plan for Alpha.40. Which tests would justify delaying new features on ordinary laptops?</p>
           <div class="paper-cover-notice">
-            <p><strong>Published baseline (21 December 2026).</strong> StatePort <code>v0.1.0-alpha.40</code> is an unsigned early-alpha prerelease (verify published <code>SHA256SUMS</code> for file integrity) bundling 10 offline starters, a prebuilt UI, live Composer model/reasoning/Auto switching, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff, full manifest, claim-evidence, and recovery-journal tools. Planned roadmap items do not guarantee future release dates.</p>
+            <p><strong>Historical plan (21 December 2026).</strong> StatePort <code>v0.1.0-alpha.40</code> is an unsigned early-alpha prerelease (verify published <code>SHA256SUMS</code> for file integrity) bundling 10 offline starters, a prebuilt UI, live Composer model/reasoning/Auto switching, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff, full manifest, claim-evidence, and recovery-journal tools. Planned roadmap items do not guarantee future release dates.</p>
             <p>No hardware minimum or production safety is claimed. The comparison was tested in a Linux browser. No physical 16 GB Windows 11 testing, cold reboot survival, independent security review, or hands-on user testing is complete yet.</p>
           </div>
         </div>
@@ -132,7 +132,7 @@
           <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">StatePort</a></li><li><a href="./">Papers</a></li><li><span aria-current="page">Direction and roadmap 1.0</span></li></ol></nav>
           <p class="document-kicker">Direction paper · Version 1.0 · Published 21 December 2026</p>
           <h1 id="paper-title">StatePort Architecture Direction and 90-Day Roadmap</h1>
-          <p>What we are keeping, what we are cutting, and how StatePort stays light, honest, and maintainable on ordinary laptops.</p>
+          <p>A historical plan for Alpha.40. Which tests would justify delaying new features on ordinary laptops?</p>
           <p class="paper-hero-meta">About 12 minutes · Late-2026 research · <a href="./">Papers index</a></p>
         </div>
       </section>
@@ -166,7 +166,7 @@
               <li><a href="#why-this-paper">Why this paper exists</a></li>
               <li><a href="#wedge-and-cuts">One product wedge and what we are cutting</a></li>
               <li><a href="#verification-first">Verification-first UX instead of extra AI advice</a></li>
-              <li><a href="#windows-tax">Windows laptops and the virtualization tax</a></li>
+              <li><a href="#windows-tax">Windows laptops and memory use</a></li>
               <li><a href="#wasi">Why WebAssembly (WASI 0.3) is not replacing Python today</a></li>
               <li><a href="#installs-signing-code">Faster installs, keyless signing, and modular code</a></li>
               <li><a href="#sandboxing-backups">Honest sandboxing, backups, and threat model</a></li>
@@ -217,7 +217,7 @@
                 <tr>
                   <td data-label="Component">Full-stack 7-image rootless Podman/Quadlet edition</td>
                   <td data-label="Decision"><strong>Retire for new releases</strong></td>
-                  <td data-label="Reason">Uses roughly 10x more idle memory in WSL2 (1.26 to 3.08 GiB working set, 1.9 GB pull) and splits testing, docs, and signing. Rootless Podman stays strictly as an optional per-job worker backend that exits when finished. Historical Alpha.26 stays archived.</td>
+                  <td data-label="Reason">The WSL2 measurements (1.26 to 3.08 GiB working set, 1.9 GB pull) cover the whole setup. Separate editions split testing, docs and signing. Rootless Podman stays strictly as an optional per-job worker backend that exits when finished. Historical Alpha.26 stays archived.</td>
                 </tr>
                 <tr>
                   <td data-label="Component">Multi-instance personal control plane (&ldquo;organism&rdquo; proposal)</td>
@@ -259,8 +259,8 @@
           </ul>
           <p><strong>Design decision:</strong> StatePort will treat extra AI-generated advice prose as <strong>off by default</strong>. Screens will lead with concrete diffs, deterministic check results, failing assertions, receipt records, and explicit constraints. Optional narrative advice stays opt-in and visually marked as unverified text.</p>
 
-          <h2 id="windows-tax">4. Windows laptops and the virtualization tax</h2>
-          <p>On Linux x86-64, StatePort&rsquo;s native runtime uses about 121 to 123 MiB of idle memory. Inside a Windows 11 virtual machine running WSL2 with Ubuntu 24.04, StatePort&rsquo;s own four service processes used 148 MiB proportional memory, yet the WSL2 hypervisor process (<code>vmmemWSL</code>) held roughly <strong>2,165 MiB</strong> inside that 6 GiB guest VM. That is roughly a 15x virtualization overhead just to run a small local web app.</p>
+          <h2 id="windows-tax">4. Windows laptops and memory use</h2>
+          <p>Native StatePort on Linux used 121 to 123 MiB (mebibytes) at idle. In a Windows 11 virtual machine with 6 GiB of memory, the four Preview 1.1 services in Ubuntu 24.04 used 148 MiB, counting shared pages proportionally. Windows reported about 2,165 MiB for the whole Linux subsystem (vmmemWSL). Without an idle baseline, dividing 2,165 by 148 cannot tell us how much memory StatePort added. To estimate the app’s added cost, measure vmmemWSL on the same host with the subsystem idle, then with StatePort running. Keep other workloads fixed and repeat both measurements.</p>
           <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Windows runtime options">
             <table>
               <thead>
@@ -343,7 +343,7 @@
           <h2 id="roadmap">9. Updated 90-day roadmap (starting from <code>v0.1.0-alpha.40</code>)</h2>
           <p>The release includes ten offline starters, a prebuilt browser interface, model selection across six coding tools, staged edits and a comparison of individual test outcomes. Review records distinguish a shortened preview from a changed-file manifest. A report of host capabilities alone cannot show what a process enforced.</p>
           <p>The release is unsigned. The comparison uses supplied outcomes and the restore example uses invented records. The journal tool can classify an interrupted change when a journal was recorded. It does not automatically repair conflicts. Physical Windows testing, a cold restart, independent security review and the maintainer pilot remain open.</p>
-          <p>What remains from 21 December 2026 to 21 March 2027:</p>
+          <p>For the plan covering 21 December 2026 to 21 March 2027, cover the last column. How many of five users must spot the error on Card C for you to continue? Write down your stopping rule, then compare it with the plan. Does explaining a product’s value measure error detection?</p>
           <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Updated 90-day roadmap table">
             <table>
               <thead>
@@ -390,7 +390,7 @@
 
           <h2 id="sources">10. Sources and verification notes</h2>
           <ul>
-            <li><strong>Internal evidence (December 2026):</strong> StatePort <code>v0.1.0-alpha.40</code> (source <code>eb574ab2a590215d35173f658b681e1789c0ce76</code>, audited public snapshot <code>9e475b688ae02c6427d9a82a3193f7510b12871d</code>, 10 bundled starters from <code>StatePort-Catalog</code> base <code>4bd149e</code> with <code>audience-lab</code> upgraded to <code>5c1e038473febdb1e274625b8e12f7adcb693f5a</code>, 18 actions; catalog bundle <code>abde77ffc4cb2d8b40a868ed91c6f6bdaad96aefa00a997b0618f4db7dd24687</code>); backend <code>ruff check</code> clean, pytest <strong>140 passed</strong> (<code>test_assistant_edit_apply.py</code> + 4 regression suites), <code>verify_starter_catalog.py</code> <strong>10/10 verified</strong> (<code>test_verify_starter_catalog</code> 11/11, <code>test_catalog_seed</code> 14/14, <code>test_web_control</code> 23/23, seeded <code>audience-lab</code> 16/16); frontend <code>npm run check:frontend</code> exit 0 (<strong>147/147 Vitest files / 2,017/2,017 tests</strong>, <code>tsc -b --noEmit</code>, <code>eslint .</code>, <code>vite build</code>, bundle <code>2,797,301</code> bytes, 0 violations); live multi-turn test on a fresh <code>Audience lab</code> install (read, auto fallback, staged edit approved and applied to disk, live Repair agent fixed budget and issued receipt). Prior <code>v0.1.0-alpha.37</code>&ndash;<code>alpha.39</code> baselines verified <code>check-diff</code>, <code>restore_replay.py --materialize</code>, <code>ll_exec.py --status-file</code>, <code>reconcile</code> fault test, Focus Mode, GitHub sync, and live execution trace strip. Earlier <code>v0.1.0-alpha.29</code> fresh Linux install measured 117.0 MiB idle, 6 tasks, 1.05 CPU s; historical December 2026 Windows 11 Pro 25H2 KVM guest measured 148 MiB PSS inside Ubuntu and roughly 2,165 MiB <code>vmmemWSL</code>; 240-assignment test-design study (265/288 without advice vs 245/288 with advice); 72-assignment coding study (18/18 plain CLI vs 18/18 generated app vs 15/18 frozen preview vs 14/18 text alone). See the <a href="../releases/">release status page</a> and <a href="stateport-local-implementation-v1.0.html">practical companion paper</a>.</li>
+            <li><strong>Internal evidence (December 2026):</strong> StatePort <code>v0.1.0-alpha.40</code> (source <code>eb574ab2a590215d35173f658b681e1789c0ce76</code>, audited public snapshot <code>9e475b688ae02c6427d9a82a3193f7510b12871d</code>, 10 bundled starters from <code>StatePort-Catalog</code> base <code>4bd149e</code> with <code>audience-lab</code> upgraded to <code>5c1e038473febdb1e274625b8e12f7adcb693f5a</code>, 18 actions; catalog bundle <code>abde77ffc4cb2d8b40a868ed91c6f6bdaad96aefa00a997b0618f4db7dd24687</code>); backend <code>ruff check</code> clean, pytest <strong>140 passed</strong> (<code>test_assistant_edit_apply.py</code> + 4 regression suites), <code>verify_starter_catalog.py</code> <strong>10/10 verified</strong> (<code>test_verify_starter_catalog</code> 11/11, <code>test_catalog_seed</code> 14/14, <code>test_web_control</code> 23/23, seeded <code>audience-lab</code> 16/16); frontend <code>npm run check:frontend</code> exit 0 (<strong>147/147 Vitest files / 2,017/2,017 tests</strong>, <code>tsc -b --noEmit</code>, <code>eslint .</code>, <code>vite build</code>, bundle <code>2,797,301</code> bytes, 0 violations); live multi-turn test on a fresh <code>Audience lab</code> install (read, auto fallback, staged edit approved and applied to disk, live Repair agent fixed budget and issued receipt). Prior <code>v0.1.0-alpha.37</code>&ndash;<code>alpha.39</code> baselines verified <code>check-diff</code>, <code>restore_replay.py --materialize</code>, <code>ll_exec.py --status-file</code>, <code>reconcile</code> fault test, Focus Mode, GitHub sync, and live execution trace strip. Earlier <code>v0.1.0-alpha.29</code> fresh Linux install measured 117.0 MiB idle, 6 tasks, an unresolved processor time (1.01 seconds in the original Markdown, 1.05 in the original HTML and PDF). The historical December 2026 Windows 11 Pro 25H2 KVM guest measured 148 MiB PSS inside Ubuntu and roughly 2,165 MiB <code>vmmemWSL</code>; 240-assignment test-design study (265/288 without advice vs 245/288 with advice); 72-assignment coding study (18/18 plain CLI vs 18/18 generated app vs 15/18 frozen preview vs 14/18 text alone). See the <a href="../releases/">release status page</a> and <a href="stateport-local-implementation-v1.0.html">practical companion paper</a>.</li>
             <li><strong>Microsoft Execution Containers (MXC):</strong> <code>github.com/microsoft/mxc</code> (MIT, GA 7 October 2026, Windows 11 24H2/25H2) and public late-2026 OpenAI Codex issue reports (<code>#64276</code>, <code>#56910</code>, <code>#55046</code>, <code>#58539</code>, <code>#52908</code>, <code>#59163</code>, <code>#67097</code>).</li>
             <li><strong>WASI 0.3.0:</strong> Released 11 June 2026 (<code>wasi.dev</code>), supported in Wasmtime v46+; <code>componentize-py</code> interpreter bundling and pooling-allocator constraints.</li>
             <li><strong>Model Context Protocol (MCP):</strong> 28 July 2026 specification update (<code>modelcontextprotocol.io</code>), removing <code>Mcp-Session-Id</code> handshakes in favor of a stateless core, Streamable HTTP, OAuth 2.1 with RFC 9728 and RFC 8707, and Tasks as an official extension.</li>
