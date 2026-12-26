@@ -504,3 +504,24 @@ html:not(.js) .reveal,
 .audio-companion--dark .audio-seek {accent-color:var(--cyan)}
 .audio-companion--dark .audio-transcript {border-top-color:#8193b5}
 .audio-companion--dark .audio-transcript summary {color:var(--white)}
+
+/* Bound the image by the space left between the dialog header and caption. */
+.prototype-gallery-shell {height:min(92svh,85rem)}
+.prototype-gallery-viewport {grid-template:minmax(0,1fr) / minmax(0,1fr)}
+.prototype-gallery-image {min-height:0;min-width:0;max-height:100%}
+@media (max-width: 700px) {
+  .prototype-gallery-shell {height:calc(100svh - 1.75rem)}
+  .prototype-gallery-viewport {
+    grid-template:minmax(0,1fr) auto / 1fr 1fr;
+    gap:0.6rem 1rem;
+    padding:0.55rem;
+  }
+  .prototype-gallery-image {grid-area:1 / 1 / 2 / 3}
+  .prototype-gallery-control {position:static;transform:none;grid-row:2;min-height:44px;width:min(100%,6rem)}
+  .prototype-gallery-control--previous {justify-self:end}
+  .prototype-gallery-control--next {justify-self:start}
+}
+@media (max-height: 480px) {
+  .prototype-gallery-header,.prototype-gallery-footer {padding:.45rem .7rem}
+  .prototype-gallery-description,.prototype-gallery-summary {display:none}
+}
