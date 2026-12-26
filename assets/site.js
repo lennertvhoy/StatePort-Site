@@ -406,6 +406,7 @@
     status.hidden = true;
     document.body.append(status);
     let statusTimer = 0;
+    let lastButton;
 
     blocks.forEach((block) => {
       if (qs(":scope > .copy-button", block)) return;
@@ -417,12 +418,16 @@
         try {
           await copyText(text);
           button.textContent = "Copied";
+          status.className = "copy-status sr-only";
           status.textContent = "Code copied to the clipboard.";
         } catch {
           button.textContent = "Select";
+          status.className = "copy-status";
           status.textContent = "Copy was unavailable. Select the code manually.";
         }
         status.hidden = false;
+        if (lastButton && lastButton !== button) lastButton.textContent = "Copy";
+        lastButton = button;
         window.clearTimeout(statusTimer);
         statusTimer = window.setTimeout(() => {
           button.textContent = "Copy";
