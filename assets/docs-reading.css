@@ -95,7 +95,9 @@
   .prose pre[data-shell] > .copy-button { grid-column: 2; }
   .prose .copy-button { min-height: 40px; padding-inline: .8rem; font: 600 .9rem var(--sans); letter-spacing: normal; text-transform: none; }
   .prose .table-scroll { background: transparent; border: 0; }
-  .prose .table-scroll table { font-size: 1rem; }
+  .prose .table-scroll table { font-size: 1rem; overflow-wrap: break-word; }
+  .prose .table-scroll th { min-width: 7rem; }
+  .prose .table-scroll th[scope="row"] code { overflow-wrap: break-word; }
   .prose .table-scroll th { font: 650 1rem/1.45 var(--sans); text-transform: none; letter-spacing: normal; }
   .prose .table-scroll tr:has(td code) > :not(:last-child) code { overflow-wrap: anywhere; }
 }

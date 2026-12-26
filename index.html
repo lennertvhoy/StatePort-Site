@@ -337,7 +337,7 @@
           <article class="principle reveal">
             <p class="principle-index">02</p>
             <h3>A new session starts from disk</h3>
-            <p>State is saved on disk rather than held only in memory. In earlier preview VM runs, saved starter records survived service restarts, WSL shutdowns, and Windows VM restarts when relaunched. Cold reboot survival on <code>0.1.0-alpha.41</code> is still unverified.</p>
+            <p>StatePort saves your work on disk. In tests of earlier previews on a simulated Windows computer, testers restarted the StatePort service, shut down the Linux environment inside Windows, or restarted Windows. Each time they reopened StatePort, the records saved in the starter apps were still there. We haven’t verified whether those records survive a full shutdown and power-up on <code>0.1.0-alpha.41</code>.</p>
           </article>
           <article class="principle reveal">
             <p class="principle-index">03</p>
