@@ -28,8 +28,7 @@
 
   const documentationSequence = [
     ["", "Documentation home"],
-    ["layer9-preview.html", "Layer 9 Preview 1.1"],
-    ["getting-started.html", "Install and open (Alpha.26)"],
+    ["getting-started.html", "Install and open"],
     ["everyday-work.html", "Your first session"],
     ["templates.html", "Use a template"],
     ["project-state.html", "ProjectState"],
@@ -41,6 +40,7 @@
     ["troubleshooting.html", "Troubleshooting"],
     ["faq.html", "FAQ"],
     ["reference.html", "Glossary and concepts"],
+    ["layer9-preview.html", "Interface history"],
   ].map(([p, l]) => [`docs/${p}`, l]);
 
   Object.assign(routeLabels, Object.fromEntries(documentationSequence));
@@ -49,59 +49,24 @@
     const pathname = new URL(url, window.location.href).pathname;
     const rootPath = siteRoot.pathname;
     if (!pathname.startsWith(rootPath)) return pathname.replace(/^\/+/, "");
-    return decodeURIComponent(pathname.slice(rootPath.length)).replace(/^\/+/, "");
+    return decodeURIComponent(pathname.slice(rootPath.length)).replace(/^\/+/, "").replace(/index\.html$/, "");
   }
 
-  function setNavigationFocusability(nav, links, focusable) {
-    if ("inert" in nav) nav.inert = !focusable;
-    links.forEach((link) => {
-      if (focusable) link.removeAttribute("tabindex");
-      else link.tabIndex = -1;
-    });
-  }
-
-  function initPrimaryNavigation() {
-    const navToggle = qs(".nav-toggle");
-    const nav = qs(".site-nav");
-    if (!navToggle || !nav) return;
-
-    const mobileViewport = window.matchMedia("(max-width: 800px)");
-    const links = qsa("a", nav);
-    const label = qs(".sr-only", navToggle);
-
-    const setMenu = (open, { focusFirst = false, restoreFocus = false } = {}) => {
-      nav.dataset.open = String(open);
-      navToggle.setAttribute("aria-expanded", String(open));
-      if (label) label.textContent = open ? "Close navigation" : "Open navigation";
-      if (mobileViewport.matches) {
-        nav.setAttribute("aria-hidden", String(!open));
-        setNavigationFocusability(nav, links, open);
-      } else {
-        nav.removeAttribute("aria-hidden");
-        setNavigationFocusability(nav, links, true);
-      }
-      if (focusFirst && links[0]) links[0].focus();
-      if (restoreFocus) navToggle.focus();
-    };
-
-    const syncViewport = () => setMenu(false);
-    syncViewport();
-
-    navToggle.addEventListener("click", () => {
-      const open = nav.dataset.open !== "true";
-      setMenu(open, { focusFirst: open });
-    });
-    links.forEach((link) => link.addEventListener("click", () => { if (mobileViewport.matches) setMenu(false); }));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && nav.dataset.open === "true" && mobileViewport.matches) setMenu(false, { restoreFocus: true });
-    });
+  function initShortcuts() {
+    const menu = qs(".lvh-eco-menu");
+    if (!menu) return;
     document.addEventListener("pointerdown", (e) => {
-      if (mobileViewport.matches && nav.dataset.open === "true" && !nav.contains(e.target) && !navToggle.contains(e.target)) {
-        setMenu(false, { restoreFocus: true });
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    document.addEventListener("focusin", (e) => {
+      if (!menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.open) {
+        menu.open = false;
+        qs("summary", menu).focus();
       }
     });
-    if (typeof mobileViewport.addEventListener === "function") mobileViewport.addEventListener("change", syncViewport);
-    else mobileViewport.addListener(syncViewport);
   }
 
   function initReveals() {
@@ -208,12 +173,13 @@
   function initBreadcrumbs() {
     const path = relativePath();
     const heroInner = qs(".article-hero-inner, .error-hero-inner");
-    if (!path || !heroInner || qs(".breadcrumbs", heroInner)) return;
+    if (!path || path.endsWith("/") || !heroInner || qs(".breadcrumbs", heroInner)) return;
 
     const label = routeLabels[path] || qs("h1")?.textContent?.trim() || "Current page";
-    const crumbs = [["", "Home"]];
+    const crumbs = [["", "StatePort"]];
     if (path.startsWith("docs/") && path !== "docs/") crumbs.push(["docs/", "Documentation"]);
     else if (path.startsWith("papers/") && path !== "papers/") crumbs.push(["papers/", "Papers"]);
+    else if (path.startsWith("demos/")) crumbs.push(["demos/", "Walkthroughs"]);
     else if (path.startsWith("download/") && path !== "download/") crumbs.push(["download/", "Download"]);
     crumbs.push([path, label]);
 
@@ -239,8 +205,9 @@
 
   function classifyDocumentationLink(path) {
     const groups = [
-      ["Layer 9 Preview", ["docs/layer9-preview.html", "catalog/"]],
-      ["Start", ["", "getting-started", "everyday-work", "templates", "project-state", "study-state", "models"].map((n) => `docs/${n}${n ? ".html" : ""}`)],
+      ["History", ["docs/layer9-preview.html"]],
+      ["Start", ["docs/", "docs/getting-started.html", "docs/everyday-work.html", "catalog/"]],
+      ["Set up", ["templates", "project-state", "study-state", "models"].map((n) => `docs/${n}.html`)],
       ["Operate", ["updates", "security-and-privacy", "limitations", "troubleshooting"].map((n) => `docs/${n}.html`)],
       ["Reference", ["docs/faq.html", "docs/reference.html", "papers/", "papers/stateware-whitepaper-public-v2.0.html", "papers/stateport-local-implementation-v1.0.html", "releases/"]],
     ];
@@ -248,13 +215,14 @@
   }
 
   function initDocumentationNavigation() {
-    const aside = qs('.doc-sidebar[aria-label="Documentation sections"]');
+    const aside = qs(".doc-sidebar:not(.doc-sidebar--wide-only)");
     const nav = aside ? qs("nav", aside) : null;
     if (!aside || !nav) return;
 
     const anchors = qsa(":scope > a", nav);
-    if (anchors.length > 7) {
-      const orderedGroups = ["Layer 9 Preview", "Start", "Operate", "Reference", "More"];
+    const docs = aside.getAttribute("aria-label") === "Documentation sections";
+    if (docs && anchors.length > 7) {
+      const orderedGroups = ["Start", "Set up", "Operate", "Reference", "History", "More"];
       const linksByGroup = new Map(orderedGroups.map((g) => [g, []]));
       anchors.forEach((a) => linksByGroup.get(classifyDocumentationLink(relativePath(a.href))).push(a));
 
@@ -271,11 +239,12 @@
       nav.replaceChildren(fragment);
     }
 
-    if (qsa("a", nav).length < 6) return;
+    if (anchors.length < 4) return;
 
     aside.classList.add("doc-nav-enhanced");
     if (!nav.id) nav.id = "documentation-navigation";
-    const toggle = el("button", "doc-nav-toggle", "Browse documentation");
+    const navLabel = docs ? "Browse documentation" : aside.getAttribute("aria-label");
+    const toggle = el("button", "doc-nav-toggle", navLabel);
     toggle.type = "button";
     toggle.setAttribute("aria-controls", nav.id);
     toggle.setAttribute("aria-expanded", "false");
@@ -287,6 +256,9 @@
       if (restoreFocus) toggle.focus();
     };
     toggle.addEventListener("click", () => setOpen(nav.dataset.open !== "true"));
+    nav.addEventListener("click", (e) => {
+      if (e.target.closest('a[href^="#"]')) setOpen(false);
+    });
     aside.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && nav.dataset.open === "true" && window.matchMedia("(max-width: 800px)").matches) {
         setOpen(false, true);
@@ -475,7 +447,7 @@
   }
 
   try {
-    initPrimaryNavigation();
+    initShortcuts();
     initReveals();
     initPrototypeGallery();
     qsa("dialog").forEach((dialog) => dialog.addEventListener("keydown", (e) => trapDialogFocus(dialog, e)));

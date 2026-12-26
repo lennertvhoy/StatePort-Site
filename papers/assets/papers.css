@@ -1368,3 +1368,56 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* Reading views use the site type and spacing. Print keeps its original layout. */
+@media screen {
+  .paper-collection { display: block; margin-top: 0; }
+  .paper-collection .paper-edition:first-child { padding-top: 0; border-top: 0; }
+  .paper-edition h3 a { color: var(--ink); text-decoration: none; }
+  .paper-edition h3 a:hover { color: var(--blue-deep); text-decoration: underline; }
+  .prose .paper-facts { font-size: .9rem; }
+  .prose .paper-facts li { font-size: inherit; }
+  .paper-collection .paper-edition {
+    margin-top: 0;
+    padding: 2rem 0;
+    border: none;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+  }
+  .paper-edition .paper-status-badge {
+    border: none;
+    background: transparent;
+    color: var(--blue-deep);
+    padding: 0;
+  }
+  .paper-status-badge + .paper-status-badge::before { content: "· "; }
+  .paper-actions { gap: .25rem 1.4rem; margin-block: .5rem; }
+  .paper-format-bar, .paper-toc, .paper-crosslinks a {
+    padding: .5rem 0;
+    border: 0;
+    background: transparent;
+  }
+  .paper-toc { border-block: 1px solid var(--line); }
+  .paper-format-links { gap: .35rem 1rem; }
+  .paper-format-links .paper-format-link {
+    padding: 0;
+    min-height: 44px;
+    color: var(--blue-deep);
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: .23em;
+    border: 0;
+  }
+  .paper-format-links .paper-format-link[aria-current="page"] {
+    color: var(--ink);
+    background: transparent;
+    text-decoration: none;
+  }
+  .article-page .article-hero .paper-hero-meta {
+    color: var(--muted);
+    font: 500 .94rem/1.6 var(--sans);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}

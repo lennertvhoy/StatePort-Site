@@ -11,28 +11,46 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-zoom">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-zoom" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
     <title>$title$ | StatePort</title>
   </head>
   <body class="article-page">
     <a class="skip-link" href="#main">Skip to content</a>
+    <!-- lvh-ecosystem-bar:start -->
+    <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools">
+      <div class="lvh-eco-inner">
+        <a class="lvh-eco-home" href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a>
+        <ul class="lvh-eco-links">
+          <li><a href="https://lennertvhoy.github.io/#writing">Writing</a></li>
+          <li><a href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
+          <li><a href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Labs</a></li>
+          <li><a href="https://lennertvhoy.github.io/#tools" aria-current="location">Tools</a></li>
+        </ul>
+        <details class="lvh-eco-menu">
+          <summary>Shortcuts</summary>
+          <div class="lvh-eco-shortcuts">
+            <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+            <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-routed agent</a>
+            <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a problem</a>
+            <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/" lang="nl" hreflang="nl">Nederlandse gidsen</a>
+            <a href="https://github.com/lennertvhoy">GitHub</a>
+          </div>
+        </details>
+      </div>
+    </nav>
+    <!-- lvh-ecosystem-bar:end -->
     <header class="site-header site-header--light">
       <a class="brand" href="../" aria-label="StatePort home">
         <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="105" height="105">
         <span>StatePort</span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
-        <span class="sr-only">Open navigation</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
-      </button>
-      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
-        <a href="../docs/layer9-preview.html">Layer 9</a>
-        <a href="../catalog/">Catalog</a>
+      <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/">Docs</a>
-        <a class="nav-download" href="../download/">Download</a>
-        <a class="nav-release" href="../releases/">Release status</a>
-        <a href="./" aria-current="page">Papers</a>
+        <a href="../catalog/">Catalog</a>
+        <a href="../papers/" aria-current="location">Papers</a>
+        <a href="../releases/">Releases</a>
+        <a href="../download/">Download</a>
       </nav>
     </header>
 
@@ -84,6 +102,6 @@ $body$
       </div>
     </footer>
     <script src="../assets/diagram-viewer.js?v=2026-12-26-zoom"></script>
-    <script src="../assets/site.js?v=2026-12-26-zoom"></script>
+    <script src="../assets/site.js?v=2026-12-26-nav"></script>
   </body>
 </html>
