@@ -88,8 +88,8 @@
         <div class="hero-inner">
           <div class="hero-copy">
             <p class="eyebrow">Open source · Linux x86-64 and Windows x64</p>
-            <h1 id="hero-title" aria-label="StatePort. AI-assisted work, kept in files on your computer.">StatePort<span aria-hidden="true">AI-assisted work, kept in files on your computer.</span></h1>
-            <p class="hero-deck">Review an AI assistant’s proposed edits before saving them. StatePort keeps your work and a record of each change on your computer. After setup, try any of the ten starter apps offline without an AI account.</p>
+            <h1 id="hero-title" aria-label="StatePort. Keep your work when the AI chat ends.">StatePort<span aria-hidden="true">Keep your work when the AI chat ends.</span></h1>
+            <p class="hero-deck">When you return, StatePort reads your saved plan and progress from files on your computer. Approve an assistant’s edit only if every change matches your request. Check the receipt and reopen the file to see what was saved. After setup, all ten starter apps work offline without an AI account.</p>
             <div class="hero-actions">
               <a class="button" href="download/">Download StatePort</a>
               <a class="button button--quiet" href="#journey">Follow the study example</a>
@@ -113,10 +113,10 @@
       <section class="home-section" id="journey" aria-labelledby="journey-heading">
         <div class="audience-intro reveal">
           <p class="section-kicker">StudyState sample</p>
-          <h2 class="section-heading" id="journey-heading">What gets saved?</h2>
-          <p>StudyState keeps a goal and a few activities in files on your computer. When you start an activity, review the proposed change. Approve it, then check the receipt to see what StatePort saved. A reflection stays in your browser as a draft until you approve saving it separately.</p>
+          <h2 class="section-heading" id="journey-heading">What did you agree to save?</h2>
+          <p>Approval gives the app permission to make the edit you reviewed. A receipt records what the app did. Reopen the file to see whether the result matches your request.</p>
         </div>
-        <p class="prototype-gallery-intro reveal">The reflection is your own account of what you learned. Enlarge a screen below or <a href="docs/study-state.html#watch">watch the 72-second walkthrough</a>.</p>
+        <p class="prototype-gallery-intro reveal">StudyState, the sample planner, saves your goal and activities in local files. When you start an activity, check that only its status changes from “Not started” to “In progress”. Your reflection on what you learned stays in the browser as a draft until you approve saving it separately. Enlarge a screen below or <a href="docs/study-state.html#watch">watch the 72-second walkthrough</a>.</p>
         <div class="prototype-frames" role="group" aria-label="StudyState Sample journey screens">
           <figure class="reveal">
             <a class="prototype-frame-link" href="assets/media/frame-conversation.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Review a change" data-gallery-summary="The activity still says “Not started”. The proposed change to “In progress” is pending." aria-label="Open the change review screenshot in the full-size gallery">
@@ -146,13 +146,13 @@
         <div class="audience-intro reveal">
           <p class="section-kicker">Getting started</p>
           <h2 class="section-heading" id="what-is-it-heading">Choose how to work</h2>
-          <p>Start with plain-file folders in any text editor, browse ready-made starter folders, or install the StatePort browser app for diff review, approvals, and saved receipts.</p>
+          <p>Open a folder in any text editor, browse ready-made starters, or use the StatePort browser app to compare proposed edits with saved files, approve changes and keep receipts.</p>
         </div>
         <div class="try-grid">
           <article class="try-card reveal">
             <p class="try-step">01 / The idea</p>
             <h3>Stateware</h3>
-            <p>The approach behind StatePort: keep AI-assisted goals, decisions, and progress in plain Git files on your own computer instead of inside a temporary chat window.</p>
+            <p>Save your goals, decisions and progress in plain files you can track with Git. A new assistant can read those files without the old chat. StatePort calls this approach Stateware.</p>
           </article>
           <article class="try-card reveal">
             <p class="try-step">02 / Plain files</p>
@@ -258,7 +258,7 @@
           <div class="prototype-intro reveal">
             <p class="section-kicker">Product walkthrough</p>
             <h2 id="overview-heading">See StatePort in 19 seconds.</h2>
-            <p>See an application remember your study plan, propose a change, and record a receipt, in a 19-second clip. Captions and a transcript are included. Want more detail? Browse <a href="demos/">five short feature walkthroughs</a> recorded on <code>0.1.0-alpha.40</code>.</p>
+            <p>Watch for the difference between what you asked for, what you allowed and what the app recorded. See an application remember your study plan, propose a change and show a receipt. The clip includes captions and a transcript. Browse <a href="demos/">five short feature walkthroughs</a> recorded on <code>0.1.0-alpha.40</code>.</p>
           </div>
 
           <div class="prototype-stage reveal">
@@ -285,7 +285,7 @@
             <p class="audio-kicker">Audio companion · 3 min · 3 chapters</p>
             <h3 id="overview-audio-heading">Listen to the plain-file overview</h3>
             <p>The recording describes reviewed proposals. Approval authorizes a write. Check the receipt and reopen the saved file to confirm it finished. Optional <a href="docs/security-and-privacy.html#what-leaves">repository sync</a> can also send saved changes to GitHub.</p>
-            <p class="audio-lead">An evergreen three-minute spoken walkthrough of why plain-file AI apps matter, how approvals work, and when to start with standalone templates instead.</p>
+            <p class="audio-lead">This optional three-minute recording explains why apps keep work in plain files, how approvals work and when to start with standalone templates.</p>
             <audio preload="none" controls aria-labelledby="overview-audio-heading">
               <source src="assets/media/stateport-overview-audio.mp3" type="audio/mpeg">
               Your browser does not support HTML audio. Read the full transcript below.
@@ -337,12 +337,12 @@
           <article class="principle reveal">
             <p class="principle-index">02</p>
             <h3>A new session starts from disk</h3>
-            <p>StatePort saves your work on disk. In tests of earlier previews on a simulated Windows computer, testers restarted the StatePort service, shut down the Linux environment inside Windows, or restarted Windows. Each time they reopened StatePort, the records saved in the starter apps were still there. We haven’t verified whether those records survive a full shutdown and power-up on <code>0.1.0-alpha.41</code>.</p>
+            <p>Closing a chat leaves your saved files on disk. StatePort reads them again when you return. In tests of earlier previews on a simulated Windows computer, testers restarted the StatePort service, shut down the Linux environment inside Windows, or restarted Windows. Each time they reopened StatePort, the records saved in the starter apps were still there. We haven’t verified whether those records survive a full shutdown and power-up on <code>0.1.0-alpha.41</code>.</p>
           </article>
           <article class="principle reveal">
             <p class="principle-index">03</p>
             <h3>Changes wait for your approval</h3>
-            <p>StatePort separates proposing a change from applying it. You inspect the exact diff, approve or reject it, and keep a receipt recording what was requested and written.</p>
+            <p>Compare the proposed file with the current one. If the edit goes beyond your request, reject it and ask for a smaller change. After approval, use the receipt to check what StatePort recorded.</p>
           </article>
         </div>
       </section>

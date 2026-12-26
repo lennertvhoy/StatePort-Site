@@ -1,6 +1,6 @@
 ---
 title: "From Stateware Design to Local Execution"
-subtitle: "Historical guide to unsigned Alpha.40 and standalone templates, with earlier observations from Alpha.26 and Layer 9 Preview 1/1.1."
+subtitle: "Did your work survive a restart? Save a record, restart the app and compare the values. This historical guide covers unsigned Alpha.40 and standalone templates."
 kicker: "STATEPORT IMPLEMENTATION NOTE"
 version: "1.0"
 date: "2026-12-20"
@@ -10,7 +10,9 @@ status: "Companion practical paper (Version 1.0), published 20 December 2026; up
 lang: en
 ---
 
-**Historical Alpha.40 guide.** For installation, use the [current platform guide](https://lennertvhoy.github.io/StatePort-Site/docs/getting-started.html).
+**Reading guide.** To check what survived a restart, compare the saved values before and after. Section 7 describes tests in a virtual machine. Those results cannot establish automatic recovery on a physical laptop.
+
+**Historical Alpha.40 guide.** This guide includes earlier observations from Alpha.26 and Layer 9 Preview 1/1.1. For installation, use the [current platform guide](https://lennertvhoy.github.io/StatePort-Site/docs/getting-started.html).
 
 Read or download this paper as [HTML](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.html), [Markdown](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.md), or [PDF](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.pdf). For the 90-day scope cuts, Windows/WASI/MCP evaluation, and signing plan, see [StatePort Architecture Direction and 90-Day Roadmap (v1.0)](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html).
 

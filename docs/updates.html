@@ -139,8 +139,9 @@
 <p><strong>Recognize the old route.</strong> <code>download/install.sh</code> sets <code>STATEPORT_VERSION="0.1.0-alpha.26"</code>. It cannot install Alpha.41.</p>
 <span id="backup"></span>
 <h2 id="back-up-and-recover">Back up and recover</h2>
-<p><strong>Try a recovery drill with sample data.</strong> Write down the application name, backup time, activity “Check a restore”, status “completed” and reflection “I found the missing note”. Restore separately and look for every item. If the plan opens but the note is missing, record an incomplete recovery and keep the original even if the archive passed verification.</p>
-<p><strong>How it works.</strong> Every application has its own <strong>Back up now</strong> button. A backup is an archive of that application&rsquo;s files. Restoring creates a <em>new</em> application from the backup; it never overwrites the application you already have, so you can compare the two and keep the one you want.</p>
+<p>An archive can pass verification even when a note you need is missing. Test the backup by restoring a separate copy and comparing it with the original.</p>
+<p><strong>How it works.</strong> Each application has a <strong>Back up now</strong> button that archives its files. Restoring creates a <em>new</em> application and leaves the original untouched. Keep the original until you’ve checked the restored copy.</p>
+<p><strong>Try a recovery drill with sample data.</strong> Write down the application name, backup time, activity “Check a restore”, status “completed” and reflection “I found the missing note”. Restore separately and look for every item. If the plan opens but the note is missing, record an incomplete recovery and keep the original.</p>
 <p><strong>What a backup contains.</strong> The files of the application only. It does not include the application&rsquo;s Git history, conversations, the index of change records (receipts), or approvals. Container images, the install receipt, and installer records are not a backup of your application data.</p>
 
 <h3 id="before-a-backup">Before a backup</h3>

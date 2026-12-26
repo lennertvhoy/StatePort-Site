@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Two versions of a database passed 11 of 12 checks. They failed different checks. What can you learn from the tests a coding agent never sees?">
+    <meta name="description" content="Compare tests by name to spot new failures behind an unchanged score. Explore 316 coding agent runs and see what the visible tests missed.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
-    <meta property="og:title" content="What passing tests missed in 316 StatePort runs">
-    <meta property="og:description" content="Two versions of a database passed 11 of 12 checks. They failed different checks. What can you learn from the tests a coding agent never sees?">
+    <meta property="og:title" content="How a test score can hide a new bug">
+    <meta property="og:description" content="Compare tests by name to spot new failures behind an unchanged score. Explore 316 coding agent runs and see what the visible tests missed.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -29,13 +29,13 @@
     <script src="../assets/theme.js?v=20261226-blue"></script>
     <link rel="stylesheet" href="../assets/whitepaper-diagrams.css?v=2026-09-09-svg-text">
     <link rel="stylesheet" href="assets/papers.css?v=20261226-blue">
-    <title>What passing tests missed in 316 StatePort runs</title>
+    <title>How a test score can hide a new bug</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": "What passing tests missed in 316 StatePort runs",
-        "description": "Two versions of a database passed 11 of 12 checks. They failed different checks. What can you learn from the tests a coding agent never sees?",
+        "headline": "How a test score can hide a new bug",
+        "description": "Compare tests by name to spot new failures behind an unchanged score. Explore 316 coding agent runs and see what the visible tests missed.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html",
         "author": {"@type": "Person", "name": "Lennert Van Hoyweghen"},
         "version": "1.0",
@@ -95,11 +95,11 @@
           <span class="paper-cover-edition">Version 1.0 · Empirical companion</span>
         </div>
         <div class="paper-cover-main">
-          <h2 class="paper-cover-title" aria-level="1">What passing tests missed in 316 StatePort runs</h2>
-          <p class="paper-cover-subtitle">Two versions of a database passed 11 of 12 checks. They failed different checks.</p>
+          <h2 class="paper-cover-title" aria-level="1">How a test score can hide a new bug</h2>
+          <p class="paper-cover-subtitle">Match each test by name across two versions. If one starts passing and another starts failing, the total stays the same.</p>
           <div class="paper-cover-notice">
             <p>StatePort is a local browser app for reviewing changes proposed by coding agents. Start with the quiz prompt on the next page. Decide what should happen when a score arrives twice before you look at the failure rates.</p>
-            <p>The study covers 242 confirmatory runs, 56 probes and 18 A/B runs. You can repeat the analysis on Linux or macOS with Git and Python 3.11+ with venv and pip. No account, graphical interface, graphics processor or model calls are needed.</p>
+            <p>The 316 runs include 242 confirmatory runs, 56 probes and 18 A/B runs. You can repeat the analysis on Linux or macOS with Git and Python 3.11+ with venv and pip. No account, graphical interface, graphics processor or model calls are needed.</p>
             <p>These runs used development builds after Alpha.41. <a href="../releases/#current-release">Signed Alpha.41 and platform limits</a></p>
           </div>
         </div>
@@ -131,9 +131,9 @@
         <div class="article-hero-inner">
           <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">StatePort</a></li><li><a href="./">Papers</a></li><li><span aria-current="page">Empirical benchmark 1.0</span></li></ol></nav>
           <p class="document-kicker">Empirical benchmark · Published 25 December 2026 · Revised 26 December</p>
-          <h1 id="paper-title">What passing tests missed in 316 StatePort runs</h1>
-          <p>Two versions of a database passed 11 of 12 checks. They failed different checks.</p>
-          <p>StatePort is a local app for reviewing AI changes. These runs used development builds after <a href="../releases/#current-release">signed Alpha.41</a>. Check the results with Git and Python 3.11+ on Linux or macOS. No model account required.</p>
+          <h1 id="paper-title">How a test score can hide a new bug</h1>
+          <p>Match each test by name across two versions. If one starts passing and another starts failing, the total stays the same.</p>
+          <p>StatePort is a local app for reviewing code changes. The 316 runs used development builds after <a href="../releases/#current-release">signed Alpha.41</a>. Check the results with Git and Python 3.11+ on Linux or macOS. No model account required.</p>
           <p class="paper-hero-meta"><span>8 min read</span> <span><a href="#what-if-the-same-quiz-attempt-arrives-twice">Try the quiz example</a></span> <span><a href="#reproduce-the-analysis">Reproduce the analysis</a></span></p>
           <nav class="paper-format-links" aria-label="Paper downloads">
             <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>Download PDF</a>
@@ -165,8 +165,8 @@
 
         <article class="prose paper-prose" data-no-toc>
           <h2 id="scope-and-glossary">The bug that changed places</h2>
-          <p>I asked a coding agent to build a small database. One version could reload the right data after a mix of reads and writes. It failed a check on keeping old data available to an active reader. A second version passed that check and failed the reload test. <strong>Both scored 11/12.</strong> Looking at the totals, I would have missed the regression.</p>
-          <p>I ran the experiment in <strong>StatePort</strong>, a local browser app for reviewing changes that coding agents propose. If you review those changes, try asking which tests stopped passing before you accept a patch. The <a data-print-url="off" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">benchmark field note</a> gives the short version. This paper shows the counts and how to check them.</p>
+          <p>Before accepting a patch, look for tests that no longer pass. I asked a coding agent to build a small database. One version could reload the right data after a mix of reads and writes. It failed a check on keeping old data available to an active reader. A second version passed that check and failed the reload test. <strong>Both scored 11/12.</strong> Looking at the totals, I would have missed the regression.</p>
+          <p>I ran the experiment in <strong>StatePort</strong>, a local browser app for reviewing changes that coding agents propose. The <a data-print-url="off" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">benchmark field note</a> gives the short version. This paper shows the counts and how to check them.</p>
           <p>To repeat the analysis on Linux or macOS you need Git and Python 3.11+ with <code>venv</code> and <code>pip</code>. The <a data-print-url="off" href="#reproduce-the-analysis">commands below</a> use saved results. You need no account, graphical interface (GUI), graphics processor (GPU) or model calls.</p>
           <h2 id="green-lies-layer85">What counted as a pass</h2>
           <p>The agent could run starter tests while it worked. I kept a second set of checks outside its workspace. To count as a success, a run had to finish and pass every hidden check. The logs use <code>E4</code> for a completed run that passes the visible tests and fails a hidden check.</p>
@@ -244,19 +244,19 @@
           </table></div>
           <p>Seven cloud model configurations worked through StatePort’s graphical interface over multiple turns. The local models received one prompt followed by automated edits and tests over HTTP, the web request protocol. The 146 cloud runs and 96 local runs make up the confirmatory set. I kept their scores separate because both the model and the way it worked changed.</p>
           <span id="historical-migration"></span><h2 id="confirmatory-tests">Did longer instructions help?</h2>
-          <p>I compared the same task and model with different sets of files. The bare repository (<code>H0</code> in the charts) had no workflow instructions. The longer ProjectState version (<code>H2</code>) included 89 files. A control matched its size with neutral material. A later version (<code>H3</code>) kept seven files, including two Python programs that check the work.</p>
+          <p>To test the effect of instructions, I varied the files for the same task and model. The bare repository (<code>H0</code> in the charts) had no workflow instructions. The longer ProjectState version (<code>H2</code>) included 89 files. A control matched its size with neutral material. A later version (<code>H3</code>) kept seven files, including two Python programs that check the work.</p>
           <p>In 20 matched comparisons, the longer version used <strong>1.22 times as many tokens</strong> as the bare repository. Tokens are the pieces of text a model processes. Against the size-matched control the ratio was 1.11 across 18 pairs, with a 95% confidence interval from 0.94 to 1.37. That range includes equal use. I cannot tell how much of the extra work came from following rules.</p>
           <p>The group labelled “frontier” in the study contained one model, Gemini 4 Neon High. It passed all checks with either setup in four pairs. The other models passed in 16 of 16 bare runs and 13 of 16 longer ones. On the <strong>fraction of checks passed</strong>, the change differed between groups by −2.29 percentage points.</p>
           <p>The planned analysis (comparison <code>C2</code>) resampled four tasks and adjusted for multiple comparisons using Holm’s method. It gave a 95% interval of −3.60 to −0.56 points and an adjusted p-value of 0.0344.</p>
           <p>For a separate sign-flip test, I sampled signs at random. The published Monte Carlo estimate was p = 0.2477. The script (<code>scripts/reproduce.py</code>) tries every way to flip the signs of four task contributions. In 4 of 16 cases the difference was at least as large in either direction, giving an <strong>exact two-sided p-value of 0.25</strong>. <strong>The conclusion depends on the test.</strong> Four tasks give little evidence for a general rule about model ability or instruction length.</p>
           <p class="paper-diagram-links-inline"><span><a href="#chart-1">Figure 1. Scores by template and model group</a> <a data-print-url="off" href="assets/chart1_scaffolding_crossover.svg" id="figure-1"><span class="sr-only">Figure 1. Scores by template and model group </span>[SVG]</a> <a href="assets/chart1_scaffolding_crossover.png" aria-label="Figure 1 (PNG)">[PNG]</a></span> <span><a href="#chart-2">Figure 2. How the template files changed</a> <a data-print-url="off" href="assets/chart2_historical_migration.svg" id="figure-2"><span class="sr-only">Figure 2. How the template files changed </span>[SVG]</a> <a href="assets/chart2_historical_migration.png" aria-label="Figure 2 (PNG)">[PNG]</a></span> <span><a href="#chart-3">Figure 3. Cloud token use and local repair outcomes</a> <a data-print-url="off" href="assets/chart3_bloat_vs_friction.svg" id="figure-3"><span class="sr-only">Figure 3. Cloud token use and local repair outcomes </span>[SVG]</a> <a href="assets/chart3_bloat_vs_friction.png" aria-label="Figure 3 (PNG)">[PNG]</a></span></p>
           <h2 id="local-repair-loop">What happened in the local loop?</h2>
-          <p>I tested four compressed model configurations on 64 project runs and 32 study runs. Three used Qwen2.5-Coder-7B at different precision settings and one used DeepSeek-Coder-6.7B. Each has roughly seven billion parameters. The loop allowed up to 12 attempts.</p>
+          <p>Before comparing scores, check how often the agent finished. I tested four compressed model configurations on 64 project runs and 32 study runs. Three used Qwen2.5-Coder-7B at different precision settings and one used DeepSeek-Coder-6.7B. Each has roughly seven billion parameters. The loop allowed up to 12 attempts.</p>
           <p><strong>0 of 96 runs passed all hidden checks.</strong> Only one run finished. It passed the visible tests and one of six hidden checks. In 65 runs the loop repeated a cycle of edits. In 40 the output reached its length limit. A run could do both.</p>
           <p>With only one completion there were no completed pairs for comparing prompt styles or precision. Counting unfinished runs as zero gives the outcome for this setup. Other models, tools and retry strategies could give different results.</p>
           <p class="paper-diagram-links-inline"><span><a href="#chart-4">Figure 4. Local results by precision</a> <a data-print-url="off" href="assets/chart4_quantization_sensitivity.svg" id="figure-4"><span class="sr-only">Figure 4. Local results by precision </span>[SVG]</a> <a href="assets/chart4_quantization_sensitivity.png" aria-label="Figure 4 (PNG)">[PNG]</a></span> <span><a href="#chart-5">Figure 5. Visible passes, hidden failures and incomplete runs</a> <a data-print-url="off" href="assets/chart5_e4_and_failure_modes.svg" id="figure-5"><span class="sr-only">Figure 5. Visible passes, hidden failures and incomplete runs </span>[SVG]</a> <a href="assets/chart5_e4_and_failure_modes.png" aria-label="Figure 5 (PNG)">[PNG]</a></span></p>
           <h2 id="check-comparison">Which checks changed?</h2>
-          <p>I compared the outcome of each named test across <strong>219 pairs with equal scores</strong>. The database example was the only pair where a passing check and a failing check traded places. Both versions came from GLM 5.3 Flash on the same task with different ProjectState files.</p>
+          <p>To find a failure hidden by a tie, I compared each named test across <strong>219 pairs with equal scores</strong>. The database example was the only pair where a passing check and a failing check traded places. Both versions came from GLM 5.3 Flash on the same task with different ProjectState files.</p>
           <div aria-label="Which checks changed?" class="paper-table-wrap" role="region" tabindex="0"><table>
           <thead>
           <tr>
@@ -292,7 +292,7 @@
           </ul>
           <p class="paper-diagram-links-inline"><span><a href="#chart-6">Figure 6. The three probes</a> <a data-print-url="off" href="assets/chart6_compiler_probes.svg" id="figure-6"><span class="sr-only">Figure 6. The three probes </span>[SVG]</a> <a href="assets/chart6_compiler_probes.png" aria-label="Figure 6 (PNG)">[PNG]</a></span> <span><a href="#chart-7">Figure 7. Ten predictions compared with the results</a> <a data-print-url="off" href="assets/chart_gut_feelings_scorecard.svg" id="figure-7"><span class="sr-only">Figure 7. Ten predictions compared with the results </span>[SVG]</a> <a href="assets/chart_gut_feelings_scorecard.png" aria-label="Figure 7 (PNG)">[PNG]</a></span></p>
           <h2 id="template-ab">What changed when I cut the prose?</h2>
-          <p>I shortened <code>AGENTS.md</code>, the file that guides a coding agent, and kept the executable checks. I used <strong>one model, Gemini 4 Neon High</strong>, for all 18 A/B runs. It tried each of the six tasks with a bare repository, the original template and the shorter version.</p>
+          <p>Judge shorter instructions by which tests still pass. I shortened <code>AGENTS.md</code>, the file that guides a coding agent, and kept the executable checks. I used <strong>one model, Gemini 4 Neon High</strong>, for all 18 A/B runs. It tried each of the six tasks with a bare repository, the original template and the shorter version.</p>
           <div aria-label="What changed when I cut the prose?" class="paper-table-wrap" role="region" tabindex="0"><table>
           <thead>
           <tr>
@@ -337,7 +337,7 @@ python3 -m venv .venv
           <li><a data-print-url="off" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">The Tor-routed agent field note</a> follows a local agent using the Tor privacy network on a consumer graphics card. It used different tasks and models.</li>
           <li><a data-print-url="off" href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a> and <a data-print-url="off" href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a> are the current templates. The benchmark used earlier snapshots.</li>
           </ul>
-          <p>Lennert Van Hoyweghen, <em>What passing tests missed in 316 StatePort runs</em>. StatePort Empirical Benchmark, version 1.0, 25 December 2026. Revised 26 December 2026.</p>
+          <p>Lennert Van Hoyweghen, <em>How a test score can hide a new bug</em>. StatePort Empirical Benchmark, version 1.0, 25 December 2026. Revised 26 December 2026.</p>
           <details class="paper-charts" id="charts"><summary>Reading the seven charts</summary>
           <p>These plots use the saved results. In Figure 5, three local groups had no qualifying runs, so their rates are unavailable. The fourth shows 100% from one hidden failure in one qualifying run. The right panel covers all 146 cloud and 96 local runs. “Conversation” means cloud agents using the browser. “Coding” means local models in the automated repair loop. The labels H and SS identify versions of the project and study templates. The charts use ITT (intention to treat) for scores that count unfinished runs as zero. A confidence interval shows the uncertainty in an estimate under the analysis assumptions.</p>
           <p>The last chart compares ten predictions with these same runs. “Confirmed” means a prediction matched the observations. For example, agents obeyed all 24 freezes in this sample. That finding covers only the instructions and tasks tested here.</p>

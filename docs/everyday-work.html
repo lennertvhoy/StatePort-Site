@@ -126,6 +126,7 @@
   <li>
     <h3><a href="study-state.html#try-sample">Start a study activity</a></h3>
     <span>No model needed</span>
+    <p>A proposal previews a change so you can decide whether to save it.</p>
     <p>Open the bundled study sample. Run the first two of its three scripts. Choose <strong>Plan next learning activity</strong>, then <strong>Start learning activity</strong>. Review the proposal and apply it if you agree.</p>
     <p><strong>Reload the sample.</strong> Look for “In progress” before you <a href="#review-and-apply">record evidence</a>.</p>
   </li>
@@ -171,6 +172,7 @@
 <p>If the model tried to write a file it was not allowed to write, the proposal is refused instead of shown to you.</p>
 
 <h2 id="review-and-apply">Review and apply</h2>
+<p>Your approval covers only the change you reviewed. To see whether it took effect, compare the change record (the receipt) with the saved files.</p>
 <p>In the <a href="study-state.html#try-sample">study sample</a>, start an activity you have yet to begin.</p>
 <dl class="change-example">
   <div><dt>Pending proposal</dt><dd>Check the activity name and the proposed change from “Not started” to “In progress”. The saved activity still says “Not started”.</dd></div>
@@ -230,7 +232,8 @@
 <p>A chat message never edits your live application files directly. To apply a reviewed change to saved state, approve the action or edit proposal and check its receipt. Chat needs a model. <a href="models.html">Models and keeping up</a> explains how to get one, including a route that needs no account at all.</p>
 
 <h2 id="check-diff">Compare checker changes with <code>check-diff</code> (<code>0.1.0-alpha.41</code>)</h2>
-<p>In <strong>Work review</strong>, open <strong>Compare checks</strong> and choose <strong>Compare custom outcomes</strong>. Paste these two sets of saved results. Each key names a fault. Which fault would get through if you switched? Predict the result before choosing <strong>Run comparison</strong>.</p>
+<p>Two checks can catch the same number of faults yet miss different ones. Before switching, compare the saved results for each fault. Which one would slip through?</p>
+<p>In <strong>Work review</strong>, open <strong>Compare checks</strong> and choose <strong>Compare custom outcomes</strong>. Paste these two sets of saved results. Each key names a fault. Predict the result before choosing <strong>Run comparison</strong>.</p>
 <p>Previous outcomes (JSON, a structured text format)</p>
 <pre><code>{"archive":"caught","notes":"missed"}</code></pre>
 <p>Proposed outcomes (JSON)</p>

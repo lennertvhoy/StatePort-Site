@@ -1,6 +1,6 @@
 ---
 title: "StatePort Architecture Direction and 90-Day Roadmap"
-subtitle: "A historical plan for Alpha.40. Which tests would justify delaying new features on ordinary laptops?"
+subtitle: "Decide in advance when new features should wait. In this historical Alpha.40 plan, a failed Windows restart test puts repairs first."
 kicker: "STATEPORT DIRECTION AND ROADMAP"
 version: "1.0"
 date: "2026-12-21"
@@ -8,6 +8,8 @@ author: "Lennert Van Hoyweghen"
 status: "Published direction paper (Version 1.0), 21 December 2026; updated for unsigned prerelease v0.1.0-alpha.40"
 lang: en
 ---
+
+**Reading guide.** Pick a feature you want to add. Which test result would make you postpone it? Compare your rule with the proposed Windows test in section 9 of this historical plan.
 
 Read or download this paper as [HTML](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html), [Markdown](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.md), or [PDF](https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.pdf).
 

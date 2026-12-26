@@ -1,6 +1,6 @@
 ---
-title: "What passing tests missed in 316 StatePort runs"
-subtitle: "Two versions of a database passed 11 of 12 checks. They failed different checks."
+title: "How a test score can hide a new bug"
+subtitle: "Match each test by name across two versions. If one starts passing and another starts failing, the total stays the same."
 kicker: "STATEPORT EMPIRICAL BENCHMARK"
 version: "1.0"
 date: "2026-12-25"
@@ -14,9 +14,9 @@ Read the [web edition](https://lennertvhoy.github.io/StatePort-Site/papers/state
 
 ## The bug that changed places
 
-I asked a coding agent to build a small database. One version could reload the right data after a mix of reads and writes. It failed a check on keeping old data available to an active reader. A second version passed that check and failed the reload test. **Both scored 11/12.** Looking at the totals, I would have missed the regression.
+Before accepting a patch, look for tests that no longer pass. I asked a coding agent to build a small database. One version could reload the right data after a mix of reads and writes. It failed a check on keeping old data available to an active reader. A second version passed that check and failed the reload test. **Both scored 11/12.** Looking at the totals, I would have missed the regression.
 
-I ran the experiment in **StatePort**, a local browser app for reviewing changes that coding agents propose. If you review those changes, try asking which tests stopped passing before you accept a patch. The [benchmark field note](https://lennertvhoy.github.io/field-notes/harness-benchmark/) gives the short version. This paper shows the counts and how to check them.
+I ran the experiment in **StatePort**, a local browser app for reviewing changes that coding agents propose. The [benchmark field note](https://lennertvhoy.github.io/field-notes/harness-benchmark/) gives the short version. This paper shows the counts and how to check them.
 
 To repeat the analysis on Linux or macOS you need Git and Python 3.11+ with `venv` and `pip`. The [commands below](#reproduce-the-analysis) use saved results. You need no account, graphical interface (GUI), graphics processor (GPU) or model calls.
 
@@ -64,7 +64,7 @@ Seven cloud model configurations worked through StatePort’s graphical interfac
 
 ## Did longer instructions help?
 
-I compared the same task and model with different sets of files. The bare repository (`H0` in the charts) had no workflow instructions. The longer ProjectState version (`H2`) included 89 files. A control matched its size with neutral material. A later version (`H3`) kept seven files, including two Python programs that check the work.
+To test the effect of instructions, I varied the files for the same task and model. The bare repository (`H0` in the charts) had no workflow instructions. The longer ProjectState version (`H2`) included 89 files. A control matched its size with neutral material. A later version (`H3`) kept seven files, including two Python programs that check the work.
 
 In 20 matched comparisons, the longer version used **1.22 times as many tokens** as the bare repository. Tokens are the pieces of text a model processes. Against the size-matched control the ratio was 1.11 across 18 pairs, with a 95% confidence interval from 0.94 to 1.37. That range includes equal use. I cannot tell how much of the extra work came from following rules.
 
@@ -78,7 +78,7 @@ For a separate sign-flip test, I sampled signs at random. The published Monte Ca
 
 ## What happened in the local loop?
 
-I tested four compressed model configurations on 64 project runs and 32 study runs. Three used Qwen2.5-Coder-7B at different precision settings and one used DeepSeek-Coder-6.7B. Each has roughly seven billion parameters. The loop allowed up to 12 attempts.
+Before comparing scores, check how often the agent finished. I tested four compressed model configurations on 64 project runs and 32 study runs. Three used Qwen2.5-Coder-7B at different precision settings and one used DeepSeek-Coder-6.7B. Each has roughly seven billion parameters. The loop allowed up to 12 attempts.
 
 **0 of 96 runs passed all hidden checks.** Only one run finished. It passed the visible tests and one of six hidden checks. In 65 runs the loop repeated a cycle of edits. In 40 the output reached its length limit. A run could do both.
 
@@ -88,7 +88,7 @@ With only one completion there were no completed pairs for comparing prompt styl
 
 ## Which checks changed?
 
-I compared the outcome of each named test across **219 pairs with equal scores**. The database example was the only pair where a passing check and a failing check traded places. Both versions came from GLM 5.3 Flash on the same task with different ProjectState files.
+To find a failure hidden by a tie, I compared each named test across **219 pairs with equal scores**. The database example was the only pair where a passing check and a failing check traded places. Both versions came from GLM 5.3 Flash on the same task with different ProjectState files.
 
 | Database check | Earlier template | Longer template |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ StatePort’s `check-diff` compares saved results by test name. You can [try a s
 
 ## What changed when I cut the prose?
 
-I shortened `AGENTS.md`, the file that guides a coding agent, and kept the executable checks. I used **one model, Gemini 4 Neon High**, for all 18 A/B runs. It tried each of the six tasks with a bare repository, the original template and the shorter version.
+Judge shorter instructions by which tests still pass. I shortened `AGENTS.md`, the file that guides a coding agent, and kept the executable checks. I used **one model, Gemini 4 Neon High**, for all 18 A/B runs. It tried each of the six tasks with a bare repository, the original template and the shorter version.
 
 | Template | Instruction file in bytes | Pairs used for tuning | Held-out pairs |
 | --- | --- | ---: | ---: |
@@ -147,7 +147,7 @@ Look in `results/reproduced/` for the output. The script analyses the saved meas
 - [The Tor-routed agent field note](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) follows a local agent using the Tor privacy network on a consumer graphics card. It used different tasks and models.
 - [ProjectState](https://github.com/lennertvhoy/ProjectState_Template) and [StudyState](https://github.com/lennertvhoy/StudyState_Template) are the current templates. The benchmark used earlier snapshots.
 
-Lennert Van Hoyweghen, *What passing tests missed in 316 StatePort runs*. StatePort Empirical Benchmark, version 1.0, 25 December 2026. Revised 26 December 2026.
+Lennert Van Hoyweghen, *How a test score can hide a new bug*. StatePort Empirical Benchmark, version 1.0, 25 December 2026. Revised 26 December 2026.
 
 ## Reading the seven charts
 

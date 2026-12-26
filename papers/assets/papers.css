@@ -496,7 +496,7 @@
 
 @page empirical-benchmark-v1 {
   @top-left {
-    content: "What passing tests missed in 316 StatePort runs";
+    content: "How a test score can hide a new bug";
     font-family: Inter, ui-sans-serif, system-ui, sans-serif;
     font-size: 7.2pt;
     font-weight: 600;
