@@ -23,8 +23,10 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
     <title>Release status — StatePort</title>
     <script type="application/ld+json">
       {
@@ -70,6 +72,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/" aria-current="page">Releases</a>
@@ -81,15 +84,21 @@
       <section class="article-hero" aria-labelledby="releases-title">
         <div class="article-hero-inner">
           <h1 id="releases-title">StatePort release status</h1>
-          <p>One product and one release line, with plain records of what has been tested, what remains pending, and what earlier archives exist.</p>
+          <p>The <a href="../download/">signed Alpha.41 prerelease</a> runs on Linux x86-64 and Windows x64. Check which tests cover your platform before using the app.</p>
+          <nav class="topic-jumps" aria-label="Release information">
+            <a href="#platform-evidence">Platform tests</a>
+            <a href="#current-release">Alpha.41 details</a>
+            <a href="#history">Release history</a>
+          </nav>
         </div>
       </section>
 
       <div class="article-shell">
-        <aside class="doc-sidebar" aria-label="Release sections">
+        <aside class="doc-sidebar" data-track-sections aria-label="Release sections">
           <h2>Status</h2>
           <nav>
-            <a href="#current-release" aria-current="page">0.1.0-alpha.41 (current)</a>
+            <a href="#platform-evidence">Platform tests</a>
+            <a href="#current-release">0.1.0-alpha.41 (current)</a>
             <a href="#history">Release history</a>
             <a href="#layer9-preview">Layer 9 Preview 1.1</a>
             <a href="#layer9-test">Preview VM test results</a>
@@ -163,90 +172,90 @@
 
           <section id="history" aria-labelledby="history-heading">
             <h2 id="history-heading">Chronological release history</h2>
-            <p>Earlier releases below are immutable historical archives. Keep each version&rsquo;s files separate and never mix archives or installers across versions.</p>
+            <p>The newest release comes first. Earlier releases are archived. Keep each version&rsquo;s files separate and never mix archives or installers across versions.</p>
             <div class="table-scroll">
-              <table class="sp-compare-table">
-                <caption>StatePort release line in chronological order</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Release</th>
-                    <th scope="col">Date</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Targets &amp; verification summary</th>
+              <table class="sp-compare-table" role="table">
+                <caption>StatePort releases, newest first</caption>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Release</th>
+                    <th scope="col" role="columnheader">Date</th>
+                    <th scope="col" role="columnheader">Status</th>
+                    <th scope="col" role="columnheader">Targets &amp; verification summary</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row"><code>v0.1.0-alpha.41</code></th>
-                    <td>2026-12-21</td>
-                    <td>Current prerelease (cosign-signed, offline bundles)</td>
-                    <td>Cosign-signed with <code>stateport-alpha-private-2026-08</code> (offline Sigstore bundles + GHCR image signatures; no Rekor log / no Windows Authenticode EV cert). Adds WSL-free native Windows host mode (<code>degraded_windows_host</code>), 7 published GHCR OCI container digests, 4 unified one-line installers, completed <code>assistant.edit</code> approval/apply with typed closure receipts and restart survival, safe read-only-on-open Repair agent with auto-fix execution, fallback provider pill, remaining UI audit fixes, and upgraded 18-action <code>audience-lab</code>. Backend pytest 140 passed (+ 185 platform-compat/regression tests), catalog 10/10, frontend 147/147 files (2,017 tests, bundle 2,797,301 bytes, 0 violations).</td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th scope="row" role="rowheader"><code>v0.1.0-alpha.41</code></th>
+                    <td role="cell">2026-12-21</td>
+                    <td role="cell">Current prerelease (cosign-signed, offline bundles)</td>
+                    <td role="cell">Cosign-signed with <code>stateport-alpha-private-2026-08</code> (offline Sigstore bundles + GHCR image signatures; no Rekor log / no Windows Authenticode EV cert). Adds WSL-free native Windows host mode (<code>degraded_windows_host</code>), 7 published GHCR OCI container digests, 4 unified one-line installers, completed <code>assistant.edit</code> approval/apply with typed closure receipts and restart survival, safe read-only-on-open Repair agent with auto-fix execution, fallback provider pill, remaining UI audit fixes, and upgraded 18-action <code>audience-lab</code>. Backend pytest 140 passed (+ 185 platform-compat/regression tests), catalog 10/10, frontend 147/147 files (2,017 tests, bundle 2,797,301 bytes, 0 violations).</td>
                   </tr>
-                  <tr>
-                    <th scope="row"><code>v0.1.0-alpha.40</code></th>
-                    <td>2026-12-21</td>
-                    <td>Superseded prerelease (unsigned)</td>
-                    <td>Added receipts for approved edits and expanded the Audience lab starter. The <a href="../demos/">five walkthroughs</a> show this version on Linux.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader"><code>v0.1.0-alpha.40</code></th>
+                    <td role="cell">2026-12-21</td>
+                    <td role="cell">Superseded prerelease (unsigned)</td>
+                    <td role="cell">Added receipts for approved edits and expanded the Audience lab starter. The <a href="../demos/">five walkthroughs</a> show this version on Linux.</td>
                   </tr>
-                  <tr>
-                    <th scope="row"><code>v0.1.0-alpha.39</code></th>
-                    <td>2026-12-21</td>
-                    <td>Superseded prerelease (unsigned)</td>
-                    <td>Added live execution trace strip during streaming replies, narrowed Focus Mode restore pill (<code>Exit focus · Esc</code>), and timeout recovery classification (<code>provider_timed_out</code>) in the Repair agent. Backend pytest 111 passed; frontend 147/147 files (2,002 tests, bundle 2,785,566 bytes); headless browser suite 205/205 moves passed.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader"><code>v0.1.0-alpha.39</code></th>
+                    <td role="cell">2026-12-21</td>
+                    <td role="cell">Superseded prerelease (unsigned)</td>
+                    <td role="cell">Added live execution trace strip during streaming replies, narrowed Focus Mode restore pill (<code>Exit focus · Esc</code>), and timeout recovery classification (<code>provider_timed_out</code>) in the Repair agent. Backend pytest 111 passed; frontend 147/147 files (2,002 tests, bundle 2,785,566 bytes); headless browser suite 205/205 moves passed.</td>
                   </tr>
-                  <tr>
-                    <th scope="row"><code>v0.1.0-alpha.38</code></th>
-                    <td>2026-12-21</td>
-                    <td>Superseded prerelease (unsigned)</td>
-                    <td>Added the integrated <strong>Fix with agent</strong> repair drawer, all-instance private GitHub repository sync with optional automatic write-back, full-screen Focus Mode, and fixes from a 7-subagent UI audit. Backend pytest 240 passed; frontend 146/146 files (1,999 tests, bundle 2,780,812 bytes).</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader"><code>v0.1.0-alpha.38</code></th>
+                    <td role="cell">2026-12-21</td>
+                    <td role="cell">Superseded prerelease (unsigned)</td>
+                    <td role="cell">Added the integrated <strong>Fix with agent</strong> repair drawer, all-instance private GitHub repository sync with optional automatic write-back, full-screen Focus Mode, and fixes from a 7-subagent UI audit. Backend pytest 240 passed; frontend 146/146 files (1,999 tests, bundle 2,780,812 bytes).</td>
                   </tr>
-                  <tr>
-                    <th scope="row"><code>v0.1.0-alpha.36</code></th>
-                    <td>2026-12-21</td>
-                    <td>Superseded prerelease (unsigned)</td>
-                    <td>Always-visible Composer model/reasoning/Auto pill (<code>ModelSwitcherPopover.tsx</code>) synced live with <code>OrchestrationBar</code> and Coding provider settings; cached (300 s) <code>GET /v1/provider/models</code> dropdowns across all 6 CLIs (<code>opencode</code>: 10 curated <code>free</code>/<code>subscription</code>, <code>agy</code>: 23, <code>pi</code>: 2 local, <code>claude</code>: 4 aliases, <code>codex</code>: 1, <code>gemini</code>: 3) plus Refresh and Custom ID; reasoning effort chips (<code>Auto</code>/<code>Low</code>/<code>Med</code>/<code>High</code>/<code>XHigh</code>/<code>Max</code>); quota-safe <code>Auto</code> router fallback (<code>opencode/deepseek-v4.1-flash-free</code> &rarr; <code>agy/gemini-helium-low</code> &rarr; <code>pi/default</code>); and <code>agy</code> read-only chat fix (<code>_AGY_READ_SETTINGS</code> allow-rules plus <code>provider_permission_denied</code>, <code>provider_timed_out</code>, and <code>provider_upstream_unavailable</code> error classifications). Verified: 149 passed pytest tests, frontend check exit 0 (143 Vitest files, 2,711,613-byte bundle), live headless Chromium HTTP 200 across all 6 CLIs, <code>agy</code> turn 8.9s, <code>Auto</code> turn 4.2s, mobile <code>390x844</code> <code>scrollWidth: 390</code>, 0 errors. Open: <code>agy</code> bash <code>/dev/ptmx</code> <code>EACCES</code> fallback, ~1s prior harness label on <code>Auto</code> toggle, historical cancelled/error reply ordering, 10 curated <code>opencode</code> models, same-UID compromise, kernel patch lag, per-conversation turn snapshots, physical 16 GB Windows 11 PC, cold reboot survival on <code>0.1.0-alpha.36</code>, blind 5-user test, and independent security review.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader"><code>v0.1.0-alpha.36</code></th>
+                    <td role="cell">2026-12-21</td>
+                    <td role="cell">Superseded prerelease (unsigned)</td>
+                    <td role="cell">Always-visible Composer model/reasoning/Auto pill (<code>ModelSwitcherPopover.tsx</code>) synced live with <code>OrchestrationBar</code> and Coding provider settings; cached (300 s) <code>GET /v1/provider/models</code> dropdowns across all 6 CLIs (<code>opencode</code>: 10 curated <code>free</code>/<code>subscription</code>, <code>agy</code>: 23, <code>pi</code>: 2 local, <code>claude</code>: 4 aliases, <code>codex</code>: 1, <code>gemini</code>: 3) plus Refresh and Custom ID; reasoning effort chips (<code>Auto</code>/<code>Low</code>/<code>Med</code>/<code>High</code>/<code>XHigh</code>/<code>Max</code>); quota-safe <code>Auto</code> router fallback (<code>opencode/deepseek-v4.1-flash-free</code> &rarr; <code>agy/gemini-helium-low</code> &rarr; <code>pi/default</code>); and <code>agy</code> read-only chat fix (<code>_AGY_READ_SETTINGS</code> allow-rules plus <code>provider_permission_denied</code>, <code>provider_timed_out</code>, and <code>provider_upstream_unavailable</code> error classifications). Verified: 149 passed pytest tests, frontend check exit 0 (143 Vitest files, 2,711,613-byte bundle), live headless Chromium HTTP 200 across all 6 CLIs, <code>agy</code> turn 8.9s, <code>Auto</code> turn 4.2s, mobile <code>390x844</code> <code>scrollWidth: 390</code>, 0 errors. Open: <code>agy</code> bash <code>/dev/ptmx</code> <code>EACCES</code> fallback, ~1s prior harness label on <code>Auto</code> toggle, historical cancelled/error reply ordering, 10 curated <code>opencode</code> models, same-UID compromise, kernel patch lag, per-conversation turn snapshots, physical 16 GB Windows 11 PC, cold reboot survival on <code>0.1.0-alpha.36</code>, blind 5-user test, and independent security review.</td>
                   </tr>
-                  <tr>
-                    <th scope="row"><code>v0.1.0-alpha.35</code></th>
-                    <td>2026-12-21</td>
-                    <td>Superseded prerelease (unsigned)</td>
-                    <td>Allowlisted egress across all 6 coding CLIs (<code>--unshare-net</code> / <code>--network none</code> plus <code>sandbox_forwarder.py</code> multi-relay, including <code>codex</code> and <code>pi</code> loopback relay on <code>127.0.0.1:8414</code>); zero-dependency <code>ctypes</code> <code>ll_exec.py</code> (Landlock clamped to probed ABI, ABI 11 adds <code>LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS</code>, plus seccomp <code>io_uring</code> <code>EPERM</code>); honest <code>kernel_probe.py</code> <code>KERNEL</code>/<code>PARITY</code> Proof Card header; secret masking in mounted <code>/work</code> with hardlink rejection, <code>lstat</code> diff safety, and orphan staging sweep; <code>edit</code>-mode <code>workspaceDiff</code> bridged to <code>stateport.file-change-proposal/v1</code> with <code>risk_tiers</code> badges; <code>backup_crypt</code> and <code>keyring_store</code> status visibility; hardened <code>cli-paths.json</code> permissions; <code>mcp_server.py</code> <code>stateport_host_capabilities</code> and <code>layer85.*</code> <code>_meta</code> validation; and <code>#/updater</code> HTTP <code>200 OK</code> (<code>no_state</code>). Open: same-UID compromise, kernel patch lag (<code>CVE-2026-145930</code>), <code>claim_verify.py</code> byte-range spans via tool/MCP wrappers, per-conversation turn snapshots, physical 16 GB Windows 11 PC, cold reboot survival on <code>0.1.0-alpha.35</code>, blind 5-user test, and independent security review.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader"><code>v0.1.0-alpha.35</code></th>
+                    <td role="cell">2026-12-21</td>
+                    <td role="cell">Superseded prerelease (unsigned)</td>
+                    <td role="cell">Allowlisted egress across all 6 coding CLIs (<code>--unshare-net</code> / <code>--network none</code> plus <code>sandbox_forwarder.py</code> multi-relay, including <code>codex</code> and <code>pi</code> loopback relay on <code>127.0.0.1:8414</code>); zero-dependency <code>ctypes</code> <code>ll_exec.py</code> (Landlock clamped to probed ABI, ABI 11 adds <code>LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS</code>, plus seccomp <code>io_uring</code> <code>EPERM</code>); honest <code>kernel_probe.py</code> <code>KERNEL</code>/<code>PARITY</code> Proof Card header; secret masking in mounted <code>/work</code> with hardlink rejection, <code>lstat</code> diff safety, and orphan staging sweep; <code>edit</code>-mode <code>workspaceDiff</code> bridged to <code>stateport.file-change-proposal/v1</code> with <code>risk_tiers</code> badges; <code>backup_crypt</code> and <code>keyring_store</code> status visibility; hardened <code>cli-paths.json</code> permissions; <code>mcp_server.py</code> <code>stateport_host_capabilities</code> and <code>layer85.*</code> <code>_meta</code> validation; and <code>#/updater</code> HTTP <code>200 OK</code> (<code>no_state</code>). Open: same-UID compromise, kernel patch lag (<code>CVE-2026-145930</code>), <code>claim_verify.py</code> byte-range spans via tool/MCP wrappers, per-conversation turn snapshots, physical 16 GB Windows 11 PC, cold reboot survival on <code>0.1.0-alpha.35</code>, blind 5-user test, and independent security review.</td>
                   </tr>
-                  <tr>
-                    <th scope="row"><code>v0.1.0-alpha.34</code></th>
-                    <td>2026-12-21</td>
-                    <td>Superseded prerelease (unsigned)</td>
-                    <td>Added real workspace mounting in chat (<code>none</code>/<code>read</code>/<code>edit</code>), inline switcher across 6 coding CLIs (bubblewrap and rootless Podman), 10 bundled offline starters from <code>StatePort-Catalog</code> (<code>4bd149e</code>), backed-up app removal, OpenCode v2 model listing (<code>14</code> models), Coding provider in Settings, plain-language <code>workspace_authority_missing</code> copy, and mobile layout fix. Python suite 236 passed / 1 skipped; provider tests 64/64; catalog 10/10; frontend 143 test files. Network/secret hardening, <code>workspaceDiff</code> proposal wiring, and <code>#/updater</code> 409 were addressed in <code>0.1.0-alpha.35</code>.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader"><code>v0.1.0-alpha.34</code></th>
+                    <td role="cell">2026-12-21</td>
+                    <td role="cell">Superseded prerelease (unsigned)</td>
+                    <td role="cell">Added real workspace mounting in chat (<code>none</code>/<code>read</code>/<code>edit</code>), inline switcher across 6 coding CLIs (bubblewrap and rootless Podman), 10 bundled offline starters from <code>StatePort-Catalog</code> (<code>4bd149e</code>), backed-up app removal, OpenCode v2 model listing (<code>14</code> models), Coding provider in Settings, plain-language <code>workspace_authority_missing</code> copy, and mobile layout fix. Python suite 236 passed / 1 skipped; provider tests 64/64; catalog 10/10; frontend 143 test files. Network/secret hardening, <code>workspaceDiff</code> proposal wiring, and <code>#/updater</code> 409 were addressed in <code>0.1.0-alpha.35</code>.</td>
                   </tr>
-                  <tr>
-                    <th scope="row"><code>v0.1.0-alpha.33</code></th>
-                    <td>2026-12-21</td>
-                    <td>Superseded prerelease (unsigned)</td>
-                    <td>Unified release for Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, source bundle, and optional container/Quadlet route with 4 bundled starters. Chat ran against an empty <code>/work</code> folder (fixed in <code>0.1.0-alpha.34</code>).</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader"><code>v0.1.0-alpha.33</code></th>
+                    <td role="cell">2026-12-21</td>
+                    <td role="cell">Superseded prerelease (unsigned)</td>
+                    <td role="cell">Unified release for Linux x86-64, Windows 11 WSL2 Ubuntu 24.04, source bundle, and optional container/Quadlet route with 4 bundled starters. Chat ran against an empty <code>/work</code> folder (fixed in <code>0.1.0-alpha.34</code>).</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Layer 9 Preview 1.1</th>
-                    <td>2026-12-20</td>
-                    <td>Historical archive (unsigned)</td>
-                    <td>Pre-unification Linux x86-64 + Windows 11 WSL2 preview adding older-receipt pagination (106 receipts) and port detection. Tested in Linux and Windows 11 KVM (Linux virtual machine) guests; physical Windows PC untested.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Layer 9 Preview 1.1</th>
+                    <td role="cell">2026-12-20</td>
+                    <td role="cell">Historical archive (unsigned)</td>
+                    <td role="cell">Pre-unification Linux x86-64 + Windows 11 WSL2 preview adding older-receipt pagination (106 receipts) and port detection. Tested in Linux and Windows 11 KVM (Linux virtual machine) guests; physical Windows PC untested.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Layer 9 Preview 1</th>
-                    <td>2026-12-20</td>
-                    <td>Historical archive (unsigned)</td>
-                    <td>First pre-unification Linux x86-64 + Windows 11 WSL2 preview with four account-free starters and state-only transfer. Tested in Linux and Windows 11 KVM virtual machines.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Layer 9 Preview 1</th>
+                    <td role="cell">2026-12-20</td>
+                    <td role="cell">Historical archive (unsigned)</td>
+                    <td role="cell">First pre-unification Linux x86-64 + Windows 11 WSL2 preview with four account-free starters and state-only transfer. Tested in Linux and Windows 11 KVM virtual machines.</td>
                   </tr>
-                  <tr>
-                    <th scope="row"><code>0.1.0-alpha.26</code></th>
-                    <td>2026-10-22</td>
-                    <td>Historical archive (signed)</td>
-                    <td>Windows 11 WSL2 Ubuntu 24.04 only; one-line <code>download/install.sh</code>. Source snapshot archived read-only in <code>StatePort-Source</code> (2026-12-13). Cold VM reboot observation blocked by SSH drops; live free-tier agent actions and physical PC unmeasured.</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader"><code>0.1.0-alpha.26</code></th>
+                    <td role="cell">2026-10-22</td>
+                    <td role="cell">Historical archive (signed)</td>
+                    <td role="cell">Windows 11 WSL2 Ubuntu 24.04 only; one-line <code>download/install.sh</code>. Source snapshot archived read-only in <code>StatePort-Source</code> (2026-12-13). Cold VM reboot observation blocked by SSH drops; live free-tier agent actions and physical PC unmeasured.</td>
                   </tr>
-                  <tr>
-                    <th scope="row">Alpha.2 to Alpha.25</th>
-                    <td>2026</td>
-                    <td>Historical archives</td>
-                    <td>Superseded early alphas kept for provenance only. Do not install Alpha 2 or Alpha 3 (known bugs; see <a href="../download/erratum-alpha3.html">Alpha.3 erratum</a>).</td>
+                  <tr role="row">
+                    <th scope="row" role="rowheader">Alpha.2 to Alpha.25</th>
+                    <td role="cell">2026</td>
+                    <td role="cell">Historical archives</td>
+                    <td role="cell">Superseded early alphas kept for provenance only. Do not install Alpha 2 or Alpha 3 (known bugs; see <a href="../download/erratum-alpha3.html">Alpha.3 erratum</a>).</td>
                   </tr>
                 </tbody>
               </table>
@@ -336,6 +345,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

@@ -21,8 +21,11 @@
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Troubleshooting — StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/troubleshooting.html">
   </head>
@@ -58,6 +61,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -69,13 +73,38 @@
       <section class="article-hero" aria-labelledby="troubleshooting-title">
         <div class="article-hero-inner">
           <h1 id="troubleshooting-title">Troubleshooting</h1>
-          <p>Look up the message you see, what it means, and what to do about it. The installer messages on this page are taken from the installer script, so you can search for them word for word. The last entries describe what you see in the interface rather than a message from a script.</p>
+          <p>For StatePort Alpha.41, check the <a href="#verification">download</a> or the installed version on <a href="#linux-status">Linux</a> or <a href="#windows-status">Windows</a>. For the old Ubuntu installer, search the <a href="#alpha26-help">Alpha.26 messages</a> word for word.</p>
         </div>
       </section>
 
       <div class="article-shell">
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#choose-version">Check Alpha.41</a></li>
+              <li data-level="3"><a href="#verification">Verification failed</a></li>
+              <li data-level="3"><a href="#linux-status">Linux status</a></li>
+              <li data-level="3"><a href="#windows-status">Windows status</a></li>
+              <li data-level="3"><a href="#other-checks">Other installations and symptoms</a></li>
+              <li data-level="2"><a href="#alpha26-help">Historical Alpha.26 on Ubuntu</a></li>
+              <li data-level="3"><a href="#host-checks">Host checks</a></li>
+              <li data-level="3"><a href="#tools">Missing tools and temporary files</a></li>
+              <li data-level="3"><a href="#downloads">Downloads and checksums</a></li>
+              <li data-level="3"><a href="#confirmations">Confirmations, sudo, and packages</a></li>
+              <li data-level="3"><a href="#system-folders">System folder checks</a></li>
+              <li data-level="3"><a href="#refusals">Installer refusals and a leftover from an earlier attempt</a></li>
+              <li data-level="3"><a href="#package-installation-invalid">package_installation_invalid</a></li>
+              <li data-level="3"><a href="#image-archive-conflict">image_archive_conflict</a></li>
+              <li data-level="3"><a href="#after-install">After a successful install</a></li>
+              <li data-level="2"><a href="#models">Models and agent actions</a></li>
+              <li data-level="3"><a href="#check-diff-exit-codes">Incomplete checks</a></li>
+              <li data-level="3"><a href="#stale-base-error">Stale proposals</a></li>
+              <li data-level="2"><a href="#report">Report a problem</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -95,20 +124,32 @@
           </nav>
         </aside>
 
-        <article class="prose">
+        <article id="reading" class="prose" data-no-toc>
 <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
-<h2 id="choose-version">Check a native Alpha.41 installation first</h2>
-<p>On Linux run <code>"$HOME/stateport/stateport" version</code>. On native Windows open <code>%LOCALAPPDATA%\StatePort\source\VERSION</code>. Use the actual installation folder if you chose a different one. Expect <code>0.1.0-alpha.41</code>. If it matches, check service status below and open <code>http://127.0.0.1:21780/</code> for the default profile.</p>
+<h2 id="choose-version">Check a native Alpha.41 installation</h2>
+<h3 id="verification">Verification failed before setup</h3>
+<p><strong>Leave the ZIP closed.</strong> Check that the archive, checksum list, signature bundle and key are all from Alpha.41. If you cannot independently confirm the key, stop. A matching ZIP checksum alone cannot identify the publisher.</p>
+<p>Repeat the key, signature and ZIP checks for <a href="getting-started.html#linux">Alpha.41 on Linux</a> or <a href="getting-started.html#windows">Alpha.41 on Windows</a>. If a check still fails, <a href="#report">report the failure</a> before running anything.</p>
+<h3 id="linux-status">Linux x86-64 · Alpha.41</h3>
+<p>Use your actual installation folder if it differs from the default below. Check the version first.</p>
+<pre data-shell="Linux terminal"><code>"$HOME/stateport/stateport" version</code></pre>
+<p>If the version differs, <a href="#other-checks">identify your installation</a> before continuing. If it prints <code>0.1.0-alpha.41</code>, check the service.</p>
+<pre data-shell="Linux terminal"><code>"$HOME/stateport/stateport" status</code></pre>
+<p>Check the address against the <a href="getting-started.html#linux">Linux launch command</a>. For the default profile, <a href="getting-started.html#open-current">open StatePort on port 21780</a>. If it still fails, <a href="#report">report the exact message</a>.</p>
+<h3 id="windows-status">Windows 10 or 11 x64 · Alpha.41</h3>
+<p>Open <code>%LOCALAPPDATA%\StatePort\source\VERSION</code> in a text editor. If you chose a different folder, look under <code>source</code> there. Expect <code>0.1.0-alpha.41</code>. If it differs, <a href="#other-checks">identify your installation</a> first.</p>
+<p>If it matches, run <code>Status-StatePort.cmd</code> from the extracted Windows folder. Check the <a href="getting-started.html#windows">native Windows launch steps</a> and <a href="getting-started.html#open-current">open StatePort on port 21780</a> for the default profile. If the page still fails, <a href="#report">report the exact message</a>. Native Windows runs without the Linux sandbox.</p>
+<h3 id="other-checks">Other installations and symptoms</h3>
 <ul>
-<li><strong>Alpha.41 native.</strong> Run <code>"$HOME/stateport/stateport" status</code> on Linux or <code>Status-StatePort.cmd</code> on Windows. Check <a href="getting-started.html#current">installation</a>, <a href="templates.html#troubleshooting-heading">missing repositories</a>, <a href="#models">model access</a> or <a href="#stale-base-error">stale proposals</a>.</li>
+<li><strong>Alpha.41 native.</strong> The default address is <code>http://127.0.0.1:21780/</code>. Check <a href="getting-started.html#current">installation</a>, <a href="templates.html#troubleshooting-heading">missing repositories</a>, <a href="#models">model access</a> or <a href="#stale-base-error">stale proposals</a>.</li>
 <li><strong>Automation reports success with missing results.</strong> <a href="everyday-work.html#check-diff-compare">Check for UNKNOWN</a> even when the comparison exited zero.</li>
 <li><strong>Containers.</strong> Check the <a href="../download/#container">web service on port 8080</a> by default.</li>
 <li><strong>Historical.</strong> Choose <a href="layer9-preview.html">Layer 9 Preview 1.1</a> or <a href="#host-checks">Alpha.26 on Ubuntu</a>. Confirm the version in the install record before using any historical command.</li>
 </ul>
 <p class="notice notice--quiet"><strong>Checking an existing install.</strong> On Windows with a historical Layer 9 Preview 1.1 folder, run <code>Status-StatePort.cmd /Doctor</code> from the extracted folder. On Linux, run <code>"$HOME/stateport-layer9/stateport" status</code> (or <code>~/.local/state/stateport-install/bin/stateport status</code> on historical Alpha.26). For a starter you already installed, <a href="../catalog/#local-install">open the original or create a separate copy</a>.</p>
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="alpha26-help">Historical Alpha.26 installer on Ubuntu</h2>
 <p class="notice notice--quiet"><strong>Ground rules.</strong> Do not edit the installer, skip its checks, or run it with <code>sudo</code>. Do not delete folders you did not create, and do not remove package-manager lock files. After you fix a cause, run the same command again. A message that begins <code>StatePort install:</code> comes from the installer script and stops it.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#host-checks">Host checks</a></li><li data-level="2"><a href="#tools">Missing tools and temporary files</a></li><li data-level="2"><a href="#downloads">Downloads and checksums</a></li><li data-level="2"><a href="#confirmations">Confirmations, sudo, and packages</a></li><li data-level="2"><a href="#system-folders">System folder checks</a></li><li data-level="2"><a href="#refusals">Installer refusals and a leftover from an earlier attempt</a></li><li data-level="3"><a href="#package-installation-invalid">package_installation_invalid</a></li><li data-level="3"><a href="#image-archive-conflict">image_archive_conflict</a></li><li data-level="2"><a href="#after-install">After a successful install</a></li><li data-level="2"><a href="#models">Models and agent actions</a></li><li data-level="2"><a href="#report">Report a problem</a></li></ol></details>
 
 <h2 id="host-checks">Alpha.26 host checks</h2>
 <p>These checks belong to the historical Alpha.26 installer on Windows 11 with WSL2 (Windows Subsystem for Linux 2), in both the real install and the dry run, before anything is changed. The setup they check is in <a href="getting-started.html#check">Step 2 of getting started</a>.</p>
@@ -143,7 +184,7 @@
 <h3 id="windows-build"><code>Cannot verify the Windows build.</code></h3>
 <p><strong>You see</strong> the installer stop.</p>
 <p><strong>Cause.</strong> The installer asked Windows for its build number through <code>powershell.exe</code> and did not get a number back.</p>
-<p><strong>What to do.</strong> Try the command once more. If it happens again, check that <code>powershell.exe</code> runs from Ubuntu (see the previous entry) and report it with the output of the five checks in Step 2.</p>
+<p><strong>What to do.</strong> Try the command once more. If it happens again, check that <code>powershell.exe</code> runs from Ubuntu (see the previous entry) and report it with for the historical Alpha.26 installer only, the output of the five checks in Step 2.</p>
 <h3 id="windows-11"><code>Windows 11 build 22000 or newer is required.</code></h3>
 <p><strong>You see</strong> the installer stop.</p>
 <p><strong>Cause.</strong> This is Windows 10 or an older build. Build 22000 is the first Windows 11 build.</p>
@@ -219,6 +260,7 @@
 <p><strong>Cause.</strong> A system folder such as <code>/usr/local</code> is a symbolic link, is missing, or has different ownership or permissions than a stock Ubuntu. The owner, group, and mode it found are shown in brackets.</p>
 <p><strong>What to do.</strong> This is unusual on a stock Ubuntu. If you or another tool changed those folders, put them back to Ubuntu's defaults (owned by root, mode 755), or start again from a fresh Ubuntu 24.04. If you changed nothing, report the exact message. <code>Root-helper prefix must be absolute.</code> and <code>Unknown root-helper parent action.</code> should not appear in normal use; report them.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="refusals">Installer refusals and a leftover from an earlier attempt</h2>
 <p>After the package steps, the installer program itself does more checks. When one of them stops the install, you see two lines:</p>
 <pre><code>install refused (&lt;code&gt;): &lt;reason&gt;
@@ -300,6 +342,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 </pre>
 <p>If the file is not there at all, the install did not finish. Repeat the <a href="getting-started.html#dry-run">verified Alpha.26 steps</a> and read the output.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="models">Models and agent actions</h2>
 <h3 id="no-model">An agent action says no model is available</h3>
 <p><strong>You see</strong> an agent action refused, or the page saying that no measured free model is available.</p>
@@ -313,7 +356,7 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <h3 id="chat-silent">Chat does not answer</h3>
 <p><strong>You see</strong> your message accepted in the chat and no answer coming back.</p>
 <p><strong>Cause.</strong> Chat needs a model, and it needs a route that works. Without one, nothing is sent anywhere and nothing comes back.</p>
-<p><strong>What to do.</strong> Check <strong>Settings &rarr; Models</strong> first. Then check that the machine can reach the provider: after installation, StatePort only uses the network for agent actions, chat, importing a public template repository, and (once you accept OpenCode&rsquo;s free-model terms) a daily model-list and health check. If the answer comes back as a usage-limit message, see <a href="#free-usage-limit">Free usage limit reached</a>. In <code>0.1.0-alpha.36</code> and later, provider errors are classified explicitly as <code>provider_permission_denied</code>, <code>provider_timed_out</code>, or <code>provider_upstream_unavailable</code>; <code>agy</code> bash hits <code>EACCES</code> on <code>/dev/ptmx</code> inside <code>bwrap</code> and falls back to read-only file lookup; historical cancelled/error replies can appear out of order below newer replies.</p>
+<p><strong>What to do.</strong> Check <strong>Settings &rarr; Models</strong> first. Then check that the machine can reach the provider: after installation, network requests can include <a href="security-and-privacy.html#what-leaves">repository sync</a>, agent actions, chat, importing a public template repository, and (once you accept OpenCode&rsquo;s free-model terms) a daily model-list and health check. If the answer comes back as a usage-limit message, see <a href="#free-usage-limit">Free usage limit reached</a>. In <code>0.1.0-alpha.36</code> and later, provider errors are classified explicitly as <code>provider_permission_denied</code>, <code>provider_timed_out</code>, or <code>provider_upstream_unavailable</code>; <code>agy</code> bash hits <code>EACCES</code> on <code>/dev/ptmx</code> inside <code>bwrap</code> and falls back to read-only file lookup; historical cancelled/error replies can appear out of order below newer replies.</p>
 
 <h3 id="check-diff-exit-codes"><code>check-diff compare --fail-on-regression</code> exited <code>0</code> on incomplete checks</h3>
 <p><strong>You see</strong> <code>restore-demo</code> or <code>compare --fail-on-regression</code> exiting <code>0</code> even though the output shows <code>[REGRESSION]</code> or missing/invalid cases.</p>
@@ -330,13 +373,14 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
 <ul>
 <li>the release version (for example <code>0.1.0-alpha.41</code>, or historical <code>Alpha.26</code> / <code>Layer 9 Preview 1.1</code>), and whether any dry run passed;</li>
 <li>the step you were on and the exact message, copied from the terminal;</li>
-<li>the output of the five checks in <a href="getting-started.html#check">Step 2</a>;</li>
+<li>for the historical Alpha.26 installer only, the output of the five checks in <a href="getting-started.html#check">Step 2</a>;</li>
 <li>the refusal record, if the installer printed one, after you check it for private content.</li>
 </ul>
 <p>Remove tokens, passwords, private URLs, personal paths, and file contents from anything you post. Do not post secrets or details of a suspected vulnerability in public; <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">report a suspected vulnerability privately on GitHub</a> instead (<a href="security-and-privacy.html#reporting-a-security-issue">how that works</a>).</p>
 <p>See also <a href="getting-started.html">getting started</a>, <a href="updates.html">updates and removal</a>, <a href="limitations.html">current limitations</a>, and the <a href="../releases/">release status</a>.</p>
 <p>For general AI-agent workflow issues outside StatePort&rsquo;s installer, see the <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/" target="_blank" rel="noopener">Symptom-First Diagnostic Index<span class="sr-only"> (opens in a new tab)</span></a> in Lenny Guides (19 common AI-agent and Linux failures).</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <div class="inline-actions">
 <a class="button button--ink" href="getting-started.html">Getting started</a>
 <a class="button button--outlined" href="updates.html">Updates and removal</a>
@@ -360,6 +404,6 @@ refusal record: ~/.local/state/stateport-install/refusals/&lt;timestamp&gt;-imag
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

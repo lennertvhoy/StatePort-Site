@@ -32,10 +32,11 @@ html,body {overflow-x: clip}
 .breadcrumbs li + li::before {margin-right:0.5rem;color:var(--muted);content:"/"}
 .breadcrumbs a {text-decoration:none}
 .breadcrumbs a:hover {text-decoration:underline}
-.doc-sidebar {max-height:calc(100vh - 3rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.doc-sidebar {max-height:calc(100svh - var(--masthead, 0px) - 2rem);overflow-y:auto;scrollbar-width:thin}
 .doc-nav-group + .doc-nav-group {margin-top:1.15rem;padding-top:1rem;border-top:1px solid var(--line)}
 .doc-nav-group-label {margin:0 0 0.38rem;color:var(--ink);font-family:var(--mono);font-size:0.61rem;font-weight:750;letter-spacing:0.075em;text-transform:uppercase}
 .doc-nav-group-links {display:grid;gap:0.08rem}
+.doc-sidebar a[aria-current="location"] {color:var(--blue-deep);font-weight:700;text-decoration:underline}
 .doc-sidebar a[aria-current="page"] {position:relative;padding-left:0.8rem;color:var(--blue-deep);font-weight:750}
 .doc-sidebar a[aria-current="page"]::before {position:absolute;top:0.55em;left:0;width:0.32rem;height:0.32rem;border-radius:50%;background:currentColor;content:""}
 .doc-nav-toggle {display:none;width:100%;min-height:44px;align-items:center;justify-content:space-between;padding:0.65rem 0;color:var(--ink);border:0;background:transparent;font:inherit;font-weight:750;text-align:left}
@@ -196,7 +197,7 @@ body.home-page .hero-inner {
   width: var(--page);
   grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.2fr);
   gap: clamp(2rem, 5vw, 5rem);
-  padding-block: clamp(3rem, 6vw, 5.5rem);
+  padding-block: clamp(2rem, 4.5vw, 4rem);
 }
 .home-page .hero h1 {font-size:clamp(4rem, 7vw, 6rem);line-height:1}
 .home-page .hero h1 span {margin-top:0.45em;font-size:clamp(1.65rem, 2.6vw, 2.25rem)}
@@ -207,7 +208,7 @@ body.home-page .hero-inner {
 .home-page .hero-gallery-link {position:relative;display:block;color:var(--white);text-decoration:none}
 .home-page .hero-gallery-link:hover .prototype-frame-zoom {text-decoration:underline}
 .home-page .hero-gallery-link .prototype-frame-zoom {position:static;opacity:1;transform:none;width:auto;color:var(--blue-deep);background:none;padding:0;min-height:0;margin-top:0.8rem;letter-spacing:0;font:600 0.9rem var(--sans);text-transform:none}
-.home-page .hero-visual figcaption {margin-top:0.15rem;color:var(--muted);font-size:0.82rem;line-height:1.45}
+.home-page .hero-visual figcaption {margin-top:0.15rem;color:var(--muted);font-size:.93rem;line-height:1.45}
 .home-page .eyebrow,.home-page .section-kicker,.home-page .release-label,.home-page .route-number,.home-page .principle-index,.home-page .audience-label,.home-page .prototype-frames figcaption span,.home-page .prototype-gallery-kicker,.home-page .prototype-gallery-counter {font-size:0.75rem;letter-spacing:0.07em}
 .home-page .prototype-section {background:var(--night-soft);border:0}
 .home-page .prototype-inner {padding-top:clamp(4.5rem, 8vw, 7rem);padding-bottom:clamp(4.5rem, 8vw, 7rem)}
@@ -218,17 +219,17 @@ body.home-page .hero-inner {
 .home-page .video-transcript {max-width:65ch;margin-top:1rem;border-top:1px solid #8193b5}
 .home-page .video-transcript summary {min-height:44px;padding:0.75rem 0;color:var(--white);font-family:var(--display);font-size:1.15rem;font-weight:650;cursor:pointer}
 .home-page .video-transcript p {margin:0.75rem 0 0;color:#dce5f6;font-size:1rem;line-height:1.6}
-.home-page #journey {border-top:1px solid var(--line)}
+.home-page #journey {border-top:0}
 .home-page #journey .audience-intro {max-width:65ch}
 .home-page #journey .audience-intro > p:last-child {max-width:65ch;margin:1.35rem 0 0;color:var(--ink);font-size:1.12rem;line-height:1.62}
 .home-page .prototype-gallery-intro {color:var(--muted);font-family:var(--sans);font-size:0.88rem;letter-spacing:0;text-transform:none}
-.home-page .prototype-frames {grid-template-columns:repeat(3, minmax(0, 1fr));gap:clamp(1.25rem, 3vw, 2.5rem);margin-top:clamp(2.5rem, 5vw, 4rem)}
-.home-page .prototype-frames figure {gap:1rem;padding-top:0.85rem;border-top-color:var(--ink)}
+.home-page .prototype-frames {grid-template-columns:repeat(3, minmax(0, 1fr));gap:clamp(1.25rem, 3vw, 2.5rem);margin-top:2rem}
+.home-page .prototype-frames figure {gap:1rem;border:0;padding:0;align-content:start}
 .home-page .prototype-frame-link {border:1px solid var(--line);border-radius:0;background:var(--paper-deep);box-shadow:none}
 .home-page .prototype-frame-zoom {min-height:44px;padding:0.55rem 0.7rem;color:var(--white);background:var(--night);font-size:0.75rem}
 .home-page .prototype-frames figcaption span {margin-bottom:0.55rem;color:var(--blue-deep)}
 .home-page .prototype-frames figcaption strong {color:var(--ink);font-size:clamp(1.35rem, 2vw, 1.7rem)}
-.home-page .prototype-frames figcaption p {color:var(--muted);font-size:0.95rem;line-height:1.55}
+.home-page .prototype-frames figcaption p {color:var(--muted);font-size:1rem;line-height:1.55}
 .home-page .principles-section {border-top:1px solid var(--line);background:var(--paper-deep)}
 .home-page .principles-header {margin-bottom:clamp(2.5rem, 5vw, 4rem)}
 .home-page .principles,.home-page .route-list,.home-page .release-status-list {border-top-color:var(--ink)}
@@ -445,7 +446,7 @@ html:not(.js) .reveal,
     gap:0.6rem 1rem;
     padding:0.55rem;
   }
-  .prototype-gallery-image {grid-area:1 / 1 / 2 / 3}
+  .gallery-frame {grid-area:1 / 1 / 2 / 3}
   .prototype-gallery-control {position:static;transform:none;grid-row:2;min-height:44px;width:min(100%,6rem)}
   .prototype-gallery-control--previous {justify-self:end}
   .prototype-gallery-control--next {justify-self:start}
@@ -485,59 +486,18 @@ html:not(.js) .reveal,
   .prose .table-scroll tr:has(td code) > :not(:last-child) code { overflow-wrap: normal; }
 }
 
-@media screen and (prefers-color-scheme: dark) and (forced-colors: none) {
-  :root {
-    color-scheme: dark;
-    --paper: var(--night-soft);
-    --paper-deep: #1c2a42;
-    --ink: #edf0fc;
-    --muted: #bac5de;
-    --line: rgb(195 208 242 / 24%);
-    --blue: #ffc8d8;
-    --blue-deep: #ffafc8;
-    --foam-paper: var(--foam);
-    --iris-paper: var(--blue-deep);
-    --rose-paper: var(--blue-deep);
-    --gold-paper: var(--blue-deep);
-    --surface-soft: #202e47;
-    --surface-strong: #2b3952;
+@media screen {
+  .hero-visual a, .study-next a, .prototype-frames a, .prototype-gallery-intro a { color: var(--blue-deep); }
+  .home-page .prototype-gallery-intro, .study-next { max-width: 64ch; font-size: 1rem; margin: 1.35rem 0 0; }
+  .home-page .prototype-section a, .prose .media-player a { color: var(--cyan); }
+  .home-page .prototype-section a:hover, .prose .media-player a:hover { color: white; }
+  .home-page .review-example { color: #dce5f6; }
+  .review-example p { max-width: 65ch; }
+  .home-page .prototype-stage { margin-top: 1.5rem; }
+  .media-player > p, .home-page .prototype-stage > p {
+    margin: 0;
+    padding: .75rem 1rem;
+    font: 400 1rem/1.5 var(--sans);
+    color: #dce5f6;
   }
-
-  .prose p, .prose li, .boundary-list dd, .notice, .article-hero .notice { color: #d6def3; }
-  .article-hero .notice a { color: var(--blue-deep); }
-  .prose :not(pre, .sp-cmd-box) > code, .try-card code, .try-help code {
-    color: #ffd1df;
-    background: #282f46;
-  }
-  .sp-compare-table thead th { background: #203352; }
-  .sp-compare-table tbody tr:nth-child(even) { background: rgb(172 207 255 / 5%); }
-  .sp-release-band { background: var(--paper-deep); }
-
-  .docs-filter input, .prose .table-scroll, .diagram-zoom-btn {
-    background-color: var(--surface-soft);
-  }
-  .prose .table-scroll { --table-bg: var(--surface-soft); }
-  .docs-filter input::placeholder { color: var(--muted); }
-
-  /* Filled buttons use the same light accents as links, with dark lettering. */
-  .button--ink, .button--primary, .button--outlined,
-  .diagram-zoom-btn:hover { --white: var(--night); }
-  .copy-button, .prototype-gallery-close, .prototype-gallery-control,
-  .diagram-spotlight button { border-color: var(--muted); }
-
-  .audio-companion:not(.audio-companion--dark) :is(.audio-btn, .audio-chapter) {
-    background: var(--surface-soft);
-    color: var(--ink);
-  }
-  .audio-companion:not(.audio-companion--dark) :is(.audio-btn--primary, .audio-chapter.is-active) {
-    background: var(--blue-deep);
-    color: var(--night);
-  }
-  .audio-chapter.is-active .audio-chapter-time { color: var(--night); }
-
-  /* papers.css loads later. Keep the original light canvas for diagram labels. */
-  body :is(.paper-edition-note,
-    .paper-source-note, .paper-afterword),
-  body .paper-prose .paper-diagram { background: var(--surface-soft); }
-  .diagram-figure img, .paper-diagram img { background: white; }
 }

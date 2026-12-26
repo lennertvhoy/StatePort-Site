@@ -23,10 +23,12 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
     <link rel="stylesheet" href="../assets/whitepaper-diagrams.css?v=2026-09-09-svg-text">
-    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-nav">
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-reading">
     <title>From Stateware Design to Local Execution (version 1.0) - StatePort</title>
     <script type="application/ld+json">
       {
@@ -75,6 +77,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/" aria-current="location">Papers</a>
         <a href="../releases/">Releases</a>
@@ -83,25 +86,21 @@
     </header>
 
     <main id="main">
-      <header class="paper-print-cover" aria-hidden="true">
+      <header class="paper-print-cover">
         <div class="paper-cover-top">
-          <div class="paper-cover-brand">
+          <a class="paper-cover-brand" href="./">
             <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="44" height="44">
             <span>StatePort Papers</span>
-          </div>
+          </a>
           <span class="paper-cover-edition">Version 1.0 · Practical companion</span>
         </div>
         <div class="paper-cover-main">
-          <div class="paper-cover-badges">
-            <span class="paper-status-badge paper-status-badge--preview">Practical companion</span>
-            <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
-          </div>
-          <p class="paper-cover-kicker">StatePort implementation note</p>
-          <h2 class="paper-cover-title">From Stateware Design to Local Execution</h2>
+          <h2 class="paper-cover-title" aria-level="1">From Stateware Design to Local Execution</h2>
           <p class="paper-cover-subtitle">Historical guide to unsigned Alpha.40 and standalone templates, with earlier observations from Alpha.26 and Layer 9 Preview 1/1.1.</p>
           <div class="paper-cover-notice">
             <p><strong>Historical Alpha.40 release (21 December 2026).</strong> This paper covers StatePort on unsigned prerelease v0.1.0-alpha.40 (not signed; verify published SHA256SUMS) with 10 bundled offline starters, a prebuilt UI, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff, full manifest, claim-evidence, and recovery-journal tools. Earlier Alpha.26 and unsigned Layer 9 Preview 1/1.1 snapshots remain immutable historical records.</p>
             <p>No hardware minimum, automatic test gating, automatic recovery, or production safety is claimed. The comparison was tested in a Linux browser. No physical 16 GB Windows 11 verification, cold reboot survival on 0.1.0-alpha.40, blind 5-user usability testing, independent security review, repo-local CLI config isolation, per-conversation turn snapshots, or tool/MCP wrappers for byte-range OPEN_READ spans is closed yet.</p>
+            <p><a href="../releases/#current-release">Signed Alpha.41 and platform limits</a> · <a href="../docs/getting-started.html">Current installation guide</a></p>
           </div>
         </div>
         <dl class="paper-cover-meta">
@@ -114,16 +113,16 @@
             <dd>20 December 2026 (updated 21 December 2026)</dd>
           </div>
           <div>
-            <dt>Format editions</dt>
-            <dd>HTML, Markdown (.md), and PDF (.pdf)</dd>
+            <dt>Editions</dt>
+            <dd><a href="stateport-local-implementation-v1.0.html">HTML</a> · <a href="stateport-local-implementation-v1.0.md">Markdown (.md)</a> · PDF (.pdf)</dd>
           </div>
           <div>
             <dt>Diagrams</dt>
             <dd>3 embedded Mermaid SVG figures</dd>
           </div>
           <div class="paper-cover-meta-wide">
-            <dt>Canonical URL</dt>
-            <dd>https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.html</dd>
+            <dt>Web edition</dt>
+            <dd><a href="stateport-local-implementation-v1.0.html">https://lennertvhoy.github.io/StatePort-Site/papers/stateport-local-implementation-v1.0.html</a></dd>
           </div>
         </dl>
       </header>
@@ -134,53 +133,33 @@
           <p class="document-kicker">Practical paper · Version 1.0 · Published 20 December 2026 (updated 21 December 2026)</p>
           <h1 id="paper-title">From Stateware Design to Local Execution</h1>
           <p>Historical guide to unsigned Alpha.40 and standalone templates, with earlier observations from Alpha.26 and Layer 9 Preview 1/1.1.</p>
-          <p class="paper-hero-meta"><a href="../docs/getting-started.html">Install StatePort on your platform</a> · About 10 minutes · 3 diagrams · <a href="./">Papers index</a></p>
+          <p class="paper-hero-meta"><span>10 min read</span> <span>3 diagrams</span> <span><a href="../docs/getting-started.html">Current installation guide</a></span></p>
+          <nav class="paper-format-links" aria-label="Paper downloads">
+            <a class="paper-format-link" href="stateport-local-implementation-v1.0.pdf" type="application/pdf" download>Download PDF</a>
+            <a class="paper-format-link" href="stateport-local-implementation-v1.0.md" download>Markdown (.md)</a>
+            <details class="paper-file-help"><summary>Reading offline</summary><p class="edition-note paper-screen-only">The Markdown file uses Mermaid, a text format for diagrams. To see the drawings offline, use the PDF or a Markdown viewer with Mermaid support.</p></details>
+          </nav>
         </div>
       </section>
 
       <div class="article-shell">
-        <aside class="doc-sidebar doc-sidebar--wide-only" aria-label="Paper navigation">
-          <h2>Local implementation</h2>
-          <nav>
-            <a href="./stateport-local-implementation-v1.0.html" aria-current="page">HTML edition</a>
-            <a href="./stateport-local-implementation-v1.0.md" download>Markdown (.md)</a>
-            <a href="./stateport-local-implementation-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
-            <a href="./stateport-direction-and-roadmap-v1.0.html">Direction &amp; roadmap v1.0</a>
-            <a href="./stateware-whitepaper-public-v2.0.html">Stateware paper v2.0</a>
-            <a href="./">Papers index</a>
-            <a href="../docs/">Documentation</a>
-            <a href="../download/">Download</a>
-            <a href="../releases/">Release status</a>
+        <aside class="doc-sidebar paper-navigation" aria-label="In this paper" data-track-sections>
+          <h2>In this paper</h2>
+          <nav aria-label="In this paper" id="contents">
+            <a href="#purpose-and-scope">1. Purpose and scope</a>
+            <a href="#three-tracks">2. One product line and historical snapshots</a>
+            <a href="#loopback-runtime">3. Running the local interface</a>
+            <a href="#local-workflow">4. The local workflow</a>
+            <a href="#design-to-today">5. From design to implementation</a>
+            <a href="#artifacts-and-reporting">6. Artifacts, catalog and reporting</a>
+            <a href="#verification-boundary">7. December 2026 tests</a>
+            <a href="#source-notes">8. Sources and limits</a>
+            <a href="#provenance-and-citation">9. Provenance and citation</a>
           </nav>
         </aside>
 
         <article class="prose paper-prose" data-no-toc>
-          <nav class="paper-format-bar" aria-label="Paper formats and downloads">
-            <span class="paper-format-label">Formats</span>
-            <div class="paper-format-links">
-              <a class="paper-format-link" href="stateport-local-implementation-v1.0.html" aria-current="page">HTML</a>
-              <a class="paper-format-link" href="stateport-local-implementation-v1.0.md" download>Markdown (.md)</a>
-              <a class="paper-format-link" href="stateport-local-implementation-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
-            </div>
-          </nav>
-
-          <p class="edition-note paper-screen-only">The Markdown file uses Mermaid, a text format for diagrams. Use a viewer with Mermaid support or open the HTML or PDF to see the drawings.</p>
-          <p class="notice"><strong>Historical context.</strong> This edition describes StatePort, a local app for reviewing AI changes, as it worked in unsigned Alpha.40. For installation, use the <a href="../docs/getting-started.html">current platform guide</a>. See the <a href="../releases/">current release and platform limits</a> or read <a href="stateport-empirical-benchmark-v1.0.html">what passing tests missed in 316 runs</a>.</p>
-
-          <details class="paper-toc paper-toc--columns" open>
-            <summary>Contents</summary>
-            <ol>
-              <li><a href="#purpose-and-scope">1. Purpose and scope</a></li>
-              <li><a href="#three-tracks">2. One product line and historical snapshots</a></li>
-              <li><a href="#loopback-runtime">3. How the cockpit runtime runs on your machine</a></li>
-              <li><a href="#local-workflow">4. The local workflow</a></li>
-              <li><a href="#design-to-today">5. Mapping Stateware v2.0 design to historical and unified StatePort</a></li>
-              <li><a href="#artifacts-and-reporting">6. Artifacts, catalog, source history, and reporting</a></li>
-              <li><a href="#verification-boundary">7. Historical observations from December 2026 tests</a></li>
-              <li><a href="#source-notes">8. Sources and limits</a></li>
-              <li><a href="#provenance-and-citation">9. Provenance and citation</a></li>
-            </ol>
-          </details>
+          <p class="notice"><strong>Historical context.</strong> This edition describes StatePort, a local app for reviewing AI changes, as it worked in unsigned Alpha.40. For installation, use the <a href="../docs/getting-started.html">current platform guide</a>. See the <a href="../releases/#current-release">current signed Alpha.41 prerelease and its platform limits</a> or read <a href="stateport-empirical-benchmark-v1.0.html">what passing tests missed in 316 runs</a>.</p>
 
           <h2 id="purpose-and-scope">1. Purpose and scope</h2>
           <p>Stateware is an architectural design described in <a href="stateware-whitepaper-public-v2.0.html">Version 2.0 of the Stateware paper</a>. That paper explains why durable files, explicit checks, and clear authority belong at the boundary of AI-assisted work. A design paper leaves a practical question open for readers who want to try software today. Which parts are available right now, on which operating system, and under what limits?</p>
@@ -194,7 +173,7 @@
             <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 1 showing the historical December 2026 split before unification onto 0.1.0-alpha.40">
               <img src="assets/stateport-local-impl-01.svg" alt="Historical diagram from 20 December 2026 showing plain-file templates without StatePort, immutable signed Alpha.26, and the earlier Layer 9 Preview 1.1 build prior to unification onto StatePort 0.1.0-alpha.40." width="730" height="451" loading="eager">
             </div>
-            <figcaption><strong>Figure 1 (historical, 20 December 2026). Earlier three-track split before unification onto StatePort 0.1.0-alpha.40.</strong><span class="paper-diagram-links"><a href="assets/stateport-local-impl-01.svg">Open full diagram</a> · <a href="assets/stateport-local-impl-01.mmd">Mermaid source</a></span></figcaption>
+            <figcaption><strong>Figure 1 (historical, 20 December 2026). Earlier three-track split before unification onto StatePort 0.1.0-alpha.40.</strong><span class="paper-diagram-links"><a href="assets/stateport-local-impl-01.svg" aria-label="Open full diagram for Figure 1">Open full diagram</a> · <a href="assets/stateport-local-impl-01.mmd" aria-label="Mermaid source for Figure 1">Mermaid source</a></span></figcaption>
           </figure>
 
           <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Unified StatePort product line and historical snapshots">
@@ -239,7 +218,7 @@
             <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 2 showing loopback runtime layout for StatePort 0.1.0-alpha.40">
               <img src="assets/stateport-local-impl-02.svg" alt="Your browser opens the prebuilt interface at 127.0.0.1 on port 21780 with an always-visible Composer model, reasoning effort, and quota-safe Auto pill synced with the orchestration bar. Two additional loopback service ports 21790 and 21791 support local operation. Work uses ten bundled offline stdlib-only starters plus a study sample, mounted workspace tool modes (none, read-only default, or staged edit with complete file manifests, file-change proposals, and risk-tier badges), cached model discovery across six coding CLIs running inside unshare-net or network-none sandboxes with allowlisted multi-relay egress, masked secrets, Landlock plus seccomp io_uring blocking, explicit enforcement-layer status, and Layer 8.5 check-diff API and CLI review cards." width="459" height="485" loading="eager">
             </div>
-            <figcaption><strong>Figure 2. Loopback runtime layout for StatePort 0.1.0-alpha.40.</strong><span class="paper-diagram-links"><a href="assets/stateport-local-impl-02.svg">Open full diagram</a> · <a href="assets/stateport-local-impl-02.mmd">Mermaid source</a></span></figcaption>
+            <figcaption><strong>Figure 2. Loopback runtime layout for StatePort 0.1.0-alpha.40.</strong><span class="paper-diagram-links"><a href="assets/stateport-local-impl-02.svg" aria-label="Open full diagram for Figure 2">Open full diagram</a> · <a href="assets/stateport-local-impl-02.mmd" aria-label="Mermaid source for Figure 2">Mermaid source</a></span></figcaption>
           </figure>
 
           <ul>
@@ -258,7 +237,7 @@
             <div class="paper-diagram-scroll" tabindex="0" role="region" aria-label="Figure 3 showing local work cycle inside Layer 9 Preview 1.1">
               <img src="assets/stateport-local-impl-03.svg" alt="A starter workspace supports checks and a preview of each proposed change. Changes pass through exact work review and recheck, leaving searchable receipts. Recovery and state-only transfer move saved state to an independently approved fresh matching starter." width="413" height="543" loading="eager">
             </div>
-            <figcaption><strong>Figure 3. Local work cycle inside Layer 9 Preview 1.1.</strong><span class="paper-diagram-links"><a href="assets/stateport-local-impl-03.svg">Open full diagram</a> · <a href="assets/stateport-local-impl-03.mmd">Mermaid source</a></span></figcaption>
+            <figcaption><strong>Figure 3. Local work cycle inside Layer 9 Preview 1.1.</strong><span class="paper-diagram-links"><a href="assets/stateport-local-impl-03.svg" aria-label="Open full diagram for Figure 3">Open full diagram</a> · <a href="assets/stateport-local-impl-03.mmd" aria-label="Mermaid source for Figure 3">Mermaid source</a></span></figcaption>
           </figure>
 
           <p>Each part of the loop serves a specific job.</p>
@@ -423,6 +402,7 @@
               <a href="../releases/"><strong>Release status</strong><span>Current status and measured verification limits for published builds.</span></a>
             </div>
           </aside>
+          <p class="paper-return paper-screen-only"><a href="#paper-title">Back to the title</a> · <a href="./">All papers</a></p>
         </article>
       </div>
     </main>
@@ -442,6 +422,6 @@
       </div>
     </footer>
     <script src="../assets/diagram-viewer.js?v=2026-12-26-zoom"></script>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

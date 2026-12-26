@@ -49,12 +49,45 @@
     const pathname = new URL(url, window.location.href).pathname;
     const rootPath = siteRoot.pathname;
     if (!pathname.startsWith(rootPath)) return pathname.replace(/^\/+/, "");
-    return decodeURIComponent(pathname.slice(rootPath.length)).replace(/^\/+/, "").replace(/index\.html$/, "");
+    const route = pathname.slice(rootPath.length).replace(/^\/+/, "").replace(/index\.html$/, "");
+    try { return decodeURIComponent(route); } catch { return route; }
   }
 
-  function initShortcuts() {
-    const menu = qs(".lvh-eco-menu");
-    if (!menu) return;
+  function initSiteNavigation() {
+    const shortcuts = qs(".lvh-eco-menu");
+    if (shortcuts) initDisclosure(shortcuts);
+    const nav = qs(".site-nav");
+    if (!nav) return;
+    if (!qs('a[href$="demos/"]', nav)) {
+      const demos = el("a", "", "Demos");
+      demos.href = new URL("demos/", siteRoot).href;
+      nav.firstElementChild.after(demos);
+    }
+
+    // Keep Docs and Download one tap away. Reuse the same links at either width.
+    const compact = window.matchMedia("(max-width: 720px)");
+    const middle = qsa("a", nav).slice(1, -1);
+    const active = middle.find((a) => a.hasAttribute("aria-current"));
+    const menu = el("details", "local-menu");
+    const summary = el("summary", "", active?.textContent || "More");
+    summary.append(el("span", "sr-only", " · StatePort sections"));
+    const list = el("div", "local-sections");
+    menu.append(summary, list);
+    initDisclosure(menu);
+    function layout() {
+      if (compact.matches) {
+        middle[0].before(menu);
+        list.append(...middle);
+      } else if (menu.isConnected) {
+        menu.open = false;
+        menu.replaceWith(...middle);
+      }
+    }
+    layout();
+    compact.addEventListener("change", layout);
+  }
+
+  function initDisclosure(menu) {
     document.addEventListener("pointerdown", (e) => {
       if (!menu.contains(e.target)) menu.open = false;
     });
@@ -122,6 +155,22 @@
     if (!image || !counter || !label || !summary || !status || !closeButton || !previousButton || !nextButton) return;
 
     let currentIndex = 0;
+    const zoom = qs(".gallery-zoom", gallery);
+    const frame = qs(".gallery-frame", gallery);
+    function setZoom(enlarged) {
+      frame.classList.toggle("enlarged", enlarged);
+      frame.tabIndex = enlarged ? 0 : -1;
+      zoom.setAttribute("aria-pressed", String(enlarged));
+      zoom.textContent = enlarged ? "Fit image" : "Zoom in";
+      // The receipt is in a right-hand drawer. Other screens start at the main pane.
+      const offset = Number(items[currentIndex].dataset.zoomStart || .25);
+      frame.scrollLeft = enlarged ? image.width * offset : 0;
+      frame.scrollTop = 0;
+    }
+    zoom?.addEventListener("click", () => setZoom(!frame.classList.contains("enlarged")));
+    frame?.addEventListener("keydown", (event) => {
+      if (frame.classList.contains("enlarged") && event.key.startsWith("Arrow")) event.stopPropagation();
+    });
     let returnFocus = null;
 
     const setSlide = (index) => {
@@ -133,6 +182,7 @@
       const description = item.dataset.gallerySummary || qs("figcaption p", figure)?.textContent?.trim() || "";
       if (!source) return;
 
+      if (zoom && frame) setZoom(false);
       image.src = item.href;
       image.alt = source.alt;
       image.width = Number(source.getAttribute("width")) || 1920;
@@ -175,6 +225,8 @@
     const heroInner = qs(".article-hero-inner, .error-hero-inner");
     if (!path || path.endsWith("/") || !heroInner || qs(".breadcrumbs", heroInner)) return;
 
+    // Walkthroughs already link back to the series above the title.
+    if (qs("#demo-title, .error-code", heroInner)) return;
     const label = routeLabels[path] || qs("h1")?.textContent?.trim() || "Current page";
     const crumbs = [["", "StatePort"]];
     if (path.startsWith("docs/") && path !== "docs/") crumbs.push(["docs/", "Documentation"]);
@@ -239,6 +291,7 @@
       nav.replaceChildren(fragment);
     }
 
+    if (aside.hasAttribute("data-track-sections")) trackSections(anchors);
     if (anchors.length < 4) return;
 
     aside.classList.add("doc-nav-enhanced");
@@ -264,6 +317,70 @@
         setOpen(false, true);
       }
     });
+  }
+
+  function trackSections(links) {
+    const sections = links.filter((link) => link.getAttribute("href").startsWith("#"))
+      .map((link) => ({ link, target: document.getElementById(link.hash.slice(1)) }))
+      .filter(({ target }) => target);
+    let current = sections.find(({ link }) => link.hasAttribute("aria-current"));
+    let scheduled = false;
+    function update() {
+      scheduled = false;
+      const line = Math.max(110, window.innerHeight * 0.25);
+      let nearest = -Infinity;
+      let active;
+      for (const section of sections) {
+        const top = section.target.getBoundingClientRect().top;
+        if (top <= line && top > nearest) {
+          active = section;
+          nearest = top;
+        }
+      }
+      if (current === active) return;
+      current?.link.removeAttribute("aria-current");
+      active?.link.setAttribute("aria-current", "location");
+      current = active;
+    }
+    function schedule() {
+      if (!scheduled) requestAnimationFrame(update);
+      scheduled = true;
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+  }
+
+  function initVideoControls() {
+    for (const video of qsa(".media-player video, .prototype-stage video")) {
+      const transcript = qs(".video-transcript", video.parentElement);
+      if (!transcript) continue;
+      const controls = el("div", "video-actions");
+      video.after(controls);
+      if ((document.fullscreenEnabled && video.requestFullscreen) || video.webkitEnterFullscreen) {
+        const expand = el("button", "video-fullscreen", "Full screen");
+        expand.type = "button";
+        expand.addEventListener("click", async () => {
+          try {
+            if (document.fullscreenEnabled && video.requestFullscreen) await video.requestFullscreen();
+            else video.webkitEnterFullscreen();
+          } catch {
+            const fallback = el("a", "", "Open video");
+            fallback.href = video.currentSrc || qs("source", video).src;
+            expand.replaceWith(fallback);
+            fallback.focus();
+          }
+        });
+        controls.append(expand);
+      }
+      // Use the native disclosure for both the mobile action and the no-script path.
+      controls.append(transcript);
+      function revealTranscript() {
+        if (location.hash === "#" + transcript.id) transcript.open = true;
+      }
+      window.addEventListener("hashchange", revealTranscript);
+      revealTranscript();
+    }
   }
 
   function uniqueHeadingId(heading) {
@@ -447,9 +564,10 @@
   }
 
   try {
-    initShortcuts();
+    initSiteNavigation();
     initReveals();
     initPrototypeGallery();
+    initVideoControls();
     qsa("dialog").forEach((dialog) => dialog.addEventListener("keydown", (e) => trapDialogFocus(dialog, e)));
     initBreadcrumbs();
     initDocumentationNavigation();

@@ -23,8 +23,10 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
     <title>Starter Catalog | StatePort</title>
     <script type="application/ld+json">
       {
@@ -70,6 +72,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/" aria-current="page">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -80,16 +83,23 @@
     <main id="main">
       <section class="article-hero" aria-labelledby="catalog-title">
         <div class="article-hero-inner">
+          <p class="document-kicker">StatePort starter catalog</p>
           <h1 id="catalog-title">Ten apps you can use offline</h1>
           <p>Plan a lesson, record a decision or track an expense. StatePort includes ten apps that run in your browser and save your work on your computer. You need internet access for setup. After that, all ten work offline without an account.</p>
+          <nav class="topic-jumps" aria-label="Start with the catalog">
+            <a href="#featured-starters">Try Expense ledger</a>
+            <a href="#starter-group-heading">Browse all ten</a>
+            <a href="../demos/catalog-and-overview.html">Watch the 30-second tour</a>
+          </nav>
         </div>
       </section>
 
       <div class="article-shell article-shell--docs-overview">
-        <aside class="doc-sidebar" aria-label="Catalog sections">
+        <aside class="doc-sidebar" data-track-sections aria-label="Catalog sections">
           <h2>In the catalog</h2>
           <nav>
-            <a href="#featured-starters">Featured starters</a>
+            <a href="#featured-starters">Try Expense ledger</a>
+            <a href="#starter-group-heading">All ten starters</a>
             <a href="#catalog-repository">Source and build details</a>
             <a href="#local-install">How local install works</a>
             <a href="#version-trust">Exact version trust and upgrades</a>
@@ -101,13 +111,17 @@
         <article class="prose docs-overview" data-no-toc>
           <p class="notice"><strong>Try these with sample data.</strong> All ten starters ship with the <a href="../download/">signed StatePort v0.1.0-alpha.41 prerelease</a> for Linux x86-64 and Windows x64. Native Windows runs without Linux sandboxing. The prebuilt downloads need no Node.js installation.</p>
 
-          <h2 id="featured-starters">Featured starters</h2>
-          <p>Follow the <a href="#local-install">local installation steps</a> for <strong>Expense ledger</strong>. Choose <strong>Add expense</strong> and use 2026-12-01, train ticket, travel, <code>1250</code>, <code>EUR</code>, pending, no receipt. Run <strong>Check ledger</strong>. Look for €12.50 pending and a missing receipt. Amounts use cents for euros.</p>
+          <h2 id="featured-starters">Try Expense ledger</h2>
+          <p>Follow the <a href="#local-install">local installation steps</a> for <strong>Expense ledger</strong>.</p>
+          <ol class="ledger-example">
+            <li>Choose <strong>Add expense</strong> and use 2026-12-01, train ticket, travel, <code>1250</code>, <code>EUR</code>, pending, no receipt. Amounts use cents for euros.</li>
+            <li>Run <strong>Check ledger</strong>. Look for €12.50 pending and a missing receipt.</li>
+          </ol>
           <p>You can inspect each starter’s files in an editor. In StatePort, run a check to inspect your data. When an action would change a file, you can review the proposed change before saving.</p>
 
           <div class="docs-catalogue">
             <section class="docs-group" aria-labelledby="starter-group-heading">
-              <h3 id="starter-group-heading" class="sr-only">Choose a starter</h3>
+              <h3 id="starter-group-heading">Browse the starter files on GitHub</h3>
               <div class="docs-index-links">
                 <a class="docs-index-link" href="https://github.com/lennertvhoy/StatePort-Catalog/tree/main/apps/audience-lab" target="_blank" rel="noopener">
                   <span><strong>Audience lab</strong><small>Data &middot; 18 actions on a synthetic Belgian SME B2B SQLite dataset: Today summary, Company 360 with address history, duplicate merge/unmerge approvals, immutable approvals ledger, 48-hour stale segment refresh, gated CSV export, local JSONL sink loop, and explainable rules-first scores.</small></span>
@@ -219,6 +233,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

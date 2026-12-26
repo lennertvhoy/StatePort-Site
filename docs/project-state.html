@@ -19,8 +19,11 @@
 <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/project-state.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-<link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+<link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+<link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>ProjectState — StatePort</title>
   </head>
   <body class="article-page">
@@ -55,6 +58,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -66,12 +70,26 @@
 <section class="article-hero" aria-labelledby="project-state-title">
 <div class="article-hero-inner">
 <h1 id="project-state-title">ProjectState: a template for tracking a project</h1>
-<p>ProjectState is a set of plain files that describe a project: its goal, the one piece of work in progress, the working rules and the evidence. StatePort can inspect a committed ProjectState repository and store a separate copy of the exact snapshot you reviewed.</p>
+<p>ProjectState is a set of plain files that describe a project: its goal, the one piece of work in progress, the working rules and the evidence. StatePort can <a href="#import">inspect a committed ProjectState repository</a> and store a separate copy of the exact snapshot you reviewed.</p>
 </div>
 </section>
       <div class="article-shell">
 <aside class="doc-sidebar" aria-label="Documentation sections">
-<h2>Documentation</h2>
+<details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#what-it-is">What ProjectState is</a></li>
+              <li data-level="2"><a href="#files">The ProjectState files</a></li>
+              <li data-level="2"><a href="#actions">The four actions</a></li>
+              <li data-level="2"><a href="#import">Import and review in StatePort</a></li>
+              <li data-level="2"><a href="#development">Use it while developing</a></li>
+              <li data-level="2"><a href="#operation">Use it while operating the project</a></li>
+              <li data-level="2"><a href="#validation">Tests are evidence; acceptance is your decision</a></li>
+              <li data-level="2"><a href="#limits">Limits and recovery</a></li>
+            </ol>
+          </details>
+          <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
 <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -90,10 +108,9 @@
             <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
 </aside>
-        <article class="prose">
+        <article id="reading" class="prose" data-no-toc>
 <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
 <p class="notice notice--quiet"><strong>Plain-file option (no WSL needed).</strong> You can clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> directly on any computer with Git and a text editor without installing StatePort or WSL (Windows Subsystem for Linux). To import it into StatePort, see <a href="templates.html">the template guide</a>.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-it-is">What ProjectState is</a></li><li data-level="2"><a href="#files">The ProjectState files</a></li><li data-level="2"><a href="#actions">The four actions</a></li><li data-level="2"><a href="#import">Import and review in StatePort</a></li><li data-level="2"><a href="#development">Use it while developing</a></li><li data-level="2"><a href="#operation">Use it while operating the project</a></li><li data-level="2"><a href="#validation">Tests are evidence; acceptance is your decision</a></li><li data-level="2"><a href="#limits">Limits and recovery</a></li></ol></details>
 <section>
 <h2 id="what-it-is">What ProjectState is</h2>
 <p>ProjectState keeps a project&rsquo;s goal, the one piece of work in progress, the working rules and the evidence in ordinary files. It helps an agent or a team answer four questions: what are we trying to change, what is the one thing we are working on, what did we actually see, and what happens next? The template calls that one piece of work a &ldquo;slice&rdquo;.</p>
@@ -108,15 +125,15 @@
 </tr>
 </thead>
 <tbody>
-<tr><th scope="row"><code>PROJECT.md</code></th><td>The outcome, scope, non-goals and limits.</td>
+<tr><th scope="row"><code>PROJECT.md</code></th><td data-label="Purpose">The outcome, scope, non-goals and limits.</td>
 </tr>
-<tr><th scope="row"><code>STATE.yaml</code></th><td>The one piece of work in progress (the current slice), the real user task that tests it, its status, blockers and next action.</td>
+<tr><th scope="row"><code>STATE.yaml</code></th><td data-label="Purpose">The one piece of work in progress (the current slice), the real user task that tests it, its status, blockers and next action.</td>
 </tr>
-<tr><th scope="row"><code>AGENTS.md</code></th><td>Rules for making changes and keeping them safe.</td>
+<tr><th scope="row"><code>AGENTS.md</code></th><td data-label="Purpose">Rules for making changes and keeping them safe.</td>
 </tr>
-<tr><th scope="row"><code>evidence/&lt;slice-id&gt;/summary.md</code></th><td>Environment, command, result, artifacts, limits, and what was not run.</td>
+<tr><th scope="row"><code>evidence/&lt;slice-id&gt;/summary.md</code></th><td data-label="Purpose">Environment, command, result, artifacts, limits, and what was not run.</td>
 </tr>
-<tr><th scope="row"><code>scripts/projectstate_gate.py</code></th><td>A script that checks that the recorded outcome is consistent.</td>
+<tr><th scope="row"><code>scripts/projectstate_gate.py</code></th><td data-label="Purpose">A script that checks that the recorded outcome is consistent.</td>
 </tr>
 </tbody>
 </table>
@@ -164,6 +181,7 @@
 </ul>
 <p>For the study-plan template, see <a href="study-state.html">StudyState</a>. For the decision-log template, see <a href="templates.html">Use a template</a>. For the daily loop, see <a href="everyday-work.html">your first session</a>.</p>
 </section>
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <div class="inline-actions"><a class="button button--ink" href="templates.html">Import a template</a><a class="button button--outlined" href="getting-started.html">Install and open</a>
 </div>
 </article>
@@ -182,6 +200,6 @@
         </nav>
 <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
 </div>
-</footer><script src="../assets/site.js?v=2026-12-26-nav"></script>
+</footer><script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

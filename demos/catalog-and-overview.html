@@ -23,8 +23,10 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
     <title>Catalog and Installed App Overview | StatePort Demos</title>
     <script type="application/ld+json">
       {
@@ -39,7 +41,7 @@
       }
     </script>
   </head>
-  <body class="article-page">
+  <body class="article-page walkthrough">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
     <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
@@ -70,7 +72,8 @@
         <span>StatePort</span>
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
-        <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../docs/">Docs</a>
+        <a href="../demos/" aria-current="location">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -81,7 +84,7 @@
     <main id="main">
       <section class="article-hero" aria-labelledby="demo-title">
         <div class="article-hero-inner">
-          <p class="document-kicker">Walkthrough 01 of 05 / StatePort 0.1.0-alpha.40</p>
+          <p class="document-kicker"><a href="./">Walkthroughs</a> · 01 of 05 · 30 seconds</p>
           <h1 id="demo-title">Catalog and installed app overview</h1>
           <p>Browse the 10 offline starter apps bundled with StatePort, inspect Audience lab&rsquo;s pinned package details, check its healthy Overview status, and open its declared actions in Runs.</p>
         </div>
@@ -104,9 +107,7 @@
         </aside>
 
         <article class="prose" data-no-toc>
-          <p class="demo-meta"><span>Duration: 30s</span><span>Silent + English captions</span><span>Recorded on Linux · 0.1.0-alpha.40</span><span>1280&times;720 H.264</span></p>
-          <p>StatePort is a local browser app that keeps small file-based tools and AI-assisted work on your own computer. <strong>Audience lab</strong> is a bundled synthetic starter dataset (invented Belgian small-business B2B records) used across these clips with no external services or paid model turns.</p>
-
+          <p class="demo-meta">Linux · StatePort 0.1.0-alpha.40 · Silent with English captions</p>
           <div class="media-player">
             <video controls preload="metadata" playsinline width="1280" height="720" poster="../assets/media/demo-01-catalog-and-overview-poster.jpg" aria-describedby="demo-01-caption">
               <source src="../assets/media/demo-01-catalog-and-overview.mp4" type="video/mp4">
@@ -122,7 +123,9 @@
             </details>
           </div>
 
-          <p><a href="../assets/media/demo-01-catalog-and-overview.mp4" download>Download MP4 (1.1 MB)</a> &middot; <a href="../assets/media/demo-01-catalog-and-overview.vtt" download>Download English captions (.vtt)</a> &middot; <a href="./">All walkthroughs</a></p>
+          <p>StatePort is a local browser app that keeps small file-based tools and AI-assisted work on your own computer. <strong>Audience lab</strong> is a bundled synthetic starter dataset (invented Belgian small-business B2B records) used across these clips with no external services or paid model turns.</p>
+
+          <p class="clip-files"><span>1280&times;720 H.264</span> · <a href="../assets/media/demo-01-catalog-and-overview.mp4" download>Download MP4 (1.1 MB)</a> &middot; <a href="../assets/media/demo-01-catalog-and-overview.vtt" download>Download English captions (.vtt)</a> &middot; <a href="./">All walkthroughs</a></p>
 
           <nav class="doc-pagination" aria-label="Walkthrough navigation">
             <a href="./"><small>Overview</small><strong>All 5 walkthroughs</strong></a>
@@ -146,6 +149,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

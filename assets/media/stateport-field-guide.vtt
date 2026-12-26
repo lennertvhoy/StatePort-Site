@@ -1,6 +1,6 @@
 WEBVTT
 
-NOTE Cues are the narration word for word. The recording shows an earlier development build of StatePort. The bundled StudyState sample loop, service restarts, and WSL restarts were measured in virtual machines on earlier releases (including Layer 9 Preview 1.1 and Alpha.26). Cold reboot survival on StatePort 0.1.0-alpha.28 and testing on a physical 16 GB Windows 11 PC remain unverified.
+NOTE Cues are the narration word for word. The recording shows an earlier development build of StatePort. The bundled StudyState sample loop, service restarts, and WSL restarts were measured in virtual machines on earlier releases (including Layer 9 Preview 1.1 and Alpha.26). On 21 December 2026, the public documentation for StatePort 0.1.0-alpha.28 listed cold reboot survival and testing on a physical 16 GB Windows 11 PC as unverified. This historical note makes no claim about the current release.
 
 00:00:00.000 --> 00:00:05.960
 In this sample learning application, the goal and next activity are saved with the work.

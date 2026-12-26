@@ -6,7 +6,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="description" content="StatePort is an open-source local browser app keeping AI-assisted work in plain files on your computer. Prerelease v0.1.0-alpha.41 for Linux x86-64 and Windows x64.">
     <meta name="theme-color" content="#0B132B">
-    <meta name="color-scheme" content="light">
+    <meta name="color-scheme" content="light dark">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="StatePort: AI-assisted work saved in files on your computer">
@@ -26,8 +26,10 @@
     <link rel="alternate icon" href="assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="assets/theme.js?v=20261226-ui"></script>
     <title>StatePort: AI-assisted work saved in files on your computer</title>
     <script type="application/ld+json">
       {
@@ -73,6 +75,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="docs/">Docs</a>
+        <a href="demos/">Demos</a>
         <a href="catalog/">Catalog</a>
         <a href="papers/">Papers</a>
         <a href="releases/">Releases</a>
@@ -86,8 +89,7 @@
           <div class="hero-copy">
             <p class="eyebrow">Open source · Linux x86-64 and Windows x64</p>
             <h1 id="hero-title" aria-label="StatePort. AI-assisted work, kept in files on your computer.">StatePort<span aria-hidden="true">AI-assisted work, kept in files on your computer.</span></h1>
-            <p class="hero-deck">Review an AI assistant’s proposed edits before saving them. StatePort keeps your work and a record of each change on your computer. Try any of the ten starter apps offline without an AI account.</p>
-            <p class="hero-deck">You asked for “Reciept” to become “Receipt”. The assistant also deleted a paragraph. Would you approve? Reject the combined edit and ask for the spelling fix alone.</p>
+            <p class="hero-deck">Review an AI assistant’s proposed edits before saving them. StatePort keeps your work and a record of each change on your computer. After setup, try any of the ten starter apps offline without an AI account.</p>
             <div class="hero-actions">
               <a class="button" href="download/">Download StatePort</a>
               <a class="button button--quiet" href="#journey">Follow the study example</a>
@@ -103,41 +105,42 @@
               <img src="assets/media/stateport-hero-preview.png?v=2026-12-20-1" alt="StudyState Sample showing saved progress and a reflection." width="1280" height="800" decoding="async" loading="eager">
               <span class="prototype-frame-zoom">View full size <span aria-hidden="true">↗</span></span>
             </a>
-            <figcaption>StudyState, the sample study planner, showing progress and a saved reflection.</figcaption>
+            <figcaption>StudyState, the sample study planner, showing progress and a saved reflection. <a href="#overview">Watch the 19-second overview</a>.</figcaption>
           </figure>
         </div>
       </section>
 
       <section class="home-section" id="journey" aria-labelledby="journey-heading">
         <div class="audience-intro reveal">
-          <p class="section-kicker">The study example</p>
-          <h2 class="section-heading" id="journey-heading">The study sample, step by step</h2>
-          <p>The bundled sample app is a small study planner called StudyState. It keeps a goal and a few activities. You start an activity and approve the change it proposes. Then you write a reflection and approve saving it. The goal, activities, and reflection are saved as files on your computer.</p>
+          <p class="section-kicker">StudyState sample</p>
+          <h2 class="section-heading" id="journey-heading">What gets saved?</h2>
+          <p>StudyState keeps a goal and a few activities in files on your computer. When you start an activity, review the proposed change. Approve it, then check the receipt to see what StatePort saved. A reflection stays in your browser as a draft until you approve saving it separately.</p>
         </div>
-        <p class="prototype-gallery-intro reveal">These screens show the sample. A receipt records the change you approved. The reflection is your own account of what you learned. Click a screen to enlarge it, or <a href="docs/study-state.html#watch">watch the 72-second walkthrough</a>.</p>
+        <p class="prototype-gallery-intro reveal">The reflection is your own account of what you learned. Enlarge a screen below or <a href="docs/study-state.html#watch">watch the 72-second walkthrough</a>.</p>
         <div class="prototype-frames" role="group" aria-label="StudyState Sample journey screens">
           <figure class="reveal">
-            <a class="prototype-frame-link" href="assets/media/frame-conversation.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Review a change" data-gallery-summary="Review the exact proposed activity change before approving it." aria-label="Open the change review screenshot in the full-size gallery">
+            <a class="prototype-frame-link" href="assets/media/frame-conversation.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Review a change" data-gallery-summary="The activity still says “Not started”. The proposed change to “In progress” is pending." aria-label="Open the change review screenshot in the full-size gallery">
               <img src="assets/media/frame-conversation.png?v=2026-12-20-1" alt="Review the proposed activity change from not started to in progress." width="1280" height="800" loading="lazy" decoding="async">
               <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
             </a>
-            <figcaption><span>01 / REVIEW</span><strong>Review a change</strong><p>Before: the activity is not started. Review and approve the change to in progress.</p></figcaption>
+            <figcaption><span>01 / REVIEW</span><strong>Review a change</strong><p>While the request is pending, the activity still says “Not started”. Check that the only change is to “In progress”.</p></figcaption>
           </figure>
           <figure class="reveal">
-            <a class="prototype-frame-link" href="assets/media/frame-result.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Inspect the receipt" data-gallery-summary="A receipt records the change applied to your study activity." aria-label="Open the applied change receipt in the full-size gallery">
+            <a class="prototype-frame-link" href="assets/media/frame-result.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Inspect the receipt" data-zoom-start="0.625" data-gallery-summary="The receipt says “Learning activity started”. Reopen the activity to check its saved status." aria-label="Open the applied change receipt in the full-size gallery">
               <img src="assets/media/frame-result.png?v=2026-12-20-1" alt="Receipt showing the change applied to a study activity." width="1280" height="800" loading="lazy" decoding="async">
               <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
             </a>
-            <figcaption><span>02 / SAVE</span><strong>Inspect the receipt</strong><p>The receipt says “Learning activity started”. Saving a reflection requires a separate approval. <a href="docs/everyday-work.html#check-diff">If two checks catch four faults each, what did the new one miss?</a></p></figcaption>
+            <figcaption><span>02 / SAVE</span><strong>Inspect the receipt</strong><p>After you approve the change, look for “Learning activity started” on the receipt. Reopen the activity to confirm its status.</p></figcaption>
           </figure>
           <figure class="reveal">
-            <a class="prototype-frame-link" href="assets/media/frame-mobile.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Continue on a smaller screen" data-gallery-summary="StudyState Sample in a narrow layout, showing the last receipt and the next activity." aria-label="Open the mobile screenshot in the full-size gallery">
+            <a class="prototype-frame-link" href="assets/media/frame-mobile.png?v=2026-12-20-1" data-prototype-gallery-item data-gallery-label="Continue on a smaller screen" data-zoom-start="0.1" data-gallery-summary="StudyState Sample in a narrow layout, showing the last receipt and the next activity." aria-label="Open the mobile screenshot in the full-size gallery">
               <img src="assets/media/frame-mobile.png?v=2026-12-20-1" alt="StudyState lists “Activity evidence saved” and the next activity marked “Not started”." width="390" height="844" loading="lazy" decoding="async">
               <span class="prototype-frame-zoom" aria-hidden="true">View full size <span>↗</span></span>
             </a>
             <figcaption><span>03 / SMALL SCREEN</span><strong>Use the same clear view</strong><p>On a narrow screen, check the last receipt and the next activity. The next one has not started yet.</p></figcaption>
           </figure>
         </div>
+        <p class="study-next"><a href="docs/study-state.html#try-sample">Try the sample without a model</a> or compare two sets of checks. <a href="docs/everyday-work.html#check-diff">If two checks catch four faults each, what did the new one miss?</a></p>
       </section>
       <section class="home-section" id="what-is-it" aria-labelledby="what-is-it-heading">
         <div class="audience-intro reveal">
@@ -224,8 +227,10 @@
           </div>
 
           <div class="sp-callout">
-            <p><strong>What is included.</strong> Ten account-free offline starters from <code>StatePort-Catalog</code> (base <code>4bd149e</code>, with <code>audience-lab</code> upgraded to 18 actions on a synthetic Belgian SME B2B SQLite dataset): Audience lab, Decision log, Expense ledger, Project handoff, Incident postmortem, Lesson prep, Meeting notes, Reading queue, Recall practice, and Renewal calendar. Included since Alpha.40, staged assistant edits produce a receipt after approval and application. The saved changes survived a service restart in testing. The Repair agent opens safely in read-only mode and auto-executes the chosen safe fix (including clearing stale leases) on click; honest fallback provider pills show when a fallback model ran; remaining UI audit fixes (including <code>Ctrl+Shift+Enter</code> composer focus, rebindable conversation shortcuts, busy guards, honest pending-only approvals toggle, model-fetch Retry, and budget Reset); and the upgraded 18-action <code>audience-lab</code> starter (pure Python standard library plus SQLite, local-fixture sinks only). Retains Layer 8.5 <code>check-diff</code> regression comparison (<code>stateport check-diff</code> and the standalone Python 3.9+ <code>restore_replay.py</code> 4/6 equal-score example), live execution trace strip, <a href="docs/security-and-privacy.html#what-leaves">private GitHub sync</a>, Focus Mode, live Composer model/reasoning/Auto pill across all 6 coding CLIs (<code>opencode</code>, <code>codex</code>, <code>claude</code>, <code>agy</code>, <code>pi</code>, <code>gemini</code>), allowlisted outbound egress in bubblewrap and rootless Podman (container tool that runs without administrator privileges), Landlock and seccomp sandbox controls, secret masking inside mounted workspaces, backed-up app removal, versioned goals, receipt search, exact change review, and recovery. <a href="docs/everyday-work.html#check-diff">Try the 4/6 restore replay and check-diff guide</a>.</p>
-            <p><strong>Honest early-alpha limits.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open. A browser client connecting to a remote Linux host is an unbuilt future option. <a href="releases/">Read the release status</a> before using important data.</p>
+            <p><strong>What is included.</strong> Ten account-free offline starters from <code>StatePort-Catalog</code> (base <code>4bd149e</code>, with <code>audience-lab</code> upgraded to 18 actions on a synthetic Belgian SME B2B SQLite dataset): Audience lab, Decision log, Expense ledger, Project handoff, Incident postmortem, Lesson prep, Meeting notes, Reading queue, Recall practice, and Renewal calendar.</p>
+            <p>Included since Alpha.40, staged assistant edits produce a receipt after approval and application. The saved changes survived a service restart in testing. The Repair agent opens safely in read-only mode and auto-executes the chosen safe fix (including clearing stale leases) on click; honest fallback provider pills show when a fallback model ran; remaining UI audit fixes (including <code>Ctrl+Shift+Enter</code> composer focus, rebindable conversation shortcuts, busy guards, honest pending-only approvals toggle, model-fetch Retry, and budget Reset); and the upgraded 18-action <code>audience-lab</code> starter (pure Python standard library plus SQLite, local-fixture sinks only).</p>
+            <p>StatePort retains Layer 8.5 <code>check-diff</code> regression comparison (<code>stateport check-diff</code> and the standalone Python 3.9+ <code>restore_replay.py</code> 4/6 equal-score example), live execution trace strip, <a href="docs/security-and-privacy.html#what-leaves">private GitHub sync</a>, Focus Mode, live Composer model/reasoning/Auto pill across all 6 coding CLIs (<code>opencode</code>, <code>codex</code>, <code>claude</code>, <code>agy</code>, <code>pi</code>, <code>gemini</code>), allowlisted outbound egress in bubblewrap and rootless Podman (container tool that runs without administrator privileges), Landlock and seccomp sandbox controls, secret masking inside mounted workspaces, backed-up app removal, versioned goals, receipt search, exact change review, and recovery. <a href="docs/everyday-work.html#check-diff">Try the 4/6 restore replay and check-diff guide</a>.</p>
+            <p><strong>Early-alpha limits.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open. A browser client connecting to a remote Linux host is an unbuilt future option. <a href="releases/">Read the release status</a> before using important data.</p>
           </div>
 
           <div class="sp-inline-links">
@@ -269,6 +274,10 @@
               <p>A real app retains its context: the study plan, the progress, the evidence, not a blank chat box.</p>
               <p>And every run leaves a receipt: what was asked, what was allowed, what was done.</p>
             </details>
+          </div>
+
+          <div class="review-example">
+            <p>You asked for “Reciept” to become “Receipt”. The assistant also deleted a paragraph. Would you approve? Reject the combined edit and ask for the spelling fix alone.</p>
             <p>Suppose you reject both changes in the spelling example, then approve a second proposal for the title alone. Compare each request and decision with the recorded result. Reopen the file. The title should say “Receipt” and the paragraph should still be there. An approval alone cannot tell you whether the write finished.</p>
           </div>
 
@@ -446,14 +455,17 @@
         <header class="prototype-gallery-header">
           <div>
             <h2 class="prototype-gallery-kicker" id="prototype-gallery-title">Preview screens</h2>
-            <p class="prototype-gallery-description" id="prototype-gallery-description">View each screen at full size. Use the previous and next controls, or the left and right arrow keys.</p>
+            <p class="prototype-gallery-description" id="prototype-gallery-description">Use the arrows to change screens. Zoom in to scroll through the details.</p>
           </div>
+          <button type="button" class="gallery-zoom" aria-pressed="false">Zoom in</button>
           <button class="prototype-gallery-close" type="button" data-prototype-gallery-close aria-label="Close full-size screenshot gallery"><span aria-hidden="true">×</span></button>
         </header>
 
         <div class="prototype-gallery-viewport">
           <button class="prototype-gallery-control prototype-gallery-control--previous" type="button" data-prototype-gallery-previous aria-label="Show previous screenshot"><span aria-hidden="true">←</span></button>
-          <img class="prototype-gallery-image" decoding="async" loading="lazy" data-prototype-gallery-image src="assets/media/stateport-hero-preview.png?v=2026-12-20-1" alt="" width="1280" height="800">
+          <div class="gallery-frame" role="region" aria-label="Screenshot" tabindex="-1">
+            <img class="prototype-gallery-image" decoding="async" loading="lazy" data-prototype-gallery-image src="assets/media/stateport-hero-preview.png?v=2026-12-20-1" alt="" width="1280" height="800">
+          </div>
           <button class="prototype-gallery-control prototype-gallery-control--next" type="button" data-prototype-gallery-next aria-label="Show next screenshot"><span aria-hidden="true">→</span></button>
         </div>
 
@@ -486,7 +498,7 @@
       </div>
     </footer>
     <script src="assets/diagram-viewer.js?v=2026-12-26-zoom"></script>
-    <script src="assets/site.js?v=2026-12-26-nav"></script>
+    <script src="assets/site.js?v=20261226-ui"></script>
     <script src="assets/audio-player.js" defer></script>
   </body>
 </html>

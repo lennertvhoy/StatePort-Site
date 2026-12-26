@@ -21,8 +21,11 @@
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Your first session - StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/everyday-work.html">
   </head>
@@ -58,6 +61,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -69,14 +73,34 @@
       <section class="article-hero" aria-labelledby="page-title">
         <div class="article-hero-inner">
           <h1 id="page-title">Your first session</h1>
-          <p>Open an application, run its check, ask for one small piece of work, and review what comes back before you apply it.</p>
+          <p>In <a href="getting-started.html">StatePort Alpha.41</a>, open an application and run its check if available. Try one of the three tasks below. Only the project proposal needs a model.</p>
         </div>
       </section>
 
       <div class="article-shell">
 
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#choose-an-application">Choose a first task</a></li>
+              <li data-level="2"><a href="#two-kinds-of-action">Which actions can you run?</a></li>
+              <li data-level="2"><a href="#agent-actions">How agent actions work</a></li>
+              <li data-level="2"><a href="#review-and-apply">Review and apply</a></li>
+              <li data-level="2"><a href="#reading-a-change-record">Reading a change record (receipt)</a></li>
+              <li data-level="2"><a href="#cancel-and-recover">Cancel and recover</a></li>
+              <li data-level="2"><a href="#a-daily-loop">A daily loop</a></li>
+              <li data-level="2"><a href="#chat">Chat and workspace tools</a></li>
+              <li data-level="2"><a href="#check-diff">Compare checks with check-diff</a></li>
+              <li data-level="3"><a href="#restore-demo-run">Run the restore demo</a></li>
+              <li data-level="3"><a href="#check-diff-compare">Check the exit status</a></li>
+              <li data-level="2"><a href="#prompt-examples">Prompts you can paste into Chat (Ask)</a></li>
+              <li data-level="2"><a href="#backup">Backup</a></li>
+              <li data-level="2"><a href="#release-details">About this release</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -95,18 +119,30 @@
             <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
-        <article class="prose">
-<p class="notice"><strong>Early alpha (published prerelease: StatePort v0.1.0-alpha.41).</strong> StatePort is one product with its cockpit interface built in. The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a> prerelease is cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles (no public Rekor log upload and no Windows Authenticode EV cert; verify published <code>SHA256SUMS</code> and bundles before running). Do not use StatePort for irreplaceable data, and keep your own backups. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#choose-an-application">Choose an application</a></li><li data-level="2"><a href="#two-kinds-of-action">Which actions can you run?</a></li><li data-level="2"><a href="#agent-actions">Agent actions: the model works on a copy</a></li><li data-level="2"><a href="#review-and-apply">Review and apply</a></li><li data-level="2"><a href="#reading-a-change-record">Reading a change record (receipt)</a></li><li data-level="2"><a href="#cancel-and-recover">Cancel and recover</a></li><li data-level="2"><a href="#chat">Chat and workspace tool modes (0.1.0-alpha.41)</a></li><li data-level="2"><a href="#check-diff">Compare checker changes with check-diff (0.1.0-alpha.41)</a></li><li data-level="2"><a href="#prompt-examples">Prompts you can paste into Chat (Ask)</a></li><li data-level="2"><a href="#a-daily-loop">A daily loop</a></li><li data-level="2"><a href="#backup">Backup</a></li></ol></details>
-
-<p class="notice"><strong>Before your first request.</strong> Native Windows has no Linux sandbox. Use invented data. On Linux, check which <a href="limitations.html#security">isolation controls</a> actually ran. Review <a href="security-and-privacy.html#what-leaves">what can leave the machine</a>, including repository sync.</p>
-<h2 id="choose-an-application">Choose an application</h2>
-<p>StatePort calls the things you work in <em>applications</em>. Each one is a folder of plain files with a name, a history, and a set of actions. Choose a starting point.</p>
-<ul>
-<li><strong>Open the bundled study sample.</strong> Use <a href="study-state.html#try-sample">three fixed scripts</a> without a model. Run <strong>Start learning activity</strong>. After applying it, look for “In progress” when you reload.</li>
-<li><strong>Choose a starter.</strong> In <a href="../catalog/#local-install">Catalog</a>, choose one of ten offline apps and select <strong>Review and install</strong>. In Expense ledger, add the <a href="../catalog/#featured-starters">sample train ticket</a>. Run <strong>Check ledger</strong> and look for €12.50 pending.</li>
-<li><strong>Import a template.</strong> Import the ProjectState project tracker. If you have a model connected, run <strong>Do the next action</strong> and check that the proposal addresses only the step recorded in <code>STATE.yaml</code>. <a href="templates.html">Templates</a> explains how that works and which templates are available.</li>
+        <article id="reading" class="prose" data-no-toc>
+<h2 id="choose-an-application">Choose a first task</h2>
+<p>Use invented data and keep backups. Native Windows has no Linux sandbox. On Linux, check which <a href="limitations.html#security">isolation controls</a> actually ran.</p>
+<ul class="task-choices">
+  <li>
+    <h3><a href="study-state.html#try-sample">Start a study activity</a></h3>
+    <span>No model needed</span>
+    <p>Open the bundled study sample. Run the first two of its three scripts. Choose <strong>Plan next learning activity</strong>, then <strong>Start learning activity</strong>. Review the proposal and apply it if you agree.</p>
+    <p><strong>Reload the sample.</strong> Look for “In progress” before you <a href="#review-and-apply">record evidence</a>.</p>
+  </li>
+  <li>
+    <h3><a href="../catalog/#local-install">Log a train ticket</a></h3>
+    <span>No model needed</span>
+    <p>In Catalog, choose <strong>Expense ledger</strong>, one of ten offline starters. Select <strong>Review and install</strong>, then add the <a href="../catalog/#featured-starters">sample train ticket</a>.</p>
+    <p>Run <strong>Check ledger</strong>. Look for €12.50 pending and a missing receipt.</p>
+  </li>
+  <li>
+    <h3><a href="templates.html">Import a project tracker</a></h3>
+    <span>Model needed for the proposal</span>
+    <p>Import the <a href="project-state.html#import">ProjectState template</a>. Before connecting a <a href="models.html">model</a>, review <a href="security-and-privacy.html#what-leaves">what can leave the machine</a>, including repository sync. Run <strong>Do the next action</strong>.</p>
+    <p><strong>Compare the proposal with <code>STATE.yaml</code>.</strong> It should address only the next step recorded there. <a href="#review-and-apply">Review before applying</a>.</p>
+  </li>
 </ul>
+<p>StatePort calls each of these workspaces an <em>application</em>. Each is a folder of plain files with a name, a history and a set of actions.</p>
 <p>Importing makes a separate copy with its own history. The repository you imported from stays where it is, and the import leaves it unchanged. Optional repository sync is a separate setting.</p>
 
 <h2 id="two-kinds-of-action">Which actions can you run?</h2>
@@ -135,6 +171,12 @@
 <p>If the model tried to write a file it was not allowed to write, the proposal is refused instead of shown to you.</p>
 
 <h2 id="review-and-apply">Review and apply</h2>
+<p>In the <a href="study-state.html#try-sample">study sample</a>, start an activity you have yet to begin.</p>
+<dl class="change-example">
+  <div><dt>Pending proposal</dt><dd>Check the activity name and the proposed change from “Not started” to “In progress”. The saved activity still says “Not started”.</dd></div>
+  <div><dt>After you choose Apply</dt><dd>Look for an applied receipt. Reload the sample and check that the same activity now says “In progress”.</dd></div>
+</dl>
+<p>Starting an activity saves its status. To save a reflection, choose <strong>Complete activity and record evidence</strong> and review that separate proposal. After applying it, <a href="faq.html#where-is-my-data">locate the application folder</a> and reopen the changed file. Compare the saved entry with your reflection and the <a href="#reading-a-change-record">receipt</a>.</p>
 <p>Open <strong>Approvals</strong> in the main navigation (or the proposal panel inside the application) to review a proposed change. Before you approve a proposal, check what outcome it asks for, the current base revision, the files or operations in scope, and any side effects. If the base state or proposal content changes before you act, the earlier approval no longer applies.</p>
 <p>Two buttons are offered: <strong>Apply</strong> and <strong>Reject</strong>.</p>
 <ul>
@@ -164,7 +206,7 @@
 <li>Open the application and read its current state.</li>
 <li>Run a check if one is available. If the verdict is <em>not yet</em>, the reason tells you what is missing.</li>
 <li>Choose one small change. Use a scripted action in the sample or request an edit if the application offers an agent action.</li>
-<li>Read the proposal: the diff, and the check before and after.</li>
+<li>Read the proposed changes and compare the before and after checks if available.</li>
 <li>Apply it or reject it.</li>
 <li>Read the change record (receipt) of what happened using the <a href="#reading-a-change-record">five review questions above</a>.</li>
 </ol>
@@ -177,6 +219,7 @@
 </ul>
 <p><a href="templates.html">Templates</a> describes what each one does.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="chat">Chat and workspace tool modes (<code>0.1.0-alpha.41</code>)</h2>
 <p>The tool mode determines access beyond the automatic excerpt. The Linux details below apply when isolation is active. Pick the harness, model, reasoning effort, and quota-safe <code>Auto</code> routing directly from the always-visible Composer pill (<code>ModelSwitcherPopover.tsx</code>, synced live with <code>OrchestrationBar</code> and Coding provider settings), with tool mode, isolation mode, time limit, and step budget in the conversation bar. In <code>0.1.0-alpha.36</code> and later, <code>agy</code> read-only chat applies <code>_AGY_READ_SETTINGS</code> allow-rules (note: <code>agy</code> bash hits <code>EACCES</code> on <code>/dev/ptmx</code> inside <code>bwrap</code>, i.e., bubblewrap, and falls back to read-only file lookup), and all 6 harnesses run behind allowlisted outbound network egress (<code>--unshare-net</code> / <code>--network none</code> plus multi-relay <code>sandbox_forwarder.py</code>, including a <code>pi</code> local loopback relay on <code>127.0.0.1:8414</code>), with secret files masked inside mounted <code>/work</code> via <code>/dev/null</code> binds, hardlink rejection (<code>st_nlink &gt; 1</code>), and <code>lstat</code> diff safety:</p>
 <ul>
@@ -236,10 +279,10 @@ Case rows: 18 | Outcomes: 54</code></pre>
       <tr><th scope="col">Bucket</th><th scope="col">Fault cases</th><th scope="col">Plain meaning</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">Retained</th><td><code>choice</code>, <code>role</code></td><td>Both checkers caught the older backup number and the wrong role (<code>service</code> instead of <code>worker</code>).</td></tr>
-      <tr><th scope="row">Lost (regression)</th><td><code>archive</code>, <code>trees</code></td><td><code>audit_only</code> stopped catching a modified byte appended to the backup archive and swapped project-to-files tree digests between <code>A</code> and <code>B</code>.</td></tr>
-      <tr><th scope="row">Gained</th><td><code>notes</code>, <code>shown</code></td><td><code>audit_only</code> started catching a wrong nonempty notes fingerprint and a visible receipt count lowered by one.</td></tr>
-      <tr><th scope="row">Missed by both (<code>blind</code>)</th><td>none</td><td>Neither checker missed a fault that the other also missed in this synthetic matrix.</td></tr>
+      <tr><th scope="row">Retained</th><td data-label="Fault cases"><code>choice</code>, <code>role</code></td><td data-label="Plain meaning">Both checkers caught the older backup number and the wrong role (<code>service</code> instead of <code>worker</code>).</td></tr>
+      <tr><th scope="row">Lost (regression)</th><td data-label="Fault cases"><code>archive</code>, <code>trees</code></td><td data-label="Plain meaning"><code>audit_only</code> stopped catching a modified byte appended to the backup archive and swapped project-to-files tree digests between <code>A</code> and <code>B</code>.</td></tr>
+      <tr><th scope="row">Gained</th><td data-label="Fault cases"><code>notes</code>, <code>shown</code></td><td data-label="Plain meaning"><code>audit_only</code> started catching a wrong nonempty notes fingerprint and a visible receipt count lowered by one.</td></tr>
+      <tr><th scope="row">Missed by both (<code>blind</code>)</th><td data-label="Fault cases">none</td><td data-label="Plain meaning">Neither checker missed a fault that the other also missed in this synthetic matrix.</td></tr>
     </tbody>
   </table>
 </div>
@@ -276,12 +319,12 @@ sys.exit(0 if verdict in ("CLEAN", "GAINED") else 1)'</code></pre>
       <tr><th scope="col">Command / verdict</th><th scope="col">Exit status</th><th scope="col">What to check</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row"><code>restore-demo</code> (text or <code>--json</code>)</th><td><code>0</code></td><td>Always exits <code>0</code>, even though the review card prints <code>[REGRESSION]</code>. Read the card or <code>equalScoreComparison.hiddenRegression</code>.</td></tr>
-      <tr><th scope="row"><code>compare</code> without <code>--fail-on-regression</code></th><td><code>0</code></td><td>Always exits <code>0</code> regardless of verdict. Inspect <code>verdict</code> in JSON or the header tag in <code>--card</code>.</td></tr>
-      <tr><th scope="row"><code>compare --fail-on-regression</code> with <code>REGRESSION</code></th><td><code>1</code></td><td>At least one previously caught case is now missed (even if the total score stayed equal or went up).</td></tr>
-      <tr><th scope="row"><code>compare --fail-on-regression</code> with <code>CLEAN</code> or <code>GAINED</code></th><td><code>0</code></td><td>No previously caught cases were lost and no non-comparable blockers occurred.</td></tr>
-      <tr><th scope="row"><code>compare --fail-on-regression</code> with <code>UNKNOWN</code></th><td><code>0</code></td><td><strong>Important limit:</strong> missing, invalid, timed-out, environment-mismatched, or requirement-changed cases produce <code>verdict: "UNKNOWN"</code>, which still exits <code>0</code> under <code>--fail-on-regression</code>. In automated scripts, check the JSON <code>verdict</code> field directly if you also want to block on <code>UNKNOWN</code>.</td></tr>
-      <tr><th scope="row"><code>select</code></th><td><code>0</code></td><td>Prints selected case IDs, rotation sample, <code>incomplete</code> flag (when <code>--observation-gap</code> is passed), and skip reasons as JSON.</td></tr>
+      <tr><th scope="row"><code>restore-demo</code> (text or <code>--json</code>)</th><td data-label="Exit status"><code>0</code></td><td data-label="What to check">Always exits <code>0</code>, even though the review card prints <code>[REGRESSION]</code>. Read the card or <code>equalScoreComparison.hiddenRegression</code>.</td></tr>
+      <tr><th scope="row"><code>compare</code> without <code>--fail-on-regression</code></th><td data-label="Exit status"><code>0</code></td><td data-label="What to check">Always exits <code>0</code> regardless of verdict. Inspect <code>verdict</code> in JSON or the header tag in <code>--card</code>.</td></tr>
+      <tr><th scope="row"><code>compare --fail-on-regression</code> with <code>REGRESSION</code></th><td data-label="Exit status"><code>1</code></td><td data-label="What to check">At least one previously caught case is now missed (even if the total score stayed equal or went up).</td></tr>
+      <tr><th scope="row"><code>compare --fail-on-regression</code> with <code>CLEAN</code> or <code>GAINED</code></th><td data-label="Exit status"><code>0</code></td><td data-label="What to check">No previously caught cases were lost and no non-comparable blockers occurred.</td></tr>
+      <tr><th scope="row"><code>compare --fail-on-regression</code> with <code>UNKNOWN</code></th><td data-label="Exit status"><code>0</code></td><td data-label="What to check"><strong>Important limit:</strong> missing, invalid, timed-out, environment-mismatched, or requirement-changed cases produce <code>verdict: "UNKNOWN"</code>, which still exits <code>0</code> under <code>--fail-on-regression</code>. In automated scripts, check the JSON <code>verdict</code> field directly if you also want to block on <code>UNKNOWN</code>.</td></tr>
+      <tr><th scope="row"><code>select</code></th><td data-label="Exit status"><code>0</code></td><td data-label="What to check">Prints selected case IDs, rotation sample, <code>incomplete</code> flag (when <code>--observation-gap</code> is passed), and skip reasons as JSON.</td></tr>
     </tbody>
   </table>
 </div>
@@ -298,6 +341,7 @@ sys.exit(0 if verdict in ("CLEAN", "GAINED") else 1)'</code></pre>
 <h3 id="layer85-review-evolution">Which checks stopped passing?</h3>
 <p>Two database implementations each passed 11 of 12 checks. One failed a check on data needed by an active reader, while the other failed the reload test. This was the only swap in 219 equal-score pairs in the <a href="../papers/stateport-empirical-benchmark-v1.0.html#check-comparison">benchmark</a>. Follow the <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">field note</a> or try the <a href="https://lennertvhoy.github.io/layer-8-5/">Layer 8.5 regression labs</a> to practise comparing results by name.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="prompt-examples">Prompts you can paste into Chat (Ask)</h2>
 <p>Use Chat to inspect your application files with you, check a pending proposal before you approve it, or narrow down the next agent action. Replace any <code>[bracketed]</code> placeholders with your own details before pasting; Chat requires a configured model (unmeasured in the historical Alpha.26 VM test). In <code>none</code> mode or earlier builds without workspace mounting, paste the specific diff hunk you want checked alongside Prompt 2.</p>
 
@@ -364,9 +408,13 @@ List only facts present in the attached files; mark anything not recorded in the
 
 <p>For more reusable prompts and end-to-end chains across coding agents and plain-file workflows, see the prompt library and <a href="https://lennertvhoy.github.io/governing-ai-agents/#chained-workflows" target="_blank" rel="noopener">4 chained prompt workflows in Governing AI Agents<span class="sr-only"> (opens in a new tab)</span></a> (the 10-chapter standalone handbook with 38 curated copy-paste templates) and <a href="https://lennertvhoy.github.io/Lenny_Guides/prompts/prompt-patterns/#chained-prompt-recipes" target="_blank" rel="noopener">Copy-Paste Prompt Patterns<span class="sr-only"> (opens in a new tab)</span></a> (in Lenny Guides).</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="backup">Backup</h2>
 <p>Open any application from <strong>Applications</strong> to find its <strong>Back up now</strong> button. A backup is a copy of the files of that application. Restoring from the application&rsquo;s backups list creates a new application from the backup; it does not overwrite the application you already have. <a href="updates.html#back-up-and-recover">Updates, backup, and recovery</a> has the full checklist.</p>
 
+<h2 id="release-details">About this release</h2>
+<p class="notice"><strong>Early alpha (published prerelease: StatePort v0.1.0-alpha.41).</strong> StatePort is one product with its cockpit interface built in. The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a> prerelease is cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles (no public Rekor log upload and no Windows Authenticode EV cert; verify published <code>SHA256SUMS</code> and bundles before running). Do not use StatePort for irreplaceable data, and keep your own backups. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <div class="inline-actions">
 <a class="button button--ink" href="templates.html">Use a template</a>
 <a class="button button--outlined" href="models.html">Models and keeping up</a>
@@ -390,6 +438,6 @@ List only facts present in the attached files; mark anything not recorded in the
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

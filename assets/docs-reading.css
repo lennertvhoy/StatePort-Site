@@ -1,0 +1,162 @@
+/* Documentation only. Keep the chapter list and the page outline together. */
+.prose pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media print {
+  .back-to-contents, .skip-topics { display: none; }
+  .prose pre { background: white; color: black; padding: 0; }
+  .prose a { overflow-wrap: anywhere; }
+}
+@media screen {
+  .article-page .article-hero-inner { padding-block: 2rem 1.8rem; }
+  .article-page .article-hero h1 {
+    max-width: 32ch;
+    font-size: clamp(2.2rem, 4.65vw, 3.85rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .article-page .article-hero p { max-width: 68ch; margin-top: .8rem; text-wrap: pretty; }
+  .article-hero .breadcrumbs { margin: 0 0 1rem; }
+  .article-shell { padding-top: 2rem; }
+  .doc-sidebar { padding: 0 .45rem .45rem; margin-inline: -.45rem; }
+  .doc-sidebar .page-toc {
+    margin: 0 0 1.4rem;
+    border-top: 0;
+    scroll-margin-top: 1rem;
+  }
+  .doc-sidebar .page-toc summary, .doc-sidebar .doc-nav-toggle {
+    color: var(--blue-deep);
+    font: 650 1rem/1.35 var(--sans);
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+    padding: .8rem 0;
+  }
+  .doc-sidebar summary:hover, .doc-nav-toggle:hover { text-decoration: underline; text-underline-offset: .22em; }
+  .doc-sidebar .page-toc ol { gap: .12rem; }
+  .doc-sidebar .page-toc li[data-level="2"]:has(+ li[data-level="3"]) a { color: var(--ink); font-weight: 650; }
+  .doc-sidebar .page-toc a { display: block; font-weight: 500; }
+  .doc-sidebar h2 { font: 650 1.24rem/1.25 var(--display); text-transform: none; letter-spacing: -.025em; color: var(--ink); }
+  .doc-sidebar a { font-size: .94rem; line-height: 1.35; padding: .35rem 0; overflow-wrap: anywhere; }
+  .doc-sidebar .doc-nav-group + .doc-nav-group { border: 0; padding-top: 0; }
+  .doc-sidebar .doc-nav-group-label { color: var(--muted); font: 650 .8rem/1.4 var(--sans); letter-spacing: .05em; }
+  .doc-sidebar .skip-topics { display: none; }
+  #main :focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 3px; }
+  #main .copy-button:focus-visible { outline-color: var(--cyan); }
+  .prose { overflow-wrap: anywhere; }
+  .prose p, .prose li, .change-example dd { font-size: clamp(1.02rem, .94rem + .2vw, 1.115rem); line-height: 1.64; }
+  .prose h2 { max-width: 34ch; font-size: clamp(1.76rem, 2.85vw, 2.35rem); }
+  .prose h3 { font-size: clamp(1.38rem, 2.2vw, 1.7rem); text-wrap: balance; }
+  .prose h3 code { font-size: .78em; letter-spacing: normal; }
+  .prose .notice { font-size: 1rem; }
+  .prose summary { cursor: pointer; min-height: 44px; padding-block: .6rem; }
+  .prose a:hover { text-decoration-thickness: 2px; }
+  .prose :is(h2,h3):target { color: var(--blue-deep); }
+  .prose :is(h2,h3,h4) { scroll-margin-top: 1.5rem; }
+  .prose .back-to-contents { margin: 2.8rem 0 .8rem; font-size: .94rem; }
+  .prose .back-to-contents + h2 { margin-top: .5rem; }
+  .prose .back-to-contents a { display: inline-block; padding-block: .6rem; }
+  .prose .doc-pagination a { border: 0; padding-top: .3rem; }
+  .doc-pagination a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+  .prose .doc-pagination small { font: 600 .88rem/1.4 var(--sans); text-transform: none; letter-spacing: 0; }
+  .prose .inline-actions { gap: .45rem 1.4rem; }
+  .prose .inline-actions a.button { color: var(--blue-deep); background: transparent; padding: .4rem 0; border: 0; text-decoration: underline; }
+  .prose .inline-actions a.button:hover { text-decoration-thickness: 2px; }
+
+  /* Opening tasks and results */
+  .prose .reading-path { padding-left: 1.7rem; }
+  .reading-path li { padding-left: .4rem; }
+  .reading-path li + li { margin-top: .75rem; }
+  .reading-path li::marker { color: var(--blue-deep); font: bold 1.33rem var(--display); }
+  .prose .docs-catalogue-section { margin-top: 2.8rem; }
+  .prose .docs-group h3, .docs-filter label { font: 650 1rem/1.4 var(--sans); letter-spacing: normal; text-transform: none; }
+  .docs-index-link small { font-size: 1rem; }
+  .docs-index-link strong { line-height: 1.25; }
+  .prose .task-choices { max-width: none; list-style: none; padding: 0; margin: 1.7rem 0 2rem; }
+  .task-choices li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; }
+  .task-choices li + li { margin-top: 2rem; }
+  .task-choices h3, .task-choices li p { margin: 0; }
+  .task-choices li p { width: 100%; }
+  .task-choices h3 a { text-underline-offset: .16em; }
+  .task-choices li > span { font-size: .95rem; font-weight: 600; color: var(--muted); }
+  .change-example { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem 2rem; margin: 1.6rem 0; }
+  .change-example dt { color: var(--blue-deep); font: bold 1.25rem/1.3 var(--display); }
+  .change-example dd { margin: .4rem 0 0; }
+
+  /* Give long commands a full line below Copy. Shell labels stay out of the clipboard. */
+  .prose .platform-guide h3 { margin-top: 3rem; font-size: clamp(1.65rem, 2.45vw, 2rem); }
+  .platform-guide h4 { margin: 2rem 0 .65rem; font-size: 1.18rem; line-height: 1.32; text-wrap: balance; }
+  .platform-guide h4 + p { margin-top: 0; }
+  .prose pre { margin: 1.2rem 0; font-size: .94rem; padding: 1rem 1.2rem; }
+  .prose pre[data-shell] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; align-items: center; }
+  .prose pre[data-shell]::before { content: attr(data-shell); font: 600 .9rem/1.3 var(--sans); color: var(--cyan); }
+  .prose pre[data-shell] > code { grid-column: 1 / -1; grid-row: 2; }
+  .prose pre[data-shell] > .copy-button { grid-column: 2; }
+  .prose .copy-button { min-height: 40px; padding-inline: .8rem; font: 600 .9rem var(--sans); letter-spacing: normal; text-transform: none; }
+  .prose .table-scroll { background: transparent; border: 0; }
+  .prose .table-scroll table { font-size: 1rem; }
+  .prose .table-scroll th { font: 650 1rem/1.45 var(--sans); text-transform: none; letter-spacing: normal; }
+  .prose .table-scroll tr:has(td code) > :not(:last-child) code { overflow-wrap: anywhere; }
+}
+@media screen and (min-width: 801px) {
+  .article-shell { grid-template-columns: clamp(12rem, 21vw, 16rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); }
+  .doc-sidebar { position: sticky; top: calc(var(--masthead, 0px) + 1rem); }
+}
+@media screen and (max-width: 800px) {
+  .article-page .article-hero-inner { padding-block: 1.35rem; }
+  .article-page .article-hero h1 { font-size: clamp(2rem, 9.2vw, 2.55rem); }
+  .article-hero .breadcrumbs { margin-bottom: .65rem; }
+  .article-page .article-shell { grid-template-columns: minmax(0, 1fr); gap: 1.45rem; padding-top: 0; }
+  .doc-sidebar { position: static; margin: 0; padding: 0; }
+  .doc-sidebar .page-toc, .doc-sidebar h2 { margin: 0; border: 0; }
+  .doc-sidebar .page-toc summary, .doc-sidebar .doc-nav-toggle { font-size: .95rem; }
+  .js .doc-sidebar.doc-nav-enhanced { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; border-bottom: 1px solid var(--line); }
+  .doc-sidebar .doc-nav-toggle { width: auto; gap: .5rem; }
+  .doc-sidebar .page-toc[open], .doc-sidebar nav { width: 100%; }
+  .doc-sidebar .page-toc ol { gap: 0; padding-bottom: .6rem; }
+  .doc-sidebar .page-toc a, .doc-sidebar nav a { display: flex; align-items: center; min-height: 44px; font-size: 1rem; }
+  .doc-sidebar nav { padding-bottom: 1rem; }
+  .doc-sidebar:not(.doc-nav-enhanced) .skip-topics { display: inline-block; padding-block: .7rem; color: var(--blue-deep); text-decoration: underline; }
+  .prose pre { padding-inline: .85rem; font-size: .9rem; }
+  .prose .copy-button { min-height: 44px; }
+  .task-choices li { display: block; }
+  .task-choices li > span { display: block; margin: .4rem 0; }
+  .task-choices li p + p { margin-top: .55rem; }
+}
+@media screen and (max-width: 640px), screen and (min-width: 801px) and (max-width: 960px) {
+  /* Preserve the real column headings for assistive technology. */
+  .prose .table-scroll thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .prose .table-scroll :is(table, tbody, tr, td, th) { display: block; width: auto; border: 0; padding: 0; }
+  .prose .table-scroll tbody tr { padding: 1rem 0; border-top: 1px solid var(--line); }
+  .prose .table-scroll tbody th { font-size: 1.1rem; }
+  .prose .table-scroll tbody td { margin-top: .55rem; }
+  .prose .table-scroll td[data-label]::before { content: attr(data-label) " "; display: block; color: var(--blue-deep); font-weight: 650; }
+}
+/* Keep the chosen platform in view through the last verification step. */
+@media screen and (min-height: 640px) and (min-width: 360px) {
+  .prose .platform-guide h3 {
+    position: sticky;
+    top: var(--masthead, 0px);
+    z-index: 3;
+    background: var(--paper);
+    padding-block: .8rem;
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  }
+  .platform-guide :is(a, button) { scroll-margin-block-start: 5rem; }
+}
+/* Keep flags such as --key intact when commands wrap. */
+.prose pre[data-shell] code span { display: inline-block; max-width: 100%; vertical-align: top; }
+@media screen {
+  #page-links { scroll-margin-top: 3.4rem; }
+  .doc-sidebar.doc-nav-enhanced .skip-topics:not(:focus) {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .doc-sidebar .skip-topics:focus { display: block; color: var(--blue-deep); text-decoration: underline; }
+}

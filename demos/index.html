@@ -23,8 +23,10 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
     <title>Feature Walkthrough Demos | StatePort</title>
     <script type="application/ld+json">
       {
@@ -69,7 +71,8 @@
         <span>StatePort</span>
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
-        <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../docs/">Docs</a>
+        <a href="../demos/" aria-current="page">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -80,9 +83,9 @@
     <main id="main">
       <section class="article-hero" aria-labelledby="demos-title">
         <div class="article-hero-inner">
-          <p class="document-kicker">Walkthroughs / StatePort 0.1.0-alpha.40</p>
-          <h1 id="demos-title">Five short feature walkthroughs.</h1>
-          <p>StatePort is a local browser app for running and reviewing small plain-file applications with optional AI coding assistants on your computer. These five silent, captioned clips show the live <code>0.1.0-alpha.40</code> Linux interface using bundled synthetic data.</p>
+          <p class="document-kicker">Recorded on Linux · Alpha.40</p>
+          <h1 id="demos-title">Five short walkthroughs</h1>
+          <p>StatePort is a local browser app for running and reviewing small plain-file applications with optional AI coding assistants on your computer. These silent clips have English captions and transcripts. They show sample data on Alpha.40. The <a href="../download/">signed download is Alpha.41</a>.</p>
         </div>
       </section>
 
@@ -103,11 +106,9 @@
         </aside>
 
         <article class="prose docs-overview" data-no-toc>
-          <p class="notice"><strong>Recording scope.</strong> All five videos are silent, English-captioned H.264 recordings (1280&times;720) captured live on <strong>StatePort 0.1.0-alpha.40</strong> (Linux x86-64, unsigned early-alpha prerelease). Each clip inspects bundled synthetic data from <strong>Audience lab</strong> (a synthetic Belgian small-business B2B sample app) without sending any paid model turn or modifying saved files. Full transcripts and direct <code>.mp4</code>/<code>.vtt</code> downloads sit on each clip&rsquo;s page.</p>
-
           <h2 id="walkthrough-list">Choose a walkthrough</h2>
           <p>For a pending change, watch <a href="approvals-and-receipts.html">Approvals and receipts</a>. To follow a proposal through approval and see the saved reflection after a restart, watch the <a href="../docs/study-state.html#watch">earlier study walkthrough</a>.</p>
-          <div class="sp-split-grid">
+          <div class="walkthrough-list">
             <article class="sp-card sp-card--primary">
               <a class="demo-card-link" href="catalog-and-overview.html">
                 <img class="demo-card-thumb" src="../assets/media/demo-01-catalog-and-overview-poster.jpg" alt="Preview frame from the Catalog and installed app overview walkthrough." width="1280" height="720" loading="lazy" decoding="async">
@@ -116,7 +117,7 @@
               <h3>Catalog and installed app overview</h3>
               <p>Browse the 10 offline community starters, inspect Audience lab&rsquo;s pinned package details, review its healthy Overview checks, and open its declared actions in Runs.</p>
               <div class="sp-card-actions">
-                <a class="button button--ink" href="catalog-and-overview.html">Watch clip (0:30)</a>
+                <a class="watch-link" href="catalog-and-overview.html">Watch clip (0:30)</a>
               </div>
             </article>
 
@@ -128,7 +129,7 @@
               <h3>Conversation controls and model switcher</h3>
               <p>Inspect the staged-copy banner, existing synthetic-data thread, model switcher popover, sandbox and budget controls, Runs drawer, and <code>Ctrl+Shift+Enter</code> composer focus.</p>
               <div class="sp-card-actions">
-                <a class="button button--ink" href="conversation-and-models.html">Watch clip (0:25)</a>
+                <a class="watch-link" href="conversation-and-models.html">Watch clip (0:25)</a>
               </div>
             </article>
 
@@ -140,7 +141,7 @@
               <h3>Approvals queue, runs, and receipts</h3>
               <p>Review pending change proposals, learn where to find earlier outcomes, inspect a completed read-only check run, and open the Template import receipt drawer.</p>
               <div class="sp-card-actions">
-                <a class="button button--ink" href="approvals-and-receipts.html">Watch clip (0:27)</a>
+                <a class="watch-link" href="approvals-and-receipts.html">Watch clip (0:27)</a>
               </div>
             </article>
 
@@ -152,7 +153,7 @@
               <h3>Standing authority, execution host, and repair agent</h3>
               <p>Check the Standing authority pause control and rules, refresh live Execution host health, inspect an interrupted apply warning, and open the read-only Repair agent drawer.</p>
               <div class="sp-card-actions">
-                <a class="button button--ink" href="recovery-and-governance.html">Watch clip (0:25)</a>
+                <a class="watch-link" href="recovery-and-governance.html">Watch clip (0:25)</a>
               </div>
             </article>
 
@@ -164,10 +165,12 @@
               <h3>Shortcuts, build info, focus mode, and mobile layout</h3>
               <p>View keyboard bindings, verify build <code>0.1.0-alpha.40</code> and updater status, toggle Focus mode with Escape exit, and check the 390&times;844 mobile layout.</p>
               <div class="sp-card-actions">
-                <a class="button button--ink" href="settings-shortcuts-mobile.html">Watch clip (0:32)</a>
+                <a class="watch-link" href="settings-shortcuts-mobile.html">Watch clip (0:32)</a>
               </div>
             </article>
           </div>
+
+          <p class="notice"><strong>Recording scope.</strong> All five videos are silent, English-captioned H.264 recordings (1280&times;720) captured live on <strong>StatePort 0.1.0-alpha.40</strong> (Linux x86-64, unsigned early-alpha prerelease). Each clip inspects bundled synthetic data from <strong>Audience lab</strong> (a synthetic Belgian small-business B2B sample app) without sending any paid model turn or modifying saved files. Full transcripts and direct <code>.mp4</code>/<code>.vtt</code> downloads sit on each clip&rsquo;s page.</p>
 
           <h2 id="more-walkthroughs">Related pages</h2>
           <p>For the earlier 72-second StudyState sample loop, see <a href="../docs/study-state.html#watch">Watch the 72-second sample walkthrough</a>. To try the 10 bundled starters yourself, visit the <a href="../catalog/">starter catalog</a> or the <a href="../download/">download guide</a>.</p>
@@ -194,6 +197,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

@@ -9,7 +9,7 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="StatePort Architecture Direction and 90-Day Roadmap (version 1.0) - StatePort">
-    <meta property="og:description" content="What StatePort keeps, cuts, and builds over the next 90 days, backed by internal measurements and late-2026 platform research.">
+    <meta property="og:description" content="The historical Alpha.40 plan for StatePort, including Windows memory measurements and proposed tests for the next 90 days.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -23,16 +23,18 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
-    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-nav">
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-reading">
     <title>StatePort Architecture Direction and 90-Day Roadmap (version 1.0) - StatePort</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
         "headline": "StatePort Architecture Direction and 90-Day Roadmap",
-        "description": "What StatePort keeps, cuts, and builds over the next 90 days, backed by internal measurements and late-2026 platform research.",
+        "description": "The historical Alpha.40 plan for StatePort, including Windows memory measurements and proposed tests for the next 90 days.",
         "url": "https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html",
         "author": {"@type": "Person", "name": "Lennert Van Hoyweghen"},
         "version": "1.0",
@@ -74,6 +76,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/" aria-current="location">Papers</a>
         <a href="../releases/">Releases</a>
@@ -82,25 +85,21 @@
     </header>
 
     <main id="main">
-      <header class="paper-print-cover" aria-hidden="true">
+      <header class="paper-print-cover">
         <div class="paper-cover-top">
-          <div class="paper-cover-brand">
+          <a class="paper-cover-brand" href="./">
             <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="44" height="44">
             <span>StatePort Papers</span>
-          </div>
+          </a>
           <span class="paper-cover-edition">Version 1.0 · Direction &amp; roadmap</span>
         </div>
         <div class="paper-cover-main">
-          <div class="paper-cover-badges">
-            <span class="paper-status-badge paper-status-badge--preview">Direction paper</span>
-            <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
-          </div>
-          <p class="paper-cover-kicker">StatePort direction and roadmap</p>
-          <h2 class="paper-cover-title">StatePort Architecture Direction and 90-Day Roadmap</h2>
+          <h2 class="paper-cover-title" aria-level="1">StatePort Architecture Direction and 90-Day Roadmap</h2>
           <p class="paper-cover-subtitle">A historical plan for Alpha.40. Which tests would justify delaying new features on ordinary laptops?</p>
           <div class="paper-cover-notice">
             <p><strong>Historical plan (21 December 2026).</strong> StatePort <code>v0.1.0-alpha.40</code> is an unsigned early-alpha prerelease (verify published <code>SHA256SUMS</code> for file integrity) bundling 10 offline starters, a prebuilt UI, live Composer model/reasoning/Auto switching, network-isolated 6-CLI sandboxing, and explicit Layer 8.5 check-diff, full manifest, claim-evidence, and recovery-journal tools. Planned roadmap items do not guarantee future release dates.</p>
             <p>No hardware minimum or production safety is claimed. The comparison was tested in a Linux browser. No physical 16 GB Windows 11 testing, cold reboot survival, independent security review, or hands-on user testing is complete yet.</p>
+            <p><a href="../releases/#current-release">Signed Alpha.41 and platform limits</a></p>
           </div>
         </div>
         <dl class="paper-cover-meta">
@@ -113,16 +112,16 @@
             <dd>21 December 2026</dd>
           </div>
           <div>
-            <dt>Format editions</dt>
-            <dd>HTML, Markdown (.md), and PDF (.pdf)</dd>
+            <dt>Editions</dt>
+            <dd><a href="stateport-direction-and-roadmap-v1.0.html">HTML</a> · <a href="stateport-direction-and-roadmap-v1.0.md">Markdown (.md)</a> · PDF (.pdf)</dd>
           </div>
           <div>
             <dt>Scope</dt>
             <dd>Architecture cuts, late-2026 research, 90-day plan</dd>
           </div>
           <div class="paper-cover-meta-wide">
-            <dt>Canonical URL</dt>
-            <dd>https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html</dd>
+            <dt>Web edition</dt>
+            <dd><a href="stateport-direction-and-roadmap-v1.0.html">https://lennertvhoy.github.io/StatePort-Site/papers/stateport-direction-and-roadmap-v1.0.html</a></dd>
           </div>
         </dl>
       </header>
@@ -131,52 +130,35 @@
         <div class="article-hero-inner">
           <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">StatePort</a></li><li><a href="./">Papers</a></li><li><span aria-current="page">Direction and roadmap 1.0</span></li></ol></nav>
           <p class="document-kicker">Direction paper · Version 1.0 · Published 21 December 2026</p>
-          <h1 id="paper-title">StatePort Architecture Direction and 90-Day Roadmap</h1>
+          <h1 id="paper-title">StatePort Architecture Direction and <span class="paper-duration">90-Day</span> Roadmap</h1>
           <p>A historical plan for Alpha.40. Which tests would justify delaying new features on ordinary laptops?</p>
-          <p class="paper-hero-meta">About 12 minutes · Late-2026 research · <a href="./">Papers index</a></p>
+          <p class="paper-hero-meta"><span>12 min read</span> <span>Late-2026 research</span> <span><a href="#roadmap">Try the planning exercise</a></span></p>
+          <nav class="paper-format-links" aria-label="Paper downloads">
+            <a class="paper-format-link" href="stateport-direction-and-roadmap-v1.0.pdf" type="application/pdf" download>Download PDF</a>
+            <a class="paper-format-link" href="stateport-direction-and-roadmap-v1.0.md" download>Markdown (.md)</a>
+          </nav>
         </div>
       </section>
 
       <div class="article-shell">
-        <aside class="doc-sidebar doc-sidebar--wide-only" aria-label="Paper navigation">
-          <h2>Direction paper</h2>
-          <nav>
-            <a href="./stateport-direction-and-roadmap-v1.0.html" aria-current="page">HTML edition</a>
-            <a href="./stateport-direction-and-roadmap-v1.0.md" download>Markdown (.md)</a>
-            <a href="./stateport-direction-and-roadmap-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
-            <a href="./stateport-local-implementation-v1.0.html">Local execution v1.0</a>
-            <a href="./stateware-whitepaper-public-v2.0.html">Stateware paper v2.0</a>
-            <a href="./">Papers index</a>
-            <a href="../docs/">Documentation</a>
-            <a href="../download/">Download</a>
-            <a href="../releases/">Release status</a>
+        <aside class="doc-sidebar paper-navigation" aria-label="In this paper" data-track-sections>
+          <h2>In this paper</h2>
+          <nav aria-label="In this paper" id="contents">
+            <a href="#why-this-paper">1. Why this paper exists</a>
+            <a href="#wedge-and-cuts">2. What to keep and what to cut</a>
+            <a href="#verification-first">3. Checking proposed changes</a>
+            <a href="#windows-tax">4. Windows laptops and memory use</a>
+            <a href="#wasi">5. WebAssembly or Python?</a>
+            <a href="#installs-signing-code">6. Installation, signing and code</a>
+            <a href="#sandboxing-backups">7. Sandboxing and backups</a>
+            <a href="#approvals-sqlite-mcp">8. Approvals, SQLite and MCP</a>
+            <a href="#roadmap">9. Roadmap and stopping rules</a>
+            <a href="#sources">10. Sources and verification notes</a>
           </nav>
         </aside>
 
         <article class="prose paper-prose" data-no-toc>
-          <div class="paper-formats paper-format-links" role="group" aria-label="Paper formats">
-            <a class="paper-format-link" href="stateport-direction-and-roadmap-v1.0.html" aria-current="page">HTML</a>
-            <a class="paper-format-link" href="stateport-direction-and-roadmap-v1.0.md" download>Markdown (.md)</a>
-            <a class="paper-format-link" href="stateport-direction-and-roadmap-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
-          </div>
-
-          <details class="paper-toc paper-toc--columns" open>
-            <summary>In this paper</summary>
-            <ol>
-              <li><a href="#why-this-paper">Why this paper exists</a></li>
-              <li><a href="#wedge-and-cuts">One product wedge and what we are cutting</a></li>
-              <li><a href="#verification-first">Verification-first UX instead of extra AI advice</a></li>
-              <li><a href="#windows-tax">Windows laptops and memory use</a></li>
-              <li><a href="#wasi">Why WebAssembly (WASI 0.3) is not replacing Python today</a></li>
-              <li><a href="#installs-signing-code">Faster installs, keyless signing, and modular code</a></li>
-              <li><a href="#sandboxing-backups">Honest sandboxing, backups, and threat model</a></li>
-              <li><a href="#approvals-sqlite-mcp">Risk-tiered approvals, rebuildable SQLite, and stateless MCP</a></li>
-              <li><a href="#roadmap">Concrete 90-day roadmap and stop conditions</a></li>
-              <li><a href="#sources">Sources and verification notes</a></li>
-            </ol>
-          </details>
-
-          <p class="notice"><strong>Historical context.</strong> This edition describes StatePort, a local app for reviewing AI changes, as it worked in unsigned Alpha.40. Its Windows instructions apply to that version. See the <a href="../releases/">current release and platform limits</a> or read <a href="stateport-empirical-benchmark-v1.0.html">what passing tests missed in 316 runs</a>.</p>
+          <p class="notice"><strong>Historical context.</strong> This edition describes StatePort, a local app for reviewing AI changes, as it worked in unsigned Alpha.40. Its Windows instructions apply to that version. See the <a href="../releases/#current-release">current signed Alpha.41 prerelease and its platform limits</a> or read <a href="stateport-empirical-benchmark-v1.0.html">what passing tests missed in 316 runs</a>.</p>
 
           <h2 id="why-this-paper">1. Why this paper exists</h2>
           <p>StatePort is an open-source, local-first browser application (<code>AGPL-3.0-or-later</code> code, <code>CC BY 4.0</code> documentation) that runs small, file-backed starter apps on your own computer. The goal is simple: keep AI-assisted work in plain files you can inspect, diff, back up, and move instead of burying it inside chat threads.</p>
@@ -343,7 +325,7 @@
           <h2 id="roadmap">9. Updated 90-day roadmap (starting from <code>v0.1.0-alpha.40</code>)</h2>
           <p>The release includes ten offline starters, a prebuilt browser interface, model selection across six coding tools, staged edits and a comparison of individual test outcomes. Review records distinguish a shortened preview from a changed-file manifest. A report of host capabilities alone cannot show what a process enforced.</p>
           <p>The release is unsigned. The comparison uses supplied outcomes and the restore example uses invented records. The journal tool can classify an interrupted change when a journal was recorded. It does not automatically repair conflicts. Physical Windows testing, a cold restart, independent security review and the maintainer pilot remain open.</p>
-          <p>For the plan covering 21 December 2026 to 21 March 2027, cover the last column. How many of five users must spot the error on Card C for you to continue? Write down your stopping rule, then compare it with the plan. Does explaining a product’s value measure error detection?</p>
+          <p>For the plan covering 21 December 2026 to 21 March 2027, <span class="paper-column-instruction">cover the last column.</span><span class="paper-stacked-instruction">pause before each “Stop condition”.</span> How many of five users must spot the error on Card C for you to continue? Write down your stopping rule, then compare it with the plan. Does explaining a product’s value measure error detection?</p>
           <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Updated 90-day roadmap table">
             <table>
               <thead>
@@ -415,6 +397,7 @@
               <a href="../releases/"><strong>Release status</strong><span>Current status and measured verification limits for published builds.</span></a>
             </div>
           </aside>
+          <p class="paper-return paper-screen-only"><a href="#paper-title">Back to the title</a> · <a href="./">All papers</a></p>
         </article>
       </div>
     </main>
@@ -433,6 +416,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

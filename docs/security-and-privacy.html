@@ -21,8 +21,11 @@
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Security and privacy — StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/security-and-privacy.html">
   </head>
@@ -58,6 +61,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -69,14 +73,31 @@
       <section class="article-hero" aria-labelledby="page-title">
         <div class="article-hero-inner">
           <h1 id="page-title">Security and privacy</h1>
-          <p>What leaves your machine, when it leaves, and what a model can reach once it does. StatePort has not had an independent security review, and it does not remove every risk.</p>
+          <p>Check <a href="#what-leaves">what leaves your machine</a>, when it leaves and <a href="#the-sandbox">what a model can reach</a>. StatePort has not had an independent security review, and it does not remove every risk.</p>
         </div>
       </section>
 
       <div class="article-shell">
 
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#main-risks">Main risks</a></li>
+              <li data-level="2"><a href="#what-leaves">What leaves your machine, and when</a></li>
+              <li data-level="2"><a href="#the-sandbox">The sandbox</a></li>
+              <li data-level="2"><a href="#egress">The list of addresses a model may reach</a></li>
+              <li data-level="2"><a href="#privacy">Privacy</a></li>
+              <li data-level="3"><a href="#free-models">Using free models</a></li>
+              <li data-level="3"><a href="#opencode-sign-in">An OpenCode sign-in already on your computer</a></li>
+              <li data-level="3"><a href="#before-connecting-an-ai-tool">Before connecting an AI tool</a></li>
+              <li data-level="3"><a href="#sharing-diagnostics">Sharing diagnostics</a></li>
+              <li data-level="2"><a href="#current-limits">Current limits</a></li>
+              <li data-level="2"><a href="#reporting-a-security-issue">Report a vulnerability</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -95,11 +116,10 @@
             <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
-        <article class="prose">
+        <article id="reading" class="prose" data-no-toc>
 <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
 <p class="notice notice--quiet"><strong>Native Windows runs without the Linux sandbox.</strong> Linux and Ubuntu under Windows Subsystem for Linux 2 (WSL2) can support these controls. Check the actual run before relying on them. StatePort has not had an independent security review. See <a href="../download/#windows">Windows installation options</a>.</p>
 
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#main-risks">Main risks</a></li><li data-level="2"><a href="#what-leaves">What leaves your machine, and when</a></li><li data-level="2"><a href="#the-sandbox">The sandbox</a></li><li data-level="2"><a href="#egress">The list of addresses a model may reach</a></li><li data-level="2"><a href="#privacy">Privacy</a></li><li data-level="3"><a href="#free-models">Using free models</a></li><li data-level="3"><a href="#opencode-sign-in">An OpenCode sign-in already on your computer</a></li><li data-level="3"><a href="#before-connecting-an-ai-tool">Before connecting an AI tool</a></li><li data-level="3"><a href="#sharing-diagnostics">Sharing diagnostics</a></li><li data-level="2"><a href="#current-limits">Current limits</a></li><li data-level="2"><a href="#reporting-a-security-issue">Report a vulnerability</a></li></ol></details>
 
 <h2 id="main-risks">Main risks</h2>
 <p>AI-assisted applications can read malicious content, follow unsafe instructions, use old permissions, expose secrets or change the wrong files. A compromised computer can also get around an application&rsquo;s own controls. StatePort reduces these risks; it does not remove them.</p>
@@ -138,6 +158,7 @@
 </ul>
 <p>Each run records which addresses were asked for, how many bytes went each way, and which requests were allowed or refused. You can read that in the record of the run.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="privacy">Privacy</h2>
 <p>Local storage and remote synchronization are separate choices. What you send to a model provider is what that provider receives, including the conversation. Private notes, conversations, identifiers, file paths and credentials should not become data you send.</p>
 
@@ -180,6 +201,7 @@
 <p>To report a suspected vulnerability in StatePort or in this site, <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">report it privately on GitHub<span class="sr-only"> (opens in a new tab)</span></a>. This uses GitHub private vulnerability reporting, which is enabled on the public site repository (StatePort-Site); only you and the maintainer can see the report. You need a GitHub account. StatePort is an early alpha, so no response time is promised.</p>
 <p>For ordinary bugs and feedback that contain nothing sensitive, <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">open a public issue</a> instead. Do not post secrets or details of a suspected vulnerability in a public issue.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <div class="inline-actions">
 <a class="button button--ink" href="models.html">Models and keeping up</a>
 <a class="button button--outlined" href="updates.html">Updates, backup, and recovery</a>
@@ -203,6 +225,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

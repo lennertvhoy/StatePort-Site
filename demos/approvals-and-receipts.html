@@ -23,8 +23,10 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
     <title>Approvals Queue, Runs, and Receipts | StatePort Demos</title>
     <script type="application/ld+json">
       {
@@ -39,7 +41,7 @@
       }
     </script>
   </head>
-  <body class="article-page">
+  <body class="article-page walkthrough">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
     <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
@@ -70,7 +72,8 @@
         <span>StatePort</span>
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
-        <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../docs/">Docs</a>
+        <a href="../demos/" aria-current="location">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -81,9 +84,9 @@
     <main id="main">
       <section class="article-hero" aria-labelledby="demo-title">
         <div class="article-hero-inner">
-          <p class="document-kicker">Walkthrough 03 of 05 / StatePort 0.1.0-alpha.40</p>
+          <p class="document-kicker"><a href="./">Walkthroughs</a> · 03 of 05 · 27 seconds</p>
           <h1 id="demo-title">Approvals queue, runs, and receipts</h1>
-          <p>Inspect pending proposals, a completed check and a saved import receipt. Learn where to look for earlier outcomes.</p>
+          <p>The proposal stays pending. Watch for a completed check at 0:14 and a saved receipt at 0:23. The receipt belongs to an earlier import.</p>
         </div>
       </section>
 
@@ -104,9 +107,7 @@
         </aside>
 
         <article class="prose" data-no-toc>
-          <p class="demo-meta"><span>Duration: 27s</span><span>Silent + English captions</span><span>Recorded on Linux · 0.1.0-alpha.40</span><span>1280&times;720 H.264</span></p>
-          <p>No proposal is accepted or rejected during this recording. The local service returns pending items only. An empty Decided tab cannot rule out past activity. Open Audience lab, then <strong>Receipts → Template import</strong> to inspect the saved import record. For an applied change, see the <a href="../docs/study-state.html#watch">study example</a>.</p>
-
+          <p class="demo-meta">Linux · StatePort 0.1.0-alpha.40 · Silent with English captions</p>
           <div class="media-player">
             <video controls preload="metadata" playsinline width="1280" height="720" poster="../assets/media/demo-03-approvals-and-receipts-poster.jpg" aria-describedby="demo-03-caption">
               <source src="../assets/media/demo-03-approvals-and-receipts.mp4" type="video/mp4">
@@ -121,7 +122,9 @@
             </details>
           </div>
 
-          <p><a href="../assets/media/demo-03-approvals-and-receipts.mp4" download>Download MP4 (686 KB)</a> &middot; <a href="../assets/media/demo-03-approvals-and-receipts.vtt" download>Download English captions (.vtt)</a> &middot; <a href="./">All walkthroughs</a></p>
+          <p><strong>What changed?</strong> No proposal is accepted or rejected during this recording. The local service returns pending items only. An empty Decided tab cannot rule out past activity. Open Audience lab, then <strong>Receipts → Template import</strong> to inspect the saved import record. To see a saved change, <a href="../docs/study-state.html#watch">watch the study example</a>. Look for the reflection after the restart.</p>
+
+          <p class="clip-files"><span>1280&times;720 H.264</span> · <a href="../assets/media/demo-03-approvals-and-receipts.mp4" download>Download MP4 (686 KB)</a> &middot; <a href="../assets/media/demo-03-approvals-and-receipts.vtt" download>Download English captions (.vtt)</a> &middot; <a href="./">All walkthroughs</a></p>
 
           <nav class="doc-pagination" aria-label="Walkthrough navigation">
             <a href="conversation-and-models.html"><small>Previous walkthrough</small><strong>2. Conversation and models</strong></a>
@@ -145,6 +148,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

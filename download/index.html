@@ -23,8 +23,10 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
     <title>Download StatePort 0.1.0-alpha.41</title>
     <script type="application/ld+json">
       {
@@ -70,6 +72,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -80,29 +83,39 @@
     <main id="main">
       <section class="article-hero" id="current-release" aria-labelledby="download-title">
         <div class="article-hero-inner">
-          <h1 id="download-title">Download StatePort</h1>
-          <p>StatePort runs in your browser and keeps your files on your computer. Choose your platform for the signed prerelease <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><strong>v0.1.0-alpha.41</strong><span class="sr-only"> (opens in a new tab)</span></a>.</p>
-          <div class="hero-actions">
-            <a class="button" href="#linux">Linux x86-64</a>
-            <a class="button button--quiet" href="#windows">Windows x64</a>
-            <a class="button button--quiet" href="#verify">Verify checksums</a>
+          <div class="download-intro">
+            <h1 id="download-title">Download StatePort</h1>
+            <p class="build-line">Signed prerelease <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><strong>v0.1.0-alpha.41</strong><span class="sr-only"> (opens in a new tab)</span></a></p>
+            <p>StatePort runs in your browser and keeps your files on your computer. Use sample data during the early alpha.</p>
+            <p>Setup needs internet access, Git and Python 3.11 or later. <a href="https://docs.sigstore.dev/cosign/system_config/installation/">Install Cosign</a> to verify the signature before you extract the files.</p>
           </div>
-          <p>Both platforms require internet access, Git and Python 3.11 or later. Native Windows lacks the Linux sandbox. Linux needs a systemd user session and uv to manage Python. <a href="https://docs.sigstore.dev/cosign/system_config/installation/">Install Cosign</a>, the signature verification tool, before downloading the package.</p>
-          <p>Prefer to explore first? Watch the <a href="../demos/">walkthroughs</a> or try the <a href="#templates-only">standalone templates</a> without installing StatePort.</p>
+          <div class="platforms">
+            <h2>Choose your platform</h2>
+            <dl>
+              <dt>Linux x86-64</dt>
+              <dd>Needs a systemd user session and the Python package manager uv.</dd>
+              <dd><a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">Linux ZIP ↓</a> <a href="#linux">Linux setup</a></dd>
+              <dt>Windows 10 or 11 x64</dt>
+              <dd>Runs directly on Windows without the Linux sandbox.</dd>
+              <dd><a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">Windows ZIP ↓</a> <a href="#windows">Windows setup</a></dd>
+            </dl>
+            <a href="#verify">Verify the signature and checksums</a>
+          </div>
+          <p class="explore-first">Prefer to explore first? Watch the <a href="../demos/">Alpha.40 walkthroughs</a> or try the <a href="#templates-only">standalone templates</a> without installing StatePort.</p>
         </div>
       </section>
 
       <div class="article-shell">
-        <aside class="doc-sidebar" aria-label="Download sections">
+        <aside class="doc-sidebar" data-track-sections aria-label="Download sections">
           <h2>Download</h2>
           <nav>
-            <a href="#alpha28" aria-current="page">0.1.0-alpha.41 overview</a>
+            <a href="#alpha28" aria-current="page">Alpha.41 files</a>
+            <a href="#verify">Verify checksums</a>
             <a href="#linux">Linux x86-64</a>
             <a href="#windows">Windows x64</a>
             <a href="#templates-only">Templates without WSL</a>
             <a href="#source">Source bundle</a>
             <a href="#container">Container / Quadlet</a>
-            <a href="#verify">Verify checksums</a>
             <a href="#report">Report a problem</a>
             <a href="#release-files">Technical release files</a>
             <a href="#older-releases">Previous releases</a>
@@ -120,28 +133,6 @@
               <span class="sp-badge sp-badge--neutral">One product · Early alpha</span>
             </div>
             <h2 id="alpha28-heading">StatePort v0.1.0-alpha.41</h2>
-            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open.</p>
-            <p>After installation, open <strong>Work review</strong> and select <strong>Compare checks</strong> to try the <a href="../docs/everyday-work.html#check-diff">built-in restore example</a>, or open the upgraded 18-action <strong>Audience lab</strong> starter (pure Python standard library plus SQLite). Neither needs a model account. Both native archives embed the compiled browser interface (<code>stateport-linux.pyz</code>, 9,927,776 bytes, SHA-256 <code>279814f4989eae37cc8a3103cc27a9833a2482f0c39b0a0e4073501bb0d65729</code>).</p>
-
-            <dl class="sp-spec-grid">
-              <div class="sp-spec-item">
-                <dt>Native browser address</dt>
-                <dd><code>http://127.0.0.1:21780</code></dd>
-              </div>
-              <div class="sp-spec-item">
-                <dt>Local service ports</dt>
-                <dd>Loopback <code>21790</code> and <code>21791</code></dd>
-              </div>
-              <div class="sp-spec-item">
-                <dt>Integrity / signing</dt>
-                <dd>Cosign-signed (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub" target="_blank" rel="noopener">public key<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json" target="_blank" rel="noopener">bundle<span class="sr-only"> (opens in a new tab)</span></a> · no Rekor / no Authenticode)</dd>
-              </div>
-              <div class="sp-spec-item">
-                <dt>Starter catalog</dt>
-                <dd><a href="https://github.com/lennertvhoy/StatePort-Catalog/tree/main" target="_blank" rel="noopener">StatePort-Catalog <code>main</code> (base <code>4bd149e</code>; <code>audience-lab</code> <code>5c1e0384</code>, 18 actions)<span class="sr-only"> (opens in a new tab)</span></a></dd>
-              </div>
-            </dl>
-
             <p><strong>Choose how to verify.</strong> For the ZIPs, source bundle and container manifests, <a href="#verify">verify the signed list and the exact file</a> yourself before use. The optional script commands check the script fingerprint. The scripts check file hashes but verify the list signature only when Cosign is installed. They fetch the key from the release itself.</p>
             <div class="sp-download-grid">
               <a class="sp-download-link" href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">
@@ -165,6 +156,28 @@
                 <span class="sp-dl-desc">SHA-256 verification file for all six release files (archives, Compose, Quadlet, image digests).</span>
               </a>
             </div>
+            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open.</p>
+            <p>After installation, open <strong>Work review</strong> and select <strong>Compare checks</strong> to try the <a href="../docs/everyday-work.html#check-diff">built-in restore example</a>, or open the upgraded 18-action <strong>Audience lab</strong> starter (pure Python standard library plus SQLite). Neither needs a model account. Both native archives embed the compiled browser interface (<code>stateport-linux.pyz</code>, 9,927,776 bytes, SHA-256 <code>279814f4989eae37cc8a3103cc27a9833a2482f0c39b0a0e4073501bb0d65729</code>).</p>
+
+            <dl class="sp-spec-grid">
+              <div class="sp-spec-item">
+                <dt>Native browser address</dt>
+                <dd><code>http://127.0.0.1:21780</code></dd>
+              </div>
+              <div class="sp-spec-item">
+                <dt>Local service ports</dt>
+                <dd>Loopback <code>21790</code> and <code>21791</code></dd>
+              </div>
+              <div class="sp-spec-item">
+                <dt>Integrity / signing</dt>
+                <dd>Cosign-signed (<a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub" target="_blank" rel="noopener">public key<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json" target="_blank" rel="noopener">bundle<span class="sr-only"> (opens in a new tab)</span></a> · no Rekor / no Authenticode)</dd>
+              </div>
+              <div class="sp-spec-item">
+                <dt>Starter catalog</dt>
+                <dd><a href="https://github.com/lennertvhoy/StatePort-Catalog/tree/main" target="_blank" rel="noopener">StatePort-Catalog <code>main</code> (base <code>4bd149e</code>; <code>audience-lab</code> <code>5c1e0384</code>, 18 actions)<span class="sr-only"> (opens in a new tab)</span></a></dd>
+              </div>
+            </dl>
+
             <p class="sp-inline-note">Release page: <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener">StatePort v0.1.0-alpha.41 on GitHub Releases<span class="sr-only"> (opens in a new tab)</span></a> · <a href="../demos/">Watch 5 feature walkthrough videos</a> · <a href="#container">Podman / Quadlet digests</a>.</p>
           </section>
 
@@ -214,7 +227,7 @@
             </div>
           </section>
           <section id="linux" class="sp-card sp-card--primary" aria-labelledby="linux-heading">
-            <p class="sp-card-eyebrow">Linux x86-64 (native)</p>
+            <p class="sp-card-eyebrow">Native Linux</p>
             <h2 id="linux-heading">Install on Linux x86-64</h2>
             <p><strong>Prerequisites:</strong> 64-bit x86-64 Linux, Python 3.11+, a systemd (Linux service manager) user session, Git, and <code>uv</code> (Python package and environment runner). Node.js/npm are only needed for raw source checkouts, not the prebuilt release ZIP. Setup requires internet access; the 10 bundled starters work offline afterwards.</p>
             <ol>
@@ -245,11 +258,17 @@ bash ./install-linux.sh</code></pre>
           </section>
 
           <section id="windows" class="sp-card sp-card--primary" aria-labelledby="windows-heading">
-            <p class="sp-card-eyebrow">Windows 10/11 x64 · WSL-free native Python host mode</p>
-            <h2 id="windows-heading">Install on Windows (native, no WSL2 required)</h2>
-            <p><strong>How it works &amp; honest isolation limit:</strong> <code>0.1.0-alpha.41</code> adds a pure-stdlib <code>platform_compat.py</code> layer (<code>msvcrt.locking</code>, Win32 <code>OpenProcess</code>/<code>GetExitCodeProcess</code>, <code>taskkill /PID /T /F</code>, and symlink/reparse-point checks) so StatePort runs directly on Windows <code>python.exe</code> (Python 3.11+ and Git for Windows; installs <code>pyyaml==6.0.3</code> into <code>%LOCALAPPDATA%\StatePort\venv</code>). It explicitly runs in <code>isolationMode=degraded_windows_host</code>: Linux kernel sandboxing (<code>bubblewrap</code>, Landlock, seccomp, <code>systemd --user</code>, <code>AF_UNIX</code> multi-UID sockets, and rootless Podman) is unavailable natively on Windows.</p>
+            <p class="sp-card-eyebrow">Windows 10 or 11 x64 · Native</p>
+            <h2 id="windows-heading">Install on Windows</h2>
+            <p>You need Python 3.11 or later and Git for Windows. StatePort runs directly on Windows without the Linux sandbox. You can also <a href="#ubuntu-on-windows">run it inside Ubuntu</a> for Linux isolation.</p>
+            <details>
+              <summary>How the native Windows version works</summary>
+              <p> <code>0.1.0-alpha.41</code> adds a pure-stdlib <code>platform_compat.py</code> layer (<code>msvcrt.locking</code>, Win32 <code>OpenProcess</code>/<code>GetExitCodeProcess</code>, <code>taskkill /PID /T /F</code>, and symlink/reparse-point checks) so StatePort runs directly on Windows <code>python.exe</code> (Python 3.11+ and Git for Windows; installs <code>pyyaml==6.0.3</code> into <code>%LOCALAPPDATA%\StatePort\venv</code>). It explicitly runs in <code>isolationMode=degraded_windows_host</code>: Linux kernel sandboxing (<code>bubblewrap</code>, Landlock, seccomp, <code>systemd --user</code>, <code>AF_UNIX</code> multi-UID sockets, and rootless Podman) is unavailable natively on Windows.</p>
+            </details>
             <ol>
-              <li>If installing manually, download <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">StatePort-0.1.0-alpha.41-Windows.zip</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a>, verify the list signature and the full hash in PowerShell (see <a href="#verify">Verify checksums</a>), extract, and double-click <code>Install-StatePort.cmd</code> then <code>Start-StatePort.cmd</code>.</li>
+              <li>Download <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">StatePort-0.1.0-alpha.41-Windows.zip</a> and <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">SHA256SUMS</a> into the same folder.</li>
+              <li><a href="#verify">Verify the list signature and the full hash</a> in PowerShell. Stop if either check fails.</li>
+              <li>Extract the ZIP and double-click <code>Install-StatePort.cmd</code> then <code>Start-StatePort.cmd</code>.</li>
               <li>Visit <code>http://127.0.0.1:21780</code> in your browser. Use <code>Status-StatePort.cmd</code> to inspect or <code>Stop-StatePort.cmd</code> to stop cleanly. Optional WSL2 scripts remain inside the <code>wsl2-optional\</code> subfolder.</li>
             </ol>
             <details><summary>Optional native Windows shortcut</summary>
@@ -266,7 +285,7 @@ bash ./install-linux.sh</code></pre>
 }</code></pre>
             </div>
             </details>
-            <p>For Ubuntu 24.04 under Windows Subsystem for Linux 2 (WSL2), follow the <a href="#linux">Linux steps</a> inside Ubuntu with systemd enabled. The Linux shortcut has the same requirements and conditional signature check inside Ubuntu.</p>
+            <p id="ubuntu-on-windows">For Ubuntu 24.04 under Windows Subsystem for Linux 2 (WSL2), follow the <a href="#linux">Linux steps</a> inside Ubuntu with systemd enabled. The Linux shortcut has the same requirements and conditional signature check inside Ubuntu.</p>
             <p><strong>Optional WSL2 Ubuntu 24.04 path (for Linux tools):</strong></p>
             <div class="sp-cmd-box">
               <span class="sp-cmd-label">Open your installed Ubuntu distribution from PowerShell, then follow the Linux steps there</span>
@@ -387,6 +406,6 @@ bash ./install-quadlet.sh</code></pre>
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

@@ -6,7 +6,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="description" content="The requested page is not part of the public StatePort site. Return home, browse the documentation, or check current release status.">
     <meta name="theme-color" content="#0B132B">
-    <meta name="color-scheme" content="light">
+    <meta name="color-scheme" content="light dark">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="Page not found — StatePort">
@@ -22,8 +22,10 @@
     <link rel="icon" href="/StatePort-Site/assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="/StatePort-Site/assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="/StatePort-Site/assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="/StatePort-Site/assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="/StatePort-Site/assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="/StatePort-Site/assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="/StatePort-Site/assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="/StatePort-Site/assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="/StatePort-Site/assets/theme.js?v=20261226-ui"></script>
     <title>Page not found — StatePort</title>
   </head>
   <body>
@@ -58,6 +60,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="/StatePort-Site/docs/">Docs</a>
+        <a href="/StatePort-Site/demos/">Demos</a>
         <a href="/StatePort-Site/catalog/">Catalog</a>
         <a href="/StatePort-Site/papers/">Papers</a>
         <a href="/StatePort-Site/releases/">Releases</a>
@@ -68,17 +71,18 @@
     <main class="error-hero" id="main">
       <div class="error-hero-inner">
         <p class="error-code">404 / PAGE NOT FOUND</p>
-        <h1>This page is not part of the public site.</h1>
-        <p>The address may be outdated or incomplete. Return home, browse the documentation, or check what is currently available.</p>
+        <h1>We can’t find that StatePort page.</h1>
+        <p>The address may be outdated or incomplete. Start at the StatePort home page or choose a section below.</p>
         <div class="inline-actions">
           <a class="button" href="/StatePort-Site/">Go to StatePort home</a>
           <a class="button button--quiet" href="/StatePort-Site/docs/">Browse documentation</a>
+          <a class="button button--quiet" href="/StatePort-Site/demos/">Watch a demo</a>
           <a class="button button--quiet" href="/StatePort-Site/catalog/">Starter catalog</a>
           <a class="button button--quiet" href="/StatePort-Site/download/">Install guide</a>
           <a class="button button--quiet" href="/StatePort-Site/releases/">Check release status</a>
         </div>
       </div>
     </main>
-    <script src="/StatePort-Site/assets/site.js?v=2026-12-26-nav"></script>
+    <script src="/StatePort-Site/assets/site.js?v=20261226-ui"></script>
 </body>
 </html>

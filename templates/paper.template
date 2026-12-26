@@ -11,8 +11,11 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-reading">
     <title>$title$ | StatePort</title>
   </head>
   <body class="article-page">
@@ -47,6 +50,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/" aria-current="location">Papers</a>
         <a href="../releases/">Releases</a>
@@ -57,6 +61,7 @@
     <main id="main">
       <section class="article-hero" aria-labelledby="paper-title">
         <div class="article-hero-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">StatePort</a></li><li><a href="./">Papers</a></li><li aria-current="page">$title$</li></ol></nav>
           <p class="document-kicker">Public whitepaper / $version$</p>
           <h1 id="paper-title">$title$</h1>
           <p>$subtitle$</p>
@@ -68,6 +73,8 @@
           <h2>Stateware papers</h2>
           <nav>
             <a href="./">All papers</a>
+            <a href="./stateport-empirical-benchmark-v1.0.html">Benchmark results (v1.0)</a>
+            <a href="./stateport-direction-and-roadmap-v1.0.html">Historical roadmap (v1.0)</a>
             <a href="./stateware-whitepaper-public-v2.0.html">Stateware paper (v2.0)</a>
             <a href="./stateware-whitepaper-public-v2.0.md">Stateware v2.0 Markdown</a>
             <a href="./stateport-local-implementation-v1.0.html">Local implementation (v1.0)</a>
@@ -79,7 +86,7 @@
           </nav>
         </aside>
         <article class="prose paper-prose">
-          <p class="notice notice--quiet"><strong>Publication note.</strong> Public Stateware paper, version $version$ ($date$). <a href="../releases/">Software availability lives in the release ledger.</a></p>
+          <p class="notice notice--quiet"><strong>Publication note.</strong> Public Stateware paper, version $version$ ($date$). <a href="../releases/#current-release">Check the current release and platform limits.</a></p>
 $body$
         </article>
       </div>
@@ -102,6 +109,6 @@ $body$
       </div>
     </footer>
     <script src="../assets/diagram-viewer.js?v=2026-12-26-zoom"></script>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

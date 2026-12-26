@@ -21,8 +21,11 @@
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Current limitations — StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/limitations.html">
   </head>
@@ -58,6 +61,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -69,13 +73,30 @@
       <section class="article-hero" aria-labelledby="limitations-title">
         <div class="article-hero-inner">
           <h1 id="limitations-title">Current limitations</h1>
-          <p>StatePort is an early alpha. This page says exactly what works today, what is not working yet or was not measured, and what is designed but not yet built.</p>
+          <p>StatePort is an early alpha. Check <a href="#supported">what works on your platform</a>, <a href="#measured">what has been measured</a> and <a href="#designed">what is still a plan</a>.</p>
         </div>
       </section>
 
       <div class="article-shell">
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#decisions">What are you deciding?</a></li>
+              <li data-level="2"><a href="#early-alpha">Early alpha (prerelease v0.1.0-alpha.41)</a></li>
+              <li data-level="2"><a href="#supported">Supported platforms</a></li>
+              <li data-level="2"><a href="#measured">What is measured, and what is open</a></li>
+              <li data-level="2"><a href="#not-working">Not working yet (and pending source fixes)</a></li>
+              <li data-level="2"><a href="#designed">Designed, not built</a></li>
+              <li data-level="2"><a href="#local-use">Local use</a></li>
+              <li data-level="2"><a href="#security">Security</a></li>
+              <li data-level="2"><a href="#applications-and-features">Applications and features</a></li>
+              <li data-level="2"><a href="#release-files">Release files</a></li>
+              <li data-level="2"><a href="#layer9-preview">Historical Layer 9 Preview 1.1 boundaries</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -95,22 +116,21 @@
           </nav>
         </aside>
 
-        <article class="prose">
+        <article id="reading" class="prose" data-no-toc>
 <p><strong>Use sample files.</strong> On native Windows, avoid untrusted tools because Linux sandboxing is unavailable. On Linux and Ubuntu, avoid relying on isolation until you have checked which controls the run actually used. Do not rely on unattended restart after a power loss.</p>
-<p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open. Use a computer or virtual machine where a mistake would not matter, use test data, and keep your own backups.</p>
 <h2 id="decisions">What are you deciding?</h2>
 <ul>
 <li><strong>Choose a platform.</strong> <a href="#supported">Native Windows</a> lacks the Linux sandbox. On Linux check the individual run’s <code>enforcementLayers</code>. Support or a request alone cannot establish enforcement. Look for installed controls and a successful test of each required restriction in that run.</li>
 <li><strong>Automate a decision.</strong> A comparison can exit successfully with <code>UNKNOWN</code>. <a href="everyday-work.html#check-diff-compare">Check the verdict</a> and any missing cases.</li>
 <li><strong>Recover after a crash.</strong> Compare <a href="#measured">restart evidence</a> for your release, then <a href="updates.html#back-up-and-recover">restore a separate copy</a> and check a known entry.</li>
 </ul>
+<p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open. Use a computer or virtual machine where a mistake would not matter, use test data, and keep your own backups.</p>
 <details class="status-exact">
 <summary>Historical Alpha.26 status statement (22 October 2026 snapshot)</summary>
 <p>The block below preserves the exact historical status statement of the immutable <code>0.1.0-alpha.26</code> snapshot word for word. It mentions KVM (Linux's Kernel-based Virtual Machine) and WSL2 (Windows Subsystem for Linux 2). It does <strong>not</strong> describe the unified <code>0.1.0-alpha.41</code> prerelease.</p>
 <p>StatePort 0.1.0-alpha.26 is the current public alpha. Its signed release index marks it a qualification candidate; it is not yet qualified. The index also declares rollback unsupported. On 22 October 2026, in a fresh Windows 11 test virtual machine (a KVM guest on a Linux workstation, not bare metal) with WSL2 and stock Ubuntu 24.04, reset to a clean snapshot, the versioned one-line command for these exact signed bytes installed StatePort 0.1.0-alpha.26 and exited 0 in 466 seconds; a second run over the finished install reported that it was already installed and changed nothing. The bundled study sample ran end to end. ProjectState_Template, StudyState_Template and a third template were imported by their public addresses and their check actions ran; all three survived a restart of the StatePort services and a full WSL restart, after which the Windows keep-alive task started Ubuntu again on its own after 68 seconds. In Microsoft Edge inside the virtual machine the interface's applications, catalog, approvals, runs, receipts, backup, restore as a new application, rename and settings worked through their real effects. Uninstall with the documented stateport command kept the data, an identical reinstall brought it back, and purge removed it. With StatePort idle, WSL held about 1.2 GB of Windows memory and no swap was used; the install grew the WSL disk by about 3.8 GB. After a cold power cycle of the virtual machine the keep-alive task started Ubuntu, but in both test runs the test machine's own SSH connection kept dropping afterwards, so whether StatePort came back could not be observed: Windows reboot survival is not measured on this release. Not measured on Alpha.26: agent actions and chat (OpenCode's anonymous free route had reached its usage limit from the test connection), the upgrade from Alpha.24, and resource use on office hardware.</p>
 </details>
 
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#early-alpha">Early alpha (prerelease v0.1.0-alpha.41)</a></li><li data-level="2"><a href="#supported">Supported platforms</a></li><li data-level="2"><a href="#measured">What is measured, and what is open</a></li><li data-level="2"><a href="#not-working">Not working yet (and pending source fixes)</a></li><li data-level="2"><a href="#designed">Designed, not built</a></li><li data-level="2"><a href="#local-use">Local use</a></li><li data-level="2"><a href="#security">Security</a></li><li data-level="2"><a href="#applications-and-features">Applications and features</a></li><li data-level="2"><a href="#release-files">Release files</a></li><li data-level="2"><a href="#layer9-preview">Historical Layer 9 Preview 1.1 boundaries</a></li></ol></details>
 
 <h2 id="early-alpha">Early alpha (prerelease v0.1.0-alpha.41)</h2>
 <p>StatePort is <strong>one product</strong> with a single release line, <strong><a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a></strong> (cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert; verify published <code>SHA256SUMS</code> and bundles). The cockpit interface historically tested as <em>Layer 9</em> is simply StatePort&rsquo;s built-in main interface. This page separates historical observations (from immutable <code>Alpha.26</code> and unsigned <code>Layer 9 Preview 1/1.1</code> builds), changes in <code>0.1.0-alpha.41</code>, locked Phase 2 benchmark limits, items not yet built, and open hardware and security checks.</p>
@@ -124,6 +144,7 @@
 </ul>
 <p>WSL1, ARM64, macOS, Docker Desktop and other Ubuntu versions for WSL2 are not supported today. A <strong>remote Linux host client</strong> for Windows is an unbuilt future option.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="measured">What is measured, and what is open</h2>
 <p>The measurements below are <strong>historical observations</strong> from earlier immutable builds tested in virtual machines (not on bare-metal office hardware). See the <a href="../releases/">release status page</a> for the full breakdown.</p>
 <p><strong>Historically measured (Alpha.26 KVM VM, 22 October 2026):</strong></p>
@@ -219,6 +240,7 @@
 <h2 id="layer9-preview">Historical Layer 9 Preview 1.1 boundaries</h2>
 <p>The cockpit interface tested in the historical <strong>Layer 9 Preview 1</strong> and <strong>Preview 1.1</strong> snapshots (December 2026) is now built into StatePort&rsquo;s unified <code>v0.1.0-alpha.41</code> prerelease rather than shipped as a separate edition. Those historical snapshots had no measured hardware minimum, were tested only in virtual machines and Linux (not on a physical 16 GB Windows PC), bound to loopback only on ports <code>21780</code>, <code>21790</code>, and <code>21791</code>, and were unsigned. Read the <a href="layer9-preview.html">historical Layer 9 reference</a>, <a href="../catalog/">Starter catalog</a>, and <a href="../papers/stateport-direction-and-roadmap-v1.0.html">90-day direction and roadmap</a> (covering prebuilt web assets, keyless GitHub Artifact Attestations with Cosign v3, tuned <code>.wslconfig</code> memory reclaim, and evaluating Microsoft Execution Containers later) for details.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <div class="inline-actions">
 <a class="button button--ink" href="../releases/">View release status</a>
 <a class="button button--outlined" href="../download/">Read the current download page</a>
@@ -241,6 +263,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

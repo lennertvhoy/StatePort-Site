@@ -21,8 +21,11 @@
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Models and keeping up — StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/models.html">
   </head>
@@ -58,6 +61,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -69,13 +73,29 @@
       <section class="article-hero" aria-labelledby="page-title">
         <div class="article-hero-inner">
           <h1 id="page-title">Models and keeping up</h1>
-          <p>StatePort can let an AI model do work for you. This page says which models you can use, what leaves your machine when you use one, and how StatePort keeps itself on a model that works.</p>
+          <p>Before you connect an AI model to StatePort, check <a href="#free-route">what the free service receives</a>. Then <a href="#provider-setup">set up a provider</a> and see how StatePort keeps a working model available.</p>
         </div>
       </section>
 
       <div class="article-shell">
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#when-you-need-a-model">When you need a model</a></li>
+              <li data-level="2"><a href="#two-ways">Two ways to get a model</a></li>
+              <li data-level="2"><a href="#free-route">What the free route sends out</a></li>
+              <li data-level="2"><a href="#provider-setup">Provider setup and readiness</a></li>
+              <li data-level="2"><a href="#picking">How StatePort picks a model</a></li>
+              <li data-level="2"><a href="#keep-up">Keep up automatically</a></li>
+              <li data-level="2"><a href="#pinning">Pinning a model</a></li>
+              <li data-level="2"><a href="#no-model">When no free model is available</a></li>
+              <li data-level="2"><a href="#not-measured">What is not measured yet</a></li>
+              <li data-level="2"><a href="#release-details">About this release</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -94,10 +114,8 @@
             <a href="layer9-preview.html">Interface history (Layer 9)</a>
           </nav>
         </aside>
-        <article class="prose">
-<p class="notice"><strong>Early alpha (published prerelease: StatePort v0.1.0-alpha.41).</strong> StatePort is one product with its cockpit interface built in. The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a> prerelease is cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles (no public Rekor log upload and no Windows Authenticode EV cert; verify published <code>SHA256SUMS</code> and bundles before running). Do not use StatePort for irreplaceable data, and keep your own backups. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+        <article id="reading" class="prose" data-no-toc>
 <p class="notice notice--quiet"><strong>You do not need an account to use StatePort.</strong> Only the AI actions and chat need a model. Everything else (opening an application, running its checks, applying a change you have reviewed, backups, and the rest of the interface) works without one.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#when-you-need-a-model">When you need a model</a></li><li data-level="2"><a href="#two-ways">Two ways to get a model</a></li><li data-level="2"><a href="#free-route">What the free route sends out</a></li><li data-level="2"><a href="#provider-setup">Provider setup and readiness</a></li><li data-level="2"><a href="#picking">How StatePort picks a model</a></li><li data-level="2"><a href="#keep-up">Keep up automatically</a></li><li data-level="2"><a href="#pinning">Pinning a model</a></li><li data-level="2"><a href="#no-model">When no free model is available</a></li><li data-level="2"><a href="#not-measured">What is not measured yet</a></li></ol></details>
 
 <p><strong>Before your first request.</strong> Check the provider’s charges, usage limits and data terms, including any fallback account. A test request can use quota. Disabling file tools still allows an automatic excerpt from application files. <a href="security-and-privacy.html#what-leaves">Review what may leave the computer</a>. To avoid a model request, use the <a href="study-state.html#try-sample">scripted study sample</a>.</p>
 <h2 id="when-you-need-a-model">When you need a model</h2>
@@ -126,6 +144,7 @@
 <li>You can withdraw the consent later. The route then stops being used.</li>
 </ul>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="provider-setup">Provider setup and readiness</h2>
 <p>Open the <strong>Coding provider</strong> page directly from the <strong>Settings</strong> sidebar or from <strong>Settings &rarr; Models</strong>. On OpenCode 2.x, StatePort passes <code>--standalone --log-level error</code> to <code>opencode models</code> so model discovery lists available models (<code>14</code> measured locally in <code>0.1.0-alpha.34</code>) in under 1 second instead of timing out. In <code>0.1.0-alpha.36</code> and later, <code>GET /v1/provider/models?providerId=&lt;id&gt;[&amp;refresh=1]</code> caches live grouped model lists for 300 s across all 6 coding CLIs (<code>opencode</code>: 10 curated <code>free</code>/<code>subscription</code> models, use Custom ID for others; <code>agy</code>: 23; <code>pi</code>: 2 local; <code>claude</code>: 4 aliases; <code>codex</code>: 1; <code>gemini</code>: 3), and <code>agy</code> read-only chat applies <code>_AGY_READ_SETTINGS</code> allow-rules for <code>read(*)</code> and read-only commands alongside structured error classifications (<code>provider_permission_denied</code>, <code>provider_timed_out</code>, <code>provider_upstream_unavailable</code>). All 6 coding CLIs run behind allowlisted outbound egress (<code>--unshare-net</code> / <code>--network none</code> plus multi-relay <code>sandbox_forwarder.py</code>, including <code>codex</code> sandbox wiring and a <code>pi</code> local loopback relay on <code>127.0.0.1:8414</code>), with secret masking inside mounted <code>/work</code>, hardlink rejection, and hardened <code>cli-paths.json</code> owner/permissions.</p>
 <p>The page reports separate readiness checks: <strong>Selected provider</strong>, <strong>Executable in this runtime</strong> (whether the program is installed), <strong>Model configuration</strong>, <strong>StatePort connection</strong>, <strong>Login presence</strong>, <strong>Bounded request</strong> (result of a test request), and <strong>Billing and quota</strong> (shown as unavailable). Each check is independent: installed does not mean logged in, and logged in does not mean a request succeeded. Saving a model name with <strong>Save model and enable</strong> is not logging in, and <strong>Check selected adapter</strong> only confirms that OpenCode runs in this environment without verifying a login or sending a provider request.</p>
@@ -169,6 +188,9 @@
 <p><strong>Verification first, not extra advice.</strong> In StatePort&rsquo;s December 2026 test-design study (240 assignments, 1,440 files), valid test sets caught 265 of 288 faults <em>without</em> generated advice versus 245 of 288 <em>with</em> generated advice. Under the <a href="../papers/stateport-direction-and-roadmap-v1.0.html">published direction and 90-day roadmap</a>, screens lead with diffs, deterministic checks, and receipts, while extra AI advice prose moves to opt-in.</p>
 <p><strong>What can retries fix?</strong> In the <a href="../papers/stateport-empirical-benchmark-v1.0.html#local-repair-loop">local benchmark</a>, the models had up to 12 attempts. Of 96 runs, 65 repeated edits and none passed every hidden check. The cloud agents used different tools, so these results cannot rank the models against each other. The <a href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor field note</a> follows a local agent on a different set of tasks.</p>
 
+<h2 id="release-details">About this release</h2>
+<p class="notice"><strong>Early alpha (published prerelease: StatePort v0.1.0-alpha.41).</strong> StatePort is one product with its cockpit interface built in. The <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a> prerelease is cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles (no public Rekor log upload and no Windows Authenticode EV cert; verify published <code>SHA256SUMS</code> and bundles before running). Do not use StatePort for irreplaceable data, and keep your own backups. <a href="limitations.html#measured">See what is measured and what is open</a>.</p>
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <div class="inline-actions">
 <a class="button button--ink" href="getting-started.html">Install StatePort</a>
 <a class="button button--outlined" href="security-and-privacy.html">Security and privacy</a>
@@ -192,6 +214,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

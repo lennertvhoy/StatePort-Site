@@ -23,9 +23,11 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
-    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-nav">
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-reading">
     <title>Papers - StatePort</title>
     <script type="application/ld+json">
       {
@@ -71,6 +73,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/" aria-current="page">Papers</a>
         <a href="../releases/">Releases</a>
@@ -83,14 +86,19 @@
         <div class="article-hero-inner">
           <h1 id="papers-title">StatePort papers</h1>
           <p>StatePort is a local browser app for reviewing changes that coding agents propose. Start with the experiment on what tests miss, or explore how the app keeps your work in plain files.</p>
+          <p class="paper-hero-meta"><span><a href="stateport-empirical-benchmark-v1.0.html#check-comparison">Compare the two 11/12 scores</a></span> <span><a href="#what-runs-today">What runs today</a></span></p>
         </div>
       </section>
 
       <div class="article-shell article-shell--docs-overview">
-        <aside class="doc-sidebar doc-sidebar--wide-only" aria-label="Reading room sections">
+        <aside class="doc-sidebar paper-navigation paper-screen-only" aria-label="In this collection" data-track-sections>
           <h2>In this collection</h2>
-          <nav>
-            <a href="#papers">Published papers</a>
+          <nav aria-label="In this collection" id="contents">
+            <a href="#papers">All four papers</a>
+            <a href="#paper-title-benchmark">Benchmark results</a>
+            <a href="#paper-title-direction">90-day roadmap</a>
+            <a href="#paper-title-practical">Local implementation</a>
+            <a href="#paper-title-main">Stateware design</a>
             <a href="#versions">Version history</a>
             <a href="#short-on-time">Short on time</a>
             <a href="#what-runs-today">What runs today</a>
@@ -116,42 +124,40 @@
               <ul class="paper-facts" aria-label="About the empirical benchmark paper">
                 <li>About 8 minutes</li>
                 <li>7 charts</li>
-                <li>Version 1.0</li>
-                <li>Published 25 December 2026</li>
+                <li>Published 25 December 2026, revised 26 December</li>
               </ul>
               <p class="paper-actions" role="group" aria-label="Formats for StatePort Empirical Benchmark v1.0">
-                <a class="button button--ink" href="stateport-empirical-benchmark-v1.0.html">Read HTML</a>
+                <a class="button button--ink" href="stateport-empirical-benchmark-v1.0.html#what-if-the-same-quiz-attempt-arrives-twice">Try the quiz example</a>
                 <a class="button button--outlined" href="stateport-empirical-benchmark-v1.0.md" download>Markdown (.md)</a>
                 <a class="button button--outlined" href="stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
                 <a class="button button--outlined" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">Read the field note</a>
               </p>
-              <p class="edition-note"><a href="stateport-empirical-benchmark-v1.0-offline.zip" download>Download the offline edition (ZIP)</a>. Extract it before opening the Markdown. Keep the <code>assets</code> folder beside it for all seven charts. The PDF is included. These runs used development builds after Alpha.41. <a href="stateport-empirical-benchmark-v1.0.html#reproduce-the-analysis">Reproduce the analysis</a> on Linux or macOS with Git and Python 3.11+.</p>
+              <p class="edition-note"><a href="stateport-empirical-benchmark-v1.0-offline.zip" download>Offline ZIP with charts and PDF</a>. Extract it and keep the Markdown beside its <code>assets</code> folder. These runs used development builds after Alpha.41. <a href="stateport-empirical-benchmark-v1.0.html#reproduce-the-analysis">Reproduce the analysis</a> on Linux or macOS with Git and Python 3.11+.</p>
             </section>
 
             <section class="paper-edition paper-edition--secondary" aria-labelledby="paper-title-direction">
               <div class="paper-badges">
-                <span class="paper-status-badge paper-status-badge--preview">Direction &amp; roadmap</span>
+                <span class="paper-status-badge paper-status-badge--preview">Historical plan · Alpha.40</span>
                 <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
               </div>
-              <h3 id="paper-title-direction"><a href="stateport-direction-and-roadmap-v1.0.html">StatePort Architecture Direction and 90-Day Roadmap</a></h3>
+              <h3 id="paper-title-direction"><a href="stateport-direction-and-roadmap-v1.0.html">StatePort Architecture Direction and <span class="paper-duration">90-Day</span> Roadmap</a></h3>
               <p class="paper-summary">When should a team postpone a feature? Set a stopping rule for a Windows restart test. This Alpha.40 plan records proposed tests and decisions. It cannot tell you whether the tests later passed.</p>
               <ul class="paper-facts" aria-label="About the direction paper">
                 <li>About 12 minutes</li>
                 <li>Late-2026 research</li>
-                <li>Version 1.0</li>
                 <li>Published 21 December 2026</li>
               </ul>
               <p class="paper-actions" role="group" aria-label="Formats for StatePort Architecture Direction and 90-Day Roadmap">
-                <a class="button button--ink" href="stateport-direction-and-roadmap-v1.0.html">Read HTML</a>
+                <a class="button button--ink" href="stateport-direction-and-roadmap-v1.0.html#roadmap">Try the planning exercise</a>
                 <a class="button button--outlined" href="stateport-direction-and-roadmap-v1.0.md" download>Markdown (.md)</a>
                 <a class="button button--outlined" href="stateport-direction-and-roadmap-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
               </p>
-              <p class="edition-note">Works without JavaScript. Written for <code>v0.1.0-alpha.40</code>. See the <a href="../releases/">release notes for signed Alpha.41</a>.</p>
+              <p class="edition-note">Works without JavaScript. Written for <code>v0.1.0-alpha.40</code>. See the <a href="../releases/#current-release">release notes for signed Alpha.41</a>.</p>
             </section>
 
             <section class="paper-edition paper-edition--secondary" aria-labelledby="paper-title-practical">
               <div class="paper-badges">
-                <span class="paper-status-badge paper-status-badge--preview">Practical companion</span>
+                <span class="paper-status-badge paper-status-badge--preview">Historical guide · Alpha.40</span>
                 <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
               </div>
               <h3 id="paper-title-practical"><a href="stateport-local-implementation-v1.0.html">From Stateware Design to Local Execution</a></h3>
@@ -159,15 +165,14 @@
               <ul class="paper-facts" aria-label="About the practical paper">
                 <li>About 10 minutes</li>
                 <li>3 diagrams</li>
-                <li>Version 1.0</li>
                 <li>Updated 21 December 2026</li>
               </ul>
               <p class="paper-actions" role="group" aria-label="Formats for From Stateware Design to Local Execution">
-                <a class="button button--ink" href="stateport-local-implementation-v1.0.html">Read HTML</a>
+                <a class="button button--ink" href="stateport-local-implementation-v1.0.html#verification-boundary">Read the restart tests</a>
                 <a class="button button--outlined" href="stateport-local-implementation-v1.0.md" download>Markdown (.md)</a>
                 <a class="button button--outlined" href="stateport-local-implementation-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
               </p>
-              <p class="edition-note">The Markdown file uses Mermaid, a text format for diagrams. Use a viewer with Mermaid support or open the HTML or PDF to see the drawings. For installation, use the <a href="../docs/getting-started.html">current platform guide</a>.</p>
+              <p class="edition-note">To see the diagrams, use the web edition, the PDF or a Markdown viewer that supports Mermaid diagrams. For installation, use the <a href="../docs/getting-started.html">current platform guide</a>.</p>
             </section>
 
             <section class="paper-edition paper-edition--secondary" aria-labelledby="paper-title-main">
@@ -184,12 +189,12 @@
                 <li>Published 22 October 2026</li>
               </ul>
               <p class="paper-actions" role="group" aria-label="Formats for Stateware v2.0">
-                <a class="button button--ink" href="stateware-whitepaper-public-v2.0.html">Read HTML</a>
+                <a class="button button--ink" href="stateware-whitepaper-public-v2.0.html#capability-is-an-intersection">Try the permissions exercise</a>
                 <a class="button button--outlined" href="stateware-whitepaper-public-v2.0.md" download>Markdown (.md)</a>
                 <a class="button button--outlined" href="stateware-whitepaper-public-v2.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
                 <a class="button button--outlined" href="stateware-whitepaper-public-v2.0.html#stateware-audio-heading">Listen (6 min)</a>
               </p>
-              <p class="edition-note">The Markdown file uses Mermaid, a text format for diagrams. Use a viewer with Mermaid support or open the HTML or PDF to see the drawings. The original October text is unchanged. The web and print editions add separate study notes.</p>
+              <p class="edition-note">To see the diagrams, use the web edition, the PDF or a Markdown viewer that supports Mermaid diagrams. The original October text is unchanged. The web and print editions add separate study notes.</p>
             </section>
           </div>
 
@@ -244,7 +249,7 @@
           </div>
 
           <h2 id="short-on-time">Short on time</h2>
-          <p>Start with the <a href="stateport-empirical-benchmark-v1.0.html#check-comparison">two 11/12 scores</a>. For a planning exercise, <a href="stateport-direction-and-roadmap-v1.0.html#roadmap">cover the last column of the roadmap</a>. To compare releases, see <a href="stateport-local-implementation-v1.0.html#three-tracks">the historical snapshots</a>. For the design argument, read the <a href="stateware-whitepaper-public-v2.0.html#abstract-and-thesis">opening claim</a> and <a href="stateware-whitepaper-public-v2.0.html#the-bet">closing prediction</a>.</p>
+          <p>Start with the <a href="stateport-empirical-benchmark-v1.0.html#check-comparison">two 11/12 scores</a>. For a planning exercise, <a href="stateport-direction-and-roadmap-v1.0.html#roadmap">set a stopping rule for the roadmap</a>. To compare releases, see <a href="stateport-local-implementation-v1.0.html#three-tracks">the historical snapshots</a>. For the design argument, read the <a href="stateware-whitepaper-public-v2.0.html#abstract-and-thesis">opening claim</a> and <a href="stateware-whitepaper-public-v2.0.html#the-bet">closing prediction</a>.</p>
           <div class="paper-crosslinks">
             <a href="../docs/reference.html"><strong>Core concepts and glossary</strong><span>Plain definitions for Stateware, StateSpec, templates, instances, and receipts.</span></a>
             <a href="../docs/everyday-work.html"><strong>Your first session</strong><span>How review, approval, and change records work in everyday practice.</span></a>
@@ -320,6 +325,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

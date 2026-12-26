@@ -21,8 +21,11 @@
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Use a template — StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/templates.html">
   </head>
@@ -58,6 +61,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -69,13 +73,26 @@
       <section class="article-hero" aria-labelledby="templates-title">
         <div class="article-hero-inner">
           <h1 id="templates-title">Templates: a reusable starting point.</h1>
-          <p>A template is a reusable starting point for an application. StatePort takes one from a Git repository, shows it to you for review, and makes a managed copy with its own history. The original stays untouched.</p>
+          <p>A template is a reusable starting point for an application. When you <a href="#import-heading">import a template</a> from a Git repository, StatePort shows it for review and makes a managed copy with its own history. The original stays untouched.</p>
         </div>
       </section>
 
       <div class="article-shell">
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#what-a-template-is">What a template is</a></li>
+              <li data-level="2"><a href="#the-templates">The three templates</a></li>
+              <li data-level="2"><a href="#the-contract">The template contract</a></li>
+              <li data-level="2"><a href="#starter-prompts">Starter prompts for the three templates</a></li>
+              <li data-level="2"><a href="#import-heading">How import works</a></li>
+              <li data-level="2"><a href="#safety-heading">What StatePort copies and runs</a></li>
+              <li data-level="2"><a href="#troubleshooting-heading">If a repository does not appear</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -95,10 +112,9 @@
           </nav>
         </aside>
 
-        <article class="prose">
+        <article id="reading" class="prose" data-no-toc>
 <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
 <p class="notice notice--quiet"><strong>Ten built-in starters, plus plain-file templates without WSL.</strong> Visit the <a href="../catalog/">Starter catalog</a> for all 10 offline, stdlib-only starters from <code>StatePort-Catalog</code> (base <code>4bd149e</code> with the 18-action Audience lab at <code>5c1e0384</code>), built for StatePort&rsquo;s main interface. For standalone plain-file workflows on any OS with Git and no WSL (Windows Subsystem for Linux), clone <code>ProjectState_Template</code> or <code>StudyState_Template</code> directly.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#what-a-template-is">What a template is</a></li><li data-level="2"><a href="#the-templates">The three templates</a></li><li data-level="2"><a href="#the-contract">The template contract</a></li><li data-level="2"><a href="#starter-prompts">Starter prompts for the three templates</a></li><li data-level="2"><a href="#import-heading">How import works</a></li><li data-level="2"><a href="#safety-heading">What StatePort copies and runs</a></li><li data-level="2"><a href="#troubleshooting-heading">If a repository does not appear</a></li></ol></details>
 
 <h2 id="what-a-template-is">What a template is</h2>
 <p>An application in StatePort has two parts. The <strong>template</strong> is the reusable part: its files, its check and the actions it offers. The <strong>application</strong> is your own copy, with your own work in it. Two people can start from the same template and end up with two different applications.</p>
@@ -112,6 +128,7 @@
 <p><strong>Decision Log</strong> is a separate template. The similarly named offline Decision log starter in Catalog has its own files and actions. Every question that has to be settled gets an entry with a date by which it should be decided. When it is settled, the entry gets a short reason and a written record. Its public repository is <a href="https://github.com/lennertvhoy/StatePort-Source/tree/templates/decision-log" target="_blank" rel="noopener">lennertvhoy/StatePort-Source</a> (archived read-only on 13 December 2026; the branch remains inspectable and clonable), on the branch <code>templates/decision-log</code>. To import it, put <code>https://github.com/lennertvhoy/StatePort-Source</code> in <strong>Public HTTPS repository</strong> and <code>templates/decision-log</code> in <strong>Branch, tag or commit (optional)</strong>. It has four actions: Check the decision log, List what is due, Draft the oldest open decision, and Add an open question.</p>
 <p>There is also a bundled study sample that ships with StatePort, so you can try the loop before you import anything.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="the-contract">The template contract</h2>
 <p>Any repository can be imported if it follows the same contract as the templates above. A template declares five things:</p>
 <ul>
@@ -221,6 +238,7 @@ Rank up to 3 items to tackle this week and explain in one sentence why the #1 it
 <p>See <a href="getting-started.html">getting started</a> to install, <a href="everyday-work.html">your first session</a> for the daily loop, and <a href="limitations.html">current limitations</a> for what has not been measured.</p>
 <p>How much guidance belongs in the instructions? Read the <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">benchmark field note</a> and <a href="../papers/stateport-empirical-benchmark-v1.0.html#template-ab">compare the two template revisions</a>. For help deciding when to ask for review, see <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <div class="inline-actions">
 <a class="button button--ink" href="getting-started.html">Install StatePort</a>
 <a class="button button--outlined" href="project-state.html">ProjectState guide</a>
@@ -244,6 +262,6 @@ Rank up to 3 items to tackle this week and explain in one sentence why the #1 it
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

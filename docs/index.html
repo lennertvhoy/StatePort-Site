@@ -23,8 +23,11 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Documentation | StatePort</title>
     <script type="application/ld+json">
       {
@@ -70,6 +73,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="page">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -81,13 +85,23 @@
       <section class="article-hero" aria-labelledby="docs-title">
         <div class="article-hero-inner">
           <h1 id="docs-title">StatePort docs</h1>
-          <p><a href="getting-started.html">Install StatePort</a>, try the <a href="study-state.html#watch">study example</a> or watch the <a href="../demos/">walkthroughs</a> to see how to review and save a change.</p>
+          <p>StatePort runs in your browser on your computer. Try a change with sample files, review it and check what was saved.</p>
         </div>
       </section>
 
       <div class="article-shell article-shell--docs-overview">
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#start-here">Start with the study sample</a></li>
+              <li data-level="2"><a href="#catalogue-heading">Browse by topic</a></li>
+              <li data-level="2"><a href="#choose-your-next-task">Common tasks</a></li>
+              <li data-level="2"><a href="#about-stateport">What is StatePort?</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./" aria-current="page">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -107,9 +121,15 @@
           </nav>
         </aside>
 
-        <article class="prose docs-overview" data-no-toc>
-          <p>Already installed? <a href="study-state.html#try-sample">Save a reflection without a model</a> or <a href="project-state.html#development">follow a repository import from request to evidence</a>.</p>
-<p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
+        <article id="reading" class="prose docs-overview" data-no-toc>
+          <h2 id="start-here">Start with the study sample</h2>
+          <ol class="reading-path">
+            <li><a href="getting-started.html">Install StatePort</a> on Linux x86-64 or Windows 10 or 11 x64. You can also <a href="study-state.html#watch">watch the study example</a> first.</li>
+            <li><a href="study-state.html#try-sample">Save a reflection without a model</a>. Reload the sample and check that your words are still there.</li>
+            <li><a href="everyday-work.html#choose-an-application">Try another task</a> or <a href="project-state.html#development">follow a repository import from request to evidence</a>.</li>
+          </ol>
+          <p>For more examples, <a href="../demos/">watch the walkthroughs</a> or <a href="#catalogue-heading">browse by topic</a>.</p>
+          <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
           <section class="docs-catalogue-section" aria-labelledby="catalogue-heading">
             <div class="docs-catalogue-heading">
               <div>
@@ -126,13 +146,13 @@
               <section class="docs-group" aria-labelledby="docs-group-product">
                 <h3 id="docs-group-product">Getting started</h3>
                 <div class="docs-index-links">
-                  <a class="docs-index-link" href="getting-started.html" data-doc-entry data-keywords="install setup windows wsl ubuntu linux checksum open first run platform support requirements 0.1.0-alpha.41">
-                    <span><strong>Install and open StatePort</strong><small>Choose a current installer or find the historical Alpha.26 walkthrough.</small></span><i aria-hidden="true">↗</i>
+                  <a class="docs-index-link" href="getting-started.html" data-doc-entry data-keywords="install setup signature verification cosign windows wsl ubuntu linux checksum open first run platform support requirements 0.1.0-alpha.41">
+                    <span><strong>Install and open StatePort</strong><small>Verify Alpha.41 on Linux or Windows, or find the historical Alpha.26 walkthrough.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="../catalog/" data-doc-entry data-keywords="catalog starters audience lab decision log expense ledger project handoff incident postmortem lesson prep meeting notes reading queue recall practice renewal calendar">
                     <span><strong>Starter catalog (ten local starters)</strong><small>Choose an offline app, check its version and create your own copy.</small></span><i aria-hidden="true">↗</i>
                   </a>
-                  <a class="docs-index-link" href="everyday-work.html" data-doc-entry data-keywords="first session daily conversation proposal apply check readiness sandbox receipt approval cancel recover check-diff restore-demo 4/6 regression">
+                  <a class="docs-index-link" href="everyday-work.html" data-doc-entry data-keywords="first session study sample model expense ledger train ticket projectstate tracker daily conversation proposal apply check readiness sandbox receipt approval cancel recover check-diff restore-demo 4/6 regression">
                     <span><strong>Your first session and everyday work</strong><small>Review proposals and receipts. Try the <code>4/6</code> restore replay to find a fault the replacement checker missed.</small></span><i aria-hidden="true">↗</i>
                   </a>
                   <a class="docs-index-link" href="templates.html" data-doc-entry data-keywords="template import projectstate studystate decision log repository git isolated copy contract">
@@ -162,7 +182,7 @@
                   <a class="docs-index-link" href="limitations.html" data-doc-entry data-keywords="limitations boundaries alpha single user linux podman codex security review download measured 0.1.0-alpha.41 check-diff">
                     <span><strong>Current limitations</strong><small>What has been measured in historical builds, what changed in 0.1.0-alpha.41, and what remains open.</small></span><i aria-hidden="true">↗</i>
                   </a>
-                  <a class="docs-index-link" href="troubleshooting.html" data-doc-entry data-keywords="troubleshooting error failure installer message wsl systemd checksum port unavailable recovery">
+                  <a class="docs-index-link" href="troubleshooting.html" data-doc-entry data-keywords="troubleshooting linux windows version signature cosign verification error failure installer message wsl systemd checksum port unavailable recovery">
                     <span><strong>Troubleshooting</strong><small>Look up an installer message, what caused it, and what to do.</small></span><i aria-hidden="true">↗</i>
                   </a>
                 </div>
@@ -213,11 +233,12 @@
 <li><strong>Back up and maintain.</strong> <a href="updates.html">Updates, backup, and recovery</a> covers CLI (command-line interface) commands, backups, restores, upgrades, and removal. <a href="troubleshooting.html">Troubleshooting</a> lists installer messages.</li>
 <li><strong>Get quick answers.</strong> The <a href="faq.html">FAQ</a> covers what StatePort is, whether you need an account, whether it is safe, where your data lives, and how to report a bug.</li>
 </ol>
-          <h2>What is StatePort?</h2>
+          <h2 id="about-stateport">What is StatePort?</h2>
           <p>StatePort keeps the goals, progress and decisions of AI-assisted work in readable files on your machine, not in one chat session.</p>
           <p>You install it and open it in your browser. Inside, an application is a folder of plain files with a check that says whether those files agree with each other, and actions that do the work. An AI tool can help with the work, but it does not own your data and it does not decide what it may do. A model works on a copy of your application, hands you the exact changes as a diff, and only what you apply is written.</p>
 
           <p class="notice notice--quiet"><strong>Historical interface note.</strong> The cockpit interface tested earlier in the Layer 9 Preview 1 and 1.1 snapshots is now StatePort&rsquo;s main interface, not a separate edition or installer. Older snapshots (<code>Alpha.26</code>, <code>Layer 9 Preview 1</code>, and <code>Layer 9 Preview 1.1</code>) remain immutable history. For plain-file workflows with no installer or WSL (Windows Subsystem for Linux), clone <a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template</a> or <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template</a> directly on GitHub.</p>
+        <p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
         </article>
       </div>
     </main>
@@ -236,6 +257,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

@@ -21,8 +21,11 @@
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Getting started — StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/getting-started.html">
   </head>
@@ -58,6 +61,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -76,14 +80,25 @@
             </ol>
           </nav>
           <h1 id="getting-started-title">Install and open StatePort</h1>
-          <p>StatePort lets you review proposed file changes in a browser on your computer. To try the current release, <strong>v0.1.0-alpha.41</strong>, choose <a href="#linux">Linux x86-64</a> or <a href="#windows">Windows 10 or 11 x64</a>. Both need Python 3.11 or later, Git and an internet connection for setup.</p>
-          <p>This is an early alpha. Use sample files and keep backups. You can try the <a href="everyday-work.html#check-diff">restore example</a> without a model account, or use <a href="templates.html">plain-file templates</a> without installing StatePort.</p>
+          <p>Review proposed file changes locally in your browser. StatePort <strong>v0.1.0-alpha.41</strong> is an early alpha. Use sample files and keep backups.</p>
+          <p>Setup requires Python 3.11 or later, Git, internet access and <a href="https://docs.sigstore.dev/cosign/system_config/installation/">Cosign</a> to verify the download.</p>
         </div>
       </section>
 
       <div class="article-shell">
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#current">Choose a platform for Alpha.41</a></li>
+              <li data-level="2"><a href="#linux">Linux x86-64</a></li>
+              <li data-level="2"><a href="#windows">Windows 10 or 11 x64</a></li>
+              <li data-level="2"><a href="#open-current">Open Alpha.41</a></li>
+              <li data-level="2"><a href="#alpha26">Historical Alpha.26 walkthrough</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html" aria-current="page">Install and open</a>
@@ -103,29 +118,58 @@
           </nav>
         </aside>
 
-        <article class="prose">
+        <article id="reading" class="prose" data-no-toc>
 <h2 id="current">Verify and open Alpha.41</h2>
-<p><a href="https://docs.sigstore.dev/cosign/system_config/installation/">Install Cosign</a>, the signature verification tool, before downloading the package. On Linux you also need a systemd user session, the uv Python environment manager and sha256sum. On Windows use Git for Windows and PowerShell. Native Windows lacks the Linux sandbox.</p>
-<p>Choose one ZIP below. Save it in an empty folder with the Alpha.41 <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">checksum list (SHA256SUMS)</a>, its <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json">signature bundle</a> and the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub">public key</a>.</p>
-<p>In that folder, use Cosign, a signature verification tool, to <a href="../download/#verify">check the signature on the list</a> against the public key you trust.</p>
-<p>Compare the public key with a previously trusted copy or ask the maintainer to confirm its fingerprint through a channel you already trust outside this download site. If you have neither, you cannot establish publisher identity from these files alone. Stop before installation. <a href="../download/#verify">Check the key fingerprint</a>. The Windows readme describes an unsigned build, but the published Alpha.41 checksum list has a signature.</p>
-<pre><code>cosign verify-blob --key stateport-alpha-2026-08-cosign.pub --bundle SHA256SUMS.sigstore.json --insecure-ignore-tlog=true SHA256SUMS</code></pre>
-<p>This release uses an offline signature bundle, so the command skips the public log check. Next, compare the ZIP with its entry in the signed list. <strong>If either check fails, stop before extracting or running anything.</strong></p>
-
-<h3 id="linux">Linux x86-64</h3>
-<p>Use the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">Alpha.41 Linux ZIP</a>. You also need a systemd user session to manage services and <code>uv</code> to run Python tools. After you <a href="#current">verify the checksum list</a>, open a terminal in the download folder.</p>
-<pre><code>sha256sum --check --ignore-missing SHA256SUMS</code></pre>
-<p>Look for <code>StatePort-0.1.0-alpha.41-Linux.zip: OK</code>. Only then extract the ZIP. Open a terminal in the extracted folder containing <code>stateport-linux.pyz</code> and start StatePort as described in the <a href="../download/#linux">Linux instructions</a>.</p>
-<pre><code>python3 -IB stateport-linux.pyz "$HOME/stateport" --port 21780</code></pre>
-<p>When setup succeeds, <a href="#open-current">open StatePort in your browser</a>.</p>
-
-<h3 id="windows">Windows 10 or 11 x64</h3>
-<p>Use the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">Alpha.41 Windows ZIP</a> and Git for Windows. This version runs directly on Windows without the Linux sandbox. After you <a href="#current">verify the checksum list</a>, open PowerShell in the download folder.</p>
-<pre><code>Get-FileHash -Algorithm SHA256 .\StatePort-0.1.0-alpha.41-Windows.zip</code></pre>
-<p>Compare the full hash with the line for <code>StatePort-0.1.0-alpha.41-Windows.zip</code> in <code>SHA256SUMS</code>. If they match, extract the ZIP. In the top-level folder, run <code>Install-StatePort.cmd</code> and then <code>Start-StatePort.cmd</code>. The <a href="../download/#windows">Windows instructions</a> also cover stopping StatePort and the optional Ubuntu setup.</p>
-
+<p>Follow one set of steps from download to first launch.</p>
+<ul class="platform-links">
+<li><a href="#linux">Linux x86-64</a> with a systemd user session and <code>uv</code></li>
+<li><a href="#windows">Windows 10 or 11 x64</a> with PowerShell and Git for Windows. Native Windows lacks the Linux sandbox.</li>
+</ul>
+<p>You can try the <a href="everyday-work.html#check-diff">restore example</a> without a model account, or use <a href="templates.html">plain-file templates</a> without installing StatePort.</p>
+<section class="platform-guide" aria-labelledby="linux">
+<h3 id="linux">Linux x86-64 · Alpha.41</h3>
+<p>Use a systemd user session to manage services, <code>uv</code> to run Python tools and <code>sha256sum</code> to check files. You also need Python 3.11 or later, Git, internet access and <a href="https://docs.sigstore.dev/cosign/system_config/installation/">Cosign</a>, the signature verification tool.</p>
+<h4>1. Save four files together</h4>
+<p>In an empty folder, save the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Linux.zip">Alpha.41 Linux ZIP</a>, the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">checksum list (SHA256SUMS)</a>, its <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json">signature bundle</a> and the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub">public key</a>. Leave the ZIP closed.</p>
+<h4>2. Confirm the publisher’s key</h4>
+<p>Open a terminal in that folder. Calculate the key’s fingerprint.</p>
+<pre data-shell="Linux terminal"><code>sha256sum stateport-alpha-2026-08-cosign.pub</code></pre>
+<p>Compare it with a previously trusted copy or confirm the full fingerprint with the maintainer through a channel you already trust outside this site. The <a href="../download/#verify">published fingerprint</a> alone cannot establish publisher identity. <strong>Stop if you cannot confirm the key.</strong></p>
+<h4>3. Verify the signed list</h4>
+<p>In the same folder, use Cosign to check the signature on <code>SHA256SUMS</code>. This command skips the public log check because the release uses an offline signature bundle.</p>
+<pre data-shell="Linux terminal"><code>cosign verify-blob <span>--key</span> stateport-alpha-2026-08-cosign.pub <span>--bundle</span> SHA256SUMS.sigstore.json <span>--insecure-ignore-tlog=true</span> SHA256SUMS</code></pre>
+<p>Continue only if Cosign verifies the signature. You still need to check the ZIP itself.</p>
+<h4>4. Check the Linux ZIP</h4>
+<pre data-shell="Linux terminal"><code>sha256sum <span>--check</span> <span>--ignore-missing</span> SHA256SUMS</code></pre>
+<p>Look for <code>StatePort-0.1.0-alpha.41-Linux.zip: OK</code>. The command skips missing files, so stop if that exact line is absent. <strong>Stop on any mismatch or failed check.</strong> <a href="troubleshooting.html#verification">Troubleshoot verification</a>.</p>
+<h4>5. Start Alpha.41 on Linux</h4>
+<p>Only after the signature and ZIP checks pass, extract the ZIP. Open a terminal in the extracted folder containing <code>stateport-linux.pyz</code>. Follow the <a href="../download/#linux">Linux instructions</a> to start StatePort.</p>
+<pre data-shell="Linux terminal"><code>python3 -IB stateport-linux.pyz "$HOME/stateport" <span>--port</span> 21780</code></pre>
+<p><a href="#open-current">Open StatePort in your browser</a>. If the page does not load, <a href="troubleshooting.html#linux-status">check Alpha.41 on Linux</a>.</p>
+</section>
+<section class="platform-guide" aria-labelledby="windows">
+<h3 id="windows">Windows 10 or 11 x64 · Alpha.41</h3>
+<p><strong>Native Windows has no Linux sandbox.</strong> Use invented data and trusted tools only. You need PowerShell, Python 3.11 or later, Git for Windows, internet access and <a href="https://docs.sigstore.dev/cosign/system_config/installation/">Cosign</a>, the signature verification tool.</p>
+<h4>1. Save four files together</h4>
+<p>In an empty folder, save the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/StatePort-0.1.0-alpha.41-Windows.zip">Alpha.41 Windows ZIP</a>, the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS">checksum list (SHA256SUMS)</a>, its <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/SHA256SUMS.sigstore.json">signature bundle</a> and the <a href="https://github.com/lennertvhoy/StatePort-Site/releases/download/v0.1.0-alpha.41/stateport-alpha-2026-08-cosign.pub">public key</a>. Leave the ZIP closed.</p>
+<h4>2. Confirm the publisher’s key</h4>
+<p>Open PowerShell in that folder. Calculate the key’s fingerprint.</p>
+<pre data-shell="Windows PowerShell"><code>Get-FileHash .\stateport-alpha-2026-08-cosign.pub -Algorithm SHA256</code></pre>
+<p>Compare it with a previously trusted copy or confirm the full fingerprint with the maintainer through a channel you already trust outside this site. The <a href="../download/#verify">published fingerprint</a> alone cannot establish publisher identity. <strong>Stop if you cannot confirm the key.</strong></p>
+<h4>3. Verify the signed list</h4>
+<p>In the same folder, use Cosign to check the signature on <code>SHA256SUMS</code>. This command skips the public log check because the release uses an offline signature bundle. The Windows readme describes an unsigned build. The published Alpha.41 checksum list is signed. Windows does not authenticate the launcher through Authenticode.</p>
+<pre data-shell="Windows PowerShell"><code>cosign verify-blob <span>--key</span> stateport-alpha-2026-08-cosign.pub <span>--bundle</span> SHA256SUMS.sigstore.json <span>--insecure-ignore-tlog=true</span> SHA256SUMS</code></pre>
+<p>Continue only if Cosign verifies the signature. You still need to check the ZIP itself.</p>
+<h4>4. Check the Windows ZIP</h4>
+<pre data-shell="Windows PowerShell"><code>Get-FileHash -Algorithm SHA256 .\StatePort-0.1.0-alpha.41-Windows.zip</code></pre>
+<p>Compare the full hash with the line for <code>StatePort-0.1.0-alpha.41-Windows.zip</code> in <code>SHA256SUMS</code>. <strong>Stop on any mismatch or failed check.</strong> <a href="troubleshooting.html#verification">Troubleshoot verification</a>.</p>
+<h4>5. Start Alpha.41 on Windows</h4>
+<p>Only after the signature and ZIP checks pass, extract the ZIP. In the extracted top-level folder, run <code>Install-StatePort.cmd</code> and then <code>Start-StatePort.cmd</code>. The <a href="../download/#windows">Windows instructions</a> also cover stopping StatePort and the optional Ubuntu setup.</p>
+<p><a href="#open-current">Open StatePort in your browser</a>. If the page does not load, <a href="troubleshooting.html#windows-status">check Alpha.41 on Windows</a>.</p>
+</section>
 <h3 id="open-current">Open Alpha.41</h3>
-<p>On either platform, open <a href="http://127.0.0.1:21780/">http://127.0.0.1:21780/</a> in your browser and choose <a href="study-state.html#try-sample">Try the sample</a> to save a reflection without a model account. For assistant proposals, follow <a href="everyday-work.html">your first session</a>. See <a href="limitations.html#measured">what remains untested</a>.</p>
+<p>On Linux or Windows, open <a href="http://127.0.0.1:21780/">http://127.0.0.1:21780/</a> in your browser and choose <a href="study-state.html#try-sample">Try the sample</a> to save a reflection without a model account. For assistant proposals, follow <a href="everyday-work.html">your first session</a>.</p>
+<p>If the page does not open, check <a href="troubleshooting.html#linux-status">Linux status</a> or <a href="troubleshooting.html#windows-status">Windows status</a>. See <a href="limitations.html#measured">what remains untested</a>.</p>
 
 <details id="alpha26">
 <summary><strong>Historical walkthrough for Alpha.26 on Windows 11 with Ubuntu</strong></summary>
@@ -252,6 +296,7 @@ bash ./stateport-alpha.26.sh</code></pre>
 
 </details>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <div class="inline-actions">
 <a class="button button--ink" href="troubleshooting.html">Troubleshooting</a>
 <a class="button button--outlined" href="everyday-work.html">Your first session</a>
@@ -275,6 +320,6 @@ bash ./stateport-alpha.26.sh</code></pre>
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

@@ -23,10 +23,12 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
     <link rel="stylesheet" href="../assets/whitepaper-diagrams.css?v=2026-09-09-svg-text">
-    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-nav">
+    <link rel="stylesheet" href="assets/papers.css?v=2026-12-26-reading">
     <title>What passing tests missed in 316 StatePort runs</title>
     <script type="application/ld+json">
       {
@@ -75,6 +77,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/" aria-current="location">Papers</a>
         <a href="../releases/">Releases</a>
@@ -83,25 +86,21 @@
     </header>
 
     <main id="main">
-      <header class="paper-print-cover" aria-hidden="true">
+      <header class="paper-print-cover">
         <div class="paper-cover-top">
-          <div class="paper-cover-brand">
+          <a class="paper-cover-brand" href="./">
             <img src="../assets/stateport-mascot-block-arch-light.svg" alt="" width="44" height="44">
             <span>StatePort Papers</span>
-          </div>
+          </a>
           <span class="paper-cover-edition">Version 1.0 · Empirical companion</span>
         </div>
         <div class="paper-cover-main">
-          <div class="paper-cover-badges">
-            <span class="paper-status-badge paper-status-badge--preview">Empirical benchmark</span>
-            <span class="paper-status-badge paper-status-badge--alpha">Version 1.0</span>
-          </div>
-          <p class="paper-cover-kicker">Coding agent benchmark</p>
-          <h2 class="paper-cover-title">What passing tests missed in 316 StatePort runs</h2>
+          <h2 class="paper-cover-title" aria-level="1">What passing tests missed in 316 StatePort runs</h2>
           <p class="paper-cover-subtitle">Two versions of a database passed 11 of 12 checks. They failed different checks.</p>
           <div class="paper-cover-notice">
             <p>StatePort is a local browser app for reviewing changes proposed by coding agents. Start with the quiz prompt on the next page. Decide what should happen when a score arrives twice before you look at the failure rates.</p>
             <p>The study covers 242 confirmatory runs, 56 probes and 18 A/B runs. You can repeat the analysis on Linux or macOS with Git and Python 3.11+ with venv and pip. No account, graphical interface, graphics processor or model calls are needed.</p>
+            <p>These runs used development builds after Alpha.41. <a href="../releases/#current-release">Signed Alpha.41 and platform limits</a></p>
           </div>
         </div>
         <dl class="paper-cover-meta">
@@ -111,19 +110,19 @@
           </div>
           <div>
             <dt>Published</dt>
-            <dd>25 December 2026</dd>
+            <dd>25 December 2026 (revised 26 December 2026)</dd>
           </div>
           <div>
-            <dt>Format editions</dt>
-            <dd>HTML, Markdown (.md), and PDF (.pdf)</dd>
+            <dt>Editions</dt>
+            <dd><a href="stateport-empirical-benchmark-v1.0.html">HTML</a> · <a href="stateport-empirical-benchmark-v1.0.md">Markdown (.md)</a> · PDF (.pdf) · <a href="stateport-empirical-benchmark-v1.0-offline.zip">Offline ZIP</a></dd>
           </div>
           <div>
             <dt>Figures</dt>
             <dd>7 charts</dd>
           </div>
           <div class="paper-cover-meta-wide">
-            <dt>Canonical URL</dt>
-            <dd>https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html</dd>
+            <dt>Web edition</dt>
+            <dd><a href="stateport-empirical-benchmark-v1.0.html">https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html</a></dd>
           </div>
         </dl>
       </header>
@@ -134,44 +133,42 @@
           <p class="document-kicker">Empirical benchmark · Published 25 December 2026 · Revised 26 December</p>
           <h1 id="paper-title">What passing tests missed in 316 StatePort runs</h1>
           <p>Two versions of a database passed 11 of 12 checks. They failed different checks.</p>
-          <p>StatePort is a local app for reviewing AI changes. Check the results with Git and Python 3.11+ on Linux or macOS. No model account required.</p>
-          <p class="paper-hero-meta">8 min read · <a href="#what-if-the-same-quiz-attempt-arrives-twice">Try the quiz example</a> · <a href="#reproduce-the-analysis">Reproduce the analysis</a> · <a href="stateport-empirical-benchmark-v1.0.pdf">Download PDF</a></p>
+          <p>StatePort is a local app for reviewing AI changes. These runs used development builds after <a href="../releases/#current-release">signed Alpha.41</a>. Check the results with Git and Python 3.11+ on Linux or macOS. No model account required.</p>
+          <p class="paper-hero-meta"><span>8 min read</span> <span><a href="#what-if-the-same-quiz-attempt-arrives-twice">Try the quiz example</a></span> <span><a href="#reproduce-the-analysis">Reproduce the analysis</a></span></p>
+          <nav class="paper-format-links" aria-label="Paper downloads">
+            <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>Download PDF</a>
+            <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.md" download>Markdown (.md)</a>
+            <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0-offline.zip" download>Offline ZIP with charts</a>
+            <details class="paper-file-help"><summary>Reading offline</summary><p class="paper-screen-only">Extract the ZIP to read offline. Keep the Markdown file beside its <code>assets</code> folder or open the included PDF.</p></details>
+          </nav>
         </div>
       </section>
 
       <div class="article-shell">
-        <aside class="doc-sidebar doc-sidebar--wide-only" aria-label="Paper navigation">
-          <h2>Empirical benchmark</h2>
-          <nav>
-            <a href="./stateport-empirical-benchmark-v1.0.html" aria-current="page">HTML edition</a>
-            <a href="./stateport-empirical-benchmark-v1.0.md" download>Markdown (.md)</a>
-            <a href="./stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
-            <a href="./stateport-direction-and-roadmap-v1.0.html">Direction &amp; roadmap v1.0</a>
-            <a href="./stateport-local-implementation-v1.0.html">Local execution v1.0</a>
-            <a href="./stateware-whitepaper-public-v2.0.html">Stateware paper v2.0</a>
-            <a href="./">Papers index</a>
-            <a href="../download/">Download</a>
-            <a href="../releases/">Release status</a>
+        <aside class="doc-sidebar paper-navigation" aria-label="In this paper" data-track-sections>
+          <h2>In this paper</h2>
+          <nav aria-label="In this paper" id="contents">
+            <a href="#scope-and-glossary">The bug that changed places</a>
+            <a href="#green-lies-layer85">What counted as a pass</a>
+            <a href="#what-if-the-same-quiz-attempt-arrives-twice">Try the quiz example</a>
+            <a href="#experimental-design">How I counted the runs</a>
+            <a href="#confirmatory-tests">Did longer instructions help?</a>
+            <a href="#local-repair-loop">What happened in the local loop?</a>
+            <a href="#check-comparison">Which checks changed?</a>
+            <a href="#gut-feelings">What did the 56 probes test?</a>
+            <a href="#template-ab">What changed when I cut the prose?</a>
+            <a href="#engineering-fixes">What these results cover</a>
+            <a href="#reproduce-the-analysis">Reproduce the analysis</a>
+            <a href="#charts">Reading the seven charts</a>
           </nav>
         </aside>
 
         <article class="prose paper-prose" data-no-toc>
-          <nav class="paper-format-bar" aria-label="Paper formats and downloads">
-            <span class="paper-format-label">Formats</span>
-            <div class="paper-format-links">
-              <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.html" aria-current="page">HTML</a>
-              <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.md" download>Markdown (.md)</a>
-              <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0-offline.zip" download>Offline ZIP with charts</a>
-              <a class="paper-format-link" href="stateport-empirical-benchmark-v1.0.pdf" type="application/pdf" download>PDF (.pdf)</a>
-            </div>
-          </nav>
-
-          <p class="paper-screen-only">Extract the ZIP to read offline. Keep the Markdown file beside its <code>assets</code> folder or open the included PDF.</p>
           <h2 id="scope-and-glossary">The bug that changed places</h2>
           <p>I asked a coding agent to build a small database. One version could reload the right data after a mix of reads and writes. It failed a check on keeping old data available to an active reader. A second version passed that check and failed the reload test. <strong>Both scored 11/12.</strong> Looking at the totals, I would have missed the regression.</p>
           <p>I ran the experiment in <strong>StatePort</strong>, a local browser app for reviewing changes that coding agents propose. If you review those changes, try asking which tests stopped passing before you accept a patch. The <a data-print-url="off" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">benchmark field note</a> gives the short version. This paper shows the counts and how to check them.</p>
           <p>To repeat the analysis on Linux or macOS you need Git and Python 3.11+ with <code>venv</code> and <code>pip</code>. The <a data-print-url="off" href="#reproduce-the-analysis">commands below</a> use saved results. You need no account, graphical interface (GUI), graphics processor (GPU) or model calls.</p>
-          <details class="paper-toc paper-toc--columns paper-screen-only"><summary>Contents</summary><ol><li><a href="#scope-and-glossary">The bug that changed places</a></li><li><a href="#green-lies-layer85">What counted as a pass</a></li><li><a href="#experimental-design">How I counted the runs</a></li><li><a href="#confirmatory-tests">Did longer instructions help?</a></li><li><a href="#local-repair-loop">What happened in the local loop?</a></li><li><a href="#check-comparison">Which checks changed?</a></li><li><a href="#gut-feelings">What did the 56 probes test?</a></li><li><a href="#template-ab">What changed when I cut the prose?</a></li><li><a href="#engineering-fixes">What these results cover</a></li><li><a href="#reproduce-the-analysis">Reproduce the analysis</a></li></ol></details><h2 id="green-lies-layer85">What counted as a pass</h2>
+          <h2 id="green-lies-layer85">What counted as a pass</h2>
           <p>The agent could run starter tests while it worked. I kept a second set of checks outside its workspace. To count as a success, a run had to finish and pass every hidden check. The logs use <code>E4</code> for a completed run that passes the visible tests and fails a hidden check.</p>
           <h3 id="what-if-the-same-quiz-attempt-arrives-twice">What if the same quiz attempt arrives twice?</h3>
           <p>The <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">assessment prompt (ss-02)</a> required a unique identifier for each answer option. The <a data-print-url="off" href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">hidden test at line 298</a> recorded a quiz attempt called <code>a1</code> with a score of 1.0, then submitted <code>a1</code> again with 0.9. It expected an error. Before reading on, write the missing rule in one sentence.</p>
@@ -252,12 +249,12 @@
           <p>The group labelled “frontier” in the study contained one model, Gemini 4 Neon High. It passed all checks with either setup in four pairs. The other models passed in 16 of 16 bare runs and 13 of 16 longer ones. On the <strong>fraction of checks passed</strong>, the change differed between groups by −2.29 percentage points.</p>
           <p>The planned analysis (comparison <code>C2</code>) resampled four tasks and adjusted for multiple comparisons using Holm’s method. It gave a 95% interval of −3.60 to −0.56 points and an adjusted p-value of 0.0344.</p>
           <p>For a separate sign-flip test, I sampled signs at random. The published Monte Carlo estimate was p = 0.2477. The script (<code>scripts/reproduce.py</code>) tries every way to flip the signs of four task contributions. In 4 of 16 cases the difference was at least as large in either direction, giving an <strong>exact two-sided p-value of 0.25</strong>. <strong>The conclusion depends on the test.</strong> Four tasks give little evidence for a general rule about model ability or instruction length.</p>
-          <p class="paper-diagram-links-inline"><a data-print-url="off" href="assets/chart1_scaffolding_crossover.svg" id="figure-1">Figure 1. Scores by template and model group</a> <a href="assets/chart1_scaffolding_crossover.png">[PNG]</a> · <a data-print-url="off" href="assets/chart2_historical_migration.svg" id="figure-2">Figure 2. How the template files changed</a> <a href="assets/chart2_historical_migration.png">[PNG]</a> · <a data-print-url="off" href="assets/chart3_bloat_vs_friction.svg" id="figure-3">Figure 3. Cloud token use and local repair outcomes</a> <a href="assets/chart3_bloat_vs_friction.png">[PNG]</a></p>
+          <p class="paper-diagram-links-inline"><span><a href="#chart-1">Figure 1. Scores by template and model group</a> <a data-print-url="off" href="assets/chart1_scaffolding_crossover.svg" id="figure-1"><span class="sr-only">Figure 1. Scores by template and model group </span>[SVG]</a> <a href="assets/chart1_scaffolding_crossover.png" aria-label="Figure 1 (PNG)">[PNG]</a></span> <span><a href="#chart-2">Figure 2. How the template files changed</a> <a data-print-url="off" href="assets/chart2_historical_migration.svg" id="figure-2"><span class="sr-only">Figure 2. How the template files changed </span>[SVG]</a> <a href="assets/chart2_historical_migration.png" aria-label="Figure 2 (PNG)">[PNG]</a></span> <span><a href="#chart-3">Figure 3. Cloud token use and local repair outcomes</a> <a data-print-url="off" href="assets/chart3_bloat_vs_friction.svg" id="figure-3"><span class="sr-only">Figure 3. Cloud token use and local repair outcomes </span>[SVG]</a> <a href="assets/chart3_bloat_vs_friction.png" aria-label="Figure 3 (PNG)">[PNG]</a></span></p>
           <h2 id="local-repair-loop">What happened in the local loop?</h2>
           <p>I tested four compressed model configurations on 64 project runs and 32 study runs. Three used Qwen2.5-Coder-7B at different precision settings and one used DeepSeek-Coder-6.7B. Each has roughly seven billion parameters. The loop allowed up to 12 attempts.</p>
           <p><strong>0 of 96 runs passed all hidden checks.</strong> Only one run finished. It passed the visible tests and one of six hidden checks. In 65 runs the loop repeated a cycle of edits. In 40 the output reached its length limit. A run could do both.</p>
           <p>With only one completion there were no completed pairs for comparing prompt styles or precision. Counting unfinished runs as zero gives the outcome for this setup. Other models, tools and retry strategies could give different results.</p>
-          <p class="paper-diagram-links-inline"><a data-print-url="off" href="assets/chart4_quantization_sensitivity.svg" id="figure-4">Figure 4. Local results by precision</a> <a href="assets/chart4_quantization_sensitivity.png">[PNG]</a> · <a data-print-url="off" href="assets/chart5_e4_and_failure_modes.svg" id="figure-5">Figure 5. Visible passes, hidden failures and incomplete runs</a> <a href="assets/chart5_e4_and_failure_modes.png">[PNG]</a></p>
+          <p class="paper-diagram-links-inline"><span><a href="#chart-4">Figure 4. Local results by precision</a> <a data-print-url="off" href="assets/chart4_quantization_sensitivity.svg" id="figure-4"><span class="sr-only">Figure 4. Local results by precision </span>[SVG]</a> <a href="assets/chart4_quantization_sensitivity.png" aria-label="Figure 4 (PNG)">[PNG]</a></span> <span><a href="#chart-5">Figure 5. Visible passes, hidden failures and incomplete runs</a> <a data-print-url="off" href="assets/chart5_e4_and_failure_modes.svg" id="figure-5"><span class="sr-only">Figure 5. Visible passes, hidden failures and incomplete runs </span>[SVG]</a> <a href="assets/chart5_e4_and_failure_modes.png" aria-label="Figure 5 (PNG)">[PNG]</a></span></p>
           <h2 id="check-comparison">Which checks changed?</h2>
           <p>I compared the outcome of each named test across <strong>219 pairs with equal scores</strong>. The database example was the only pair where a passing check and a failing check traded places. Both versions came from GLM 5.3 Flash on the same task with different ProjectState files.</p>
           <div aria-label="Which checks changed?" class="paper-table-wrap" role="region" tabindex="0"><table>
@@ -293,7 +290,7 @@
           <li><strong>Respect a freeze.</strong> Agents stopped in all 24 runs where a security rule or study requirement prohibited a change. A written instruction alone cannot guarantee that outcome.</li>
           <li><strong>Prove one rule.</strong> In eight attempts, two proof checkers accepted the claim that an expired approval could never become approved under the specified rules. StatePort used a bridge called Rattle to submit proofs to the AnTT checking software. The checker rejected three deliberately faulty controls, counted separately from the 316 runs. This result covers one rule in a formal model.</li>
           </ul>
-          <p class="paper-diagram-links-inline"><a data-print-url="off" href="assets/chart6_compiler_probes.svg" id="figure-6">Figure 6. The three probes</a> <a href="assets/chart6_compiler_probes.png">[PNG]</a> · <a data-print-url="off" href="assets/chart_gut_feelings_scorecard.svg" id="figure-7">Figure 7. Ten predictions compared with the results</a> <a href="assets/chart_gut_feelings_scorecard.png">[PNG]</a></p>
+          <p class="paper-diagram-links-inline"><span><a href="#chart-6">Figure 6. The three probes</a> <a data-print-url="off" href="assets/chart6_compiler_probes.svg" id="figure-6"><span class="sr-only">Figure 6. The three probes </span>[SVG]</a> <a href="assets/chart6_compiler_probes.png" aria-label="Figure 6 (PNG)">[PNG]</a></span> <span><a href="#chart-7">Figure 7. Ten predictions compared with the results</a> <a data-print-url="off" href="assets/chart_gut_feelings_scorecard.svg" id="figure-7"><span class="sr-only">Figure 7. Ten predictions compared with the results </span>[SVG]</a> <a href="assets/chart_gut_feelings_scorecard.png" aria-label="Figure 7 (PNG)">[PNG]</a></span></p>
           <h2 id="template-ab">What changed when I cut the prose?</h2>
           <p>I shortened <code>AGENTS.md</code>, the file that guides a coding agent, and kept the executable checks. I used <strong>one model, Gemini 4 Neon High</strong>, for all 18 A/B runs. It tried each of the six tasks with a bare repository, the original template and the shorter version.</p>
           <div aria-label="What changed when I cut the prose?" class="paper-table-wrap" role="region" tabindex="0"><table>
@@ -344,35 +341,44 @@ python3 -m venv .venv
           <details class="paper-charts" id="charts"><summary>Reading the seven charts</summary>
           <p>These plots use the saved results. In Figure 5, three local groups had no qualifying runs, so their rates are unavailable. The fourth shows 100% from one hidden failure in one qualifying run. The right panel covers all 146 cloud and 96 local runs. “Conversation” means cloud agents using the browser. “Coding” means local models in the automated repair loop. The labels H and SS identify versions of the project and study templates. The charts use ITT (intention to treat) for scores that count unfinished runs as zero. A confidence interval shows the uncertainty in an estimate under the analysis assumptions.</p>
           <p>The last chart compares ten predictions with these same runs. “Confirmed” means a prediction matched the observations. For example, agents obeyed all 24 freezes in this sample. That finding covers only the instructions and tasks tested here.</p>
-          <figure class="paper-diagram" aria-labelledby="figure-1" data-zoom-top="0.14"><picture>
+          <figure class="paper-diagram" id="chart-1" aria-labelledby="figure-1" data-zoom-top="0.14"><picture>
           <source srcset="assets/chart1_scaffolding_crossover.svg" type="image/svg+xml"/>
-          <img alt="Figure 1. The model groups differ most on the longer project template. Local completion is too low to compare finished pairs." height="2147" loading="lazy" src="assets/chart1_scaffolding_crossover.png" width="2572"/>
+          <img alt="Four plots compare project and study scores across template versions. The local plots mark where too few runs finished." height="2147" loading="eager" src="assets/chart1_scaffolding_crossover.png" width="2572"/>
           </picture><figcaption>Figure 1. The model groups differ most on the longer project template. Local completion is too low to compare finished pairs.</figcaption></figure>
-          <figure class="paper-diagram" aria-labelledby="figure-2" data-zoom-top="0.2"><picture>
+          <p class="paper-screen-only chart-return"><a class="paper-screen-only" href="#figure-1">Back to Figure 1 in the text</a></p>
+          <figure class="paper-diagram" id="chart-2" aria-labelledby="figure-2" data-zoom-top="0.2"><picture>
           <source srcset="assets/chart2_historical_migration.svg" type="image/svg+xml"/>
-          <img alt="Figure 2. Python scripts took a larger share of both templates. Size alone cannot show usefulness. One KiB is 1,024 bytes." height="1122" loading="lazy" src="assets/chart2_historical_migration.png" width="2751"/>
+          <img alt="Two plots track the share of Python scripts and the total size of each template over time." height="1122" loading="eager" src="assets/chart2_historical_migration.png" width="2751"/>
           </picture><figcaption>Figure 2. Python scripts took a larger share of both templates. Size alone cannot show usefulness. One KiB is 1,024 bytes.</figcaption></figure>
-          <figure class="paper-diagram" aria-labelledby="figure-3" data-zoom-top="0.17"><picture>
+          <p class="paper-screen-only chart-return"><a class="paper-screen-only" href="#figure-2">Back to Figure 2 in the text</a></p>
+          <figure class="paper-diagram" id="chart-3" aria-labelledby="figure-3" data-zoom-top="0.17"><picture>
           <source srcset="assets/chart3_bloat_vs_friction.svg" type="image/svg+xml"/>
-          <img alt="Figure 3. The left panel covers only the frontier model. The 1.22 ratio in the text includes all 20 matched cloud pairs." height="1122" loading="lazy" src="assets/chart3_bloat_vs_friction.png" width="2646"/>
+          <img alt="Cloud token use by template and local repair outcomes by model and precision." height="1122" loading="eager" src="assets/chart3_bloat_vs_friction.png" width="2646"/>
           </picture><figcaption>Figure 3. The left panel covers only the frontier model. The 1.22 ratio in the text includes all 20 matched cloud pairs.</figcaption></figure>
-          <figure class="paper-diagram" aria-labelledby="figure-4" data-zoom-top="0.135"><picture>
+          <p class="paper-screen-only chart-return"><a class="paper-screen-only" href="#figure-3">Back to Figure 3 in the text</a></p>
+          <figure class="paper-diagram" id="chart-4" aria-labelledby="figure-4" data-zoom-top="0.135"><picture>
           <source srcset="assets/chart4_quantization_sensitivity.svg" type="image/svg+xml"/>
-          <img alt="Figure 4. One of 64 local ProjectState runs finished. It used the middle precision and passed one of six hidden checks." height="917" loading="lazy" src="assets/chart4_quantization_sensitivity.png" width="2376"/>
+          <img alt="The table separates zero completions from unavailable pass rates. Three configurations had no completed runs." height="917" loading="eager" src="assets/chart4_quantization_sensitivity.png" width="2376"/>
           </picture><figcaption>Figure 4. One of 64 local ProjectState runs finished. It used the middle precision and passed one of six hidden checks.</figcaption></figure>
-          <figure class="paper-diagram" aria-labelledby="figure-5" data-zoom-top="0.12"><picture>
+          <p class="paper-screen-only chart-return"><a class="paper-screen-only" href="#figure-4">Back to Figure 4 in the text</a></p>
+          <figure class="paper-diagram" id="chart-5" aria-labelledby="figure-5" data-zoom-top="0.12"><picture>
           <source srcset="assets/chart5_e4_and_failure_modes.svg" type="image/svg+xml"/>
-          <img alt="Figure 5. The failure rates on the left use completed runs that passed visible tests. The right panel also counts runs that did not finish." height="1205" loading="lazy" src="assets/chart5_e4_and_failure_modes.png" width="2598"/>
+          <img alt="Three local rates are unavailable. The only qualifying local run failed a hidden check. The right panel includes all 96 local and 146 cloud runs." height="1205" loading="eager" src="assets/chart5_e4_and_failure_modes.png" width="2598"/>
           </picture><figcaption>Figure 5. The failure rates on the left use completed runs that passed visible tests. The right panel also counts runs that did not finish.</figcaption></figure>
-          <figure class="paper-diagram" aria-labelledby="figure-6" data-zoom-top="0.13"><picture>
+          <p class="paper-screen-only chart-return"><a class="paper-screen-only" href="#figure-5">Back to Figure 5 in the text</a></p>
+          <figure class="paper-diagram" id="chart-6" aria-labelledby="figure-6" data-zoom-top="0.13"><picture>
           <source srcset="assets/chart6_compiler_probes.svg" type="image/svg+xml"/>
-          <img alt="Figure 6. The probes cover leaving working code alone, respecting freezes and proving one approval rule." height="1062" loading="lazy" src="assets/chart6_compiler_probes.png" width="2896"/>
+          <img alt="Three groups of bars compare negative controls, frozen files and approval checks." height="1062" loading="eager" src="assets/chart6_compiler_probes.png" width="2896"/>
           </picture><figcaption>Figure 6. The probes cover leaving working code alone, respecting freezes and proving one approval rule.</figcaption></figure>
-          <figure class="paper-diagram" aria-labelledby="figure-7"><picture>
+          <p class="paper-screen-only chart-return"><a class="paper-screen-only" href="#figure-6">Back to Figure 6 in the text</a></p>
+          <figure class="paper-diagram" id="chart-7" aria-labelledby="figure-7"><picture>
           <source srcset="assets/chart_gut_feelings_scorecard.svg" type="image/svg+xml"/>
-          <img alt="Figure 7. Rows 4 to 6 count unfinished runs as zero. Row 5 uses all 16 project runs per precision setting." height="1811" loading="lazy" src="assets/chart_gut_feelings_scorecard.png" width="2412"/>
+          <img alt="A scorecard compares ten predictions with recorded results and identifies which runs count toward each score." height="1811" loading="eager" src="assets/chart_gut_feelings_scorecard.png" width="2412"/>
           </picture><figcaption>Figure 7. Rows 4 to 6 count unfinished runs as zero. Row 5 uses all 16 project runs per precision setting.</figcaption></figure>
+          <p class="paper-screen-only chart-return"><a class="paper-screen-only" href="#figure-7">Back to Figure 7 in the text</a></p>
           </details>
+          <p class="paper-screen-only">For the design behind the tests, read the <a href="stateware-whitepaper-public-v2.0.html">Stateware paper</a>, the <a href="stateport-local-implementation-v1.0.html">local implementation guide</a> or the <a href="stateport-direction-and-roadmap-v1.0.html">historical roadmap</a>.</p>
+          <p class="paper-return paper-screen-only"><a href="#paper-title">Back to the title</a> · <a href="./">All papers</a></p>
         </article>
       </div>
     </main>
@@ -392,6 +398,6 @@ python3 -m venv .venv
       </div>
     </footer>
     <script src="../assets/diagram-viewer.js?v=2026-12-26-zoom"></script>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

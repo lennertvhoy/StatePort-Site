@@ -23,8 +23,10 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
     <title>Conversation Controls and Model Switcher | StatePort Demos</title>
     <script type="application/ld+json">
       {
@@ -39,7 +41,7 @@
       }
     </script>
   </head>
-  <body class="article-page">
+  <body class="article-page walkthrough">
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- lvh-ecosystem-bar:start -->
     <nav class="lvh-eco-bar" aria-label="Portfolio" data-lvh-active="tools" data-lvh-nav-version="2026-12-13.2">
@@ -70,7 +72,8 @@
         <span>StatePort</span>
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
-        <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../docs/">Docs</a>
+        <a href="../demos/" aria-current="location">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -81,7 +84,7 @@
     <main id="main">
       <section class="article-hero" aria-labelledby="demo-title">
         <div class="article-hero-inner">
-          <p class="document-kicker">Walkthrough 02 of 05 / StatePort 0.1.0-alpha.40</p>
+          <p class="document-kicker"><a href="./">Walkthroughs</a> · 02 of 05 · 25 seconds</p>
           <h1 id="demo-title">Conversation controls and model switcher</h1>
           <p>See the staged-copy banner, model switcher popover, sandbox and budget controls, run metadata drawer, and the <code>Ctrl+Shift+Enter</code> composer focus shortcut in Audience lab.</p>
         </div>
@@ -104,9 +107,7 @@
         </aside>
 
         <article class="prose" data-no-toc>
-          <p class="demo-meta"><span>Duration: 25s</span><span>Silent + English captions</span><span>Recorded on Linux · 0.1.0-alpha.40</span><span>1280&times;720 H.264</span></p>
-          <p>The recorded Linux setup stages proposed edits on a separate copy. <a href="../docs/limitations.html#supported">Native Windows</a> lacks the Linux sandbox. This clip inspects an existing synthetic-data conversation in <strong>Audience lab</strong> without sending a paid model turn.</p>
-
+          <p class="demo-meta">Linux · StatePort 0.1.0-alpha.40 · Silent with English captions</p>
           <div class="media-player">
             <video controls preload="metadata" playsinline width="1280" height="720" poster="../assets/media/demo-02-conversation-and-models-poster.jpg" aria-describedby="demo-02-caption">
               <source src="../assets/media/demo-02-conversation-and-models.mp4" type="video/mp4">
@@ -122,7 +123,9 @@
             </details>
           </div>
 
-          <p><a href="../assets/media/demo-02-conversation-and-models.mp4" download>Download MP4 (649 KB)</a> &middot; <a href="../assets/media/demo-02-conversation-and-models.vtt" download>Download English captions (.vtt)</a> &middot; <a href="./">All walkthroughs</a></p>
+          <p>The recorded Linux setup stages proposed edits on a separate copy. <a href="../docs/limitations.html#supported">Native Windows</a> lacks the Linux sandbox. This clip inspects an existing synthetic-data conversation in <strong>Audience lab</strong> without sending a paid model turn.</p>
+
+          <p class="clip-files"><span>1280&times;720 H.264</span> · <a href="../assets/media/demo-02-conversation-and-models.mp4" download>Download MP4 (649 KB)</a> &middot; <a href="../assets/media/demo-02-conversation-and-models.vtt" download>Download English captions (.vtt)</a> &middot; <a href="./">All walkthroughs</a></p>
 
           <nav class="doc-pagination" aria-label="Walkthrough navigation">
             <a href="catalog-and-overview.html"><small>Previous walkthrough</small><strong>1. Catalog and overview</strong></a>
@@ -146,6 +149,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

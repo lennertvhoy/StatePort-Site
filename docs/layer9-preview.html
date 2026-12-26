@@ -23,8 +23,11 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Interface history: Layer 9 Preview 1.1 | StatePort</title>
     <script type="application/ld+json">
       {
@@ -70,6 +73,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -87,7 +91,24 @@
 
       <div class="article-shell">
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#downloads">Release downloads and source</a></li>
+              <li data-level="2"><a href="#prerequisites">Prerequisites and ports</a></li>
+              <li data-level="2"><a href="#install">Installation and first start</a></li>
+              <li data-level="2"><a href="#laptop-apps">Laptop-friendly applications</a></li>
+              <li data-level="2"><a href="#pause-restart">Pausing and restarting</a></li>
+              <li data-level="2"><a href="#upgrade">Upgrading and state-only transfer</a></li>
+              <li data-level="2"><a href="#backup">Backing up and recovery</a></li>
+              <li data-level="2"><a href="#remove">Removing the preview</a></li>
+              <li data-level="2"><a href="#provider-and-offline">Provider data and offline use</a></li>
+              <li data-level="2"><a href="#limitations">Known limitations</a></li>
+              <li data-level="2"><a href="#report">Reporting issues</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -107,26 +128,10 @@
           </nav>
         </aside>
 
-        <article class="prose">
+        <article id="reading" class="prose" data-no-toc>
           <p>Already using this preview? <a href="#backup">Back up the preview folder</a> before following <a href="#remove">its removal steps</a>. Keep the Alpha.26 installer away from these directories.</p>
           <p class="notice">For <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41">Alpha.41</a>, whose checksum list is signed with Cosign, start at <a href="getting-started.html">Install and open StatePort</a> and <a href="limitations.html">Current limitations</a>.</p>
 
-          <details class="page-toc" open>
-            <summary>On this page</summary>
-            <ol>
-              <li data-level="2"><a href="#downloads">Release downloads and source</a></li>
-              <li data-level="2"><a href="#prerequisites">Prerequisites and ports</a></li>
-              <li data-level="2"><a href="#install">Installation and first start</a></li>
-              <li data-level="2"><a href="#laptop-apps">Laptop-friendly applications</a></li>
-              <li data-level="2"><a href="#pause-restart">Pausing and restarting</a></li>
-              <li data-level="2"><a href="#upgrade">Upgrading and state-only transfer</a></li>
-              <li data-level="2"><a href="#backup">Backing up and recovery</a></li>
-              <li data-level="2"><a href="#remove">Removing the preview</a></li>
-              <li data-level="2"><a href="#provider-and-offline">Provider data and offline use</a></li>
-              <li data-level="2"><a href="#limitations">Known limitations</a></li>
-              <li data-level="2"><a href="#report">Reporting issues</a></li>
-            </ol>
-          </details>
 
           <h2 id="downloads">Release downloads and source</h2>
           <p>Download the archive for your platform from GitHub Releases and verify its checksum against <code>SHA256SUMS</code> before running anything. Because Layer 9 Preview 1.1 is unsigned, checksum verification checks file integrity only and does not provide a cryptographic publisher signature.</p>
@@ -202,7 +207,8 @@ python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code></pr
             <li><strong>Move data between installations.</strong> In the original starter, open <strong>Transfer state between installations</strong> and choose <strong>Export state</strong>. Keep the downloaded file private. On the other installation, review and install a fresh copy of the exact same starter version. Choose <strong>Import file</strong> and <strong>Preview transfer</strong>. Check the destination before choosing <strong>Approve &amp; apply state</strong>. Verify the receipt and saved records before retiring the original. Only the four bundled starters support this transfer. The receiving copy must still have its initial data. Only <code>state/data.json</code> moves, up to 1 MiB (1,048,576 bytes). Code, approvals, permissions and credentials stay behind. Transfers between different starter versions are unsupported.</li>
           </ol>
 
-          <h2 id="backup">Backing up and recovery</h2>
+          <p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
+<h2 id="backup">Backing up and recovery</h2>
           <p>Stop StatePort before copying files so nothing is mid-write during the backup.</p>
           <ul>
             <li><strong>Linux backup.</strong> Copy <code>"$HOME/stateport-layer9"</code> to a separate drive or backup folder, for example with <code>cp -a "$HOME/stateport-layer9" "$HOME/stateport-layer9-backup"</code>.</li>
@@ -242,7 +248,8 @@ python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code></pr
           <p>Report bugs, installation problems, or documentation gaps in <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">StatePort-Site issues<span class="sr-only"> (opens in a new tab)</span></a>. Include your platform (native Linux or Windows 11 WSL2), Python version, the exact step, and any error message after removing private paths, credentials, and personal content.</p>
           <p>For suspected security vulnerabilities, do not post details publicly. Use <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">GitHub private vulnerability reporting<span class="sr-only"> (opens in a new tab)</span></a> on StatePort-Site.</p>
 
-          <div class="inline-actions">
+          <p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
+<div class="inline-actions">
             <a class="button button--ink" href="../catalog/">Browse starter catalog</a>
             <a class="button button--outlined" href="getting-started.html">Install and open StatePort</a>
             <a class="button button--outlined" href="limitations.html">Current limitations</a>
@@ -265,6 +272,6 @@ python3 -IB stateport-linux.pyz "$HOME/stateport-layer9" --port 21780</code></pr
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>

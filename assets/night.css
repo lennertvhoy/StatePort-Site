@@ -1,0 +1,56 @@
+@media screen and (forced-colors: none) {
+  :root {
+    color-scheme: dark;
+    --paper: var(--night-soft);
+    --paper-deep: #1c2a42;
+    --ink: #edf0fc;
+    --muted: #bac5de;
+    --line: rgb(195 208 242 / 24%);
+    --blue: #ffc8d8;
+    --blue-deep: #ffafc8;
+    --foam-paper: var(--foam);
+    --iris-paper: var(--blue-deep);
+    --rose-paper: var(--blue-deep);
+    --gold-paper: var(--blue-deep);
+    --surface-soft: #202e47;
+    --surface-strong: #2b3952;
+  }
+
+  .prose p, .prose li, .boundary-list dd, .notice, .article-hero .notice { color: #d6def3; }
+  .article-hero .notice a { color: var(--blue-deep); }
+  .prose :not(pre, .sp-cmd-box) > code, .try-card code, .try-help code {
+    color: #ffd1df;
+    background: #282f46;
+  }
+  .sp-compare-table thead th { background: #203352; }
+  .sp-compare-table tbody tr:nth-child(even) { background: rgb(172 207 255 / 5%); }
+  .sp-release-band { background: var(--paper-deep); }
+
+  .docs-filter input, .prose .table-scroll, .diagram-zoom-btn {
+    background-color: var(--surface-soft);
+  }
+  .prose .table-scroll { --table-bg: var(--surface-soft); }
+  .docs-filter input::placeholder { color: var(--muted); }
+
+  /* Filled buttons use the same light accents as links, with dark lettering. */
+  .button--ink, .button--primary, .button--outlined,
+  .diagram-zoom-btn:hover { --white: var(--night); }
+  .copy-button, .prototype-gallery-close, .prototype-gallery-control,
+  .diagram-spotlight button { border-color: var(--muted); }
+
+  .audio-companion:not(.audio-companion--dark) :is(.audio-btn, .audio-chapter) {
+    background: var(--surface-soft);
+    color: var(--ink);
+  }
+  .audio-companion:not(.audio-companion--dark) :is(.audio-btn--primary, .audio-chapter.is-active) {
+    background: var(--blue-deep);
+    color: var(--night);
+  }
+  .audio-chapter.is-active .audio-chapter-time { color: var(--night); }
+
+  /* papers.css loads later. Keep the original light canvas for diagram labels. */
+  body :is(.paper-edition-note,
+    .paper-source-note, .paper-afterword),
+  body .paper-prose .paper-diagram { background: var(--surface-soft); }
+  .diagram-figure img, .paper-diagram img { background: white; }
+}

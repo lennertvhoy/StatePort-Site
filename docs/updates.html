@@ -21,8 +21,11 @@
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/site.css?v=2026-12-26-nav">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=2026-12-26-nav" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/site.css?v=20261226-ui">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-ui" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20261226-ui" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20261226-ui"></script>
+    <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-ui">
     <title>Updates, backup, and recovery — StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/updates.html">
   </head>
@@ -58,6 +61,7 @@
       </a>
       <nav class="site-nav" id="site-navigation" aria-label="StatePort">
         <a href="../docs/" aria-current="location">Docs</a>
+        <a href="../demos/">Demos</a>
         <a href="../catalog/">Catalog</a>
         <a href="../papers/">Papers</a>
         <a href="../releases/">Releases</a>
@@ -69,13 +73,31 @@
       <section class="article-hero" aria-labelledby="updates-title">
         <div class="article-hero-inner">
           <h1 id="updates-title">Updates, backup, and recovery</h1>
-          <p>How to manage an installation from the command line, upgrade or reinstall StatePort, verify checksums, back up and restore your applications, move files to another computer, and remove StatePort cleanly.</p>
+          <p>Before you <a href="#native">update or remove StatePort</a>, <a href="#back-up-and-recover">test a backup</a>. You can restore a separate copy and compare it with the original before you move files to another computer.</p>
         </div>
       </section>
 
       <div class="article-shell">
         <aside class="doc-sidebar" aria-label="Documentation sections">
+          <details class="page-toc" id="contents">
+            <summary>On this page</summary>
+            <ol id="page-links">
+              <li data-level="2"><a href="#supported">What this release supports</a></li>
+              <li data-level="2"><a href="#native">Update or remove Alpha.41</a></li>
+              <li data-level="2"><a href="#back-up-and-recover">Back up and recover</a></li>
+              <li data-level="3"><a href="#before-a-backup">Before a backup</a></li>
+              <li data-level="3"><a href="#restore-a-separate-instance">Restore a separate instance</a></li>
+              <li data-level="3"><a href="#recovery-journal">Interrupted applies and recovery journals (0.1.0-alpha.41)</a></li>
+              <li data-level="3"><a href="#what-recovery-does-not-undo">What recovery does not undo</a></li>
+              <li data-level="2"><a href="#moving">Moving to another computer</a></li>
+              <li data-level="2"><a href="#manage-the-install">Alpha.26 commands</a></li>
+              <li data-level="2"><a href="#updating">Updating Alpha.26</a></li>
+              <li data-level="2"><a href="#reinstalling">Reinstalling Alpha.26</a></li>
+              <li data-level="2"><a href="#removal">Removing Alpha.26</a></li>
+            </ol>
+          </details>
           <h2>Documentation</h2>
+          <a class="skip-topics" href="#reading">Skip to article</a>
           <nav>
             <a href="./">Documentation home</a>
             <a href="getting-started.html">Install and open</a>
@@ -95,12 +117,8 @@
           </nav>
         </aside>
 
-        <article class="prose">
+        <article id="reading" class="prose" data-no-toc>
 <p class="notice"><strong>StatePort v0.1.0-alpha.41 is an early alpha.</strong> Use sample files and keep backups. <a href="../download/#verify">Check the cosign signature and checksums</a> before running it. <a href="limitations.html#measured">See what remains untested</a>.</p>
-<p class="notice notice--quiet"><strong>Existing historical installs.</strong> If you are still running an immutable historical <code>Layer 9 Preview 1.1</code> install, follow the <a href="layer9-preview.html#pause-restart">historical pause/restart</a>, <a href="layer9-preview.html#backup">backup</a>, and <a href="layer9-preview.html#remove">removal steps</a> rather than mixing directories with the historical <code>Alpha.26</code> installer commands below. Always verify downloaded archives with <code>sha256sum --check --ignore-missing SHA256SUMS</code> (Linux/Ubuntu) or <code>Get-FileHash &lt;archive&gt;.zip -Algorithm SHA256</code> (Windows PowerShell) against <code>SHA256SUMS</code>.</p>
-<p class="notice notice--quiet"><strong>Rolling back to a retained release (<code>v0.1.0-alpha.41</code>).</strong> Native Linux <code>v0.1.0-alpha.41</code> installs include <code>stateport rollback</code> (<code>--list</code>, <code>--to &lt;sha&gt;</code>, <code>--dry-run</code>, <code>--json</code>), which switches the <code>current</code> symlink atomically back to a retained previous release snapshot without touching user data folders. In <code>v0.1.0-alpha.35</code> and later, <code>backup_crypt</code> and <code>keyring_store</code> status are surfaced alongside <code>#/updater</code> returning HTTP <code>200 OK</code> (<code>no_state</code>, zero console error) when no updater state file exists. In <code>v0.1.0-alpha.41</code>, <code>file_change_writer.py</code> adds stale-base rejection (<code>STALE_BASE:</code>) and an optional recovery journal (<code>--journal</code> / <code>reconcile</code>). Fully automatic crash rollback and cross-version schema downgrades remain separate unbuilt work. Historical <code>Alpha.26</code> container installs do not include rollback.</p>
-<details class="page-toc" open><summary>On this page</summary><ol><li data-level="2"><a href="#supported">What this release supports</a></li><li data-level="2"><a href="#native">Update or remove Alpha.41</a></li><li data-level="2"><a href="#back-up-and-recover">Back up and recover</a></li><li data-level="3"><a href="#before-a-backup">Before a backup</a></li><li data-level="3"><a href="#restore-a-separate-instance">Restore a separate instance</a></li><li data-level="3"><a href="#recovery-journal">Interrupted applies and recovery journals (0.1.0-alpha.41)</a></li><li data-level="3"><a href="#what-recovery-does-not-undo">What recovery does not undo</a></li><li data-level="2"><a href="#moving">Moving to another computer</a></li><li data-level="2"><a href="#manage-the-install">Alpha.26 commands</a></li><li data-level="2"><a href="#updating">Updating Alpha.26</a></li><li data-level="2"><a href="#reinstalling">Reinstalling Alpha.26</a></li><li data-level="2"><a href="#removal">Removing Alpha.26</a></li></ol></details>
-
 <h2 id="supported">What this release supports</h2>
 <p>Keep three things apart: StatePort itself, the template that defines an application, and your application, which holds your actual work. Replacing StatePort does not back up your work, and importing a newer template does not change an application you already have.</p>
 <ul>
@@ -109,6 +127,8 @@
 <li><strong>Roll back (native Linux <code>v0.1.0-alpha.41</code>):</strong> in the installation folder run <code>./stateport rollback --list</code> to see retained release snapshots, or <code>./stateport rollback --to &lt;sha&gt;</code> to switch back atomically without touching your data folders. Data saved by a newer release may still require a backup if its schema changed. Historical <code>Alpha.26</code> container installs have no rollback.</li>
 <li><strong>Remove an application with backup (<code>v0.1.0-alpha.41</code>):</strong> choose <strong>Remove application</strong> in the Applications menu or overview header (<code>DELETE /v1/instances/&lt;id&gt;?mode=archive|remove</code>). Removing creates a timestamped <code>0700</code> backup folder containing <code>0600</code> <code>metadata.json</code> and <code>snapshot.tar.gz</code> before deleting the registry entry.</li>
 </ul>
+
+<p class="notice notice--quiet"><strong>Rolling back to a retained release (<code>v0.1.0-alpha.41</code>).</strong> Native Linux <code>v0.1.0-alpha.41</code> installs include <code>stateport rollback</code> (<code>--list</code>, <code>--to &lt;sha&gt;</code>, <code>--dry-run</code>, <code>--json</code>), which switches the <code>current</code> symlink atomically back to a retained previous release snapshot without touching user data folders. In <code>v0.1.0-alpha.35</code> and later, <code>backup_crypt</code> and <code>keyring_store</code> status are surfaced alongside <code>#/updater</code> returning HTTP <code>200 OK</code> (<code>no_state</code>, zero console error) when no updater state file exists. In <code>v0.1.0-alpha.41</code>, <code>file_change_writer.py</code> adds stale-base rejection (<code>STALE_BASE:</code>) and an optional recovery journal (<code>--journal</code> / <code>reconcile</code>). Fully automatic crash rollback and cross-version schema downgrades remain separate unbuilt work. Historical <code>Alpha.26</code> container installs do not include rollback.</p>
 
 <h2 id="native">Update or remove Alpha.41</h2>
 <p><strong>Linux, including a native installation inside Ubuntu.</strong> In the installation folder, run <code>./stateport version</code> and <code>./stateport status</code>. For an existing native profile, use the verified Alpha.41 Linux package from the <a href="getting-started.html#current">installation guide</a>. In its extracted folder run the command below with the original destination. The installer reuses the saved ports. Keep historical preview and Alpha.26 folders separate.</p>
@@ -151,10 +171,12 @@
 <h3 id="what-recovery-does-not-undo">What recovery does not undo</h3>
 <p>A restore puts files back. It does not recall a sent message, reverse a payment, remove a remote deployment, or undo a request that already reached a model provider. Check external effects yourself before continuing.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <h2 id="moving">Moving to another computer</h2>
 <p>Export and import exist for an application&rsquo;s files, and restoring an indexed backup works within a supported install. Grants, change records (receipts), Git history, and provider sign-ins do not travel, and there is no cross-machine migration wizard.</p>
 <p>To start fresh on another supported machine from the same template, keep the template source at a committed revision and import it there. Importing a template again creates a new copy without the old instance&rsquo;s saved state, history, or provider login. Keep the original machine and data until you have verified the result on the new machine. For an interrupted execution workspace on the same machine, use <strong>Recover application workspace</strong> when the execution host offers it; recovery reuses the saved profile and reattaches kept data without overwriting existing files.</p>
 
+<p class="notice notice--quiet"><strong>Existing historical installs.</strong> If you are still running an immutable historical <code>Layer 9 Preview 1.1</code> install, follow the <a href="layer9-preview.html#pause-restart">historical pause/restart</a>, <a href="layer9-preview.html#backup">backup</a>, and <a href="layer9-preview.html#remove">removal steps</a> rather than mixing directories with the historical <code>Alpha.26</code> installer commands below. Always verify downloaded archives with <code>sha256sum --check --ignore-missing SHA256SUMS</code> (Linux/Ubuntu) or <code>Get-FileHash &lt;archive&gt;.zip -Algorithm SHA256</code> (Windows PowerShell) against <code>SHA256SUMS</code>.</p>
 <details id="alpha26"><summary>Historical Alpha.26 on Windows 11 with Ubuntu 24.04</summary>
 <h2 id="manage-the-install">Manage the historical Alpha.26 install</h2>
 <p>The installer leaves a small command at <code>~/.local/state/stateport-install/bin/stateport</code>. Run it from your Ubuntu window as your normal user:</p>
@@ -217,6 +239,7 @@ STATEPORT_REINSTALL=1 bash ./stateport-alpha.26.sh</code>
 </ul>
 <p>See also <a href="limitations.html#not-working">what is not working yet</a> and <a href="troubleshooting.html">troubleshooting</a>.</p>
 
+<p class="back-to-contents"><a href="#page-links">↑ Back to contents</a></p>
 <div class="inline-actions">
 <a class="button button--ink" href="troubleshooting.html">Troubleshooting</a>
 <a class="button button--outlined" href="security-and-privacy.html">Security and privacy</a>
@@ -240,6 +263,6 @@ STATEPORT_REINSTALL=1 bash ./stateport-alpha.26.sh</code>
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=2026-12-26-nav"></script>
+    <script src="../assets/site.js?v=20261226-ui"></script>
   </body>
 </html>
