@@ -1,0 +1,11 @@
+id: 0001-stateport-reference-layer
+date: '2027-01-01'
+decision: Publish a deterministic white/blue/navy Tier-1 Reference page alongside
+  immutable release archives and integrity checks.
+rejected_alternative: Hand-editing provenance summaries across overview and archive
+  pages.
+failure_prevented: Contradictory release claims across docs, downloads, and papers.
+transferable: true
+affects_claims:
+- clm-sp-001
+- clm-sp-002

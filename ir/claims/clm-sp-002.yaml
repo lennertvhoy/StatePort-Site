@@ -1,0 +1,12 @@
+id: clm-sp-002
+statement: Project metadata in STATE.yaml tracks current site revision status without
+  replacing release archives.
+kind: fact
+transferability: general
+reliability: ast_verified
+source_refs:
+- path: STATE.yaml
+  selector: schema_version|status
+  sha256: d1c6e458f5648d346df67543fc98d7d78a19ab98889f44af1465cb6d32f57341
+last_verified: '2027-01-01'
+adr_ref: docs/adr/0001-stateport-reference-layer.yaml

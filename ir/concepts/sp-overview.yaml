@@ -1,0 +1,24 @@
+id: sp-overview
+title: Saved State & Boundaries
+quadrant: explanation
+audience: cold_student
+prerequisites: []
+canonical_terms:
+- term: saved state
+  aliases_banned:
+  - magic memory
+claim_ids: &id001
+- clm-sp-002
+learning_objective: Explain why keeping work in plain inspectable files survives model
+  changes.
+page_path: ../
+visual_plan:
+  engine: graphviz
+  purpose: Show Saved State & Boundaries
+  must_represent_claims: *id001
+assessment_probes:
+- q: What role does Saved State & Boundaries serve in this site?
+  expected_concept_edge:
+  - sp_overview
+  - supports
+  - cold_reader

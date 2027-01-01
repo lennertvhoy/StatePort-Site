@@ -1,0 +1,25 @@
+id: sp-demos
+title: Inspecting Approvals & Receipts
+quadrant: tutorial
+audience: cold_student
+prerequisites:
+- sp-overview
+canonical_terms:
+- term: execution receipt
+  aliases_banned:
+  - trust log
+claim_ids: &id001
+- clm-sp-001
+learning_objective: Walk through pending edits, checks, and import receipts in the
+  interface.
+page_path: ../demos/
+visual_plan:
+  engine: graphviz
+  purpose: Show Inspecting Approvals & Receipts
+  must_represent_claims: *id001
+assessment_probes:
+- q: What role does Inspecting Approvals & Receipts serve in this site?
+  expected_concept_edge:
+  - sp_demos
+  - supports
+  - cold_reader

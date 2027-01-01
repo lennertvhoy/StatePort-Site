@@ -1,0 +1,71 @@
+{
+  "schema": "pedc-tier1-reference/v1",
+  "site_title": "StatePort Site",
+  "built_at_utc": "2027-01-01 02:33 UTC",
+  "quadrant": "reference",
+  "tier": 1,
+  "llm_prose": false,
+  "counts": {
+    "claims": 2,
+    "general_claims": 2,
+    "local_glue_claims": 0,
+    "concepts": 3,
+    "adrs": 1,
+    "stale_claims": 0,
+    "tier2_rebuild_count": 0
+  },
+  "ordered_concepts": [
+    "sp-overview",
+    "sp-demos",
+    "sp-reference"
+  ],
+  "dag_cycles": [],
+  "missing_prerequisites": [],
+  "claims": [
+    {
+      "id": "clm-sp-001",
+      "statement": "Repository integrity validation checks release anchors, signatures, links, and immutable archive hashes independently.",
+      "kind": "invariant",
+      "transferability": "general",
+      "reliability": "ast_verified",
+      "source_refs": [
+        {
+          "path": "scripts/validate_repo.py",
+          "selector": "constants.CURRENT_RELEASE_VERSION|constants.VALIDATOR_PUBLICATION_ANCHORS",
+          "sha256": "d402b7625ac437869f628e966c4f032b6cc6d36f0fc5552e3a010433c03435e3"
+        }
+      ],
+      "adr_ref": "docs/adr/0001-stateport-reference-layer.yaml",
+      "last_verified": "2027-01-01",
+      "status": "fresh"
+    },
+    {
+      "id": "clm-sp-002",
+      "statement": "Project metadata in STATE.yaml tracks current site revision status without replacing release archives.",
+      "kind": "fact",
+      "transferability": "general",
+      "reliability": "ast_verified",
+      "source_refs": [
+        {
+          "path": "STATE.yaml",
+          "selector": "schema_version|status",
+          "sha256": "d1c6e458f5648d346df67543fc98d7d78a19ab98889f44af1465cb6d32f57341"
+        }
+      ],
+      "adr_ref": "docs/adr/0001-stateport-reference-layer.yaml",
+      "last_verified": "2027-01-01",
+      "status": "fresh"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "0001-stateport-reference-layer",
+      "decision": "Publish a deterministic white/blue/navy Tier-1 Reference page alongside immutable release archives and integrity checks.",
+      "rejected_alternative": "Hand-editing provenance summaries across overview and archive pages.",
+      "failure_prevented": "Contradictory release claims across docs, downloads, and papers.",
+      "transferable": true,
+      "date": "2027-01-01"
+    }
+  ],
+  "taste_constraints_count": 3
+}

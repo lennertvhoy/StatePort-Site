@@ -1,0 +1,12 @@
+id: clm-sp-001
+statement: Repository integrity validation checks release anchors, signatures, links,
+  and immutable archive hashes independently.
+kind: invariant
+transferability: general
+reliability: ast_verified
+source_refs:
+- path: scripts/validate_repo.py
+  selector: constants.CURRENT_RELEASE_VERSION|constants.VALIDATOR_PUBLICATION_ANCHORS
+  sha256: d402b7625ac437869f628e966c4f032b6cc6d36f0fc5552e3a010433c03435e3
+last_verified: '2027-01-01'
+adr_ref: docs/adr/0001-stateport-reference-layer.yaml
