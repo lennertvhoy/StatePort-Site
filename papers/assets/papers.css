@@ -1547,3 +1547,46 @@
   .paper-inventory summary { display: none; }
   .paper-inventory::details-content { content-visibility: visible; }
 }
+
+
+/* Give each roadmap decision enough space for the evidence and its stopping rule.
+   Keep the source order, table headings and print layout. */
+@media screen and (min-width: 721px) {
+  [data-paper="direction-v1"] .paper-stacked-instruction { display: inline; }
+  [data-paper="direction-v1"] .paper-column-instruction { display: none; }
+  [data-paper="direction-v1"] .paper-prose .paper-table-wrap:has(th:nth-child(4)) :is(table, tbody) {
+    display: block;
+  }
+  [data-paper="direction-v1"] .paper-prose .paper-table-wrap:has(th:nth-child(4)) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  [data-paper="direction-v1"] .paper-prose .paper-table-wrap:has(th:nth-child(4)) tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1.1rem 2rem;
+    border-top: 1px solid var(--line);
+    padding-block: 1.4rem;
+  }
+  [data-paper="direction-v1"] .paper-prose .paper-table-wrap:has(th:nth-child(4)) td[data-label] {
+    display: block;
+    grid-column: 1 / -1;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+  }
+  [data-paper="direction-v1"] .paper-prose .paper-table-wrap:has(th:nth-child(4)) td[data-label]:nth-child(-n+2) {
+    grid-column: auto;
+  }
+  [data-paper="direction-v1"] .paper-prose .paper-table-wrap:has(th:nth-child(4)) td[data-label]::before {
+    content: attr(data-label) / "";
+    display: block;
+    font: 600 .9rem/1.45 var(--sans);
+    margin-bottom: .28rem;
+    color: var(--blue-deep);
+  }
+}

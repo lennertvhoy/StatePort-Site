@@ -43,7 +43,24 @@ CURRENT_RELEASE_INDEX_SHA256 = "6e839ba011c1da4ceec304c04f4e1b16a904688ff428ed99
 CURRENT_RELEASE_INDEX_SIGSTORE_SHA256 = "ba1f7937f0d8908809d897b8af1200a29f7ad73cf9a247a5134d976a4e654199"
 CURRENT_SIGNED_PAYLOAD_SHA256 = "25538a2a0bd73e5c4629888adf630f1e72b2f7837612a90ec437075c7aef0138"
 CURRENT_TRUST_PUBLIC_KEY_SHA256 = "798d6ea6e2703993758f0fb45618b1f05b40f6ef116e7d286fd5a6867859b8ad"
-INSTALLER_STATUS = "StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open."
+INSTALLER_STATUS = "StatePort 0.1.0-alpha.41 is a signed early release for Linux and Windows. Try one of the ten offline examples with sample files. On Windows, the app runs under your account without Linux process isolation."
+INSTALLER_DETAILS = (
+    "stateport-alpha-private-2026-08",
+    "Sigstore bundles",
+    "Rekor",
+    "Extended Validation (EV)",
+    "Windows Subsystem for Linux 2 (WSL2)",
+    "degraded_windows_host",
+    "GitHub Container Registry (GHCR)",
+    "Open Container Initiative (OCI)",
+    "seven container images",
+    "Compose and Quadlet",
+    "Git bundle",
+    "18 actions",
+    "24 invented customers",
+    "192 fictional Belgian businesses",
+    "Testing on a physical Windows PC with 16 GB of memory, an unattended restart after a shutdown, a five-person trial and an independent security review are still pending.",
+)
 
 # These publication anchors are intentionally duplicated here instead of being
 # imported from build_immutable_manifest.py. The validator is an independent
@@ -1585,6 +1602,11 @@ def validate_release_semantics() -> None:
         if pipe_to_shell.search(text):
             raise AssertionError(f"pipe-to-shell promotion is forbidden on {relative}")
 
+    for surface in ("index.html", "releases/index.html", "download/index.html", "docs/limitations.html"):
+        content = texts[ROOT / surface]
+        for marker in (INSTALLER_STATUS, *INSTALLER_DETAILS):
+            if marker not in content:
+                raise AssertionError(f"{surface}: missing release information: {marker}")
     download = texts[ROOT / "download/index.html"]
     if INSTALLER_STATUS not in download:
         raise AssertionError(f"download/index.html lacks {CURRENT_RELEASE_LABEL} installer status {INSTALLER_STATUS!r}")

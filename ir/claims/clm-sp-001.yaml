@@ -1,12 +1,13 @@
 id: clm-sp-001
-statement: Repository integrity validation checks release anchors, signatures, links,
-  and immutable archive hashes independently.
+statement: The archive check compares older release files with a list of expected files and checks that list against
+  the original publication record.
 kind: invariant
 transferability: general
 reliability: ast_verified
 source_refs:
 - path: scripts/validate_repo.py
-  selector: constants.CURRENT_RELEASE_VERSION|constants.VALIDATOR_PUBLICATION_ANCHORS
-  sha256: d402b7625ac437869f628e966c4f032b6cc6d36f0fc5552e3a010433c03435e3
+  selector: functions.validate_immutable_release_trees|constants.VALIDATOR_PUBLICATION_ANCHORS
+  sha256: 8ef08eea50a785535856a58da37d4e37723bb8515024dbd069eeb85e606485c4
+  selection: The function that checks archived files and the list of original publication records.
 last_verified: '2027-01-01'
 adr_ref: docs/adr/0001-stateport-reference-layer.yaml

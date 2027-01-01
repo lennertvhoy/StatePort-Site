@@ -1,12 +1,13 @@
 id: clm-sp-002
-statement: Project metadata in STATE.yaml tracks current site revision status without
-  replacing release archives.
+statement: In the recorded example, the proposed edit is still pending. The receipt belongs to an earlier import.
+  To confirm an edit, reopen the file and compare it with the requested change.
 kind: fact
 transferability: general
-reliability: ast_verified
+reliability: manual_note
 source_refs:
-- path: STATE.yaml
-  selector: schema_version|status
-  sha256: d1c6e458f5648d346df67543fc98d7d78a19ab98889f44af1465cb6d32f57341
+- path: demos/approvals-and-receipts.html
+  selector: The receipt at 0:23 belongs to an earlier import
+  sha256: 61ad68be1f38dd20fad12a753f5ea6555034cb8fc1493bc523cfeb22a855aa79
+  selection: The description of the import receipt shown 23 seconds into the walkthrough.
 last_verified: '2027-01-01'
 adr_ref: docs/adr/0001-stateport-reference-layer.yaml

@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Download StatePort v0.1.0-alpha.41 (cosign-signed prerelease) with one-line installers for Linux, WSL-free native Windows, WSL2, Podman Compose, Quadlet, and source bundle.">
+    <meta name="description" content="Download the signed StatePort Alpha.41 prerelease for Linux or Windows. Check the signature and the downloaded file before you open it. Use sample data.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="Download StatePort 0.1.0-alpha.41">
-    <meta property="og:description" content="One-line installers, published GHCR container digests, WSL-free native Windows host mode, checksum verification, and archives for StatePort 0.1.0-alpha.41.">
+    <meta property="og:description" content="Download the signed StatePort Alpha.41 prerelease for Linux or Windows. Check the signature and the downloaded file before you open it. Use sample data.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/download/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -23,10 +23,10 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=20261226-hero">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-hero" data-site-enhancements>
-    <link rel="stylesheet" href="../assets/night.css?v=20261226-hero" data-night media="(prefers-color-scheme: dark)">
-    <script src="../assets/theme.js?v=20261226-hero"></script>
+    <link rel="stylesheet" href="../assets/site.css?v=20270101-reading">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20270101-reading" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20270101-reading" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20270101-reading"></script>
     <title>Download StatePort 0.1.0-alpha.41</title>
     <script type="application/ld+json">
       {
@@ -156,7 +156,15 @@
                 <span class="sp-dl-desc">SHA-256 verification file for all six release files (archives, Compose, Quadlet, image digests).</span>
               </a>
             </div>
-            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open.</p>
+            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is a signed early release for Linux and Windows. Try one of the ten offline examples with sample files. On Windows, the app runs under your account without Linux process isolation.</p>
+            <p>Testing on a physical Windows PC with 16 GB of memory, an unattended restart after a shutdown, a five-person trial and an independent security review are still pending.</p>
+            <details class="status-exact">
+              <summary>How the downloads are signed and packaged</summary>
+              <p><strong>Windows.</strong> The direct Windows mode is called <code>degraded_windows_host</code> in the software. To run Ubuntu 24.04 on Windows instead, use Windows Subsystem for Linux 2 (WSL2).</p>
+              <p><strong>Signatures.</strong> Cosign is the tool for checking the release signatures. The signing key is identified as <code>stateport-alpha-private-2026-08</code>. Sigstore bundles contain the information needed to check the signatures offline. There is no entry in Rekor, the public signing log, and no Windows Authenticode Extended Validation (EV) certificate.</p>
+              <p><strong>Other formats.</strong> GitHub Container Registry (GHCR) stores seven container images and their signatures. The images use the Open Container Initiative (OCI) format. Compose and Quadlet files describe how to run them. The source is available as a Git bundle.</p>
+              <p><strong>Sample data.</strong> The Audience lab offers 18 actions on 24 invented customers and 192 fictional Belgian businesses.</p>
+            </details>
             <p>After installation, open <strong>Work review</strong> and select <strong>Compare checks</strong> to try the <a href="../docs/everyday-work.html#check-diff">built-in restore example</a>, or open the upgraded 18-action <strong>Audience lab</strong> starter (pure Python standard library plus SQLite). Neither needs a model account. Both native archives embed the compiled browser interface (<code>stateport-linux.pyz</code>, 9,927,776 bytes, SHA-256 <code>279814f4989eae37cc8a3103cc27a9833a2482f0c39b0a0e4073501bb0d65729</code>).</p>
 
             <dl class="sp-spec-grid">
@@ -406,6 +414,6 @@ bash ./install-quadlet.sh</code></pre>
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=20261226-hero"></script>
+    <script src="../assets/site.js?v=20270101-reading"></script>
   </body>
 </html>

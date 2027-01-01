@@ -1,26 +1,27 @@
 id: sp-reference
-title: Tier-1 Reference & Provenance
+title: Check the evidence
 quadrant: reference
-audience: cold_student
+audience: first_time_reader
 prerequisites:
 - sp-overview
 canonical_terms:
-- term: integrity gate
-  aliases_banned:
-  - manual audit
-claim_ids: &id001
+- term: archive check
+  aliases_banned: []
+claim_ids:
 - clm-sp-001
 - clm-sp-002
-learning_objective: Verify validators checked by abstract syntax tree (AST), release
-  records, and recorded site decisions.
+learning_objective: Compare the recorded example with the page that describes it, or inspect the checks on archived
+  releases.
 page_path: ./
 visual_plan:
   engine: graphviz
-  purpose: Show Tier-1 Reference & Provenance
-  must_represent_claims: *id001
+  purpose: Show which reading prepares you for this topic.
+  must_represent_claims:
+  - clm-sp-001
+  - clm-sp-002
 assessment_probes:
-- q: What role does Tier-1 Reference & Provenance serve in this site?
+- q: What is the reference point for the archive check?
   expected_concept_edge:
-  - sp_reference
-  - supports
-  - cold_reader
+  - archive_check
+  - uses
+  - publication_record

@@ -21,10 +21,10 @@
     <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/site.css?v=20261226-hero">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-hero" data-site-enhancements>
-    <link rel="stylesheet" href="../assets/night.css?v=20261226-hero" data-night media="(prefers-color-scheme: dark)">
-    <script src="../assets/theme.js?v=20261226-hero"></script>
+    <link rel="stylesheet" href="../assets/site.css?v=20270101-reading">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20270101-reading" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20270101-reading" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20270101-reading"></script>
     <link rel="stylesheet" href="../assets/docs-reading.css?v=20261226-blue">
     <title>Current limitations — StatePort</title>
   <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/docs/limitations.html">
@@ -124,7 +124,15 @@
 <li><strong>Automate a decision.</strong> A comparison can exit successfully with <code>UNKNOWN</code>. <a href="everyday-work.html#check-diff-compare">Check the verdict</a> and any missing cases.</li>
 <li><strong>Recover after a crash.</strong> Compare <a href="#measured">restart evidence</a> for your release, then <a href="updates.html#back-up-and-recover">restore a separate copy</a> and check a known entry.</li>
 </ul>
-<p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open. Use a computer or virtual machine where a mistake would not matter, use test data, and keep your own backups.</p>
+<p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> StatePort 0.1.0-alpha.41 is a signed early release for Linux and Windows. Try one of the ten offline examples with sample files. On Windows, the app runs under your account without Linux process isolation.</p>
+<p>Testing on a physical Windows PC with 16 GB of memory, an unattended restart after a shutdown, a five-person trial and an independent security review are still pending.</p>
+<details class="status-exact">
+  <summary>How the downloads are signed and packaged</summary>
+  <p><strong>Windows.</strong> The direct Windows mode is called <code>degraded_windows_host</code> in the software. To run Ubuntu 24.04 on Windows instead, use Windows Subsystem for Linux 2 (WSL2).</p>
+  <p><strong>Signatures.</strong> Cosign is the tool for checking the release signatures. The signing key is identified as <code>stateport-alpha-private-2026-08</code>. Sigstore bundles contain the information needed to check the signatures offline. There is no entry in Rekor, the public signing log, and no Windows Authenticode Extended Validation (EV) certificate.</p>
+  <p><strong>Other formats.</strong> GitHub Container Registry (GHCR) stores seven container images and their signatures. The images use the Open Container Initiative (OCI) format. Compose and Quadlet files describe how to run them. The source is available as a Git bundle.</p>
+  <p><strong>Sample data.</strong> The Audience lab offers 18 actions on 24 invented customers and 192 fictional Belgian businesses.</p>
+</details>
 <details class="status-exact">
 <summary>Historical Alpha.26 status statement (22 October 2026 snapshot)</summary>
 <p>The block below preserves the exact historical status statement of the immutable <code>0.1.0-alpha.26</code> snapshot word for word. It mentions KVM (Linux's Kernel-based Virtual Machine) and WSL2 (Windows Subsystem for Linux 2). It does <strong>not</strong> describe the unified <code>0.1.0-alpha.41</code> prerelease.</p>
@@ -133,7 +141,7 @@
 
 
 <h2 id="early-alpha">Early alpha (prerelease v0.1.0-alpha.41)</h2>
-<p>StatePort is <strong>one product</strong> with a single release line, <strong><a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a></strong> (cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert; verify published <code>SHA256SUMS</code> and bundles). The cockpit interface historically tested as <em>Layer 9</em> is simply StatePort&rsquo;s built-in main interface. This page separates historical observations (from immutable <code>Alpha.26</code> and unsigned <code>Layer 9 Preview 1/1.1</code> builds), changes in <code>0.1.0-alpha.41</code>, locked Phase 2 benchmark limits, items not yet built, and open hardware and security checks.</p>
+<p>The browser interface tested in the older Layer 9 preview is built into <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener">StatePort Alpha.41<span class="sr-only"> (opens in a new tab)</span></a>. Earlier tests refer to the archived Alpha.26 release or the unsigned Layer 9 previews. Check the version before applying those results to a current installation. The separate comparison of coding assistants used development builds.</p>
 
 <h2 id="supported">Supported platforms</h2>
 <ul>
@@ -170,14 +178,14 @@
 <li><strong>Curated <code>opencode</code> dropdown:</strong> shows 10 curated <code>free</code>/<code>subscription</code> models (use Custom ID for others).</li>
 <li><strong>Same-UID compromise:</strong> StatePort cannot defend against a malicious process running as the same OS user account.</li>
 <li><strong>Kernel patch lag:</strong> <code>CVE-2026-145930</code> (&ldquo;Dirty Wrap&rdquo;) is fixed in Linux kernels <code>7.3.9</code> / <code>6.18.68</code>; <code>kernel_probe.py</code> reports host kernel floor and <code>tls</code> module load state honestly in the Proof Card header rather than patching the host kernel.</li>
-<li><strong>Per-conversation turn snapshots:</strong> isolating switcher settings per conversation turn (rather than editing shared routing config) remains open. (<code>0.1.0-alpha.35</code> bridges <code>edit</code>-mode <code>workspaceDiff</code> to <code>stateport.file-change-proposal/v1</code> with <code>risk_tiers</code> badges and fixes <code>#/updater</code> to return HTTP <code>200 OK</code> with <code>no_state</code>.)</li>
+<li><strong>Chat settings are shared.</strong> Changing the assistant or model can affect other conversations. Saving separate settings for each turn is still planned. In <code>0.1.0-alpha.35</code> the updater page (<code>#/updater</code>) also started reporting a successful request (<code>200 OK</code>) with <code>no_state</code> when it has no saved state.</li>
 <li><strong>Local repair attempts.</strong> In the <a href="../papers/stateport-empirical-benchmark-v1.0.html#local-repair-loop">benchmark</a>, none of the 96 runs with four local model configurations passed every hidden check. Only one run finished. Other tools or tasks may give different results.</li>
 <li><strong>Held-out benchmark &amp; pilot study:</strong> the held-out multi-repository benchmark (arms A-E) and 5-maintainer Day 14 pilot have not been run.</li>
 <li><strong>Physical 16 GB Windows 11 PC testing:</strong> historical runs used virtual machines; bare-metal testing on a physical 16 GB Windows 11 PC remains open.</li>
 <li><strong>Real-user review:</strong> a blind 5-user usability test plus independent screen-reader and touch testing of <code>v0.1.0-alpha.41</code> remain open.</li>
 <li><strong>Windows reboot and sign-out survival:</strong> unattended survival after a cold Windows reboot has not been verified end to end on <code>0.1.0-alpha.41</code> (in the historical Alpha.26 VM test, SSH dropped before StatePort could be observed). <!-- facts:reboot-result --></li>
 <li><strong>HTTP 400 concurrency fix:</strong> concurrent requests could previously trigger an HTTP 400 response. A concurrency fix is included in <code>v0.1.0-alpha.35</code> source and awaits dedicated release-level stress verification.</li>
-<li><strong>Signing scope:</strong> <code>v0.1.0-alpha.41</code> is cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles and registry-attached GHCR image signatures, with <strong>no public Rekor transparency log upload</strong> and <strong>no Windows Authenticode EV certificate</strong>. See the <a href="../download/">download page</a> for archive sizes, checksums, cosign verification steps, and the source revision.</li>
+<li><strong>Verify the package.</strong> The <a href="../download/">download page</a> lists file sizes, fingerprints, signature checks and the source revision. The release details above explain which signatures are available.</li>
 <li><strong>Agent actions and chat under live load:</strong> OpenCode&rsquo;s anonymous free route hit its usage limit during historical Alpha.26 VM testing.</li>
 <li><strong>Historical Alpha.24 upgrade:</strong> upgrading in place from Alpha.24 was never measured. <!-- facts:upgrade-result --></li>
 </ul>
@@ -188,8 +196,10 @@
 <li><strong>Concurrent requests (HTTP 400):</strong> a fix addressing HTTP 400 errors under concurrent requests is included in <code>v0.1.0-alpha.35</code> source and awaits dedicated release-level stress verification.</li>
 <li><strong>No automatic crash rollback:</strong> native Linux installs include manual <code>stateport rollback</code> (<code>--list</code>, <code>--to &lt;sha&gt;</code>, <code>--dry-run</code>, <code>--json</code>), but automatic crash rollback and cross-version schema downgrades are not built.</li>
 <li><strong>The agent actions of the three templates were not measured in historical Alpha.26 testing.</strong> OpenCode&rsquo;s anonymous free route hit its usage limit during VM testing. The Decision Log template is published; its four actions are described in <a href="templates.html">the template guide</a>.</li>
-<li><strong>Chat <code>edit</code> mode stages changes as a proposal, not live writes:</strong> in <code>0.1.0-alpha.41</code> (building on <code>0.1.0-alpha.35</code> and <code>0.1.0-alpha.36</code>), default <code>read</code> mode mounts the validated app folder read-only with secret masking and read-only tools enabled; <code>none</code> keeps chat text-only; <code>edit</code> mode copies regular files into an isolated temporary staging folder, computes complete <code>baseManifestDigest</code> and <code>candidateManifestDigest</code> hashes independent of the 256 KiB diff preview cap, and bridges <code>workspaceDiff</code> to <code>stateport.file-change-proposal/v1</code> with <code>risk_tiers</code> badges (<strong>Review diff</strong> / <strong>Approval required</strong>) without modifying the live app folder before approval.</li>
-<li><strong>Only one undo exists</strong>, for the last evidence update in the study sample. Most changes cannot be undone.</li>
+<li><strong>You decide when an edit reaches your files.</strong> In <code>0.1.0-alpha.41</code>, choose <code>none</code> for a text-only conversation. The default, <code>read</code>, gives the assistant a read-only view of the checked app folder, with secret masking and read-only tools. In <code>edit</code> mode the assistant works on temporary copies of regular files. You review the proposal before it can change the original folder.
+  <p>The preview can stop after 256 kibibytes (256 KiB). A long change may extend beyond what you see. StatePort calculates fingerprints for the complete file lists before and after the edit (<code>baseManifestDigest</code> and <code>candidateManifestDigest</code>). Matching a fingerprint does not tell you whether the change is a good idea.</p>
+  <p>Versions <code>0.1.0-alpha.35</code> and <code>0.1.0-alpha.36</code> introduced parts of this review process. The comparison (<code>workspaceDiff</code>) becomes a file change proposal (<code>stateport.file-change-proposal/v1</code>). The risk labels (<code>risk_tiers</code>) tell you whether to <strong>Review diff</strong> or look for <strong>Approval required</strong>.</p></li>
+<li id="undo-limits"><strong>Most changes have no Undo button.</strong> In the study sample, Undo reverses the last evidence update. In the bundled Audience lab, separating merged company records requires a <a href="../catalog/#merge-approval">new proposal and approval</a>. Both decisions stay on record.</li>
 <li><strong>A backup holds the files of one application.</strong> It does not hold the application's Git history, its conversations, the index of records or the approvals you gave, and a restore recreates files only.</li>
 <li><strong>A transfer is separate from <a href="security-and-privacy.html#what-leaves">optional GitHub synchronization</a>.</strong> Application files (and state-only transfers up to 1 MiB for matching starters) can move. Permissions, records and provider logins do not travel.</li>
 <li><strong>There is no team and no service.</strong> No accounts for other people, no hosted version, no supported way to reach it over a network.</li>
@@ -199,7 +209,7 @@
 <h2 id="designed">Designed, not built</h2>
 <p>These appear in the design, in the papers or in an earlier plan. They are not part of this release.</p>
 <ul>
-<li><strong>Undo for most changes.</strong> One undo exists, for the last evidence update in the study sample.</li>
+<li><strong>A general Undo command.</strong> Check the <a href="#undo-limits">specific options in each example</a> before you approve a change.</li>
 <li><strong>Tool/MCP wrappers for byte-range claim spans.</strong> <code>claim_verify.py</code> byte-range spans cannot be enforced by Landlock alone (which works at path level) and require tool or MCP wrapper enforcement.</li>
 <li><strong>Backup of history and records.</strong> A backup archives the files of an application.</li>
 <li><strong>Signed records.</strong> A record carries a checksum of its content. It is not individually signed.</li>
@@ -263,6 +273,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=20261226-hero"></script>
+    <script src="../assets/site.js?v=20270101-reading"></script>
   </body>
 </html>

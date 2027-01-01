@@ -1,10 +1,8 @@
 {
-  "schema": "pedc-tier1-reference/v1",
-  "site_title": "StatePort Site",
-  "built_at_utc": "2027-01-01 02:58 UTC",
+  "schema": "pedc-tier1-reference/v2",
+  "site_title": "StatePort",
   "quadrant": "reference",
   "tier": 1,
-  "llm_prose": false,
   "counts": {
     "claims": 2,
     "general_claims": 2,
@@ -19,20 +17,21 @@
     "sp-demos",
     "sp-reference"
   ],
-  "dag_cycles": [],
-  "missing_prerequisites": [],
   "claims": [
     {
       "id": "clm-sp-001",
-      "statement": "Repository integrity validation checks release anchors, signatures, links, and immutable archive hashes independently.",
+      "statement": "The archive check compares older release files with a list of expected files and checks that list against the original publication record.",
       "kind": "invariant",
       "transferability": "general",
       "reliability": "ast_verified",
       "source_refs": [
         {
           "path": "scripts/validate_repo.py",
-          "selector": "constants.CURRENT_RELEASE_VERSION|constants.VALIDATOR_PUBLICATION_ANCHORS",
-          "sha256": "d402b7625ac437869f628e966c4f032b6cc6d36f0fc5552e3a010433c03435e3"
+          "selector": "functions.validate_immutable_release_trees|constants.VALIDATOR_PUBLICATION_ANCHORS",
+          "sha256": "8ef08eea50a785535856a58da37d4e37723bb8515024dbd069eeb85e606485c4",
+          "selection": "The function that checks archived files and the list of original publication records.",
+          "observed_sha256": "8ef08eea50a785535856a58da37d4e37723bb8515024dbd069eeb85e606485c4",
+          "href": "https://github.com/lennertvhoy/StatePort-Site/blob/main/scripts/validate_repo.py"
         }
       ],
       "adr_ref": "docs/adr/0001-stateport-reference-layer.yaml",
@@ -41,15 +40,18 @@
     },
     {
       "id": "clm-sp-002",
-      "statement": "Project metadata in STATE.yaml tracks current site revision status without replacing release archives.",
+      "statement": "In the recorded example, the proposed edit is still pending. The receipt belongs to an earlier import. To confirm an edit, reopen the file and compare it with the requested change.",
       "kind": "fact",
       "transferability": "general",
-      "reliability": "ast_verified",
+      "reliability": "manual_note",
       "source_refs": [
         {
-          "path": "STATE.yaml",
-          "selector": "schema_version|status",
-          "sha256": "d1c6e458f5648d346df67543fc98d7d78a19ab98889f44af1465cb6d32f57341"
+          "path": "demos/approvals-and-receipts.html",
+          "selector": "The receipt at 0:23 belongs to an earlier import",
+          "sha256": "61ad68be1f38dd20fad12a753f5ea6555034cb8fc1493bc523cfeb22a855aa79",
+          "selection": "The description of the import receipt shown 23 seconds into the walkthrough.",
+          "observed_sha256": "61ad68be1f38dd20fad12a753f5ea6555034cb8fc1493bc523cfeb22a855aa79",
+          "href": "https://github.com/lennertvhoy/StatePort-Site/blob/main/demos/approvals-and-receipts.html"
         }
       ],
       "adr_ref": "docs/adr/0001-stateport-reference-layer.yaml",
@@ -60,12 +62,69 @@
   "adrs": [
     {
       "id": "0001-stateport-reference-layer",
-      "decision": "Publish a deterministic white/blue/navy Tier-1 Reference page alongside immutable release archives and integrity checks.",
-      "rejected_alternative": "Hand-editing provenance summaries across overview and archive pages.",
-      "failure_prevented": "Contradictory release claims across docs, downloads, and papers.",
+      "decision": "A release has its own files and checks. The current download and the archive are listed separately.",
+      "rejected_alternative": "A check against the latest download alone would miss a change to an older release.",
+      "failure_prevented": "You can compare the older files with the records made when they were published.",
       "transferable": true,
-      "date": "2027-01-01"
+      "date": "2027-01-01",
+      "affects_claims": [
+        "clm-sp-001",
+        "clm-sp-002"
+      ]
     }
   ],
-  "taste_constraints_count": 3
+  "fingerprints": {
+    "claims": {
+      "clm-sp-001": "2f61f6c61ffeb8d61945e09b253154dfca12d08fa5f99171a838ac3b84a9ddb1",
+      "clm-sp-002": "5b20392920967ab74da67b823a0572f630aa86e4b89c427264a873ef1395f44a"
+    },
+    "concepts": {
+      "sp-demos": "3e98d3d35fd0d0e06c132c5cf0f79ecfbb1e9e271dc95d884a011a534c574790",
+      "sp-overview": "d141925c56088230e58de8402ff321bdbc1a085a6bcd6385bfaaae3998525d7e",
+      "sp-reference": "12b1b3a6551ec614b0f5e8a1e1aac47756266e39e98cf87c32554be3fc1e97db"
+    },
+    "adrs": {
+      "0001-stateport-reference-layer": "b83de04346eb99aee64b2b37150daf5d77869b5432758b1e3957d5438895f411"
+    }
+  },
+  "topics": [
+    {
+      "id": "sp-overview",
+      "title": "Review a proposed edit",
+      "objective": "Follow a study plan from a proposed change to the files you can inspect. Use sample data during the early release.",
+      "link": "../",
+      "mode": "explanation",
+      "prerequisites": [],
+      "claim_ids": [
+        "clm-sp-002"
+      ]
+    },
+    {
+      "id": "sp-demos",
+      "title": "Read a receipt",
+      "objective": "Watch the 27-second example. Which action finished, and which edit is still waiting for a decision?",
+      "link": "../demos/approvals-and-receipts.html",
+      "mode": "tutorial",
+      "prerequisites": [
+        "sp-overview"
+      ],
+      "claim_ids": [
+        "clm-sp-002"
+      ]
+    },
+    {
+      "id": "sp-reference",
+      "title": "Check the evidence",
+      "objective": "Compare the recorded example with the page that describes it, or inspect the checks on archived releases.",
+      "link": "index.html#claims",
+      "mode": "reference",
+      "prerequisites": [
+        "sp-overview"
+      ],
+      "claim_ids": [
+        "clm-sp-001",
+        "clm-sp-002"
+      ]
+    }
+  ]
 }

@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="Release status, test results, open gaps, and historical records for StatePort v0.1.0-alpha.41 (cosign-signed prerelease; one-line installers available).">
+    <meta name="description" content="Installers are available for StatePort Alpha.41 on Linux and Windows. Check which tests cover your platform and which results apply only to earlier releases.">
     <meta name="theme-color" content="#0B132B">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="StatePort release status">
-    <meta property="og:description" content="One product, one release line: StatePort v0.1.0-alpha.41 (cosign-signed prerelease, Layer 8.5 check-diff, WSL-free Windows) plus benchmark on later development builds and immutable historical records.">
+    <meta property="og:description" content="Installers are available for StatePort Alpha.41 on Linux and Windows. Check which tests cover your platform and which results apply only to earlier releases.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/releases/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -23,10 +23,10 @@
     <link rel="alternate icon" href="../assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="stylesheet" href="../assets/site.css?v=20261226-hero">
-    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-hero" data-site-enhancements>
-    <link rel="stylesheet" href="../assets/night.css?v=20261226-hero" data-night media="(prefers-color-scheme: dark)">
-    <script src="../assets/theme.js?v=20261226-hero"></script>
+    <link rel="stylesheet" href="../assets/site.css?v=20270101-reading">
+    <link rel="stylesheet" href="../assets/site-enhancements.css?v=20270101-reading" data-site-enhancements>
+    <link rel="stylesheet" href="../assets/night.css?v=20270101-reading" data-night media="(prefers-color-scheme: dark)">
+    <script src="../assets/theme.js?v=20270101-reading"></script>
     <title>Release status — StatePort</title>
     <script type="application/ld+json">
       {
@@ -128,14 +128,29 @@
             <div class="release-summary">
               <div>
                 <div class="sp-badge-row">
-                  <span class="sp-badge sp-badge--preview">Published prerelease · cosign-signed</span>
-                  <span class="sp-badge sp-badge--neutral">Unified release line</span>
+                  <span class="sp-badge sp-badge--preview">Signed prerelease</span>
+                  <span class="sp-badge sp-badge--neutral">Early alpha</span>
                 </div>
-                <h2 id="current-release-heading">StatePort v0.1.0-alpha.41 (current line)</h2>
-                <p>StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open.</p>
-                <p><strong>Features carried over from Alpha.40.</strong> Staged assistant edits now approve, apply, seal with typed <code>stateport.assistant-edit-closure-receipt/v1</code> receipts, and survive restarts cleanly (leaving older pre-fix runs intact rather than crashing or quarantining). The Repair agent drawer opens safely in read-only mode and executes the chosen safe fix (including <code>clear_stale_leases</code>) with read-back verification and a receipt when clicked. A compact <code>Fallback: &lt;provider&gt; · &lt;model&gt;</code> pill (and <code>{N} starts</code>) appears when a real provider fallback happens. Remaining UI audit fixes are complete, and the bundled <code>audience-lab</code> starter is upgraded to 18 actions on a synthetic Belgian SME B2B SQLite dataset (pure Python standard library, local-fixture sinks only).</p>
+                <h2 id="current-release-heading">StatePort v0.1.0-alpha.41</h2>
+                <p>StatePort 0.1.0-alpha.41 is a signed early release for Linux and Windows. Try one of the ten offline examples with sample files. On Windows, the app runs under your account without Linux process isolation.</p>
+                <p>Testing on a physical Windows PC with 16 GB of memory, an unattended restart after a shutdown, a five-person trial and an independent security review are still pending.</p>
+                <details class="status-exact">
+                  <summary>How the downloads are signed and packaged</summary>
+                  <p><strong>Windows.</strong> The direct Windows mode is called <code>degraded_windows_host</code> in the software. To run Ubuntu 24.04 on Windows instead, use Windows Subsystem for Linux 2 (WSL2).</p>
+                  <p><strong>Signatures.</strong> Cosign is the tool for checking the release signatures. The signing key is identified as <code>stateport-alpha-private-2026-08</code>. Sigstore bundles contain the information needed to check the signatures offline. There is no entry in Rekor, the public signing log, and no Windows Authenticode Extended Validation (EV) certificate.</p>
+                  <p><strong>Other formats.</strong> GitHub Container Registry (GHCR) stores seven container images and their signatures. The images use the Open Container Initiative (OCI) format. Compose and Quadlet files describe how to run them. The source is available as a Git bundle.</p>
+                  <p><strong>Sample data.</strong> The Audience lab offers 18 actions on 24 invented customers and 192 fictional Belgian businesses.</p>
+                </details>
+                <p><strong>What the receipt tells you.</strong> When you approve an edit, check which file changed. An older receipt can refer to an import. Open the saved file to confirm the new text.</p>
+                <details class="status-exact">
+  <summary>What carried over from Alpha.40</summary>
+  <p>After you approve and apply a proposed edit, StatePort saves a record of the change (<code>stateport.assistant-edit-closure-receipt/v1</code>). It can read that record after a restart and leaves older runs intact. The Repair agent drawer opens safely in read-only mode and executes the chosen safe fix (including <code>clear_stale_leases</code>) with read-back verification and a receipt when clicked. A compact <code>Fallback: &lt;provider&gt; · &lt;model&gt;</code> pill (and <code>{N} starts</code>) appears when a real provider fallback happens. Audience lab includes 18 actions that use fictional records of small Belgian companies. Records live in a local database (SQLite). This starter uses only the tools included with Python and saves test exports on your computer.</p>
+</details>
                 <p>The <a href="../download/technical-release-files.html">technical release files</a> identify the source and audited public snapshot. See the <a href="../download/">download page</a> for the packages and checksums.</p>
+                <details class="status-exact">
+                  <summary>Test results from the earlier Alpha.40 build</summary>
                 <p>The Alpha.40 checks on 21 December 2026 recorded backend <code>ruff check</code> clean, pytest <strong>140 passed</strong> across <code>test_assistant_edit_apply.py</code> and 4 regression suites, <code>verify_starter_catalog.py</code> <strong>10/10 verified</strong> (<code>test_verify_starter_catalog</code> <strong>11/11</strong>, <code>test_catalog_seed</code> <strong>14/14</strong>, <code>test_web_control</code> <strong>23/23</strong>, seeded <code>audience-lab</code> <strong>16/16</strong>); frontend <code>npm run check:frontend</code> exit 0 (<strong>147/147 Vitest files / 2,017/2,017 tests</strong>, TypeScript, ESLint, Vite build, bundle <code>2,797,301</code> bytes, 0 violations); live multi-turn test on a fresh <code>Audience lab</code> install (read, automatic fallback, staged edit approved and applied to disk, live Repair agent fixed budget and issued receipt); and upgraded local Linux install healthy with all three systemd services active.</p>
+                </details>
                 <p><strong>25 December 2026 · Separate benchmark on development builds after Alpha.41.</strong> The <a href="../papers/stateport-empirical-benchmark-v1.0.html">316 runs</a> cover 242 confirmatory runs, 56 probes and 18 A/B runs. Cloud agents used the browser and local models used an automated repair loop. These results do not qualify the release. Read the <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">field note</a> for a worked example.</p>
                 <p><strong>Limitations</strong></p>
                 <ul>
@@ -188,8 +203,14 @@
                   <tr role="row">
                     <th scope="row" role="rowheader"><code>v0.1.0-alpha.41</code></th>
                     <td role="cell">2026-12-21</td>
-                    <td role="cell">Current prerelease (cosign-signed, offline bundles)</td>
-                    <td role="cell">Cosign-signed with <code>stateport-alpha-private-2026-08</code> (offline Sigstore bundles + GHCR image signatures; no Rekor log / no Windows Authenticode EV cert). Adds WSL-free native Windows host mode (<code>degraded_windows_host</code>), 7 published GHCR OCI container digests, 4 unified one-line installers, completed <code>assistant.edit</code> approval/apply with typed closure receipts and restart survival, safe read-only-on-open Repair agent with auto-fix execution, fallback provider pill, remaining UI audit fixes, and upgraded 18-action <code>audience-lab</code>. Backend pytest 140 passed (+ 185 platform-compat/regression tests), catalog 10/10, frontend 147/147 files (2,017 tests, bundle 2,797,301 bytes, 0 violations).</td>
+                    <td role="cell">Current prerelease with a signature you can check offline</td>
+                    <td role="cell">Runs directly on Windows and includes signed container images. The release includes the approval and repair tools from Alpha.40. <a href="#current-release">Check the package details and limits</a>.
+                      <details><summary>Changes and test counts</summary>
+                        <p>The direct Windows mode runs under your account. The seven container images have published fingerprints. Four installers are available.</p>
+                        <p>Approved edits produce a receipt. The repair tool opens in read-only mode and runs the fix you select. You can see when another model answers. The sample Audience lab has 18 actions.</p>
+                        <p>The recorded checks include 140 service tests, 185 platform and regression tests, all ten examples and 2,017 interface tests across 147 files. The interface bundle was 2,797,301 bytes, with no violations reported.</p>
+                      </details>
+                    </td>
                   </tr>
                   <tr role="row">
                     <th scope="row" role="rowheader"><code>v0.1.0-alpha.40</code></th>
@@ -345,6 +366,6 @@
         <p class="footer-meta"><span data-current-year></span> StatePort by <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></p>
       </div>
     </footer>
-    <script src="../assets/site.js?v=20261226-hero"></script>
+    <script src="../assets/site.js?v=20270101-reading"></script>
   </body>
 </html>

@@ -1,172 +1,170 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="stateport">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-hLSfFTbemgoCpFLR2W8A8UZ28cLuPCRKxzXmXEifcHA='; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StatePort Site — Reference &amp; Provenance</title>
-<meta name="description" content="Lookup table to verify documented claims against exact source files, detect outdated entries, and follow concept prerequisites.">
+<title>StatePort · Reading paths and sources</title>
+<meta name="description" content="StatePort saves your work in files on your computer. See how to tell a proposed change from a saved one. You can watch the examples in a browser without installing the app.">
+<link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/reference/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="StatePort · Reading paths and sources">
+<meta property="og:description" content="StatePort saves your work in files on your computer. See how to tell a proposed change from a saved one. You can watch the examples in a browser without installing the app.">
+<meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/reference/">
+<meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StatePort displaying a study plan and the files saved on the computer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/site.css?v=20270101-reading">
+<link rel="stylesheet" href="../assets/site-enhancements.css?v=20270101-reading" data-site-enhancements>
 <style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf6; --ink: #292738; --muted: #585568; --accent: #15636b; --line: #d3cedb;
+  --paper: #fffefa; --tint: #efebf5; --spot: #644187; --warn: #9c3d14;
+}
+:root.stateport { --bg: #f7faff; --ink: #14213c; --muted: #465474; --accent: #194dc0; --line: #cbd9ed; --paper: #fff; --tint: #e6effc; --spot: #205ba4; }
+@media(prefers-color-scheme:dark) {
+  :root { --bg: #191824; --ink: #ece9fa; --muted: #c2c0d8; --accent: #9bdbdd; --line: #4a465d; --paper: #222133; --tint: #343148; --spot: #d4b8f5; --warn: #ffba97; }
+  :root.stateport { --bg: #121f3c; --ink: #f1f5ff; --muted: #c1cde3; --accent: #a7d2ff; --line: #405374; --paper: #1b2b4c; --tint: #273e61; --spot: #9dc9ff; }
+  .dag-wrap .edge path { stroke: var(--muted); }
+  .dag-wrap .edge polygon { stroke: var(--muted); fill: var(--muted); }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.4rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.06rem/1.58 system-ui,sans-serif; }
+.wrap { width: min(94%, 68rem); margin: 0 auto; padding: 0 1.2rem 3rem; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: .075em; }
+a:hover, a:active { color: var(--accent); text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid var(--spot); outline-offset: 3px; border-radius: 2px; }
+.skip-link { position: absolute; top: -9rem; left: 1rem; padding: .8rem 1rem; background: var(--paper); }
+.skip-link:focus { position: static; display: inline-block; margin: .65rem 1rem; transform: none; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.45rem; color: var(--muted); font-size: .96rem; }
+nav a, footer a, .source a, .topic a, .decision a, .quick { display: inline-block; padding-block: .4rem; }
+nav a:first-child { margin-right: auto; font-weight: 650; color: var(--ink); text-decoration: none; }
+header { padding: .85rem 0; border-bottom: 1px solid var(--line); }
+h1,h2,h3 { font-family: Georgia,serif; font-weight: 600; line-height: 1.18; letter-spacing: -.025em; text-wrap: balance; }
+h1 { margin: .45rem 0 1rem; font-size: clamp(2.2rem,4.6vw,3.8rem); }
+h2 { margin: 0 0 .85rem; font-size: clamp(1.7rem,3vw,2.1rem); }
+h3 { margin: 0; font-size: 1.32rem; }
+p { max-width: 70ch; margin: 0 0 .85rem; }
+.intro { padding: clamp(1.8rem,4vw,3.25rem) 0 2rem; }
+.kicker,.kind { font: 650 .8rem/1.5 ui-monospace,monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--spot); }
+.lead { font: 1.27rem/1.5 Georgia,serif; max-width: 58ch; }
+.intro .quick { font-size: .97rem; font-weight: 600; margin-right: 1.15rem; }
+section, footer { padding-block: 2.2rem; border-top: 1px solid var(--line); }
+.reading { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); align-items: start; gap: 2.5rem; }
+.path { list-style: none; margin: 0; padding: 0; }
+.topic { display: grid; grid-template-columns: 2.55rem 1fr; align-items: baseline; padding-block: .9rem; }
+.topic + .topic { border-top: 1px solid var(--line); }
+.topic p,.source p,.decision p { margin: .3rem 0; }
+.dag-wrap { background: var(--paper); border: 1px solid var(--line); padding: 1.3rem .6rem 1rem; margin: 0; border-radius: .6rem; }
+.diagram { overflow: auto; padding: 4px; }
+.diagram svg { display: block; max-width: none; height: auto; margin-inline: auto; }
+.diagram a:focus-visible path,.diagram a:hover path { stroke: #1d4ed8; stroke-width: 3; }
+figcaption { font-size: .94rem; line-height: 1.5; padding: .75rem .45rem 0; text-align: center; color: var(--muted); }
+.source { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .5rem 2rem; border-top: 1px solid var(--line); margin-top: 1.3rem; padding-top: 1.3rem; }
+.source p { max-width: 52ch; }
+.source a,code,summary,.topic,.where { overflow-wrap: anywhere; }
+.where { min-width: 0; font-size: .96rem; }
+.where + .where { margin-top: .9rem; }
+.where a { font-weight: 600; }
+.kind { display: inline-block; margin-bottom: .15rem; }
+.warn { color: var(--warn); }
+code { font: .9em/1.65 ui-monospace,monospace; }
+summary { cursor: pointer; min-height: 2.75rem; padding-block: .5rem; margin-block: .24rem; color: var(--accent); }
+.sha-full { display: block; background: var(--tint); padding: .8rem; user-select: all; border-radius: .25rem; }
+.checks > p,.decision p,footer { color: var(--muted); }
+.decision { max-width: 68ch; margin-top: 1.5rem; }
+footer { font-size: .96rem; }
+@media(max-width: 50rem) {
+  .wrap { width: 100%; padding-inline: 1.15rem; }
+  .reading,.source { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .topic { grid-template-columns: 2.05rem 1fr; }
+  .intro,section { padding-block: 1.65rem; }
+  nav { gap: .15rem 1rem; }
+  nav a:first-child { flex-basis: 100%; }
+  .dag-wrap { max-width: 29rem; width: 100%; margin-inline: auto; }
+}
+@media print {
+  :root { color-scheme: light; }
+  body { background: white; color: black; font-size: 11pt; }
+  a,.kind,.decision p,.checks > p,footer { color: black; }
+  nav,.skip-link,.quick { display: none; }
+  .source,.topic,figure,.decision { break-inside: avoid; }
+}
 
-:root{--bg:#f8fafc;--surface:#ffffff;--ink:#0f172a;--muted:#334155;--line:#cbd5e1;--accent:#1d4ed8;--accent-soft:#dbeafe;--ok:#14532d;--ok-bg:#dcfce7;--warn:#92400e;--warn-bg:#fef3c7;--code-bg:#e2e8f0;}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--surface:#111c33;--ink:#e2e8f0;--muted:#cbd5e1;--line:#24344d;--accent:#60a5fa;--accent-soft:#172554;--ok:#4ade80;--ok-bg:#052e16;--warn:#fbbf24;--warn-bg:#422006;--code-bg:#1e293b;}}
-
-*{box-sizing:border-box;}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
-.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 64px;}
-nav{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:28px;font-size:14px;}
-nav a{color:var(--accent);text-decoration:none;font-weight:600;}
-nav a:hover{text-decoration:underline;}
-h1{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2;margin:0 0 10px;}
-h2{font-size:1.3rem;margin:34px 0 10px;}
-.lead{color:var(--muted);max-width:74ch;margin:0 0 16px;}
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0 28px;}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
-.card .num{font-size:1.55rem;font-weight:700;color:var(--accent);}
-.card .lbl{font-size:0.86rem;color:var(--muted);}
-.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:860px;table-layout:auto;}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);}
-tr:last-child td{border-bottom:none;}
-th{background:var(--accent-soft);font-weight:600;font-size:13px;}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.86em;color:var(--ink);background:var(--code-bg);padding:2px 5px;border-radius:4px;white-space:nowrap;}
-td.stmt-cell{min-width:220px;max-width:310px;}
-td.path-cell{min-width:190px;max-width:300px;}
-td.path-cell code{white-space:normal;overflow-wrap:break-word;display:inline-block;margin-bottom:2px;line-height:1.35;}
-td.path-cell code.sel-tok{white-space:nowrap;font-size:0.80em;}
-.sha-details{margin-top:3px;}
-.sha{color:var(--muted);font-size:0.84em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer;display:inline-block;}
-.sha-full{display:block;margin-top:2px;font-size:0.78em;word-break:break-all;white-space:normal !important;}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600;}
-.badge.ok{background:var(--ok-bg);color:var(--ok);}
-.badge.warn{background:var(--warn-bg);color:var(--warn);}
-.dag-wrap{margin:14px 0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
-.dag-wrap svg{width:auto !important;max-width:min(100%,860px) !important;max-height:760px;height:auto !important;display:block;margin:0 auto;}
-@media (max-width:720px){.dag-wrap svg{min-width:600px;max-width:none !important;max-height:none;}}
-figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center;}
-footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);}
-@media (max-width:640px){.wrap{padding:16px 14px 48px;}table{font-size:13px;}}
+:root.stateport .skip-link:focus { color: var(--ink); background: var(--paper); }
 </style>
-<link rel="stylesheet" href="../assets/site.css?v=20261226-hero">
-<link rel="stylesheet" href="../assets/site-enhancements.css?v=20261226-hero">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
-  <nav><a href="../">← StatePort home</a><a href="../docs/">Docs</a><a href="../releases/">Releases</a><a href="../papers/">Papers</a></nav>
-  <header>
-    <h1>StatePort Site — Reference &amp; Provenance</h1>
-    <p class="lead">StatePort is a local-first workspace for AI-assisted projects that keeps tasks, rules, checks, and receipts in plain inspectable files on your own computer.</p>
-    <p class="lead">This is a <strong>Tier-1 Reference</strong> page — meaning it is generated automatically from source files and YAML records with zero AI-written prose. Use it to check three things: <strong>what to read first</strong> (the prerequisite graph below), <strong>where each documented claim comes from</strong> (source file, field or code symbol, and SHA-256 fingerprint hash; tap or click any abbreviated hash to reveal the full value), and <strong>whether a claim is outdated</strong> (status <code>fresh</code> matches the current file; any other status flags drift). Content is grouped into the four <strong>Di&aacute;taxis</strong> documentation modes: <em>tutorial</em> (guided practice), <em>howto</em> (task steps), <em>reference</em> (lookup tables like this page), and <em>explanation</em> (concepts and reasons). Short design decision records (micro-ADRs) record why key choices were made.</p>
-  </header>
-
-  <section class="meta-grid" aria-label="Reference summary">
-    <div class="card"><div class="num">2</div><div class="lbl">Verified claims</div></div>
-    <div class="card"><div class="num">2</div><div class="lbl">General (teaching-safe)</div></div>
-    <div class="card"><div class="num">3</div><div class="lbl">Concept nodes</div></div>
-    <div class="card"><div class="num">1</div><div class="lbl">Micro-ADRs</div></div>
-    <div class="card"><div class="num">0</div><div class="lbl">Stale claims</div></div>
-  </section>
-
-  
-<section id="concept-dag">
-  <h2>Concept prerequisite order</h2>
-  <p class="lead">Generated deterministically from <code>concepts/*.yaml</code> with Graphviz <code>dot</code>. Arrows point from prerequisite to dependent concept.</p>
-  <figure class="dag-wrap">
-    <!-- Generated by graphviz version 16.1.2 (0)
- -->
-<!-- Title: ConceptDAG Pages: 1 -->
-<svg role="img"
- viewBox="0.00 0.00 392.00 183.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 165.03)">
-<title>ConceptDAG</title>
-<!-- sp&#45;demos -->
-<g id="node1" class="node">
-<title>sp&#45;demos</title>
-<g id="a_node1"><a xlink:href="../demos/" xlink:title="Walk through pending edits, checks, and import receipts in the interface.">
-<path fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4" d="M343.84,-147.03C343.84,-147.03 218.92,-147.03 218.92,-147.03 212.92,-147.03 206.92,-141.03 206.92,-135.03 206.92,-135.03 206.92,-99 206.92,-99 206.92,-93 212.92,-87 218.92,-87 218.92,-87 343.84,-87 343.84,-87 349.84,-87 355.84,-93 355.84,-99 355.84,-99 355.84,-135.03 355.84,-135.03 355.84,-141.03 349.84,-147.03 343.84,-147.03"/>
-<text xml:space="preserve" text-anchor="middle" x="281.38" y="-126.99" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#0f172a">Inspecting Approvals &amp;</text>
-<text xml:space="preserve" text-anchor="middle" x="281.38" y="-112.74" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#0f172a">Receipts</text>
-<text xml:space="preserve" text-anchor="middle" x="281.38" y="-98.49" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#0f172a">[tutorial]</text>
-</a>
-</g>
-</g>
-<!-- sp&#45;overview -->
-<g id="node2" class="node">
-<title>sp&#45;overview</title>
-<g id="a_node2"><a xlink:href="../" xlink:title="Explain why keeping work in plain inspectable files survives model changes.">
-<path fill="#dbeafe" stroke="#1e40af" stroke-width="1.4" d="M154.92,-95.91C154.92,-95.91 12,-95.91 12,-95.91 6,-95.91 0,-89.91 0,-83.91 0,-83.91 0,-62.12 0,-62.12 0,-56.12 6,-50.12 12,-50.12 12,-50.12 154.92,-50.12 154.92,-50.12 160.92,-50.12 166.92,-56.12 166.92,-62.12 166.92,-62.12 166.92,-83.91 166.92,-83.91 166.92,-89.91 160.92,-95.91 154.92,-95.91"/>
-<text xml:space="preserve" text-anchor="middle" x="83.46" y="-75.86" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#0f172a">Saved State &amp; Boundaries</text>
-<text xml:space="preserve" text-anchor="middle" x="83.46" y="-61.62" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#0f172a">[explanation]</text>
-</a>
-</g>
-</g>
-<!-- sp&#45;overview&#45;&gt;sp&#45;demos -->
-<g id="edge1" class="edge">
-<title>sp&#45;overview&#45;&gt;sp&#45;demos</title>
-<path fill="none" stroke="#1e3a5f" stroke-width="1.3" d="M167.55,-91.67C177.25,-93.85 187.15,-96.08 196.85,-98.26"/>
-<polygon fill="#1e3a5f" stroke="#1e3a5f" stroke-width="1.3" points="196.14,-100.97 204.56,-99.99 197.37,-95.5 196.14,-100.97"/>
-</g>
-<!-- sp&#45;reference -->
-<g id="node3" class="node">
-<title>sp&#45;reference</title>
-<g id="a_node3"><a xlink:href="./" xlink:title="Verify validators checked by abstract syntax tree (AST), release records, and recorded site decisions.">
-<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" d="M332.59,-60.03C332.59,-60.03 230.17,-60.03 230.17,-60.03 224.17,-60.03 218.17,-54.03 218.17,-48.03 218.17,-48.03 218.17,-12 218.17,-12 218.17,-6 224.17,0 230.17,0 230.17,0 332.59,0 332.59,0 338.59,0 344.59,-6 344.59,-12 344.59,-12 344.59,-48.03 344.59,-48.03 344.59,-54.03 338.59,-60.03 332.59,-60.03"/>
-<text xml:space="preserve" text-anchor="middle" x="281.38" y="-39.99" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#0f172a">Tier&#45;1 Reference &amp;</text>
-<text xml:space="preserve" text-anchor="middle" x="281.38" y="-25.74" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#0f172a">Provenance</text>
-<text xml:space="preserve" text-anchor="middle" x="281.38" y="-11.49" font-family="Inter,system-ui,sans-serif" font-size="12.00" fill="#0f172a">[reference]</text>
-</a>
-</g>
-</g>
-<!-- sp&#45;overview&#45;&gt;sp&#45;reference -->
-<g id="edge2" class="edge">
-<title>sp&#45;overview&#45;&gt;sp&#45;reference</title>
-<path fill="none" stroke="#1e3a5f" stroke-width="1.3" d="M167.55,-54.78C181.06,-51.81 194.96,-48.76 208.18,-45.86"/>
-<polygon fill="#1e3a5f" stroke="#1e3a5f" stroke-width="1.3" points="208.54,-48.65 215.75,-44.2 207.34,-43.18 208.54,-48.65"/>
-</g>
-</g>
-</svg>
-    <figcaption>Inlined SVG (never <code>&lt;img&gt;</code>) checked against desktop 11&nbsp;px and mobile 10&nbsp;px font floors.</figcaption>
-  </figure>
-</section>
-
-
-  <section id="concepts">
-    <h2>Concept inventory (Di&aacute;taxis modes)</h2>
-    <div class="table-scroll">
-    <table>
-      <thead><tr><th>ID</th><th>Title</th><th>Quadrant</th><th>Prerequisites</th><th>Bound claims</th><th>Learning objective</th></tr></thead>
-      <tbody><tr><td><code>sp-overview</code></td><td><a href="../">Saved State &amp; Boundaries</a></td><td><code>explanation</code></td><td>&mdash;</td><td><code>clm-sp-002</code></td><td>Explain why keeping work in plain inspectable files survives model changes.</td></tr><tr><td><code>sp-demos</code></td><td><a href="../demos/">Inspecting Approvals &amp; Receipts</a></td><td><code>tutorial</code></td><td><code>sp-overview</code></td><td><code>clm-sp-001</code></td><td>Walk through pending edits, checks, and import receipts in the interface.</td></tr><tr><td><code>sp-reference</code></td><td><a href="./">Tier-1 Reference &amp; Provenance</a></td><td><code>reference</code></td><td><code>sp-overview</code></td><td><code>clm-sp-001</code>, <code>clm-sp-002</code></td><td>Verify validators checked by abstract syntax tree (AST), release records, and recorded site decisions.</td></tr></tbody>
-    </table>
-    </div>
-  </section>
-
-  <section id="claims">
-    <h2>Claim provenance table</h2>
-    <div class="table-scroll">
-    <table>
-      <thead><tr><th>Claim ID</th><th>Statement</th><th>Kind</th><th>Scope</th><th>Status</th><th>Source selector &amp; hash</th><th>ADR</th></tr></thead>
-      <tbody><tr><td><code>clm-sp-001</code></td><td class="stmt-cell">Repository integrity validation checks release anchors, signatures, links, and immutable archive hashes independently.</td><td><code>invariant</code></td><td><code>general</code></td><td><span class="badge ok">fresh</span></td><td class="path-cell"><code>scripts/validate_repo.py</code><br><code class="sel-tok">constants.CURRENT_RELEASE_VERSION</code><br><code class="sel-tok">constants.VALIDATOR_PUBLICATION_ANCHORS</code><details class="sha-details"><summary class="sha">sha:d402b7625a</summary><code class="sha-full">d402b7625ac437869f628e966c4f032b6cc6d36f0fc5552e3a010433c03435e3</code></details></td><td class="path-cell"><code>docs/adr/0001-stateport-reference-layer.yaml</code></td></tr><tr><td><code>clm-sp-002</code></td><td class="stmt-cell">Project metadata in STATE.yaml tracks current site revision status without replacing release archives.</td><td><code>fact</code></td><td><code>general</code></td><td><span class="badge ok">fresh</span></td><td class="path-cell"><code>STATE.yaml</code><br><code class="sel-tok">schema_version</code><br><code class="sel-tok">status</code><details class="sha-details"><summary class="sha">sha:d1c6e458f5</summary><code class="sha-full">d1c6e458f5648d346df67543fc98d7d78a19ab98889f44af1465cb6d32f57341</code></details></td><td class="path-cell"><code>docs/adr/0001-stateport-reference-layer.yaml</code></td></tr></tbody>
-    </table>
-    </div>
-  </section>
-
-  
-<section id="adrs">
-  <h2>Recorded design decisions (micro-ADRs)</h2>
-  <div class="table-scroll">
-  <table>
-    <thead><tr><th>ID</th><th>Decision</th><th>Rejected alternative</th><th>Failure prevented</th><th>Transferable</th></tr></thead>
-    <tbody><tr><td><code>0001-stateport-reference-layer</code></td><td>Publish a deterministic white/blue/navy Tier-1 Reference page alongside immutable release archives and integrity checks.</td><td>Hand-editing provenance summaries across overview and archive pages.</td><td>Contradictory release claims across docs, downloads, and papers.</td><td><code>true</code></td></tr></tbody>
-  </table>
+<header><nav aria-label="Related pages"><a class="" href="../">← StatePort home</a><a class="" href="../docs/">Docs</a><a class="" href="../releases/">Releases</a><a class="" href="../papers/">Papers</a></nav></header>
+<main id="main" tabindex="-1">
+  <div class="intro">
+    <div class="kicker">StatePort</div>
+    <h1>Reading paths and sources</h1>
+    <p class="lead">StatePort saves your work in files on your computer. See how to tell a proposed change from a saved one. You can watch the examples in a browser without installing the app.</p>
+    <a class="quick" href="#concepts">Choose a topic</a>
+    <a class="quick" href="#claims">Check the sources</a>
   </div>
-</section>
+  <section class="reading" id="concepts">
+    <div><h2>Where to start</h2><ol class="path"><li class="topic" id="topic-sp-overview"><span class="kind">01</span><div><h3><a class="" href="../">Review a proposed edit</a></h3><p>Follow a study plan from a proposed change to the files you can inspect. Use sample data during the early release.</p></div></li><li class="topic" id="topic-sp-demos"><span class="kind">02</span><div><h3><a class="" href="../demos/approvals-and-receipts.html">Read a receipt</a></h3><p>Watch the 27-second example. Which action finished, and which edit is still waiting for a decision?</p></div></li><li class="topic" id="topic-sp-reference"><span class="kind">03</span><div><h3><a class="" href="index.html#claims">Check the evidence</a></h3><p>Compare the recorded example with the page that describes it, or inspect the checks on archived releases.</p></div></li></ol></div>
+    <div id="concept-dag"><figure class="dag-wrap"><div class="diagram"><svg role="group" viewBox="0.00 0.00 166.00 238.00" xmlns="http://www.w3.org/2000/svg" width="166.00" height="238.00" aria-label="StatePort reading paths">
+<title>StatePort reading paths</title><desc>Arrows point from each prerequisite to the topic that needs it.</desc><g class="graph" transform="scale(1 1) rotate(0) translate(10.8 226.89)">
+<g class="node">
+<title>sp-demos</title>
+<a href="../demos/approvals-and-receipts.html" aria-label="Read a receipt. First learn Review a proposed edit"><title>Watch the 27-second example. Which action finished, and which edit is still waiting for a decision?</title><path fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4" d="M117.05,-124.56C117.05,-124.56 27.38,-124.56 27.38,-124.56 21.38,-124.56 15.38,-118.56 15.38,-112.56 15.38,-112.56 15.38,-87.78 15.38,-87.78 15.38,-81.78 21.38,-75.78 27.38,-75.78 27.38,-75.78 117.05,-75.78 117.05,-75.78 123.05,-75.78 129.05,-81.78 129.05,-87.78 129.05,-87.78 129.05,-112.56 129.05,-112.56 129.05,-118.56 123.05,-124.56 117.05,-124.56" />
+<text xml:space="preserve" text-anchor="middle" x="72.21" y="-102.62" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#0f172a">Read a receipt</text>
+<text xml:space="preserve" text-anchor="middle" x="72.21" y="-86.87" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#475569">Tutorial</text>
+</a></g>
+
+<g class="node">
+<title>sp-reference</title>
+<a href="index.html#claims" aria-label="Check the evidence. First learn Review a proposed edit"><title>Compare the recorded example with the page that describes it, or inspect the checks on archived releases.</title><path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4" d="M132.42,-48.78C132.42,-48.78 12,-48.78 12,-48.78 6,-48.78 0,-42.78 0,-36.78 0,-36.78 0,-12 0,-12 0,-6 6,0 12,0 12,0 132.42,0 132.42,0 138.42,0 144.42,-6 144.42,-12 144.42,-12 144.42,-36.78 144.42,-36.78 144.42,-42.78 138.42,-48.78 132.42,-48.78" />
+<text xml:space="preserve" text-anchor="middle" x="72.21" y="-26.84" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#0f172a">Check the evidence</text>
+<text xml:space="preserve" text-anchor="middle" x="72.21" y="-11.09" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#475569">Reference</text>
+</a></g>
 
 
-  <footer>
-    Built deterministically (automatically generated reference, zero AI prose) on 2027-01-01 02:58 UTC.
-    Machine-readable export (including full SHA-256 hashes): <a href="reference.json"><code>reference.json</code></a>.
-    Di&aacute;taxis mode: <code>reference</code>.
-  </footer>
+<g class="node">
+<title>sp-overview</title>
+<a href="../" aria-label="Review a proposed edit"><title>Follow a study plan from a proposed change to the files you can inspect. Use sample data during the early release.</title><path fill="#dbeafe" stroke="#1e40af" stroke-width="1.4" d="M130.92,-216.09C130.92,-216.09 13.5,-216.09 13.5,-216.09 7.5,-216.09 1.5,-210.09 1.5,-204.09 1.5,-204.09 1.5,-163.56 1.5,-163.56 1.5,-157.56 7.5,-151.56 13.5,-151.56 13.5,-151.56 130.92,-151.56 130.92,-151.56 136.92,-151.56 142.92,-157.56 142.92,-163.56 142.92,-163.56 142.92,-204.09 142.92,-204.09 142.92,-210.09 136.92,-216.09 130.92,-216.09" />
+<text xml:space="preserve" text-anchor="middle" x="72.21" y="-194.15" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#0f172a">Review a proposed</text>
+<text xml:space="preserve" text-anchor="middle" x="72.21" y="-178.4" font-family="DejaVu Sans, sans-serif" font-size="14.00" fill="#0f172a">edit</text>
+<text xml:space="preserve" text-anchor="middle" x="72.21" y="-162.65" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#475569">Explanation</text>
+</a></g>
+
+<g class="edge" aria-hidden="true">
+<title>sp-overview-&gt;sp-demos</title>
+<path fill="none" stroke="#1e3a5f" stroke-width="1.3" d="M72.21,-151.02C72.21,-145.78 72.21,-140.33 72.21,-135.05" />
+<polygon fill="#1e3a5f" stroke="#1e3a5f" stroke-width="1.3" points="75.01,-135.14 72.21,-127.14 69.41,-135.14 75.01,-135.14" />
+</g>
+
+<g class="edge" aria-hidden="true">
+<title>sp-overview-&gt;sp-reference</title>
+<path fill="none" stroke="#1e3a5f" stroke-width="1.3" d="M114.03,-151.04C121.43,-143.26 128.08,-134.32 132.21,-124.56 140.65,-104.59 141.37,-95.43 132.21,-75.78 128.78,-68.42 123.69,-61.76 117.9,-55.87" />
+<polygon fill="#1e3a5f" stroke="#1e3a5f" stroke-width="1.3" points="120.05,-54.04 112.29,-50.64 116.24,-58.14 120.05,-54.04" />
+</g>
+</g>
+</svg></div><figcaption>Follow an arrow to the next topic. Select a title to open it.</figcaption></figure></div>
+  </section>
+  <section class="checks" id="claims">
+    <h2>Check the sources</h2>
+    <p>Each file has a digital fingerprint (SHA-256) for the part used here.
+    “Source unchanged” means that part matched the recorded fingerprint when this page was built.
+    Open the file to judge whether it supports the statement. A matching fingerprint alone cannot tell you that.</p>
+    <article class="source" id="clm-sp-001"><div><strong class="kind ">Source unchanged</strong><p>The archive check compares older release files with a list of expected files and checks that list against the original publication record.</p></div><div><div class="where"><a class="" href="https://github.com/lennertvhoy/StatePort-Site/blob/main/scripts/validate_repo.py">scripts/validate_repo.py</a><details class="sha-details"><summary>Show selection and fingerprint</summary><p>The function that checks archived files and the list of original publication records.</p><code class="sha-full">8ef08eea50a785535856a58da37d4e37723bb8515024dbd069eeb85e606485c4</code></details></div></div></article><article class="source" id="clm-sp-002"><div><strong class="kind ">Source unchanged</strong><p>In the recorded example, the proposed edit is still pending. The receipt belongs to an earlier import. To confirm an edit, reopen the file and compare it with the requested change.</p></div><div><div class="where"><a class="" href="https://github.com/lennertvhoy/StatePort-Site/blob/main/demos/approvals-and-receipts.html">demos/approvals-and-receipts.html</a><details class="sha-details"><summary>Show selection and fingerprint</summary><p>The description of the import receipt shown 23 seconds into the walkthrough.</p><code class="sha-full">61ad68be1f38dd20fad12a753f5ea6555034cb8fc1493bc523cfeb22a855aa79</code></details></div></div></article>
+  </section>
+  <section id="adrs"><h2>Why this approach?</h2><div class="decision"><p><strong>A release has its own files and checks. The current download and the archive are listed separately.</strong></p><p>A check against the latest download alone would miss a change to an older release. You can compare the older files with the records made when they were published.</p><a class="" href="https://github.com/lennertvhoy/StatePort-Site/blob/main/docs/adr/0001-stateport-reference-layer.yaml">Read the decision record</a></div></section>
+</main>
+<footer><a href="reference.json" download="reference.json">Download the source list and fingerprints (JSON)</a></footer>
 </div>
-<script src="../assets/site.js?v=20261226-hero"></script>
+<script src="../assets/site.js?v=20270101-reading"></script>
 </body>
 </html>

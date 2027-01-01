@@ -1,25 +1,24 @@
 id: sp-demos
-title: Inspecting Approvals & Receipts
+title: Read a receipt
 quadrant: tutorial
-audience: cold_student
+audience: first_time_reader
 prerequisites:
 - sp-overview
 canonical_terms:
-- term: execution receipt
-  aliases_banned:
-  - trust log
-claim_ids: &id001
-- clm-sp-001
-learning_objective: Walk through pending edits, checks, and import receipts in the
-  interface.
-page_path: ../demos/
+- term: earlier import
+  aliases_banned: []
+claim_ids:
+- clm-sp-002
+learning_objective: Watch the 27-second example. Which action finished, and which edit is still waiting for a decision?
+page_path: ../demos/approvals-and-receipts.html
 visual_plan:
   engine: graphviz
-  purpose: Show Inspecting Approvals & Receipts
-  must_represent_claims: *id001
+  purpose: Show which reading prepares you for this topic.
+  must_represent_claims:
+  - clm-sp-002
 assessment_probes:
-- q: What role does Inspecting Approvals & Receipts serve in this site?
+- q: What earlier event produced the receipt?
   expected_concept_edge:
-  - sp_demos
-  - supports
-  - cold_reader
+  - receipt
+  - records
+  - earlier_import

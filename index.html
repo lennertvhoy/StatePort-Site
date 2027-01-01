@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <meta name="description" content="StatePort is an open-source local browser app keeping AI-assisted work in plain files on your computer. Prerelease v0.1.0-alpha.41 for Linux x86-64 and Windows x64.">
+    <meta name="description" content="StatePort saves your plan and progress in files on your computer. Review proposed edits before applying them. Try the early release on Linux or Windows.">
     <meta name="theme-color" content="#0B132B">
     <meta name="color-scheme" content="light dark">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="StatePort">
     <meta property="og:title" content="StatePort: AI-assisted work saved in files on your computer">
-    <meta property="og:description" content="StatePort keeps the plan, decisions, and progress of AI-assisted work in plain files on your computer. Early-alpha prerelease v0.1.0-alpha.41 (cosign-signed, offline Sigstore bundles) adds WSL-free Windows host mode, Layer 8.5 check-diff, and 10 offline starters.">
+    <meta property="og:description" content="StatePort saves your plan and progress in files on your computer. Review proposed edits before applying them. Try the early release on Linux or Windows.">
     <meta property="og:url" content="https://lennertvhoy.github.io/StatePort-Site/">
     <meta property="og:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
     <meta property="og:image:alt" content="StatePort running a study sample. Keep your AI work in files you control. Run small apps locally on Linux or Windows 11 with Ubuntu.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="StatePort: AI-assisted work saved in files on your computer">
-    <meta name="twitter:description" content="StatePort keeps the plan, decisions, and progress of AI-assisted work in plain files on your computer. Prerelease v0.1.0-alpha.41 for Linux x86-64 and Windows x64, with check-diff regression comparison and 10 offline starters.">
+    <meta name="twitter:description" content="StatePort saves your plan and progress in files on your computer. Review proposed edits before applying them. Try the early release on Linux or Windows.">
     <meta name="twitter:image" content="https://lennertvhoy.github.io/StatePort-Site/assets/media/stateport-social-card.png">
     <link rel="canonical" href="https://lennertvhoy.github.io/StatePort-Site/">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -26,10 +26,10 @@
     <link rel="alternate icon" href="assets/favicon.ico" sizes="16x16 32x32">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link rel="stylesheet" href="assets/site.css?v=20261226-hero">
-    <link rel="stylesheet" href="assets/site-enhancements.css?v=20261226-hero" data-site-enhancements>
-    <link rel="stylesheet" href="assets/night.css?v=20261226-hero" data-night media="(prefers-color-scheme: dark)">
-    <script src="assets/theme.js?v=20261226-hero"></script>
+    <link rel="stylesheet" href="assets/site.css?v=20270101-reading">
+    <link rel="stylesheet" href="assets/site-enhancements.css?v=20270101-reading" data-site-enhancements>
+    <link rel="stylesheet" href="assets/night.css?v=20270101-reading" data-night media="(prefers-color-scheme: dark)">
+    <script src="assets/theme.js?v=20270101-reading"></script>
     <title>StatePort: AI-assisted work saved in files on your computer</title>
     <script type="application/ld+json">
       {
@@ -229,10 +229,24 @@
           </div>
 
           <div class="sp-callout">
-            <p><strong>What is included.</strong> Ten account-free offline starters from <code>StatePort-Catalog</code> (base <code>4bd149e</code>, with <code>audience-lab</code> upgraded to 18 actions on a synthetic Belgian SME B2B SQLite dataset): Audience lab, Decision log, Expense ledger, Project handoff, Incident postmortem, Lesson prep, Meeting notes, Reading queue, Recall practice, and Renewal calendar.</p>
+            <p><strong>Compare the result with your request.</strong> If you asked for one change, check the proposed edit, decide whether to apply it and reopen the saved file. The receipt tells you which action completed.</p>
+            <p>Two versions can pass four out of six checks and fail on different cases. <a href="docs/everyday-work.html#check-diff">Compare the individual results</a> before you choose a version.</p>
+            <details class="status-exact">
+  <summary>Included apps and technical changes since Alpha.40</summary>
+  <p>The six coding tools listed below run from a command line. The interface lets you choose which one to use. The Audience lab is a sample database of fictional businesses.</p>
+  <p><strong>What is included.</strong> Ten account-free offline starters from <code>StatePort-Catalog</code> (base <code>4bd149e</code>, including 18 actions for exploring fictional Belgian companies in the Audience lab): Audience lab, Decision log, Expense ledger, Project handoff, Incident postmortem, Lesson prep, Meeting notes, Reading queue, Recall practice, and Renewal calendar.</p>
             <p>Included since Alpha.40, staged assistant edits produce a receipt after approval and application. The saved changes survived a service restart in testing. The Repair agent opens safely in read-only mode and auto-executes the chosen safe fix (including clearing stale leases) on click; honest fallback provider pills show when a fallback model ran; remaining UI audit fixes (including <code>Ctrl+Shift+Enter</code> composer focus, rebindable conversation shortcuts, busy guards, honest pending-only approvals toggle, model-fetch Retry, and budget Reset); and the upgraded 18-action <code>audience-lab</code> starter (pure Python standard library plus SQLite, local-fixture sinks only).</p>
             <p>StatePort retains Layer 8.5 <code>check-diff</code> regression comparison (<code>stateport check-diff</code> and the standalone Python 3.9+ <code>restore_replay.py</code> 4/6 equal-score example), live execution trace strip, <a href="docs/security-and-privacy.html#what-leaves">private GitHub sync</a>, Focus Mode, live Composer model/reasoning/Auto pill across all 6 coding CLIs (<code>opencode</code>, <code>codex</code>, <code>claude</code>, <code>agy</code>, <code>pi</code>, <code>gemini</code>), allowlisted outbound egress in bubblewrap and rootless Podman (container tool that runs without administrator privileges), Landlock and seccomp sandbox controls, secret masking inside mounted workspaces, backed-up app removal, versioned goals, receipt search, exact change review, and recovery. <a href="docs/everyday-work.html#check-diff">Try the 4/6 restore replay and check-diff guide</a>.</p>
-            <p><strong>Early-alpha limits.</strong> StatePort 0.1.0-alpha.41 is the current published early-alpha prerelease (cosign-signed with stateport-alpha-private-2026-08 using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert) across Linux x86-64, WSL-free native Windows host mode (degraded_windows_host), optional WSL2 Ubuntu 24.04, 7 published GHCR OCI container images with Compose & Quadlet manifests, and a Git source bundle. It includes 10 offline starters, including the upgraded 18-action Audience lab (24 invented demo customers plus 192 synthetic Belgian SME companies). Physical 16 GB Windows testing, a cold restart, independent security review and a five-person pilot remain open. A browser client connecting to a remote Linux host is an unbuilt future option. <a href="releases/">Read the release status</a> before using important data.</p>
+</details>
+            <p><strong>What to try.</strong> StatePort 0.1.0-alpha.41 is a signed early release for Linux and Windows. Try one of the ten offline examples with sample files. On Windows, the app runs under your account without Linux process isolation.</p>
+            <p>Testing on a physical Windows PC with 16 GB of memory, an unattended restart after a shutdown, a five-person trial and an independent security review are still pending. A browser client for a remote Linux computer is still a proposal. <a href="releases/">Check the release status</a>.</p>
+            <details class="status-exact">
+              <summary>How the downloads are signed and packaged</summary>
+              <p><strong>Windows.</strong> The direct Windows mode is called <code>degraded_windows_host</code> in the software. To run Ubuntu 24.04 on Windows instead, use Windows Subsystem for Linux 2 (WSL2).</p>
+              <p><strong>Signatures.</strong> Cosign is the tool for checking the release signatures. The signing key is identified as <code>stateport-alpha-private-2026-08</code>. Sigstore bundles contain the information needed to check the signatures offline. There is no entry in Rekor, the public signing log, and no Windows Authenticode Extended Validation (EV) certificate.</p>
+              <p><strong>Other formats.</strong> GitHub Container Registry (GHCR) stores seven container images and their signatures. The images use the Open Container Initiative (OCI) format. Compose and Quadlet files describe how to run them. The source is available as a Git bundle.</p>
+              <p><strong>Sample data.</strong> The Audience lab offers 18 actions on 24 invented customers and 192 fictional Belgian businesses.</p>
+            </details>
           </div>
 
           <div class="sp-inline-links">
@@ -246,12 +260,13 @@
 
 
       <section class="reader-paths" aria-labelledby="reader-paths-heading">
-        <div class="reader-paths-intro"><p class="section-kicker">More</p><h2 id="reader-paths-heading">Where to read next</h2></div>
+        <div class="reader-paths-intro"><p class="section-kicker">More</p><h2 id="reader-paths-heading">Where to read next</h2>
+          <p>Before you hand over a task, <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9">decide which parts you still want to do yourself</a>.</p></div>
         <div class="reading-list">
-          <a class="reader-path" href="docs/study-state.html"><h3>The study sample</h3><p>What StudyState is and what the sample does.</p><span class="path-link">Read about StudyState <span aria-hidden="true">→</span></span></a>
-          <a class="reader-path" href="catalog/"><h3>Starter catalog</h3><p>Ten offline starter apps bundled in 0.1.0-alpha.41 (StatePort-Catalog @ 4bd149e).</p><span class="path-link">Browse the catalog <span aria-hidden="true">→</span></span></a>
+          <a class="reader-path" href="docs/study-state.html"><h3>The study sample</h3><p>See how StudyState records what you tried and helps you choose what to practise next.</p><span class="path-link">Read about StudyState <span aria-hidden="true">→</span></span></a>
+          <a class="reader-path" href="catalog/"><h3>Starter catalog</h3><p>Start with a lesson plan, a decision log or one of eight other apps that work offline.</p><span class="path-link">Browse the catalog <span aria-hidden="true">→</span></span></a>
           <a class="reader-path" href="docs/"><h3>The docs</h3><p>Setup, privacy, templates, backup, and troubleshooting.</p><span class="path-link">Open the docs <span aria-hidden="true">→</span></span></a>
-          <a class="reader-path" href="papers/"><h3>Papers &amp; empirical data</h3><p>Two versions passed 11 of 12 checks. Which one would you keep? See what changed in the benchmark.</p><span class="path-link">Read the papers <span aria-hidden="true">→</span></span></a>
+          <a class="reader-path" href="papers/"><h3>What a score can hide</h3><p>See how two versions can earn the same score while one breaks something the other got right.</p><span class="path-link">Read the papers <span aria-hidden="true">→</span></span></a>
         </div>
       </section>
 
@@ -384,14 +399,12 @@
         <div class="release-band-inner release-band-inner--expanded">
           <div class="reveal">
             <p class="release-label">Current status</p>
-            <h2 id="status-heading">One product, early alpha</h2>
-            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> The current published prerelease is <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener"><code>v0.1.0-alpha.41</code><span class="sr-only"> (opens in a new tab)</span></a> (cosign-signed with <code>stateport-alpha-private-2026-08</code> using offline Sigstore bundles and registry-attached GHCR image signatures; no public Rekor log upload and no Windows Authenticode EV cert; verify SHA-256 checksums and bundles before running).</p>
-            <p><strong>What changed in Alpha.41?</strong> You can now run StatePort directly on Windows. The <a href="download/">download page</a> also lists the signed container images and archive verification steps.</p>
+            <h2 id="status-heading">What has been tested?</h2>
+            <p class="notice"><strong>StatePort is in early alpha. Do not use it for important data.</strong> Before you run <a href="https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.41" target="_blank" rel="noopener">Alpha.41<span class="sr-only"> (opens in a new tab)</span></a>, follow the <a href="download/">instructions for verifying your download</a>.</p>
+            <p><strong>Running on Windows.</strong> Alpha.41 runs directly under your Windows account. The <a href="download/">download page</a> also lists the signed container images and archive verification steps.</p>
             <p><strong>Can you trust a passing test?</strong> In the <a href="papers/stateport-empirical-benchmark-v1.0.html">316-run benchmark</a>, 36 of 138 completed cloud runs passed the visible tests and failed hidden checks. Read the <a href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">field note</a> or <a href="docs/everyday-work.html#check-diff">compare two sets of results yourself</a>.</p>
             <p><strong>What remains open.</strong> Physical Windows testing, cold reboot checks, hardware minimums, a user pilot and an independent security review are still pending. Read the <a href="docs/limitations.html">known limits</a> before you try it.</p>
-            <p><strong>Previous releases (historical archives).</strong> Immutable earlier builds remain available for reference under <a href="download/#older-releases">Previous releases</a> and <a href="releases/">Release status</a>
-          <a href="reference/">Reference</a>
-          <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch9">Why humans stay in charge (Ch. 9)</a>, including signed <code>0.1.0-alpha.26</code>, unsigned <code>Layer 9 Preview 1.1</code>, and unsigned <code>Layer 9 Preview 1</code>. Do not mix files or installers from different versions.</p>
+            <p><strong>Previous releases (historical archives).</strong> Immutable earlier builds remain available for reference under <a href="download/#older-releases">Previous releases</a> and <a href="releases/">Release status</a>, including signed <code>0.1.0-alpha.26</code>, unsigned <code>Layer 9 Preview 1.1</code>, and unsigned <code>Layer 9 Preview 1</code>. Do not mix files or installers from different versions.</p>
             <p><strong>Repository status.</strong> The older <code>0.1.0-alpha.26</code> source snapshot in <a href="https://github.com/lennertvhoy/StatePort-Source" target="_blank" rel="noopener">StatePort-Source<span class="sr-only"> (opens in a new tab)</span></a> was archived read-only on 13 December 2026 (still inspectable and clonable). Plain-file templates (<a href="https://github.com/lennertvhoy/ProjectState_Template" target="_blank" rel="noopener">ProjectState_Template<span class="sr-only"> (opens in a new tab)</span></a> and <a href="https://github.com/lennertvhoy/StudyState_Template" target="_blank" rel="noopener">StudyState_Template<span class="sr-only"> (opens in a new tab)</span></a>) work independently without WSL or StatePort.</p>
             <p><a class="release-ledger-link" href="releases/">Check release status <span aria-hidden="true">↗</span></a> · <a href="download/">Download guide</a> · <a href="docs/limitations.html">Current limitations</a></p>
             <p>Found a bug or have feedback? <a href="https://github.com/lennertvhoy/StatePort-Site/issues" target="_blank" rel="noopener">Open an issue<span class="sr-only"> (opens in a new tab)</span></a>. Found a security problem? <a href="https://github.com/lennertvhoy/StatePort-Site/security/advisories/new" target="_blank" rel="noopener">Report a vulnerability privately<span class="sr-only"> (opens in a new tab)</span></a>; do not post it in a public issue.</p>
@@ -493,7 +506,7 @@
         <nav class="footer-nav" aria-label="StatePort help">
           <a href="docs/">Docs</a>
           <a href="releases/">Release status</a>
-          <a href="reference/">Reference</a>
+          <a href="reference/">Reading paths and sources</a>
           <a href="https://github.com/lennertvhoy/StatePort-Site/issues">Report a problem</a>
 <!-- support-footer-link:start -->
 
@@ -503,7 +516,7 @@
       </div>
     </footer>
     <script src="assets/diagram-viewer.js?v=2026-12-26-zoom"></script>
-    <script src="assets/site.js?v=20261226-hero"></script>
+    <script src="assets/site.js?v=20270101-reading"></script>
     <script src="assets/audio-player.js" defer></script>
   </body>
 </html>

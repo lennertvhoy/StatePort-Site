@@ -2070,6 +2070,8 @@ figure.paper-diagram .paper-diagram-scroll img:hover {
   cursor: pointer;
 }
 
+.status-exact[open] > summary { margin-bottom: .65rem; }
+
 .status-exact p {
   margin: 0 0 0.8rem;
   color: var(--muted);

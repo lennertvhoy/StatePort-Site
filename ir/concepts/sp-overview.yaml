@@ -1,24 +1,26 @@
 id: sp-overview
-title: Saved State & Boundaries
+title: Review a proposed edit
 quadrant: explanation
-audience: cold_student
+audience: first_time_reader
 prerequisites: []
 canonical_terms:
-- term: saved state
-  aliases_banned:
-  - magic memory
-claim_ids: &id001
+- term: proposed edit
+  aliases_banned: []
+- term: receipt
+  aliases_banned: []
+claim_ids:
 - clm-sp-002
-learning_objective: Explain why keeping work in plain inspectable files survives model
-  changes.
+learning_objective: Follow a study plan from a proposed change to the files you can inspect. Use sample data during
+  the early release.
 page_path: ../
 visual_plan:
   engine: graphviz
-  purpose: Show Saved State & Boundaries
-  must_represent_claims: *id001
+  purpose: Show which reading prepares you for this topic.
+  must_represent_claims:
+  - clm-sp-002
 assessment_probes:
-- q: What role does Saved State & Boundaries serve in this site?
+- q: Who decides whether a proposed change should go ahead?
   expected_concept_edge:
-  - sp_overview
-  - supports
-  - cold_reader
+  - user
+  - approves
+  - proposed_edit

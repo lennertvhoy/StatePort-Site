@@ -1,0 +1,4 @@
+# Reviewed examples, bound to the exact surrounding text.
+docs/troubleshooting.html:
+  context_sha256: 58b44d72a1a89dee9a03073625e926ef700741d2cca5c72e6f6b083b6ab1ea55
+  reason: The troubleshooting command prints a home directory placeholder in a sample error.

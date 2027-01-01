@@ -1,0 +1,13 @@
+title: StatePort
+summary: StatePort saves your work in files on your computer. See how to tell a proposed change from a saved one.
+  You can watch the examples in a browser without installing the app.
+out: reference
+home: ../
+back_label: ← StatePort home
+palette: stateport
+nav:
+  Docs: ../docs/
+  Releases: ../releases/
+  Papers: ../papers/
+canonical_url: https://lennertvhoy.github.io/StatePort-Site/reference/
+source_base: https://github.com/lennertvhoy/StatePort-Site/blob/main/
